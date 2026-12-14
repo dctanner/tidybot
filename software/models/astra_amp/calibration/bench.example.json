@@ -1,0 +1,13 @@
+{
+  "arm": null,
+  "wrist": null,
+  "gemini_serial": null,
+  "joints": ["shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"],
+  "zero_ticks": [null, null, null, null, null],
+  "directions": [null, null, null, null, null],
+  "torque_off_confirmed": false,
+  "scale_mm": null,
+  "seam_m": null,
+  "square_checked": false,
+  "jaw_samples": []
+}

@@ -1,0 +1,70 @@
+{
+  "passed": false,
+  "physical_release": false,
+  "stack_status": "NOT VERIFIED",
+  "passed_nominal_geometry": false,
+  "stack_report": "ddsm_hat.json",
+  "passed_deck_mounting": true,
+  "checks": [
+    {
+      "check": "Pi hole -51.0,-74.5",
+      "passed": true
+    },
+    {
+      "check": "Pi spacer bearing -51.0,-74.5",
+      "fraction": 1.0,
+      "passed": true
+    },
+    {
+      "check": "Pi hole -51.0,-25.5",
+      "passed": true
+    },
+    {
+      "check": "Pi spacer bearing -51.0,-25.5",
+      "fraction": 1.0,
+      "passed": true
+    },
+    {
+      "check": "Pi hole 7.0,-74.5",
+      "passed": true
+    },
+    {
+      "check": "Pi spacer bearing 7.0,-74.5",
+      "fraction": 1.0,
+      "passed": true
+    },
+    {
+      "check": "Pi hole 7.0,-25.5",
+      "passed": true
+    },
+    {
+      "check": "Pi spacer bearing 7.0,-25.5",
+      "fraction": 1.0,
+      "passed": true
+    },
+    {
+      "check": "deck mounting hole -62.0,-68.0",
+      "passed": true
+    },
+    {
+      "check": "deck mounting hole -62.0,-35.0",
+      "passed": true
+    },
+    {
+      "check": "deck mounting hole 62.0,-68.0",
+      "passed": true
+    },
+    {
+      "check": "deck mounting hole 62.0,-35.0",
+      "passed": true
+    }
+  ],
+  "missing": [
+    "received lower 2x20 coupler at target PCB gap",
+    "real posts, pad isolation and screw engagement",
+    "seated cooler and both wire looms",
+    "installation/service and thermal tests"
+  ],
+  "design_revision": "tidybot-v1-ddsm210",
+  "step_sha256": "563fc697acfe12ab327f8147d888f105ac6da7efbb6fdd2e92d94556909a78c3"
+}

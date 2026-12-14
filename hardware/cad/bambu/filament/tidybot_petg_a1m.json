@@ -1,0 +1,58 @@
+{
+    "type": "filament",
+    "name": "TidyBot PETG @BBL A1M",
+    "filament_settings_id": [
+        "TidyBot PETG @BBL A1M"
+    ],
+    "inherits": "Generic PETG @BBL A1M",
+    "from": "User",
+    "version": "1.10.0.89",
+    "filament_type": [
+        "PETG"
+    ],
+    "nozzle_temperature": [
+        "245"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "245"
+    ],
+    "textured_plate_temp": [
+        "70"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "75"
+    ],
+    "hot_plate_temp": [
+        "70"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "75"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "fan_min_speed": [
+        "25"
+    ],
+    "fan_max_speed": [
+        "60"
+    ],
+    "overhang_fan_speed": [
+        "90"
+    ],
+    "overhang_fan_threshold": [
+        "50%"
+    ],
+    "fan_cooling_layer_time": [
+        "25"
+    ],
+    "filament_flow_ratio": [
+        "0.95"
+    ],
+    "filament_max_volumetric_speed": [
+        "10"
+    ],
+    "compatible_printers": [
+        "Bambu Lab A1 mini 0.4 nozzle"
+    ]
+}

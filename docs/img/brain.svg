@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 264" width="960" height="264" role="img" aria-labelledby="title desc">
+  <title id="title">How a simulated pickup works</title>
+  <desc id="desc">Observe the scene, propose a movement, and check it locally. A failed check blocks movement. An accepted move runs in the simulator, which returns fresh observations.</desc>
+  <style>
+    text { font: 600 21px Arial, sans-serif; fill: #f2f6fa; text-anchor: middle }
+    .detail { font: 17px Arial, sans-serif; fill: #c3cdd8 }
+    .arrow { stroke: #57dfbb; stroke-width: 2.5; fill: none; stroke-linejoin: round }
+  </style>
+  <rect width="960" height="264" rx="18" fill="#10171f"/>
+  <g fill="#1c2632" stroke="#404d5c">
+    <rect x="24" y="66" width="192" height="120" rx="12"/>
+    <rect x="264" y="66" width="192" height="120" rx="12"/>
+    <rect x="504" y="66" width="192" height="120" rx="12" stroke="#57dfbb"/>
+    <rect x="744" y="66" width="192" height="120" rx="12"/>
+  </g>
+  <g class="arrow">
+    <path d="M216 126h38m-9-8 9 8-9 8M456 126h38m-9-8 9 8-9 8M696 126h38m-9-8 9 8-9 8"/>
+    <path d="M840 66V42q0-9-9-9H634M326 33H129q-9 0-9 9v15m-8-9 8 9 8-9"/>
+    <path d="M600 186v29m-8-9 8 9 8-9" stroke="#ffb38d"/>
+  </g>
+  <text class="detail" x="480" y="39" style="fill:#57dfbb">New images and measurements</text>
+  <text x="120" y="105">1. Observe</text>
+  <text class="detail" x="120" y="137">Locate the cube</text>
+  <text class="detail" x="120" y="160">and the tray</text>
+  <text x="360" y="105">2. Propose</text>
+  <text class="detail" x="360" y="137">Script or Astra</text>
+  <text class="detail" x="360" y="160">plans a short move</text>
+  <text x="600" y="105">3. Check</text>
+  <text class="detail" x="600" y="137">Test the path and</text>
+  <text class="detail" x="600" y="160">joint limits locally</text>
+  <text x="840" y="105">4. Move</text>
+  <text class="detail" x="840" y="137">Run the move</text>
+  <text class="detail" x="840" y="160">in simulation</text>
+  <text class="detail" x="600" y="241" style="fill:#ffb38d">Failed check: no movement</text>
+</svg>

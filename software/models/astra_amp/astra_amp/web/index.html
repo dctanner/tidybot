@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c1014" />
+    <title>TidyBot Studio</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <aside id="sidebar">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <path fill="currentColor" d="M17 3h6v6h8q6 0 6 6v13q0 6-6 6H9q-6 0-6-6V15q0-6 6-6h8z" />
+          <rect fill="#101b1b" x="7.5" y="14" width="25" height="15" rx="6" />
+          <path
+            d="M15 20v3m10-3v3"
+            stroke="currentColor"
+            stroke-width="3.5"
+            stroke-linecap="round"
+          />
+        </svg>
+        <div>TidyBot <span>Studio</span></div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="sidebar-end">
+        <div class="model">
+          <span data-icon="sparkle"></span>
+          <div><strong id="modelName">Astra 6.3</strong><small>Configured model</small></div>
+        </div>
+        <button id="about"><span data-icon="info"></span>About Studio</button>
+      </div>
+    </aside>
+    <div id="shell">
+      <header>
+        <button
+          class="icon mobile-menu"
+          id="menu"
+          aria-label="Toggle navigation"
+          data-icon="menu"
+        ></button>
+        <div class="env" id="environments"></div>
+        <div class="top-right">
+          <span id="connection"></span><span class="vline"></span
+          ><button id="privacy" title="Observation only" class="readonly">
+            <span data-icon="lock"></span><span>Read only</span>
+          </button>
+        </div>
+      </header>
+      <main>
+        <div class="pageheader">
+          <div class="pagetitle">
+            <h1 id="title">Robot monitor</h1>
+            <span id="badge"></span>
+          </div>
+          <div class="actions" id="actions"></div>
+        </div>
+        <div id="banner" hidden></div>
+        <section id="monitor">
+          <div class="dashboard">
+            <article class="panel viewport" id="viewport">
+              <div id="scene"></div>
+              <div class="viewport-hud">
+                <div class="hud-title">
+                  <span data-icon="cube"></span><span>3D viewport</span
+                  ><span class="hud-type" id="geometry"></span>
+                </div>
+                <div class="toolbar" id="viewbar"></div>
+              </div>
+              <div class="orientation" id="orientation" title="Base axes"></div>
+              <div class="overlay" id="overlay">Loading robot geometry…</div>
+              <div class="playback" id="playback"></div>
+            </article>
+            <div class="cameras" id="cams"></div>
+            <article class="panel plot" id="plot"></article>
+            <article class="panel events" id="events"></article>
+          </div>
+        </section>
+        <section id="detail" hidden></section>
+      </main>
+    </div>
+    <dialog id="drawer">
+      <div class="dialog-head">
+        <h2></h2>
+        <button class="icon" data-icon="close" aria-label="Close" id="close"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+    <script type="module" src="/studio.js"></script>
+  </body>
+</html>

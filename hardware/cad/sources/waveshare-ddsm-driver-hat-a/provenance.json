@@ -1,0 +1,32 @@
+{
+  "note": "Unmodified manufacturer ZIP archives; millimetres. These are purchased reference assemblies, never printable parts.",
+  "boards": {
+    "pi5": {
+      "archive": "cad/vendor/raspberry-pi-5/RaspberryPi5-step.zip",
+      "archive_sha256": "6841637b4cfa97637bf34b529bfe896f24d9634b2c40b57a156781f55d88f06f",
+      "member": "rpi-5b_no_graphics.step",
+      "step_sha256": "78164070c1cc7ab854382950d2e85926c6e35432f1e5a146b733397a7c6afb44",
+      "download_url": "https://datasheets.raspberrypi.com/rpi5/RaspberryPi5-step.zip",
+      "product_url": "https://pip.raspberrypi.com/categories/892-raspberry-pi-5",
+      "licence": "MIT (LICENSE.txt in archive)"
+    },
+    "servo_hat": {
+      "archive": "cad/vendor/waveshare-bus-servo-hat-a/Bus_Servo_Driver_HAT_(A)_3D.zip",
+      "archive_sha256": "4a0e2799053b7911209570a50c5192ea2fa50739124e592c69cc8f9e957ded57",
+      "member": "Bus Servo Driver HAT (A).step",
+      "step_sha256": "8dbc5bba5ab37e277100603814fc4562ea61c2ae9a40b18bf843de5a770ba4e0",
+      "download_url": "https://files.waveshare.com/wiki/Bus-Servo-Driver-HAT-(A)/Bus_Servo_Driver_HAT_(A)_3D.zip",
+      "product_url": "https://www.waveshare.com/wiki/Bus_Servo_Driver_HAT_(A)",
+      "licence": "No redistribution licence found. Private mechanical reference only; request permission before redistribution."
+    },
+    "ddsm_hat": {
+      "archive": "cad/vendor/waveshare-ddsm-driver-hat-a/DDSM_Driver_HAT_(A)_STEP.zip",
+      "archive_sha256": "dc8bbc426a81547960657b97ba6fd21792b40613ab21ca2d95ef43ac6369f70a",
+      "member": "DDSM Driver HAT (A).step",
+      "step_sha256": "1d4ddb28c5caadae9b38bf65d9311b69e81668aff556d8003035a7daffb05ee1",
+      "download_url": "https://files.waveshare.com/wiki/DDSM-Driver-HAT-(A)/DDSM_Driver_HAT_(A)_STEP.zip",
+      "product_url": "https://www.waveshare.com/wiki/DDSM_Driver_HAT_(A)",
+      "licence": "No redistribution licence found. Private mechanical reference only; request permission before redistribution."
+    }
+  }
+}

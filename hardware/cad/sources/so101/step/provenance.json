@@ -1,0 +1,859 @@
+{
+  "repository": "https://github.com/TheRobotStudio/SO-ARM100",
+  "commit": "a758567c3978dfeefe282ede0500085a48fe8f78",
+  "license": "Apache-2.0",
+  "units": "mm",
+  "sources": {
+    "Motor_holder_SO101_Base": {
+      "upstream_path": "STEP/SO101/Motor_holder_SO101_Base.step",
+      "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/a758567c3978dfeefe282ede0500085a48fe8f78/STEP/SO101/Motor_holder_SO101_Base.step",
+      "sha256": "fb2ef4603324ddea53ab655f6ecd48c7f5a72dd7603e57e92c60c0a8e67a9083",
+      "git_blob_sha": "f3c11b2d7f6597791dd7590ac95a64c8b9ea149e",
+      "local_path": "Motor_holder_SO101_Base.step",
+      "source_stl": "print/Motor_holder_SO101_Base.stl",
+      "source_stl_sha256": "f9971aa805e2d6fb61726d2787e752a6fe0ff21d3c66023296ee4c57a2b100a4",
+      "step_to_source_stl": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "frame_evidence": "Identity: pinned individual STEP and STL share bounds and sampled surfaces; no fitted transform, scale, mesh-derived CAD, or design edits.",
+      "validation": {
+        "valid": true,
+        "solids": 1,
+        "face_types": {
+          "CYLINDER": 57,
+          "PLANE": 121,
+          "TORUS": 17,
+          "BSPLINE": 3,
+          "SPHERE": 6
+        },
+        "analytic_nonplanar_faces": 80,
+        "step_volume_mm3": 13314.275912388859,
+        "stl_volume_mm3": 13307.191403017132,
+        "volume_relative_difference": 0.0005323820148946562,
+        "step_bounds_mm": [
+          [
+            -53.8499074366074,
+            -55.0970562748477,
+            -28.880443932947802
+          ],
+          [
+            -25.849907236607397,
+            -16.99999989999999,
+            26.2000001
+          ]
+        ],
+        "stl_bounds_mm": [
+          [
+            -53.84990692138672,
+            -55.0970573425293,
+            -28.880443572998047
+          ],
+          [
+            -25.84990692138672,
+            -17.0,
+            26.200000762939453
+          ]
+        ],
+        "max_bounds_difference_mm": 1.0676815946908391e-06,
+        "tessellation_linear_tolerance_mm": 0.005,
+        "tessellation_angular_tolerance_rad": 0.1,
+        "stl_to_step_tessellation": {
+          "samples": 8887,
+          "max_mm": 0.016930812669334924,
+          "p99_mm": 0.00969700382240721,
+          "rms_mm": 0.0025912709811337096
+        },
+        "step_tessellation_to_stl": {
+          "samples": 9000,
+          "max_mm": 0.019265280572665026,
+          "p99_mm": 0.01527701736688518,
+          "rms_mm": 0.004492962183705266
+        }
+      }
+    },
+    "Motor_holder_SO101_Wrist": {
+      "upstream_path": "STEP/SO101/Motor_holder_SO101_Wrist.step",
+      "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/a758567c3978dfeefe282ede0500085a48fe8f78/STEP/SO101/Motor_holder_SO101_Wrist.step",
+      "sha256": "e58d86502535a5a4936677e9d934f1bda9417e83f7480f475061728c146739c4",
+      "git_blob_sha": "c459016582769656e6bf899db888a372efdf438e",
+      "local_path": "Motor_holder_SO101_Wrist.step",
+      "source_stl": "print/Motor_holder_SO101_Wrist.stl",
+      "source_stl_sha256": "936c84ed2c918b3ec14e2c3ec3f742f47bed10a4e3d0a2c9bf7869d0a2a55149",
+      "step_to_source_stl": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "frame_evidence": "Identity: pinned individual STEP and STL share bounds and sampled surfaces; no fitted transform, scale, mesh-derived CAD, or design edits.",
+      "validation": {
+        "valid": true,
+        "solids": 1,
+        "face_types": {
+          "BSPLINE": 7,
+          "CYLINDER": 47,
+          "PLANE": 118,
+          "TORUS": 10
+        },
+        "analytic_nonplanar_faces": 57,
+        "step_volume_mm3": 13880.530462061279,
+        "stl_volume_mm3": 13871.623342825786,
+        "volume_relative_difference": 0.000642110805300938,
+        "step_bounds_mm": [
+          [
+            -53.8499074366074,
+            -53.900000000000105,
+            -30.1909655896632
+          ],
+          [
+            -25.849907236607397,
+            -16.99999989999999,
+            26.2000001
+          ]
+        ],
+        "stl_bounds_mm": [
+          [
+            -53.84990692138672,
+            -53.900001525878906,
+            -30.19096565246582
+          ],
+          [
+            -25.84990692138672,
+            -17.0,
+            26.200000762939453
+          ]
+        ],
+        "max_bounds_difference_mm": 1.5258788010896751e-06,
+        "tessellation_linear_tolerance_mm": 0.005,
+        "tessellation_angular_tolerance_rad": 0.1,
+        "stl_to_step_tessellation": {
+          "samples": 9000,
+          "max_mm": 0.03374373267081983,
+          "p99_mm": 0.009834244232526147,
+          "rms_mm": 0.0028400454085268046
+        },
+        "step_tessellation_to_stl": {
+          "samples": 9000,
+          "max_mm": 0.03360243437150296,
+          "p99_mm": 0.016030109343066878,
+          "rms_mm": 0.004773932568865287
+        }
+      }
+    },
+    "Moving_Jaw_SO101": {
+      "upstream_path": "STEP/SO101/Follower_Specific/Moving_Jaw_SO101.step",
+      "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/a758567c3978dfeefe282ede0500085a48fe8f78/STEP/SO101/Follower_Specific/Moving_Jaw_SO101.step",
+      "sha256": "dff53ace072470c9a6c84dbb68dd84f9fd0959429f181905d9d05fe3007549b5",
+      "git_blob_sha": "41dc6a4ce0ae72103e1df6effd7d4170b6ba10b1",
+      "local_path": "Moving_Jaw_SO101.step",
+      "source_stl": "print/Moving_Jaw_SO101.stl",
+      "source_stl_sha256": "403763bbab8656cc7ce5ea6374741d0860bd19426b5b4b0041de3a2c1275f90b",
+      "step_to_source_stl": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "frame_evidence": "Identity: pinned individual STEP and STL share bounds and sampled surfaces; no fitted transform, scale, mesh-derived CAD, or design edits.",
+      "validation": {
+        "valid": true,
+        "solids": 1,
+        "face_types": {
+          "BSPLINE": 26,
+          "CYLINDER": 60,
+          "PLANE": 91,
+          "TORUS": 6,
+          "CONE": 4,
+          "SPHERE": 2
+        },
+        "analytic_nonplanar_faces": 72,
+        "step_volume_mm3": 20691.456722274055,
+        "stl_volume_mm3": 20692.939095361915,
+        "volume_relative_difference": -7.163666219807309e-05,
+        "step_bounds_mm": [
+          [
+            -12.300000100495923,
+            -82.00000381501624,
+            -24.0000017494106
+          ],
+          [
+            10.0000001,
+            10.0,
+            24.000001749181703
+          ]
+        ],
+        "stl_bounds_mm": [
+          [
+            -12.300000190734863,
+            -82.0,
+            -24.0
+          ],
+          [
+            9.999165534973145,
+            9.988959312438965,
+            24.0
+          ]
+        ],
+        "max_bounds_difference_mm": 0.011040687561035156,
+        "tessellation_linear_tolerance_mm": 0.005,
+        "tessellation_angular_tolerance_rad": 0.1,
+        "stl_to_step_tessellation": {
+          "samples": 9000,
+          "max_mm": 0.0789341055848865,
+          "p99_mm": 0.02472383518360786,
+          "rms_mm": 0.0066130016363596415
+        },
+        "step_tessellation_to_stl": {
+          "samples": 9000,
+          "max_mm": 0.08687479171758426,
+          "p99_mm": 0.028046403060093015,
+          "rms_mm": 0.00784279896119722
+        }
+      }
+    },
+    "Under_arm_SO101": {
+      "upstream_path": "STEP/SO101/Under_arm_SO101.step",
+      "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/a758567c3978dfeefe282ede0500085a48fe8f78/STEP/SO101/Under_arm_SO101.step",
+      "sha256": "677a1a57efeddc439d97ebdc309b1c2853cfcb83f14c7d695c312fcf13a89713",
+      "git_blob_sha": "3c93d5f6ee600b80cf77899f859ca9d6a4b530da",
+      "local_path": "Under_arm_SO101.step",
+      "source_stl": "print/Under_arm_SO101.stl",
+      "source_stl_sha256": "537b03e68ff7c061da4cc70bf0b5a61018a76c00bccc72d61f022d1644230db5",
+      "step_to_source_stl": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "frame_evidence": "Identity: pinned individual STEP and STL share bounds and sampled surfaces; no fitted transform, scale, mesh-derived CAD, or design edits.",
+      "validation": {
+        "valid": true,
+        "solids": 1,
+        "face_types": {
+          "BSPLINE": 20,
+          "TORUS": 17,
+          "CYLINDER": 92,
+          "PLANE": 154,
+          "SPHERE": 8,
+          "CONE": 4
+        },
+        "analytic_nonplanar_faces": 121,
+        "step_volume_mm3": 92963.3595519915,
+        "stl_volume_mm3": 92895.03045840858,
+        "volume_relative_difference": 0.0007355516570233137,
+        "step_bounds_mm": [
+          [
+            -53.84990743660742,
+            -44.00000010000001,
+            -34.200000100000004
+          ],
+          [
+            76.8499074366074,
+            -19.99999989999999,
+            30.2000001
+          ]
+        ],
+        "stl_bounds_mm": [
+          [
+            -53.84990692138672,
+            -44.0,
+            -34.20000076293945
+          ],
+          [
+            76.84990692138672,
+            -20.0,
+            30.200000762939453
+          ]
+        ],
+        "max_bounds_difference_mm": 6.62939452666933e-07,
+        "tessellation_linear_tolerance_mm": 0.005,
+        "tessellation_angular_tolerance_rad": 0.1,
+        "stl_to_step_tessellation": {
+          "samples": 9000,
+          "max_mm": 0.03545529119258042,
+          "p99_mm": 0.01988303323590659,
+          "rms_mm": 0.00699995566842887
+        },
+        "step_tessellation_to_stl": {
+          "samples": 9000,
+          "max_mm": 0.04035417417335298,
+          "p99_mm": 0.029718171000241118,
+          "rms_mm": 0.009453210190342646
+        }
+      }
+    },
+    "Upper_arm_SO101": {
+      "upstream_path": "STEP/SO101/Upper_arm_SO101.step",
+      "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/a758567c3978dfeefe282ede0500085a48fe8f78/STEP/SO101/Upper_arm_SO101.step",
+      "sha256": "efa19a6dd2ccb459248500c76629cfa840630e7e15d9e146394d31da1525dd61",
+      "git_blob_sha": "a990affa99078baab6d83cc94b3f5e57e13db49c",
+      "local_path": "Upper_arm_SO101.step",
+      "source_stl": "print/Upper_arm_SO101.stl",
+      "source_stl_sha256": "96333913c296b13ecb1c81e63e57e4352fb6b5dea7722c84ec1fbd5073e23865",
+      "step_to_source_stl": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "frame_evidence": "Identity: pinned individual STEP and STL share bounds and sampled surfaces; no fitted transform, scale, mesh-derived CAD, or design edits.",
+      "validation": {
+        "valid": true,
+        "solids": 1,
+        "face_types": {
+          "CYLINDER": 86,
+          "PLANE": 218,
+          "TORUS": 13,
+          "BSPLINE": 3,
+          "SPHERE": 2,
+          "CONE": 4
+        },
+        "analytic_nonplanar_faces": 105,
+        "step_volume_mm3": 117417.0736861034,
+        "stl_volume_mm3": 117328.19197700791,
+        "volume_relative_difference": 0.0007575477606686476,
+        "step_bounds_mm": [
+          [
+            -65.08498911788121,
+            -1e-07,
+            -35.600000100000024
+          ],
+          [
+            77.08498921788119,
+            24.500000000000007,
+            31.7000001
+          ]
+        ],
+        "stl_bounds_mm": [
+          [
+            -65.08499145507812,
+            -1.6566609195578508e-13,
+            -35.599998474121094
+          ],
+          [
+            77.06130981445312,
+            24.5,
+            31.700000762939453
+          ]
+        ],
+        "max_bounds_difference_mm": 0.023679403428062074,
+        "tessellation_linear_tolerance_mm": 0.005,
+        "tessellation_angular_tolerance_rad": 0.1,
+        "stl_to_step_tessellation": {
+          "samples": 9000,
+          "max_mm": 0.04391954402796036,
+          "p99_mm": 0.023405573101604328,
+          "rms_mm": 0.0077953425066787764
+        },
+        "step_tessellation_to_stl": {
+          "samples": 9000,
+          "max_mm": 0.04753307315798511,
+          "p99_mm": 0.038549269298386826,
+          "rms_mm": 0.012351137433404135
+        }
+      }
+    },
+    "Wrist_Roll_Follower_SO101": {
+      "upstream_path": "STEP/SO101/Follower_Specific/Wrist_Roll_Follower_SO101.step",
+      "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/a758567c3978dfeefe282ede0500085a48fe8f78/STEP/SO101/Follower_Specific/Wrist_Roll_Follower_SO101.step",
+      "sha256": "b7f9d59f7991f425fff784eab07f0bf65471903dd6d6177e7cb109bebcd02b35",
+      "git_blob_sha": "b79822532ff50b1afd07748eb556239b650ad2c4",
+      "local_path": "Wrist_Roll_Follower_SO101.step",
+      "source_stl": "print/Wrist_Roll_Follower_SO101.stl",
+      "source_stl_sha256": "3f47a4b889b95a4c71046bda9ddfc9399d96d80a57ad7fc079700e240323a302",
+      "step_to_source_stl": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "frame_evidence": "Identity: pinned individual STEP and STL share bounds and sampled surfaces; no fitted transform, scale, mesh-derived CAD, or design edits.",
+      "validation": {
+        "valid": true,
+        "solids": 1,
+        "face_types": {
+          "PLANE": 139,
+          "BSPLINE": 34,
+          "CYLINDER": 59,
+          "CONE": 2,
+          "TORUS": 3
+        },
+        "analytic_nonplanar_faces": 64,
+        "step_volume_mm3": 56619.54949756995,
+        "stl_volume_mm3": 56618.43700777999,
+        "volume_relative_difference": 1.9648896167944594e-05,
+        "step_bounds_mm": [
+          [
+            -35.20000010000002,
+            -24.21821457935485,
+            -0.0502936465214132
+          ],
+          [
+            29.999999329447707,
+            27.781785620646406,
+            105.375000413425
+          ]
+        ],
+        "stl_bounds_mm": [
+          [
+            -35.20000076293945,
+            -24.21821403503418,
+            -0.05029354616999626
+          ],
+          [
+            30.0,
+            27.78178596496582,
+            105.375
+          ]
+        ],
+        "max_bounds_difference_mm": 6.70552292802995e-07,
+        "tessellation_linear_tolerance_mm": 0.005,
+        "tessellation_angular_tolerance_rad": 0.1,
+        "stl_to_step_tessellation": {
+          "samples": 9000,
+          "max_mm": 0.09314968266558432,
+          "p99_mm": 0.03419139367666693,
+          "rms_mm": 0.00787439135843033
+        },
+        "step_tessellation_to_stl": {
+          "samples": 9000,
+          "max_mm": 0.09373737730857624,
+          "p99_mm": 0.03686520791810022,
+          "rms_mm": 0.009796146402779708
+        }
+      }
+    },
+    "Wrist_Roll_Pitch_SO101": {
+      "upstream_path": "STEP/SO101/Wrist_Roll_Pitch_SO101.step",
+      "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/a758567c3978dfeefe282ede0500085a48fe8f78/STEP/SO101/Wrist_Roll_Pitch_SO101.step",
+      "sha256": "39c5e78647d471ab4e4328ec6d00f06ad90dc48a0b1ffe4baf1a951c1304f74b",
+      "git_blob_sha": "cb05d3649843fdc040cb86f773ba50b77e0209bd",
+      "local_path": "Wrist_Roll_Pitch_SO101.step",
+      "source_stl": "print/Wrist_Roll_Pitch_SO101.stl",
+      "source_stl_sha256": "14eb2f45ab1b279025ed2aea358f0091aad6aff967faef58527fd216f28fb6e5",
+      "step_to_source_stl": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "frame_evidence": "Identity: pinned individual STEP and STL share bounds and sampled surfaces; no fitted transform, scale, mesh-derived CAD, or design edits.",
+      "validation": {
+        "valid": true,
+        "solids": 1,
+        "face_types": {
+          "BSPLINE": 63,
+          "CYLINDER": 70,
+          "PLANE": 137,
+          "TORUS": 17,
+          "SPHERE": 4
+        },
+        "analytic_nonplanar_faces": 91,
+        "step_volume_mm3": 32312.812243757595,
+        "stl_volume_mm3": 32299.355781760885,
+        "volume_relative_difference": 0.0004166170399072874,
+        "step_bounds_mm": [
+          [
+            -27.100000100000003,
+            -20.0000000999999,
+            -37.8283864319605
+          ],
+          [
+            35.2000001000001,
+            15.660093001520538,
+            40.0000001
+          ]
+        ],
+        "stl_bounds_mm": [
+          [
+            -27.100006103515625,
+            -20.0,
+            -37.82838821411133
+          ],
+          [
+            35.20000076293945,
+            15.659594535827637,
+            39.999324798583984
+          ]
+        ],
+        "max_bounds_difference_mm": 0.0006753014160167936,
+        "tessellation_linear_tolerance_mm": 0.01,
+        "tessellation_angular_tolerance_rad": 0.1,
+        "stl_to_step_tessellation": {
+          "samples": 9000,
+          "max_mm": 0.13196654219154544,
+          "p99_mm": 0.05055884854263883,
+          "rms_mm": 0.011474157618005958
+        },
+        "step_tessellation_to_stl": {
+          "samples": 9000,
+          "max_mm": 0.13429077835558867,
+          "p99_mm": 0.04149323967606886,
+          "rms_mm": 0.010274007675980322
+        }
+      }
+    },
+    "Rotation_Pitch_SO101": {
+      "upstream_path": "STEP/SO101/Rotation_Pitch_SO101.step",
+      "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/a758567c3978dfeefe282ede0500085a48fe8f78/STEP/SO101/Rotation_Pitch_SO101.step",
+      "sha256": "a392681efb05bf4009c17115a9b3e37bbee9d2fcfe25e2066b11b95aaa380915",
+      "git_blob_sha": "dd8988728ca473792cb2e18ace779f994fb62c61",
+      "local_path": "Rotation_Pitch_SO101.step",
+      "source_stl": "print/Rotation_Pitch_SO101.stl",
+      "source_stl_sha256": "5ef34a5420071627d01323be13e80b7ac8af0760c72d8382c0664c914f281800",
+      "step_to_source_stl": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "frame_evidence": "Identity: pinned individual STEP and STL share bounds and sampled surfaces; no fitted transform, scale, mesh-derived CAD, or design edits.",
+      "validation": {
+        "valid": true,
+        "solids": 1,
+        "face_types": {
+          "PLANE": 148,
+          "CYLINDER": 63,
+          "CONE": 6,
+          "TORUS": 6,
+          "BSPLINE": 4,
+          "SPHERE": 2
+        },
+        "analytic_nonplanar_faces": 77,
+        "step_volume_mm3": 68811.49449208575,
+        "stl_volume_mm3": 68787.1786680352,
+        "volume_relative_difference": 0.0003534935509988797,
+        "step_bounds_mm": [
+          [
+            -59.80000010000001,
+            0.199999899999998,
+            -23.00000010000001
+          ],
+          [
+            1e-07,
+            84.40000010000001,
+            23.000000100000005
+          ]
+        ],
+        "stl_bounds_mm": [
+          [
+            -59.79999923706055,
+            0.20000000298023224,
+            -23.0
+          ],
+          [
+            0.0,
+            84.4000015258789,
+            23.0
+          ]
+        ],
+        "max_bounds_difference_mm": 1.425878892291621e-06,
+        "tessellation_linear_tolerance_mm": 0.005,
+        "tessellation_angular_tolerance_rad": 0.1,
+        "stl_to_step_tessellation": {
+          "samples": 9000,
+          "max_mm": 0.03211790083868467,
+          "p99_mm": 0.016378646680297346,
+          "rms_mm": 0.004660353308760291
+        },
+        "step_tessellation_to_stl": {
+          "samples": 9000,
+          "max_mm": 0.03339206210149234,
+          "p99_mm": 0.02754970702467161,
+          "rms_mm": 0.009127556253361615
+        }
+      }
+    },
+    "SO-ARM101_camera_wrist_mount": {
+      "upstream_path": "Optional/SO101_Wrist_Cam_Hex-Nut_Mount_32x32_UVC_Module/stl/SO-ARM101_camera_wrist_mount.step",
+      "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/a758567c3978dfeefe282ede0500085a48fe8f78/Optional/SO101_Wrist_Cam_Hex-Nut_Mount_32x32_UVC_Module/stl/SO-ARM101_camera_wrist_mount.step",
+      "sha256": "abba98321af20b6aadf0a82ac3758a27745efae047c662489026c6991f241f38",
+      "git_blob_sha": "2e8f76af555c866ec8b22218230e3bf9741a142e",
+      "local_path": "SO-ARM101_camera_wrist_mount.step",
+      "source_stl": "optional/SO-ARM101_camera_wrist_mount.stl",
+      "source_stl_sha256": "e17a626158951ac8cdf8d960962c1a3c8bf23b64635a02f88b62016fe895cef8",
+      "step_to_source_stl": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "frame_evidence": "Identity: pinned individual STEP and STL share bounds and sampled surfaces; no fitted transform, scale, mesh-derived CAD, or design edits.",
+      "validation": {
+        "valid": true,
+        "solids": 1,
+        "face_types": {
+          "CYLINDER": 22,
+          "PLANE": 30
+        },
+        "analytic_nonplanar_faces": 22,
+        "step_volume_mm3": 10848.066190604464,
+        "stl_volume_mm3": 10848.124677735817,
+        "volume_relative_difference": -5.3914508811960974e-06,
+        "step_bounds_mm": [
+          [
+            -64.0971441577654,
+            -46.0967615935308,
+            -9.103828801926282e-15
+          ],
+          [
+            2.0,
+            -3.4999999999999982,
+            35.0
+          ]
+        ],
+        "stl_bounds_mm": [
+          [
+            -64.09333801269531,
+            -46.09295654296875,
+            -9.102983463044924e-15
+          ],
+          [
+            2.0,
+            -3.5,
+            35.0
+          ]
+        ],
+        "max_bounds_difference_mm": 0.003806145070086586,
+        "tessellation_linear_tolerance_mm": 0.005,
+        "tessellation_angular_tolerance_rad": 0.1,
+        "stl_to_step_tessellation": {
+          "samples": 7726,
+          "max_mm": 0.003943044037295915,
+          "p99_mm": 0.003534940115122934,
+          "rms_mm": 0.0007261237097926919
+        },
+        "step_tessellation_to_stl": {
+          "samples": 9000,
+          "max_mm": 0.0041954585828805424,
+          "p99_mm": 0.003805129428134203,
+          "rms_mm": 0.0010592617832220013
+        }
+      }
+    },
+    "STS3215_03a": {
+      "upstream_path": "STEP/SO100/STS3215_03a.step",
+      "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/a758567c3978dfeefe282ede0500085a48fe8f78/STEP/SO100/STS3215_03a.step",
+      "sha256": "cacd717c2f22bec856fdace2c3bc9fa58084d54b6e70378eae90562f34df93ef",
+      "local_path": "STS3215_03a.step",
+      "step_to_source_stl": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "usage": "Purchased-servo clearance proxy for the shoulder, not a printable part.",
+      "frame_evidence": "STEP nominal bounds -22.7..22.7, -12.4..12.4, -19.4..20.2 mm match the mm-scaled simulation servo mesh; same source frame."
+    }
+  },
+  "license_file": {
+    "upstream_path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/a758567c3978dfeefe282ede0500085a48fe8f78/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "local_path": "originals/LICENSE"
+  }
+}

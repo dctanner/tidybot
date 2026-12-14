@@ -1,0 +1,312 @@
+{
+  "design_revision": "tidybot-v1-ddsm210",
+  "checks": [
+    {
+      "check": "continuous descent: body_shell/left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "continuous descent: body_front_panel/left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "no drop below rim/left",
+      "min_z_mm": 21.999999899742065,
+      "passed": true
+    },
+    {
+      "check": "one continuous lower edge across wheel/left",
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y-23.21 z22.25",
+      "side_wall_chord_mm": 2.3999999999996584,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y-6.45 z22.25",
+      "side_wall_chord_mm": 2.3999999999996726,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y11.00 z22.25",
+      "side_wall_chord_mm": 2.399999999999695,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y28.45 z22.25",
+      "side_wall_chord_mm": 2.3999999999997113,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y45.21 z22.25",
+      "side_wall_chord_mm": 2.417481537436953,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y-24.81 z28.0",
+      "side_wall_chord_mm": 2.399999999999687,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y-7.27 z28.0",
+      "side_wall_chord_mm": 2.3999999999997006,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y11.00 z28.0",
+      "side_wall_chord_mm": 2.3999999999997095,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y29.27 z28.0",
+      "side_wall_chord_mm": 2.3999999999997397,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y46.81 z28.0",
+      "side_wall_chord_mm": 2.4252615875037327,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y-25.51 z35.25",
+      "side_wall_chord_mm": 2.3999999999997024,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y-7.62 z35.25",
+      "side_wall_chord_mm": 2.399999999999717,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y11.00 z35.25",
+      "side_wall_chord_mm": 2.3999999999997392,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y29.62 z35.25",
+      "side_wall_chord_mm": 2.399999999999756,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y47.51 z35.25",
+      "side_wall_chord_mm": 2.4166762041859577,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y-19.95 z55.0",
+      "side_wall_chord_mm": 2.399999999999787,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y-4.79 z55.0",
+      "side_wall_chord_mm": 2.3999999999998165,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y11.00 z55.0",
+      "side_wall_chord_mm": 2.39999999999982,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y26.79 z55.0",
+      "side_wall_chord_mm": 2.3999999999998316,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y41.95 z55.0",
+      "side_wall_chord_mm": 2.3999999999998507,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y-2.15 z70.0",
+      "side_wall_chord_mm": 2.399999999999868,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y4.29 z70.0",
+      "side_wall_chord_mm": 2.3999999999998733,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y11.00 z70.0",
+      "side_wall_chord_mm": 2.3999999999998782,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y17.71 z70.0",
+      "side_wall_chord_mm": 2.3999999999998956,
+      "passed": true
+    },
+    {
+      "check": "shell covers left: y24.15 z70.0",
+      "side_wall_chord_mm": 2.399999999999895,
+      "passed": true
+    },
+    {
+      "check": "continuous descent: body_shell/right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "continuous descent: body_front_panel/right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "no drop below rim/right",
+      "min_z_mm": 21.999999899742065,
+      "passed": true
+    },
+    {
+      "check": "one continuous lower edge across wheel/right",
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y-23.21 z22.25",
+      "side_wall_chord_mm": 2.399999999999962,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y-6.45 z22.25",
+      "side_wall_chord_mm": 2.3999999999999626,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y11.00 z22.25",
+      "side_wall_chord_mm": 2.3999999999999573,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y28.45 z22.25",
+      "side_wall_chord_mm": 2.3999999999999733,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y45.21 z22.25",
+      "side_wall_chord_mm": 2.4173873064430405,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y-24.81 z28.0",
+      "side_wall_chord_mm": 2.399999999999962,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y-7.27 z28.0",
+      "side_wall_chord_mm": 2.3999999999999626,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y11.00 z28.0",
+      "side_wall_chord_mm": 2.3999999999999715,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y29.27 z28.0",
+      "side_wall_chord_mm": 2.399999999999959,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y46.81 z28.0",
+      "side_wall_chord_mm": 2.425166401646079,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y-25.51 z35.25",
+      "side_wall_chord_mm": 2.3999999999999577,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y-7.62 z35.25",
+      "side_wall_chord_mm": 2.3999999999999595,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y11.00 z35.25",
+      "side_wall_chord_mm": 2.399999999999967,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y29.62 z35.25",
+      "side_wall_chord_mm": 2.3999999999999653,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y47.51 z35.25",
+      "side_wall_chord_mm": 2.4165819050078055,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y-19.95 z55.0",
+      "side_wall_chord_mm": 2.3999999999999724,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y-4.79 z55.0",
+      "side_wall_chord_mm": 2.399999999999972,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y11.00 z55.0",
+      "side_wall_chord_mm": 2.399999999999967,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y26.79 z55.0",
+      "side_wall_chord_mm": 2.399999999999973,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y41.95 z55.0",
+      "side_wall_chord_mm": 2.399999999999979,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y-2.15 z70.0",
+      "side_wall_chord_mm": 2.3999999999999777,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y4.29 z70.0",
+      "side_wall_chord_mm": 2.3999999999999777,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y11.00 z70.0",
+      "side_wall_chord_mm": 2.399999999999973,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y17.71 z70.0",
+      "side_wall_chord_mm": 2.399999999999976,
+      "passed": true
+    },
+    {
+      "check": "shell covers right: y24.15 z70.0",
+      "side_wall_chord_mm": 2.399999999999976,
+      "passed": true
+    }
+  ],
+  "failed": 0,
+  "passed": true,
+  "step_sha256": {
+    "chassis": "66bcaf3efbe7b1955bbcbec6d4261886b92a5bed8260c0bf5be830ae990f6e23",
+    "caster_mount": "5a239e8b82ba056e7771e0468e90e92793d6582a9879f441b5c401238ae31edf",
+    "battery_deck": "70e892077185727b2345423c199503e360b5b4aa30605b2aec5aa16f011decd5",
+    "electronics_deck": "563fc697acfe12ab327f8147d888f105ac6da7efbb6fdd2e92d94556909a78c3",
+    "gemini_bracket_left": "ab9bed825da4e53fe81154af30e78d89a47bd64c6e77cf603b18a1e89f2f3271",
+    "gemini_bracket_right": "845cb3b7768e720a51f2b492dd9aa7cb6c55395af5d9033c12dbb3ee100546c5",
+    "wheel_mount_left": "a4af86c71ead58aa7f63b1eda9312059afd2f7513c699bfe9a2212d53be062ad",
+    "wheel_mount_right": "125227748bc0e9acc5528dd70e27bf6376ee1a9cc83e1e947c46371a3c99fc60",
+    "body_shell": "267aa5986c38f96c400cb361a362d784d485768d71f76963347fde305c389cc7",
+    "body_front_panel": "0f1d87ecff38fe8262fa9cc9d548c41e5879aba4932303e6a44f48b229bab18c",
+    "battery_hatch": "e4d49b4248d04a7a69b45f1f2a0f13685b5702c1a0bc926be00b133253b7ba42"
+  },
+  "limitations": [
+    "Side coverage sampled above the horizontal V1 rim; the tyre below the rim is exposed.",
+    "Not a seal, ingress rating, pinch-guard qualification or physical assembly test."
+  ]
+}

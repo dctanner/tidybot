@@ -1,0 +1,88 @@
+{
+  "id": "battery_hatch",
+  "command": [
+    "print-check",
+    "check",
+    "cad/step/battery_hatch.step",
+    "--printer",
+    "bambu_a1_mini",
+    "--material",
+    "petg",
+    "--up",
+    "0",
+    "0",
+    "1",
+    "--format",
+    "json"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "report": {
+    "schema_version": 1,
+    "tool_version": "0.1.0",
+    "exit_code": 0,
+    "results": [
+      {
+        "path": "cad/step/battery_hatch.step",
+        "mode": "solid",
+        "status": "pass",
+        "rules_run": [
+          "solids",
+          "sliver",
+          "build_volume",
+          "overhang",
+          "floating",
+          "hole_ceiling",
+          "stability",
+          "warp_risk",
+          "pin",
+          "projection_ratio",
+          "bed_bevel",
+          "concave_cosmetic",
+          "min_wall"
+        ],
+        "context": {
+          "bed": [
+            180.0,
+            180.0,
+            180.0
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "overhang_limit": 45.0,
+          "bridge_limit": 30.0,
+          "overhang_reach": 1.0,
+          "forward": null,
+          "projection_limit": 2.5,
+          "cosmetic_chamfer": 1.0,
+          "min_wall": 1.0,
+          "sliver_area": 1.0,
+          "warp_area": 20000.0,
+          "warp_radius": 8.0,
+          "material": "petg",
+          "accepted": {}
+        },
+        "stats": {
+          "solids": 1,
+          "extents_mm": [
+            110.19999999999999,
+            44.600000000001,
+            20.700000000000003
+          ]
+        },
+        "findings": [],
+        "limitations": [
+          "Heuristic findings, not proof of printability or mechanical safety.",
+          "Curved faces and wall thickness are sampled; local defects can be missed.",
+          "build_volume may find another orientation while other rules use the requested up axis.",
+          "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+          "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+        ]
+      }
+    ]
+  },
+  "step_sha256": "e4d49b4248d04a7a69b45f1f2a0f13685b5702c1a0bc926be00b133253b7ba42"
+}

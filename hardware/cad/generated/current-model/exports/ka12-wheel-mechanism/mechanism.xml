@@ -1,0 +1,134 @@
+<mujoco model="tidybot_mechanism">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+
+  <option integrator="implicitfast"/>
+
+  <default>
+    <default class="tidybot_mechanism">
+      <default class="visual">
+        <geom contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="chassis" file="tidybot_mechanism_chassis.stl"/>
+    <mesh name="caster_mount" file="tidybot_mechanism_caster_mount.stl"/>
+    <mesh name="battery_deck" file="tidybot_mechanism_battery_deck.stl"/>
+    <mesh name="electronics_deck" file="tidybot_mechanism_electronics_deck.stl"/>
+    <mesh name="gemini_bracket_left" file="tidybot_mechanism_gemini_bracket_left.stl"/>
+    <mesh name="gemini_bracket_right" file="tidybot_mechanism_gemini_bracket_right.stl"/>
+    <mesh name="wheel_mount_left" file="tidybot_mechanism_wheel_mount_left.stl"/>
+    <mesh name="wheel_mount_right" file="tidybot_mechanism_wheel_mount_right.stl"/>
+    <mesh name="body_shell" file="tidybot_mechanism_body_shell.stl"/>
+    <mesh name="body_front_panel" file="tidybot_mechanism_body_front_panel.stl"/>
+    <mesh name="battery_hatch" file="tidybot_mechanism_battery_hatch.stl"/>
+    <mesh name="part12" file="tidybot_mechanism_part12.stl"/>
+    <mesh name="part13" file="tidybot_mechanism_part13.stl"/>
+    <mesh name="part14" file="tidybot_mechanism_part14.stl"/>
+    <mesh name="part15" file="tidybot_mechanism_part15.stl"/>
+    <mesh name="part16" file="tidybot_mechanism_part16.stl"/>
+    <mesh name="part17" file="tidybot_mechanism_part17.stl"/>
+    <mesh name="Upper_arm_SO101" file="tidybot_mechanism_Upper_arm_SO101.stl"/>
+    <mesh name="Motor_holder_SO101_Wrist" file="tidybot_mechanism_Motor_holder_SO101_Wrist.stl"/>
+    <mesh name="Under_arm_SO101" file="tidybot_mechanism_Under_arm_SO101.stl"/>
+    <mesh name="Wrist_Roll_Pitch_SO101" file="tidybot_mechanism_Wrist_Roll_Pitch_SO101.stl"/>
+    <mesh name="Wrist_Roll_Follower_SO101" file="tidybot_mechanism_Wrist_Roll_Follower_SO101.stl"/>
+    <mesh name="Moving_Jaw_SO101" file="tidybot_mechanism_Moving_Jaw_SO101.stl"/>
+    <mesh name="part24" file="tidybot_mechanism_part24.stl"/>
+    <mesh name="part25" file="tidybot_mechanism_part25.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="base" childclass="tidybot_mechanism">
+      <freejoint name="tidybot_mechanism"/>
+      <geom class="visual" type="mesh" mesh="chassis" name="chassis" rgba="0.92549019 0.909803793 0.878431263 1" pos="-0.09 -0.0985659245 0.0199999999"/>
+      <geom class="visual" type="mesh" mesh="caster_mount" name="caster_mount" rgba="0.203922176 0.215685177 0.231372469 1" pos="-0.09 0.03275 0.0286" quat="0 1 0 0"/>
+      <geom class="visual" type="mesh" mesh="battery_deck" name="battery_deck" rgba="0.203922176 0.215685177 0.231372469 1" pos="-0.09 -0.141625 0.033"/>
+      <geom class="visual" type="mesh" mesh="electronics_deck" name="electronics_deck" rgba="0.203922176 0.215685177 0.231372469 1" pos="-0.09 -0.138 0.064"/>
+      <geom class="visual" type="mesh" mesh="gemini_bracket_left" name="gemini_bracket_left" rgba="0.203922176 0.215685177 0.231372469 1" pos="-0.031 -0.0388163664 0.142749543" quat="0.707106781 0 0.707106781 0"/>
+      <geom class="visual" type="mesh" mesh="gemini_bracket_right" name="gemini_bracket_right" rgba="0.203922176 0.215685177 0.231372469 1" pos="0.031 -0.0388163664 -0.0372504566" quat="0.707106781 0 -0.707106781 0"/>
+      <geom class="visual" type="mesh" mesh="wheel_mount_left" name="wheel_mount_left" rgba="0.203922176 0.215685177 0.231372469 1" pos="-0.041 -0.079 -0.054375" quat="0.707106781 0 -0.707106781 0"/>
+      <geom class="visual" type="mesh" mesh="wheel_mount_right" name="wheel_mount_right" rgba="0.203922176 0.215685177 0.231372469 1" pos="0.041 -0.079 0.125625" quat="0.707106781 0 0.707106781 0"/>
+      <geom class="visual" type="mesh" mesh="body_shell" name="body_shell" rgba="0.92549019 0.909803793 0.878431263 1" pos="0.09 -0.0881166928 0.132747133" quat="0 0 0.995973632 -0.0896466648"/>
+      <geom class="visual" type="mesh" mesh="body_front_panel" name="body_front_panel" rgba="0.92549019 0.909803793 0.878431263 1" pos="0.09 0.0886762427 0.14264453" quat="0 0 -0.640869944 0.767649474"/>
+      <geom class="visual" type="mesh" mesh="battery_hatch" name="battery_hatch" rgba="0.203922176 0.215685177 0.231372469 1" pos="-0.09 -0.0932 0.1323" quat="0.707106781 -0.707106781 0 0"/>
+      <geom class="visual" type="mesh" mesh="part12" name="part12" rgba="0.8 0.8 0.8 1"/>
+      <geom class="visual" type="mesh" mesh="part13" name="part13" rgba="0.8 0.8 0.8 1"/>
+      <geom class="visual" type="mesh" mesh="part14" name="part14" rgba="0.8 0.8 0.8 1" pos="-0.0162512217 -0.0227575342 0.0783800247" quat="0.664463102 0.24184477 0.707106705 3.79833489e-08"/>
+      <geom class="visual" type="mesh" mesh="part15" name="part15" rgba="0.8 0.8 0.8 1"/>
+      <geom class="visual" type="mesh" mesh="part16" name="part16" rgba="0.8 0.8 0.8 1"/>
+      <geom class="visual" type="mesh" mesh="part17" name="part17" rgba="0.8 0.8 0.8 1" pos="0.0162507119 -0.0162251276 0.0604323851" quat="0.664462966 0.241844701 -0.707106857 -1.96929749e-08"/>
+      <geom class="collision" type="mesh" mesh="chassis" name="chassis_collision" pos="-0.09 -0.0985659245 0.0199999999"/>
+      <geom class="collision" type="mesh" mesh="caster_mount" name="caster_mount_collision" pos="-0.09 0.03275 0.0286" quat="0 1 0 0"/>
+      <geom class="collision" type="mesh" mesh="battery_deck" name="battery_deck_collision" pos="-0.09 -0.141625 0.033"/>
+      <geom class="collision" type="mesh" mesh="electronics_deck" name="electronics_deck_collision" pos="-0.09 -0.138 0.064"/>
+      <geom class="collision" type="mesh" mesh="gemini_bracket_left" name="gemini_bracket_left_collision" pos="-0.031 -0.0388163664 0.142749543" quat="0.707106781 0 0.707106781 0"/>
+      <geom class="collision" type="mesh" mesh="gemini_bracket_right" name="gemini_bracket_right_collision" pos="0.031 -0.0388163664 -0.0372504566" quat="0.707106781 0 -0.707106781 0"/>
+      <geom class="collision" type="mesh" mesh="wheel_mount_left" name="wheel_mount_left_collision" pos="-0.041 -0.079 -0.054375" quat="0.707106781 0 -0.707106781 0"/>
+      <geom class="collision" type="mesh" mesh="wheel_mount_right" name="wheel_mount_right_collision" pos="0.041 -0.079 0.125625" quat="0.707106781 0 0.707106781 0"/>
+      <geom class="collision" type="mesh" mesh="body_shell" name="body_shell_collision" pos="0.09 -0.0881166928 0.132747133" quat="0 0 0.995973632 -0.0896466648"/>
+      <geom class="collision" type="mesh" mesh="body_front_panel" name="body_front_panel_collision" pos="0.09 0.0886762427 0.14264453" quat="0 0 -0.640869944 0.767649474"/>
+      <geom class="collision" type="mesh" mesh="battery_hatch" name="battery_hatch_collision" pos="-0.09 -0.0932 0.1323" quat="0.707106781 -0.707106781 0 0"/>
+      <geom class="collision" type="mesh" mesh="part12" name="part12_collision"/>
+      <geom class="collision" type="mesh" mesh="part13" name="part13_collision"/>
+      <geom class="collision" type="mesh" mesh="part14" name="part14_collision" pos="-0.0162512217 -0.0227575342 0.0783800247" quat="0.664463102 0.24184477 0.707106705 3.79833489e-08"/>
+      <geom class="collision" type="mesh" mesh="part15" name="part15_collision"/>
+      <geom class="collision" type="mesh" mesh="part16" name="part16_collision"/>
+      <geom class="collision" type="mesh" mesh="part17" name="part17_collision" pos="0.0162507119 -0.0162251276 0.0604323851" quat="0.664462966 0.241844701 -0.707106857 -1.96929749e-08"/>
+      <body name="upper_arm" pos="0.0194404592 0.014 0.126748036" quat="0.500002245 0.500000918 -0.499997755 -0.499999082">
+        <joint name="shoulder_lift" type="hinge" axis="0 0 1" range="-0.5 0.8"/>
+        <geom class="visual" type="mesh" mesh="Upper_arm_SO101" name="Upper_arm_SO101" rgba="0.92549019 0.909803793 0.878431263 1" pos="0.0120003141 0.149084956 -0.06985" quat="0.499999745 0.499998418 -0.500000255 -0.500001582"/>
+        <geom class="collision" type="mesh" mesh="Upper_arm_SO101" name="Upper_arm_SO101_collision" pos="0.0120003141 0.149084956 -0.06985" quat="0.499999745 0.499998418 -0.500000255 -0.500001582"/>
+        <body name="lower_arm" pos="-0.0279995865 0.112570103 0">
+          <joint name="elbow_flex" type="hinge" axis="0 0 1" range="-1.69 1.69"/>
+          <geom class="visual" type="mesh" mesh="Motor_holder_SO101_Wrist" name="Motor_holder_SO101_Wrist" rgba="0.92549019 0.909803793 0.878431263 1" pos="-0.0906998072 0.0934497558 0.109995816" quat="9.38189115e-07 -0.707106781 -9.38182223e-07 0.707106781"/>
+          <geom class="visual" type="mesh" mesh="Under_arm_SO101" name="Under_arm_SO101" rgba="0.92549019 0.909803793 0.878431263 1" pos="-0.1433499 -0.011999756 0.110199947" quat="0.707105843 -0.707107719 3.44615899e-12 -3.44614984e-12"/>
+          <geom class="collision" type="mesh" mesh="Motor_holder_SO101_Wrist" name="Motor_holder_SO101_Wrist_collision" pos="-0.0906998072 0.0934497558 0.109995816" quat="9.38189115e-07 -0.707106781 -9.38182223e-07 0.707106781"/>
+          <geom class="collision" type="mesh" mesh="Under_arm_SO101" name="Under_arm_SO101_collision" pos="-0.1433499 -0.011999756 0.110199947" quat="0.707105843 -0.707107719 3.44615899e-12 -3.44614984e-12"/>
+          <body name="wrist" pos="-0.1349 0.0052 0">
+            <joint name="wrist_flex" type="hinge" axis="0 0 1" range="-1.65806 1.65806"/>
+            <geom class="visual" type="mesh" mesh="Wrist_Roll_Pitch_SO101" name="Wrist_Roll_Pitch_SO101" rgba="0.92549019 0.909803793 0.878431263 1" pos="-0.116913516 0.0921708389 0.0532996615" quat="1.83660255e-06 1 -3.67320998e-06 0"/>
+            <geom class="collision" type="mesh" mesh="Wrist_Roll_Pitch_SO101" name="Wrist_Roll_Pitch_SO101_collision" pos="-0.116913516 0.0921708389 0.0532996615" quat="1.83660255e-06 1 -3.67320998e-06 0"/>
+            <body name="gripper" pos="-0.0611 2.24433427e-07 0.0181" quat="1.36188212e-06 0.707108078 -3.23823547e-06 0.707105484">
+              <joint name="wrist_roll" type="hinge" axis="0 0 1" range="-2.74385 2.84121"/>
+              <geom class="visual" type="mesh" mesh="Wrist_Roll_Follower_SO101" name="Wrist_Roll_Follower_SO101" rgba="0.92549019 0.909803793 0.878431263 1" pos="0.0896090563 0.0308759412 -0.141712413" quat="0.512020575 0.487681869 -0.512021869 0.487683228"/>
+              <geom class="collision" type="mesh" mesh="Wrist_Roll_Follower_SO101" name="Wrist_Roll_Follower_SO101_collision" pos="0.0896090563 0.0308759412 -0.141712413" quat="0.512020575 0.487681869 -0.512021869 0.487683228"/>
+              <body name="moving_jaw" pos="0.0177947357 -0.0210909312 -0.0234" quat="0.487680114 0.487684983 -0.512020696 -0.512021747">
+                <joint name="gripper" type="hinge" axis="0 0 1" range="-0.174533 1.74533"/>
+                <geom class="visual" type="mesh" mesh="Moving_Jaw_SO101" name="Moving_Jaw_SO101" rgba="0.92549019 0.909803793 0.878431263 1" pos="-0.00337067028 -0.126720109 -0.0711" quat="0.706122082 -0.0373042243 -0.706122082 -0.0373042243"/>
+                <geom class="collision" type="mesh" mesh="Moving_Jaw_SO101" name="Moving_Jaw_SO101_collision" pos="-0.00337067028 -0.126720109 -0.0711" quat="0.706122082 -0.0373042243 -0.706122082 -0.0373042243"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="wheel_left" pos="-0.0675 0.011 0.03525" quat="0 -0.707106781 0 0.707106781">
+        <joint name="wheel_left" type="hinge" axis="0 0 1"/>
+        <geom class="visual" type="mesh" mesh="part24" name="part24" rgba="0.8 0.8 0.8 1" pos="0.03525 0.011 -0.0675" quat="0 -0.707106781 0 0.707106781"/>
+        <geom class="collision" type="mesh" mesh="part24" name="part24_collision" pos="0.03525 0.011 -0.0675" quat="0 -0.707106781 0 0.707106781"/>
+      </body>
+      <body name="wheel_right" pos="0.0675 0.011 0.03525" quat="0 -0.707106781 0 0.707106781">
+        <joint name="wheel_right" type="hinge" axis="0 0 1"/>
+        <geom class="visual" type="mesh" mesh="part25" name="part25" rgba="0.8 0.8 0.8 1" pos="0.03525 0.011 0.0675" quat="0 -0.707106781 0 0.707106781"/>
+        <geom class="collision" type="mesh" mesh="part25" name="part25_collision" pos="0.03525 0.011 0.0675" quat="0 -0.707106781 0 0.707106781"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base" body2="wheel_left"/>
+    <exclude body1="base" body2="wheel_right"/>
+    <exclude body1="wrist" body2="gripper"/>
+    <exclude body1="gripper" body2="moving_jaw"/>
+  </contact>
+
+  <keyframe>
+    <key name="folded" qpos="0 0 0 1 0 0 0 -0.4 1.3 -1.2 -0.5 1 0 0"/>
+    <key name="review" qpos="0 0 0 1 0 0 0 0.2 0.7 -0.8 0.3 0.4 0 0"/>
+    <key name="zero" qpos="0 0 0 1 0 0 0 0 0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>

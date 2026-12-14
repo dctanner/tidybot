@@ -1,0 +1,34 @@
+# Agent sessions and private operational state
+.pi/*
+hardware/.pi/*
+!hardware/.pi/skills/
+!.pi/skills/
+.pi/skills/*
+!.pi/skills/print-check/
+.pi/skills/print-check/*
+!.pi/skills/print-check/SKILL.md
+.env
+.env.*
+!.env.example
+
+# Python/tool caches and local environments
+__pycache__/
+*.py[cod]
+.venv
+.venv-*
+.pytest_cache/
+.cache/
+
+# Generated intermediate files (deliverable CAD/assets/previews remain tracked)
+build/
+.tmp/
+*.tmp
+.DS_Store
+/hardware/cad/generated/current-model/logs/
+
+# Reference inputs and production media are not public assets.
+/hardware/cad/vendor/
+/hardware/promo/
+/promo/
+/hardware/research/pi5-power/*.pdf
+/hardware/research/pi5-power/*.txt

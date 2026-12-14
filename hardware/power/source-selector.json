@@ -1,0 +1,39 @@
+{
+  "scope": "Single XT60 input, solder-free switch module and two protected HAT feeds. Functional design only; no energization release.",
+  "input": {
+    "connector": "XT60-M",
+    "max_sources": 1,
+    "alternatives": {
+      "battery": "Factory 3S XT60-F, capped balance lead",
+      "bench": "Regulated current-limited 12 V supply, protected XT60-F adapter instead of battery"
+    }
+  },
+  "fixed_conductors": [
+    ["IN.+", "F1.in"], ["F1.in", "F1.out"], ["F1.out", "S1.A.in"],
+    ["S1.A.out", "Y.+"],
+    ["Y.+", "FS.in"], ["FS.in", "FS.out"], ["FS.out", "HAT.H1.+"],
+    ["Y.+", "FD.in"], ["FD.in", "FD.out"], ["FD.out", "DDSM.XT60.+"],
+    ["IN.-", "S1.B.in"], ["S1.B.out", "Y.-"], ["Y.-", "HAT.H1.-"], ["Y.-", "DDSM.XT60.-"]
+  ],
+  "F1": {
+    "type": "Regular MINI blade, covered inline holder on positive near the shared input",
+    "holder": "0FHM0001ZXJ",
+    "candidate": "029707.5WXNV",
+    "candidate_A": 7.5,
+    "lead": "Custom 14 AWG XT60-M to XT60-F assembly, negative straight through",
+    "qualified": false
+  },
+  "limitations": "No automatic voltage cutoff or restart inhibition in the harness. Both branches can energise on source return if S1 is ON.",
+  "S1": {
+    "type": "round maintained DPST ON-OFF, four nominal quarter-inch tabs",
+    "reference": "Bulgin R13244AAAA",
+    "contacts": {"OFF": [], "ON": [["S1.A.in", "S1.A.out"], ["S1.B.in", "S1.B.out"]]},
+    "wiring": "Direct insulated F2 spades from XT60-M and XT60-F leads. One wire from each lead per pole: A positive, B negative. Check tab thickness and boot clearance.",
+    "qualified": false
+  },
+  "Y": "Parallel XT60-M to two XT60-F, outputs to loads only. Verify both branches protected; FS and FD represent branch protection, not fuses built into a plain Y.",
+  "FS": "Servo HAT branch; coordinate with F1, separate fuse if needed",
+  "FD": "DDSM HAT branch; coordinate with F1, separate fuse if needed. Upper GPIO unmated.",
+  "returns": "Pole B switches the shared return to both loads. OFF is not service isolation. Disconnect the source.",
+  "unused": ["onboard charging", "balance harness", "automatic transfer", "other HAT inputs", "Pi USB-C supply"]
+}

@@ -1,0 +1,2465 @@
+{
+  "passed": false,
+  "passed_joint": true,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "main/panel separation",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 pilot -40.0/22.0",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 thread stock -40.0/22.0",
+      "missing_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 pilot 40.0/22.0",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 thread stock 40.0/22.0",
+      "missing_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 pilot -76.0/22.0",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 thread stock -76.0/22.0",
+      "missing_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 pilot 76.0/22.0",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 thread stock 76.0/22.0",
+      "missing_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 pilot -26.0/26.0",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 thread stock -26.0/26.0",
+      "missing_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 pilot 26.0/26.0",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 thread stock 26.0/26.0",
+      "missing_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/caster_mount",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/battery_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/electronics_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/gemini_bracket_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/gemini_bracket_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/wheel_mount_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/wheel_mount_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/battery_hatch",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/camera",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/battery_wrap",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/left_hub_stationary",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/left_tyre_sweep",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/right_hub_stationary",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/right_tyre_sweep",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/caster_mount",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/battery_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/electronics_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/gemini_bracket_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/gemini_bracket_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/wheel_mount_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/wheel_mount_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/battery_hatch",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/camera",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/battery_wrap",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/left_hub_stationary",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/left_tyre_sweep",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/right_hub_stationary",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/right_tyre_sweep",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "no main-shell nose pillars or wall below lip",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "no main-shell material beside lower panel",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel exterior upper band unbroken",
+      "missing_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "main bearing web behind panel",
+      "missing_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel bearing face on web",
+      "missing_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "negative hooked tongue: 0.6mm straight outward pull",
+      "overlap_mm3": 38.60654472549035,
+      "passed": true
+    },
+    {
+      "check": "negative web: 0.3mm inward push",
+      "overlap_mm3": 216.25393997375477,
+      "passed": true
+    },
+    {
+      "check": "negative lip/keys: 0.6mm upward slide",
+      "overlap_mm3": 131.8903227128893,
+      "passed": true
+    },
+    {
+      "check": "negative keys: 0.6mm downward slide",
+      "overlap_mm3": 16.512445630181077,
+      "passed": true
+    },
+    {
+      "check": "negative keys/sides: 0.6mm sideways -1",
+      "overlap_mm3": 62.473059989965314,
+      "passed": true
+    },
+    {
+      "check": "negative keys/sides: 0.6mm sideways 1",
+      "overlap_mm3": 62.47306005960871,
+      "passed": true
+    },
+    {
+      "check": "key/socket 0",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "key 0 belongs to panel",
+      "missing_mm3": 3.552713678800501e-15,
+      "passed": true
+    },
+    {
+      "check": "negative shifted key 0",
+      "overlap_mm3": 1.817940204441351,
+      "passed": true
+    },
+    {
+      "check": "negative radially shifted key 0",
+      "overlap_mm3": 4.128111407527852,
+      "passed": true
+    },
+    {
+      "check": "key/socket 1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "key 1 belongs to panel",
+      "missing_mm3": 3.552713678800501e-15,
+      "passed": true
+    },
+    {
+      "check": "negative shifted key 1",
+      "overlap_mm3": 1.81794020444134,
+      "passed": true
+    },
+    {
+      "check": "negative radially shifted key 1",
+      "overlap_mm3": 4.128111407527852,
+      "passed": true
+    },
+    {
+      "check": "key/socket 2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "key 2 belongs to panel",
+      "missing_mm3": 3.552713678800501e-15,
+      "passed": true
+    },
+    {
+      "check": "negative shifted key 2",
+      "overlap_mm3": 1.81794020444134,
+      "passed": true
+    },
+    {
+      "check": "negative radially shifted key 2",
+      "overlap_mm3": 4.128111407527852,
+      "passed": true
+    },
+    {
+      "check": "key/socket 3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "key 3 belongs to panel",
+      "missing_mm3": 3.552713678800501e-15,
+      "passed": true
+    },
+    {
+      "check": "negative shifted key 3",
+      "overlap_mm3": 1.817940204441351,
+      "passed": true
+    },
+    {
+      "check": "negative radially shifted key 3",
+      "overlap_mm3": 4.128111407527852,
+      "passed": true
+    },
+    {
+      "check": "negative control: keyless panel is NOT held against downward slide",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 0.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 1.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 1.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 2.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 2.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 3.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 3.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 4.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 4.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 5.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 5.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 6.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 6.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 7.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 7.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 8.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 8.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 9.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 9.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 10.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 10.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 11.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 11.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 12.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 12.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 13.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 13.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 14.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 14.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 15.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 15.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 16.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 16.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 17.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 17.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 18.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 18.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 19.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 19.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 20.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 20.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 21.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 21.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 22.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 22.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 23.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 23.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 24.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 24.5deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "panel swing 25.0deg/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver -40.0/chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver -40.0/caster_mount",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver -40.0/battery_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver -40.0/electronics_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver -40.0/gemini_bracket_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver -40.0/gemini_bracket_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver -40.0/wheel_mount_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver -40.0/wheel_mount_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver -40.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver -40.0/body_front_panel",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver -40.0/battery_hatch",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver 40.0/chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver 40.0/caster_mount",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver 40.0/battery_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver 40.0/electronics_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver 40.0/gemini_bracket_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver 40.0/gemini_bracket_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver 40.0/wheel_mount_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver 40.0/wheel_mount_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver 40.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver 40.0/body_front_panel",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "front chassis driver 40.0/battery_hatch",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "closed bench assembly camera/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 1.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 2.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 3.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 4.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 5.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 6.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 7.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 8.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 9.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 10.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 11.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 12.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 13.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 14.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 15.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 16.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 17.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 18.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 19.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 20.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 21.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 22.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 23.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 24.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 25.0deg camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "closed bench assembly gemini_bracket_left/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 1.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 2.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 3.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 4.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 5.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 6.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 7.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 8.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 9.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 10.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 11.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 12.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 13.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 14.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 15.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 16.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 17.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 18.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 19.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 20.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 21.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 22.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 23.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 24.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 25.0deg gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "closed bench assembly gemini_bracket_right/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 1.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 2.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 3.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 4.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 5.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 6.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 7.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 8.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 9.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 10.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 11.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 12.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 13.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 14.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 15.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 16.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 17.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 18.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 19.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 20.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 21.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 22.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 23.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 24.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 25.0deg gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "closed bench assembly camera_screw_-22.5/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 1.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 2.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 3.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 4.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 5.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 6.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 7.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 8.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 9.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 10.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 11.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 12.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 13.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 14.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 15.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 16.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 17.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 18.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 19.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 20.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 21.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 22.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 23.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 24.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 25.0deg camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "closed bench assembly camera_screw_22.5/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 1.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 2.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 3.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 4.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 5.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 6.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 7.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 8.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 9.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 10.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 11.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 12.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 13.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 14.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 15.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 16.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 17.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 18.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 19.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 20.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 21.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 22.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 23.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 24.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 25.0deg camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "closed bench assembly base_screw_-26.0/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 1.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 2.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 3.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 4.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 5.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 6.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 7.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 8.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 9.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 10.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 11.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 12.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 13.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 14.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 15.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 16.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 17.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 18.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 19.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 20.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 21.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 22.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 23.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 24.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 25.0deg base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "closed bench assembly base_screw_26.0/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 1.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 2.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 3.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 4.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 5.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 6.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 7.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 8.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 9.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 10.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 11.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 12.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 13.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 14.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 15.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 16.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 17.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 18.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 19.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 20.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 21.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 22.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 23.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 24.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 25.0deg base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "closed bench assembly compact_usb_plug/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 1.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 2.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 3.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 4.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 5.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 6.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 7.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 8.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 9.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 10.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 11.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 12.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 13.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 14.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 15.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 16.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 17.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 18.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 19.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 20.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 21.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 22.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 23.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 24.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench swing 25.0deg compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 1mm camera/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 2mm camera/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 3mm camera/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 4mm camera/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 2mm camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 5mm camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 10mm camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 20mm camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 40mm camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 60mm camera/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 1mm gemini_bracket_left/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 2mm gemini_bracket_left/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 3mm gemini_bracket_left/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 4mm gemini_bracket_left/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 2mm gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 5mm gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 10mm gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 20mm gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 40mm gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 60mm gemini_bracket_left/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 1mm gemini_bracket_right/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 2mm gemini_bracket_right/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 3mm gemini_bracket_right/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 4mm gemini_bracket_right/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 2mm gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 5mm gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 10mm gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 20mm gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 40mm gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 60mm gemini_bracket_right/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 1mm camera_screw_-22.5/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 2mm camera_screw_-22.5/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 3mm camera_screw_-22.5/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 4mm camera_screw_-22.5/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 2mm camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 5mm camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 10mm camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 20mm camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 40mm camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 60mm camera_screw_-22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 1mm camera_screw_22.5/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 2mm camera_screw_22.5/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 3mm camera_screw_22.5/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 4mm camera_screw_22.5/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 2mm camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 5mm camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 10mm camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 20mm camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 40mm camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 60mm camera_screw_22.5/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 1mm base_screw_-26.0/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 2mm base_screw_-26.0/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 3mm base_screw_-26.0/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 4mm base_screw_-26.0/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 2mm base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 5mm base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 10mm base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 20mm base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 40mm base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 60mm base_screw_-26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 1mm base_screw_26.0/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 2mm base_screw_26.0/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 3mm base_screw_26.0/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 4mm base_screw_26.0/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 2mm base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 5mm base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 10mm base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 20mm base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 40mm base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 60mm base_screw_26.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 1mm compact_usb_plug/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 2mm compact_usb_plug/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 3mm compact_usb_plug/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 4mm compact_usb_plug/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 2mm compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 5mm compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 10mm compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 20mm compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 40mm compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 60mm compact_usb_plug/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 1mm body_front_panel/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 2mm body_front_panel/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 3mm body_front_panel/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench unhook 4mm body_front_panel/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 2mm body_front_panel/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 5mm body_front_panel/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 10mm body_front_panel/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 20mm body_front_panel/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 40mm body_front_panel/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "bench withdraw 60mm body_front_panel/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "negative between-sample obstruction is detected by swing samples",
+      "overlap_mm3": 19.20000000001434,
+      "passed": true
+    },
+    {
+      "check": "front chassis screw boss on panel -40.0",
+      "missing_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "negative chassis under front boss -40.0",
+      "overlap_mm3": 19.195131113433867,
+      "passed": true
+    },
+    {
+      "check": "front chassis screw boss on panel 40.0",
+      "missing_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "negative chassis under front boss 40.0",
+      "overlap_mm3": 19.195131113433867,
+      "passed": true
+    },
+    {
+      "check": "depth FOV -25.0/chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV -25.0/caster_mount",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV -25.0/battery_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV -25.0/electronics_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV -25.0/gemini_bracket_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV -25.0/gemini_bracket_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV -25.0/wheel_mount_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV -25.0/wheel_mount_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV -25.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV -25.0/body_front_panel",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV -25.0/battery_hatch",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV 25.0/chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV 25.0/caster_mount",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV 25.0/battery_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV 25.0/electronics_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV 25.0/gemini_bracket_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV 25.0/gemini_bracket_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV 25.0/wheel_mount_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV 25.0/wheel_mount_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV 25.0/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV 25.0/body_front_panel",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "depth FOV 25.0/battery_hatch",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "window centre clear",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "negative blocked aperture",
+      "passed": true
+    }
+  ],
+  "usb_plug_checks": [
+    {
+      "check": "usb plug seated direction-1/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "usb plug seated direction-1/panel",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "usb plug swing 5.0deg direction-1/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "usb plug swing 10.0deg direction-1/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "usb plug swing 15.0deg direction-1/main",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "usb plug swing 20.0deg direction-1/main",
+      "overlap_mm3": 0.24221792515699256,
+      "passed": false
+    },
+    {
+      "check": "usb plug swing 25.0deg direction-1/main",
+      "overlap_mm3": 48.86650060702773,
+      "passed": false
+    },
+    {
+      "check": "usb plug seated direction1/main",
+      "overlap_mm3": 79.54549527355434,
+      "passed": false
+    },
+    {
+      "check": "usb plug seated direction1/panel",
+      "overlap_mm3": 188.95250033411838,
+      "passed": false
+    },
+    {
+      "check": "usb plug swing 5.0deg direction1/main",
+      "overlap_mm3": 79.84934614280422,
+      "passed": false
+    },
+    {
+      "check": "usb plug swing 10.0deg direction1/main",
+      "overlap_mm3": 80.77261275639864,
+      "passed": false
+    },
+    {
+      "check": "usb plug swing 15.0deg direction1/main",
+      "overlap_mm3": 82.35155651563358,
+      "passed": false
+    },
+    {
+      "check": "usb plug swing 20.0deg direction1/main",
+      "overlap_mm3": 84.65054797070387,
+      "passed": false
+    },
+    {
+      "check": "usb plug swing 25.0deg direction1/main",
+      "overlap_mm3": 87.76874303777478,
+      "passed": false
+    }
+  ],
+  "usb_plug_failures": 9,
+  "design_revision": "tidybot-v1-ddsm210",
+  "step_sha256": {
+    "chassis": "66bcaf3efbe7b1955bbcbec6d4261886b92a5bed8260c0bf5be830ae990f6e23",
+    "caster_mount": "5a239e8b82ba056e7771e0468e90e92793d6582a9879f441b5c401238ae31edf",
+    "battery_deck": "70e892077185727b2345423c199503e360b5b4aa30605b2aec5aa16f011decd5",
+    "electronics_deck": "563fc697acfe12ab327f8147d888f105ac6da7efbb6fdd2e92d94556909a78c3",
+    "gemini_bracket_left": "ab9bed825da4e53fe81154af30e78d89a47bd64c6e77cf603b18a1e89f2f3271",
+    "gemini_bracket_right": "845cb3b7768e720a51f2b492dd9aa7cb6c55395af5d9033c12dbb3ee100546c5",
+    "wheel_mount_left": "a4af86c71ead58aa7f63b1eda9312059afd2f7513c699bfe9a2212d53be062ad",
+    "wheel_mount_right": "125227748bc0e9acc5528dd70e27bf6376ee1a9cc83e1e947c46371a3c99fc60",
+    "body_shell": "267aa5986c38f96c400cb361a362d784d485768d71f76963347fde305c389cc7",
+    "body_front_panel": "0f1d87ecff38fe8262fa9cc9d548c41e5879aba4932303e6a44f48b229bab18c",
+    "battery_hatch": "e4d49b4248d04a7a69b45f1f2a0f13685b5702c1a0bc926be00b133253b7ba42",
+    "wrist_camera_mount": "9d8a2fd678938c7bb331e06fe422f3a663d8e0517184574bdf058f124cc4115d",
+    "Motor_holder_SO101_Wrist": "ad5e44640abb020042fe4976ace5a22f422fe079c3ecb740c37b766a4d784c42",
+    "Upper_arm_SO101": "452636a3ac855f8e72d00a9649fcda9ac5d42a7290adb9af27668a16d9727a58",
+    "Under_arm_SO101": "b87b278082b279b027e68b99eae2d88f1f0f813ef269032e9038b319213d4c88",
+    "Wrist_Roll_Pitch_SO101": "eb5768aa34ffdf186786b97ebfce7490ac23f041275245fe90e6f3250114b4f3",
+    "Wrist_Roll_Follower_SO101": "1f520b7b1b8668a584a410240ec859e23e39dc1e658d4252c8668eaa1dae49bf",
+    "Moving_Jaw_SO101": "76b31d9de9a86337b3e584e5bd9ca2662585fb456bb1b894b0f55e3f27299296"
+  },
+  "visible_front_fasteners": 0,
+  "swing_deg": 25.0,
+  "swing_sample_deg": 0.5,
+  "seam_mm": 0.25,
+  "half_width_mm": 60.0,
+  "panel_lower_edge_robot_z_mm": 19.3486440239125,
+  "limitations": [
+    "Swing, unhook and withdrawal are sampled positions of the exact solids (0.5 deg panel, 1 deg carried parts, 1-20 mm steps), not continuous sweeps.",
+    "Hook and key retention is nominal geometry: 0.2 mm key clearance, 0.15 mm hook play, zero-gap web bearing. PETG tolerance, elephant foot on the tongue, creep and rattle are untested.",
+    "Closure relies on the two front chassis screws through the panel bosses; no load or impact qualification.",
+    "The panel can only be opened with the shell off the chassis and the camera unplugged.",
+    "The full-size USB plug envelope is provisional; no cable is selected.",
+    "Depth field of view uses nominal 90 x 65 degrees, not measured optical centres.",
+    "No hand or tool model. passed is always false: this is a prototype check, not a release."
+  ]
+}

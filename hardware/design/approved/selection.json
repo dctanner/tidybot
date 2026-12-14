@@ -1,0 +1,28 @@
+{
+  "status": "Owner-approved final design directions; not manufacturing or operational approval",
+  "build_now": "TidyBot",
+  "future_model": "TidyBot Duo",
+  "assets": [
+    {
+      "product": "tidybot",
+      "name": "TidyBot",
+      "phase": "build-now",
+      "image": "design/approved/tidybot.png",
+      "image_sha256": "1e6ec0598e407a4dc0eb7ceb7efff9e689a7ef15ebee2724876067ef5f0d4811"
+    },
+    {
+      "product": "tidybot-duo",
+      "name": "TidyBot Duo",
+      "phase": "future",
+      "image": "design/approved/tidybot-duo.png",
+      "image_sha256": "e3b99bd89153f83de122d94a2f2fe047deb2b3c0fd9d920adcdb128de62b21a7"
+    },
+    {
+      "product": "tidybot-duo",
+      "name": "TidyBot Duo",
+      "phase": "future",
+      "image": "design/approved/tidybot-duo-height-range.png",
+      "image_sha256": "cedd55eb870e165f94e16190cf2f9fca6ce11b818ef4342cb1854c160056502b"
+    }
+  ]
+}

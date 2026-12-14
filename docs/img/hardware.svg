@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 264" width="960" height="264" role="img" aria-labelledby="title desc">
+  <title id="title">Planned TidyBot hardware</title>
+  <desc id="desc">Front and wrist cameras feed a Raspberry Pi 5. Separate driver boards connect it to the arm and gripper and to the two wheel motors.</desc>
+  <style>
+    text { font: 600 20px Arial, sans-serif; fill: #20272c }
+    .detail { font: 17px Arial, sans-serif; fill: #515b61 }
+    .symbol { fill: none; stroke: #ab4618; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+  </style>
+  <rect width="960" height="264" rx="18" fill="#f4f1ec"/>
+  <g fill="white" stroke="#dedbd5">
+    <rect x="24" y="24" width="274" height="98" rx="12"/>
+    <rect x="24" y="142" width="274" height="98" rx="12"/>
+    <rect x="662" y="24" width="274" height="98" rx="12"/>
+    <rect x="662" y="142" width="274" height="98" rx="12"/>
+  </g>
+  <g fill="none" stroke="#646b6e" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M298 73H329Q339 73 339 83V181Q339 191 329 191H298M339 132H375m-9-8 9 8-9 8"/>
+    <path d="M582 132H621M650 73H631Q621 73 621 83V181Q621 191 631 191H650M641 65l9 8-9 8M641 183l9 8-9 8"/>
+  </g>
+  <g class="symbol">
+    <rect x="44" y="61" width="44" height="24" rx="6"/>
+    <circle cx="55" cy="73" r="5"/><circle cx="77" cy="73" r="5"/>
+    <path d="M50 178h6l4-6h12l4 6h6q5 0 5 5v19q0 5-5 5H50q-5 0-5-5v-19q0-5 5-5Z"/>
+    <circle cx="66" cy="192" r="8"/>
+    <path d="M684 94h22m-12 0v-9l-8-19 8-6 18 9m0-8 8-3 6 4m-14-1-4 12 6 7 7-1"/>
+    <circle cx="690" cy="63" r="6"/>
+    <rect x="681" y="173" width="13" height="36" rx="5"/>
+    <rect x="711" y="173" width="13" height="36" rx="5"/>
+    <path d="M694 188h17m-17 6h17"/>
+  </g>
+  <text x="106" y="68">Front camera</text>
+  <text class="detail" x="106" y="93">Color and distance</text>
+  <text x="106" y="186">Wrist camera</text>
+  <text class="detail" x="106" y="211">Close-up of the grip</text>
+  <rect x="378" y="51" width="204" height="162" rx="16" fill="#232b30"/>
+  <g transform="translate(480,103)" fill="none" stroke="#ffab7b" stroke-width="3" stroke-linecap="round">
+    <rect x="-20" y="-20" width="40" height="40" rx="5"/>
+    <rect x="-9" y="-9" width="18" height="18" rx="2"/>
+    <path id="pins" d="M-11-26v6M0-26v6M11-26v6M-11 26v-6M0 26v-6M11 26v-6"/>
+    <use href="#pins" transform="rotate(90)"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="480" y="160" style="fill:white">Raspberry Pi 5</text>
+    <text class="detail" x="480" y="185" style="fill:#d7dfe4">Onboard computer</text>
+  </g>
+  <text x="742" y="68">Arm and gripper</text>
+  <text class="detail" x="742" y="93">Servo driver board</text>
+  <text x="742" y="186">Two wheel motors</text>
+  <text class="detail" x="742" y="211">Drive controller board</text>
+</svg>

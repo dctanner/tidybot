@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Headless browser check of the build guide (Playwright Chromium). Starts its own server on a free port.
+
+    .venv/bin/python guide/test_guide.py [--shots]      # --shots saves screenshots under .tmp/guide-browser/
+
+Visits the overview, power guide, every print part, the buy list and every assembly step. Fails on any console error, page error,
+failed or non-local request, an empty 3D canvas, or a step whose highlighted parts are not drawn inside the frame.
+"""
+import glob, hashlib, json, socket, subprocess, sys, time
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+HERE = Path(__file__).resolve().parent
+EVIDENCE = HERE.parent / '.tmp/guide-browser'
+SHOTS = {'home': 'overview', 'print/body_front_panel': 'front-panel-print', 'print/body_shell': 'shell-print', 'print/chassis': 'chassis-print',
+         'buy': 'current-bom', 'print/wrist_camera_mount': 'wrist-print', 'step/G-04': 'dry-fit', 'step/G-05': 'power-harness', 'step/G-07': 'single-servo', 'step/G-11': 'deck-and-pi', 'step/G-09': 'chassis-wheels', 'step/G-12': 'rear-controls', 'step/G-13': 'harness',
+         'step/G-15': 'front-slot-assembly', 'step/G-16': 'arm-servos', 'step/G-17': 'wrist-mount-reference', 'step/G-18': 'current-print-assembly'}
+
+
+SUB_SHOTS = {('G-05',0): 'pack.png', ('G-05',1): 'rocker.png', ('G-05',2): 'splitter.png', ('G-09',2): 'hatch.png'}
+
+
+def chrome():
+    """same lookup as tools/render.py: an already-installed Playwright Chromium, else Playwright's default"""
+    c = sorted(glob.glob(str(Path.home() / '.cache/ms-playwright/chromium-*/chrome-linux*/chrome')))
+    return c[-1] if c else None
+
+
+def main():
+    shots = '--shots' in sys.argv
+    s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
+    srv = subprocess.Popen([sys.executable, str(HERE / 'serve.py'), '--port', str(port)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    base = f'http://127.0.0.1:{port}/'
+    fails, rows = [], []
+    try:
+        time.sleep(0.8)
+        with sync_playwright() as pw:
+            br = pw.chromium.launch(executable_path=chrome(), args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+            pg = br.new_page(viewport=dict(width=1440, height=900))
+            errs = []
+            pg.on('console', lambda m: errs.append('console: ' + m.text) if m.type == 'error' else None)
+            pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
+            pg.on('requestfailed', lambda r: errs.append('requestfailed: ' + r.url))
+            pg.on('response', lambda r: errs.append(f'http {r.status}: {r.url}') if r.status >= 400 else None)
+            pg.on('request', lambda r: errs.append('external request: ' + r.url) if not r.url.startswith((base, 'data:', 'blob:')) else None)
+            pg.goto(base); pg.wait_for_function('window.__guide && window.__guide.ready', timeout=60000)
+            G = pg.evaluate('({steps: __guide.steps, prints: __guide.prints})')
+            doc = pg.request.get(base + 'data/guide.json').json()
+            if len(G['prints']) != 18 or len(G['steps']) != 18: fails.append('wrong current inventory/step count')
+            # Geometry loaded by the actual browser must preserve native hierarchy,
+            # units and the optional reference correction, not just nonempty pixels.
+            bounds = pg.evaluate('__guide.geometryBounds()')
+            for name, part in doc['parts'].items():
+                lo, hi = part['bb']
+                expected = [[lo[0]/1000, lo[2]/1000, -hi[1]/1000], [hi[0]/1000, hi[2]/1000, -lo[1]/1000]]
+                error = max(abs(bounds[name][i][j]-expected[i][j]) for i in range(2) for j in range(3))
+                if error > 0.000002: fails.append(f'{name}: browser world bounds delta {error} m')
+            def shot(key):
+                if shots and key in SHOTS:
+                    EVIDENCE.mkdir(parents=True, exist_ok=True); pg.screenshot(path=str(EVIDENCE / (SHOTS[key] + '.png')))
+            def nav(h):
+                pg.evaluate('h => { location.hash = h }', h); pg.wait_for_timeout(60)
+            # overview
+            if not pg.locator('#view-home .card').count(): fails.append('overview: no cards')
+            shot('home')
+            # The harness is part of the main app, not an independently maintained page.
+            pg.click('#tabs [data-tab=power]')
+            pg.wait_for_selector('#power-list')
+            power = pg.locator('#power-list input[data-buy]')
+            if power.evaluate_all('els => els.map(el => el.dataset.buy)') != doc['power_items']:
+                fails.append('power: expected harness BOM rows in wiring order')
+            if not pg.locator('#power-list a[href*="hobbyking.com"]').count():
+                fails.append('power: missing pack purchase link')
+            if shots: pg.screenshot(path=str(EVIDENCE / 'power.png'))
+            first = power.first.get_attribute('data-buy')
+            power.first.check()
+            nav('#/buy')
+            shared = pg.locator(f'#view-buy input[data-buy="{first}"]')
+            if not shared.is_checked(): fails.append('power: purchase not shared with Buy')
+            shared.uncheck()
+            nav('#/power')
+            if power.first.is_checked(): fails.append('power: Buy change not reflected')
+            pg.click('.power-nav a[href="#/power/wiring"]')
+            pg.wait_for_selector('#view-power pre')
+            if 'XT60' not in pg.inner_text('#view-power pre'): fails.append('power: no wiring diagram')
+            pg.click('#view-power article a[href="#/power/operation"]')
+            pg.wait_for_selector('#view-power [data-topic=operation] ol')
+            if 'instead of the battery' not in pg.inner_text('#view-power article'):
+                fails.append('power: missing bench procedure')
+            pg.select_option('#doc-select', 'print-check-findings')
+            pg.wait_for_selector('#view-power [data-topic=print-check-findings] table')
+            pg.click('.power-nav a[href="#/step/G-05"]')
+            pg.wait_for_function('__guide.state().step === "G-05"')
+            rows.append(('power', len(doc['power_items']), 'parts'))
+            # print parts
+            for p in G['prints']:
+                nav('#/print/' + p)
+                pg.wait_for_function('p => __guide.printLoaded === p', arg=p, timeout=20000)
+                r = pg.evaluate('__guide.probe()')
+                for a in pg.locator('#print-info a.dl').all():
+                    href = a.get_attribute('href')
+                    response = pg.request.get(base.rstrip('/') + href)
+                    record = next(x for x in doc['prints'] if x['id'] == p)
+                    expected = doc['generated']['sources'].get(href.lstrip('/'))
+                    if response.status != 200 or hashlib.sha256(response.body()).hexdigest() != expected:
+                        fails.append(f'{p}: changed/missing download {href}')
+                st = 200
+                rows.append(('print ' + p, r['nonBackground'], r['printPixels']))
+                if r['printPixels'] < 10: fails.append(f'{p}: actual printed mesh not visible')
+                if r['nonBackground'] < 0.05: fails.append(f'print {p}: canvas nearly empty ({r["nonBackground"]:.3f})')
+                if st != 200: fails.append(f'print {p}: STL download {href} -> {st}')
+                shot('print/' + p)
+            # buy
+            nav('#/buy'); pg.wait_for_selector('#view-buy table.bom')
+            bom = json.loads((HERE / 'data/guide.json').read_text())['bom']
+            want = (sum(r['supply']!='included' for r in bom['purchased']),
+                    sum(r['supply']=='buy' for r in bom['hardware']))
+            got = (pg.locator('#view-buy input[data-buy]').count(), pg.locator('#view-buy input[data-hw]').count())
+            if got != want: fails.append(f'buy: expected {want[0]} purchased / {want[1]} hardware rows, found {got[0]} / {got[1]}')
+            required = sum(r['supply']=='buy' for r in bom['purchased']+bom['hardware'])
+            if pg.inner_text('#n-buy') != f'0/{required}': fails.append('buy: supplied or optional items affect progress')
+            if pg.locator('#view-buy [data-hw="F-PI-POST"]').count(): fails.append('buy: included lower posts are orderable')
+            supplied = [p.get('code',p.get('id')) for p in bom['hardware']+bom['purchased'] if p['supply']=='included']
+            checked = pg.locator('#included-parts input[data-supplied]:checked:disabled')
+            if checked.evaluate_all('els => els.map(e => e.dataset.supplied)') != supplied:
+                fails.append('buy: kit contents must be pre-checked and non-orderable')
+            pg.check('#bh')
+            if pg.locator('#included-parts').count(): fails.append('buy: supplied items not hidden')
+            pg.uncheck('#bh')
+            pg.fill('#bq', 'female–female')
+            if not pg.locator('#included-parts label').filter(has_text='20 mm').is_visible():
+                fails.append('buy: supplied posts not searchable')
+            pg.fill('#bq','')
+            if pg.locator('#view-buy [data-hw="F-M3x6"]').count()!=1: fails.append('buy: M3 × 6 not consolidated')
+            optional = next(p for p in bom['purchased'] if p['supply']=='optional')
+            box = pg.locator(f'#view-buy input[data-buy="{optional["id"]}"]')
+            box.check()
+            if pg.inner_text('#n-buy') != f'0/{required}': fails.append('buy: optional tick affected progress')
+            box.uncheck()
+            shot('buy')
+            # steps
+            for sid in G['steps']:
+                nav('#/step/' + sid)
+                pg.wait_for_function('s => __guide.state().step === s && __guide.state().mode === "step"', arg=sid)
+                title = pg.inner_text('#step-info h2')
+                st0 = pg.evaluate('__guide.state()')
+                visible = pg.evaluate('__guide.visible()')
+                if st0['sceneMode'] == 'reference':
+                    if visible != ['wrist_camera_mount']: fails.append(sid + ': reference not isolated')
+                elif 'wrist_camera_mount' in visible: fails.append(sid + ': wrist mount falsely shown installed')
+                if st0['sceneMode'] == 'instruction':
+                    if visible or pg.locator('#c').is_visible() or not pg.locator('#instruction-only').is_visible():
+                        fails.append(sid + ': instructional step misleadingly shows geometry')
+                    if not pg.locator('#step-info ol li').count(): fails.append(sid + ': no source instructions')
+                    rows.append((sid, 'instructional-only'))
+                    shot('step/' + sid)
+                    continue
+                pg.evaluate('__guide.seek(0)'); a = pg.evaluate('__guide.probe()')
+                pg.evaluate('__guide.seek(1)'); b = pg.evaluate('__guide.probe()')
+                rows.append((sid, b['nonBackground'], b['hiPixels'], b['inFrame'], a['inFrame'], st0['dur']))
+                frame_px = b['w'] * b['h']
+                if not title: fails.append(f'{sid}: no title')
+                if sid == 'G-10':
+                    diagram = pg.locator('#step-info img[src="/wheel-mount.png"]')
+                    if not diagram.count() or not diagram.evaluate('async img => { await img.decode(); return img.naturalWidth > 0 }'):
+                        fails.append('G-10: wheel mount diagram missing')
+                    if pg.locator('#step-info table.mini a[href^="https://www.accu.co.uk/"]').count()!=2:
+                        fails.append('G-10: expected two Accu links for floor hardware')
+                    if not pg.locator('#step-info table.mini a[href*="UGV_Suspension"]').count() or 'KA2.5 × 12' not in pg.inner_text('#step-info'):
+                        fails.append('G-10: expected Waveshare reference and countersunk screw size')
+                if sid == 'G-12':
+                    diagram = pg.locator('#step-info img[src="/push-fit.png"]')
+                    if not diagram.count() or not diagram.evaluate('async img => { await img.decode(); return img.naturalWidth > 0 }'):
+                        fails.append('G-12: push-fit diagram missing')
+                if b['nonBackground'] < 0.03: fails.append(f'{sid}: canvas nearly empty ({b["nonBackground"]:.3f})')
+                if b['hiPixels'] < 0.0015 * frame_px: fails.append(f'{sid}: highlighted parts cover only {b["hiPixels"]} px at the end state')
+                if a['hiPixels'] < 0.0015 * frame_px: fails.append(f'{sid}: highlighted parts cover only {a["hiPixels"]} px at the start of the animation')
+                if b['inFrame'] < 0.95: fails.append(f'{sid}: only {b["inFrame"]:.2f} of the highlighted boxes is in frame at the end')
+                if a['inFrame'] < 0.95: fails.append(f'{sid}: only {a["inFrame"]:.2f} of the highlighted boxes is in frame at the start')
+                if pg.locator('#step-info .part').count() == 0: fails.append(f'{sid}: no parts listed beside the view')
+                if pg.locator('#step-info ol li').count() == 0: fails.append(f'{sid}: no instructions')
+                if sid in ('G-09', 'G-15'): pg.evaluate('__guide.seek(0.55)')
+                shot('step/' + sid)
+                # each sub-step: its parts drawn and inside the frame, the rest ghosted
+                for k in range(pg.evaluate('__guide.substeps()')):
+                    pg.evaluate('k => __guide.sub(k)', k)
+                    if pg.evaluate('__guide.state().sub') != k: fails.append(f'{sid}.{k+1}: sub-step not selected')
+                    r = pg.evaluate('__guide.probe()')
+                    rows.append((f'{sid}.{k+1}', r['nonBackground'], r['hiPixels'], r['inFrame']))
+                    if r['hiPixels'] < 0.0015 * frame_px: fails.append(f'{sid}.{k+1}: sub-step parts cover only {r["hiPixels"]} px')
+                    if r['inFrame'] < 0.95: fails.append(f'{sid}.{k+1}: only {r["inFrame"]:.2f} of the sub-step parts in frame')
+                    if not pg.locator('#subcap').is_visible(): fails.append(f'{sid}.{k+1}: no sub-step caption')
+                    if shots and (sid, k) in SUB_SHOTS:
+                        EVIDENCE.mkdir(parents=True, exist_ok=True); pg.screenshot(path=str(EVIDENCE / SUB_SHOTS[(sid, k)]))
+                if pg.evaluate('__guide.substeps()'): pg.evaluate('__guide.sub(-1)')
+            # interactions on one step
+            nav('#/step/G-15'); pg.wait_for_function('__guide.state().step === "G-15"')
+            pg.keyboard.press('ArrowRight'); pg.wait_for_function('__guide.state().step === "G-16"')
+            pg.keyboard.press('ArrowLeft'); pg.wait_for_function('__guide.state().step === "G-15"')
+            pg.evaluate('__guide.seek(1)'); pg.click('#b-replay')
+            if not pg.evaluate('__guide.state().playing'): fails.append('replay did not start the animation')
+            pg.wait_for_function('!__guide.state().playing', timeout=15000)
+            pg.click('#b-explode'); pg.wait_for_function('__guide.state().explode === 1', timeout=5000)
+            if shots: pg.screenshot(path=str(EVIDENCE / 'step-G-15-exploded.png'))
+            pg.click('#b-explode'); pg.wait_for_function('__guide.state().explode === 0', timeout=5000)
+            # click-to-identify: click the canvas where a highlighted part is, then via the list
+            box = pg.locator('#c').bounding_box()
+            # Search a small on-canvas grid rather than assuming its centre is solid.
+            hit = False
+            for y in (.5, .4, .6, .3, .7):
+                for x in (.5, .4, .6, .3, .7):
+                    pg.mouse.click(box['x'] + box['width'] * x, box['y'] + box['height'] * y)
+                    if pg.evaluate('__guide.state().sel'):
+                        hit = True; break
+                if hit: break
+            if not hit or not pg.locator('#ident').is_visible(): fails.append('canvas ray selection failed')
+            selected = pg.evaluate('__guide.state().sel')
+            buttons = pg.locator('#step-info .part').all()
+            next(b for b in buttons if b.get_attribute('data-n') != selected).click()
+            if not pg.evaluate('__guide.state().sel'): fails.append('clicking a part in the list selected nothing')
+            if shots: pg.screenshot(path=str(EVIDENCE / 'step-G-15-identify.png'))
+            pg.click('#b-isolate')
+            if not pg.evaluate('__guide.state().isolate'): fails.append('isolation toggle failed')
+            if set(pg.evaluate('__guide.visible()')) != {'body_shell', 'body_front_panel', 'gemini_bracket_left', 'gemini_bracket_right', 'hw_gemini', 'lead_usb_gemini'}: fails.append('isolated wrong geometry')
+            pg.click('#b-isolate')
+            pg.click('#b-ghost')
+            # persistence + deep link
+            pg.click('#s-done'); nav('#/print/chassis'); pg.wait_for_function('__guide.printLoaded === "chassis"'); pg.click('#p-done'); pg.wait_for_function('__guide.printLoaded === "chassis"')    # marking re-renders the part; let its STL fetch finish before leaving
+            pg.goto(base + '#/step/G-15'); pg.reload(); pg.wait_for_function('window.__guide && __guide.ready && __guide.state().step === "G-15"', timeout=60000)
+            store = json.loads(pg.evaluate('localStorage.getItem("tidybot-guide-current-v3")'))
+            if not store['steps'].get('G-15') or not store['printed'].get('chassis'): fails.append('progress was not persisted across reload')
+            if pg.locator('#step-list .item.done').count() != 1: fails.append('done step not marked in the sidebar after reload')
+            # narrow layout
+            pg.set_viewport_size(dict(width=420, height=860)); pg.wait_for_timeout(300); pg.evaluate('__guide.seek(1)')
+            r = pg.evaluate('__guide.probe()')
+            if r['hiPixels'] < 200 or r['inFrame'] < 0.95: fails.append(f'narrow layout: highlighted parts not in frame ({r["hiPixels"]} px, {r["inFrame"]:.2f})')
+            if pg.evaluate('document.documentElement.scrollWidth > innerWidth + 2'): fails.append('narrow layout: page scrolls sideways')
+            if shots: pg.screenshot(path=str(EVIDENCE / 'mobile-step-G-15.png'))
+            for page in ('power', 'power/operation', 'power/wiring', 'power/print-check-findings'):
+                nav('#/' + page)
+                if pg.evaluate('document.documentElement.scrollWidth > innerWidth + 2'):
+                    fails.append(page + ': narrow layout scrolls sideways')
+            errs += ['app error: ' + e for e in pg.evaluate('__guide.errors')]
+            fails += errs
+            br.close()
+    finally:
+        srv.terminate(); srv.wait(timeout=5)
+    for r in rows: print(*[f'{x:.3f}' if isinstance(x, float) else x for x in r])
+    print(f'\n{len(rows)} views visited, {len(fails)} failures')
+    for f in fails: print('FAIL', f)
+    if shots:
+        (EVIDENCE/'result.json').write_text(json.dumps(dict(views=rows, failures=fails,
+            screenshots={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in EVIDENCE.glob('*.png')}), indent=2)+'\n')
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == '__main__':
+    main()

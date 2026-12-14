@@ -1,0 +1,55 @@
+{
+    "type": "process",
+    "name": "TidyBot Structural PLA @BBL A1M",
+    "print_settings_id": "TidyBot Structural PLA @BBL A1M",
+    "inherits": "0.20mm Standard @BBL A1M",
+    "from": "User",
+    "version": "1.10.0.89",
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "4",
+    "wall_generator": "arachne",
+    "top_shell_layers": "5",
+    "top_shell_thickness": "1.0",
+    "bottom_shell_layers": "4",
+    "sparse_infill_density": "25%",
+    "sparse_infill_pattern": "gyroid",
+    "elefant_foot_compensation": "0.15",
+    "seam_position": "aligned",
+    "enable_support": "0",
+    "brim_type": "no_brim",
+    "detect_overhang_wall": "1",
+    "enable_overhang_speed": [
+        "1"
+    ],
+    "initial_layer_speed": [
+        "35"
+    ],
+    "initial_layer_infill_speed": [
+        "70"
+    ],
+    "outer_wall_speed": [
+        "90"
+    ],
+    "inner_wall_speed": [
+        "180"
+    ],
+    "sparse_infill_speed": [
+        "220"
+    ],
+    "overhang_2_4_speed": [
+        "40"
+    ],
+    "overhang_3_4_speed": [
+        "25"
+    ],
+    "overhang_4_4_speed": [
+        "10"
+    ],
+    "default_acceleration": [
+        "5000"
+    ],
+    "compatible_printers": [
+        "Bambu Lab A1 mini 0.4 nozzle"
+    ]
+}

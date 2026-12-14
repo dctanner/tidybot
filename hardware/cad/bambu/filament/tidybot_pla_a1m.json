@@ -1,0 +1,58 @@
+{
+    "type": "filament",
+    "name": "TidyBot PLA @BBL A1M",
+    "filament_settings_id": [
+        "TidyBot PLA @BBL A1M"
+    ],
+    "inherits": "Generic PLA @BBL A1M",
+    "from": "User",
+    "version": "1.10.0.89",
+    "filament_type": [
+        "PLA"
+    ],
+    "nozzle_temperature": [
+        "215"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "220"
+    ],
+    "textured_plate_temp": [
+        "60"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "65"
+    ],
+    "hot_plate_temp": [
+        "60"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "65"
+    ],
+    "close_fan_the_first_x_layers": [
+        "1"
+    ],
+    "fan_min_speed": [
+        "60"
+    ],
+    "fan_max_speed": [
+        "90"
+    ],
+    "overhang_fan_speed": [
+        "100"
+    ],
+    "overhang_fan_threshold": [
+        "50%"
+    ],
+    "fan_cooling_layer_time": [
+        "60"
+    ],
+    "filament_flow_ratio": [
+        "0.98"
+    ],
+    "filament_max_volumetric_speed": [
+        "15"
+    ],
+    "compatible_printers": [
+        "Bambu Lab A1 mini 0.4 nozzle"
+    ]
+}

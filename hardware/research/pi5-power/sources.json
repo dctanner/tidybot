@@ -1,0 +1,156 @@
+[
+  {
+    "id": "hat",
+    "url": "https://files.waveshare.com/wiki/Bus-Servo-Driver-HAT-(A)/Bus_Servo_Driver_HAT_(A)_Sch.pdf",
+    "retrieved": "2026-11-11",
+    "locator": "sheet 1, POWER, TTL, USB, Raspberry Interface",
+    "download_sha256": "b204cd1f1769c1dd00468defd4845705aa8b7903dbbd35aae37b89e0f01d8c3d",
+    "download_bytes": 739514,
+    "local": "hat.pdf",
+    "local_sha256": "b204cd1f1769c1dd00468defd4845705aa8b7903dbbd35aae37b89e0f01d8c3d",
+    "representation": "original PDF"
+  },
+  {
+    "id": "mp9447",
+    "url": "https://www.monolithicpower.cn/media/document/MP9447_r1.0.pdf",
+    "retrieved": "2026-11-11",
+    "locator": "PDF internally rev1.22, 2018-10-24; pp1,3,4,10-16",
+    "download_sha256": "4d140bc996defe95d7718500f22a6f3021d644639fd3062b6f9b84859fb23834",
+    "download_bytes": 702575,
+    "local": "mp9447.pdf",
+    "local_sha256": "4d140bc996defe95d7718500f22a6f3021d644639fd3062b6f9b84859fb23834",
+    "representation": "original PDF"
+  },
+  {
+    "id": "hat-wiki",
+    "url": "https://www.waveshare.net/wiki/Bus_Servo_Driver_HAT_(A)",
+    "retrieved": "2026-11-11",
+    "locator": "Specifications; oldid139723",
+    "download_sha256": "9918d5cbb900c926bb3d284ac000f2c6f9ad658a3b4cbf1316d547c8be74e8f4",
+    "download_bytes": 55722,
+    "local": "hat-wiki.txt",
+    "local_sha256": "49f2c4e5eabd4b8373e2b8a588f6ea2c3805a575d708e484147ea23846ac4996",
+    "representation": "derived text, not byte-identical original"
+  },
+  {
+    "id": "orbbec",
+    "url": "https://www.orbbec.com/docs/g330-reference-solution-best-practice-power-delivery/",
+    "retrieved": "2026-11-11",
+    "locator": "sections I, II.A, II.B; redirects to doc.orbbec.com",
+    "download_sha256": "fae907b383ba92d1e6612137c37096a9ea73ee3ac15832aff950022602930216",
+    "download_bytes": 497066,
+    "local": "orbbec.txt",
+    "local_sha256": "43cc3e6427f088c56f684be26407bbae76250e95430861494493929e218453c3",
+    "representation": "derived text, not byte-identical original"
+  },
+  {
+    "id": "g8he",
+    "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g8he.pdf",
+    "retrieved": "2026-11-11",
+    "locator": "printed pp52-55",
+    "download_sha256": "a51fa1fa22bb87c4bb2d7ea4b59917d1c004bb8a653c50e80c40ddaae1dc2fea",
+    "download_bytes": 282567,
+    "local": "g8he.txt",
+    "local_sha256": "83111e7f1011abdcc276053ee8bf7c89ea65ea91e25ec7ea856f159108f3851e",
+    "representation": "derived text, not byte-identical original"
+  },
+  {
+    "id": "g6k",
+    "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf",
+    "retrieved": "2026-11-11",
+    "locator": "pp1-4 ratings; dimensions/terminal arrangement later",
+    "download_sha256": "25d2046127b3ffa7e7a2047b7467c67587559e8e05111347260d5a892c0bec57",
+    "download_bytes": 1893025,
+    "local": "g6k.txt",
+    "local_sha256": "5559c99626987a3b19de6b59556658c2f805cb871177da2d85ff51cfc75c3431",
+    "representation": "derived text, not byte-identical original"
+  },
+  {
+    "id": "distribution",
+    "url": "https://www.wago.com/global/installation-terminal-blocks-and-connectors/compact-splicing-connector/p/221-615",
+    "retrieved": "2026-11-11",
+    "locator": "description/rating/dimensions",
+    "download_sha256": "95b7ee31eb2058d16d9fd8f32c9f0fee123b18b69e694951655a00c3830f44cc",
+    "download_bytes": 99471,
+    "local": "distribution.txt",
+    "local_sha256": "e7532c20993ee0b5f71b953bbbefe4d4fc4e01621659cc55c37e467e1c89c875",
+    "representation": "derived visible text plus decoded product-description attribute, not byte-identical original"
+  },
+  {
+    "id": "powerpole",
+    "url": "https://p1.aprimocdn.net/idealindustries/5d665ad6-38c3-4088-98b6-b3f0007370ef/ap-web_product-assets_default_data-sheets_DS-PP1545_Original%20file.pdf",
+    "retrieved": "2026-11-11",
+    "locator": "linked from Anderson Powerpole resource page; printed pp30-39",
+    "download_sha256": "ac39c286d44528efab30061b96df6e64e6eeafb6e154af7a03397d518f45a04f",
+    "download_bytes": 1770100,
+    "local": "powerpole.txt",
+    "local_sha256": "56df916794ca8e55af464a6f4d05e22cca5ec6c834c47c5fcd281b0cdbbfcbe2",
+    "representation": "derived text, not byte-identical original"
+  },
+  {
+    "id": "charge-jack",
+    "url": "https://www.sameskydevices.com/product/resource/pj-005a.pdf",
+    "retrieved": "2026-11-11",
+    "locator": "rev2026-05-27 pp1-2",
+    "download_sha256": "90ffa8b21013618eec5da7a6b97f94b6067b07187c22c4ab26fa67e363ead389",
+    "download_bytes": 255057,
+    "local": "charge-jack.txt",
+    "local_sha256": "cef518250033a9a8c195fc77ad7bc0f093278ea7931c1c31e9c97cbf6bb4f07e",
+    "representation": "derived text, not byte-identical original"
+  },
+  {
+    "id": "charger",
+    "url": "https://cdn.sanity.io/files/ian95jr8/production/cbd303cf00899c65bcf0a9b24e0350253442ac16.pdf",
+    "retrieved": "2026-11-11",
+    "locator": "2240 LI technical spec, generated2026-09-01, 3-cell column",
+    "download_sha256": "ff1f0ddce35545084251273d916f04a2d1f839d8bb906bd16487ab794c2cc56d",
+    "download_bytes": 29375,
+    "local": "charger.txt",
+    "local_sha256": "6ede4eee701de19f9cab121420279cc8daeefe50efec3b17e47818763007c72c",
+    "representation": "derived text, not byte-identical original"
+  },
+  {
+    "id": "charger-page",
+    "url": "https://www.mascot.no/products/battery-chargers/2240-li",
+    "retrieved": "2026-11-11",
+    "locator": "links to spec and plug3630 art131119",
+    "download_sha256": "67afca39bd22777359fdae4cb581efc293cca453d1a2e743c97108883b280b5e",
+    "download_bytes": 190459,
+    "local": "charger-page.txt",
+    "local_sha256": "ec3aa5363095c943465752d87d828fbfc4eb67d8774c40107445bccbaabb2763",
+    "representation": "derived text, not byte-identical original"
+  },
+  {
+    "id": "charger-method",
+    "url": "https://cdn.sanity.io/files/ian95jr8/production/242f98f3471bee9b8ac680eefb9b021affce0591.pdf",
+    "retrieved": "2026-11-11",
+    "locator": "charging method A",
+    "download_sha256": "e8224f7fd87fe737cc2090025ad83c070214606d68d45401aa19257c5701f15d",
+    "download_bytes": 113057,
+    "local": "charger-method.txt",
+    "local_sha256": "feab449261704423f256427485e10d18dec821a0e135bf588e570eb15ef715f7",
+    "representation": "derived text, not byte-identical original"
+  },
+  {
+    "id": "cell",
+    "url": "https://www.molicel.com/wp-content/uploads/Product-Data-Sheet-of-INR-18650-P30B-80111-1.pdf",
+    "retrieved": "2026-11-11",
+    "locator": "version1.0 page1",
+    "download_sha256": "9d5dd80c32f2dc7306396e9f3bf2a752fe8ce55a9a78c003a2abd461c9535c7a",
+    "download_bytes": 286417,
+    "local": "cell.txt",
+    "local_sha256": "43915c0aca58ed59a2bc5b2b1de3731d5fe3535fb685f2738fd0db805c9a719e",
+    "representation": "derived text, not byte-identical original"
+  },
+  {
+    "id": "hat-product",
+    "url": "https://www.waveshare.net/shop/Bus-Servo-Driver-HAT-A.htm",
+    "retrieved": "2026-11-11",
+    "locator": "SKU27577 product specification and Pi5/4B compatibility claim",
+    "download_sha256": "8628655ecb1693d3f6d4108a1db274b717e5505ee9acea701535256e2e7fa073",
+    "download_bytes": 44322,
+    "local": "hat-product.txt",
+    "local_sha256": "736fbd50194f06174c387992cba02ac920f2f57e3db8e4dadf890b59e9a83f5c",
+    "representation": "derived text, not byte-identical original"
+  }
+]

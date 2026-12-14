@@ -1,0 +1,11 @@
+{
+  "product": "Waveshare DDSM210 direct-drive servo motor",
+  "wiki": "https://www.waveshare.com/wiki/DDSM210",
+  "archive": "https://files.waveshare.com/wiki/DDSM210/DDSM210-step.zip",
+  "archive_sha256": "3aeeb3f02467b40d59d8519626b4ad28ff9ccbc6a24537e616112101150b8fe3",
+  "files": {
+    "DDSM210-20250219.step": {"member": "DDSM210-step/DDSM210_新3D模型250219.STEP", "sha256": "c4136a1ae86f03295759a842fb297b7903ce4b61777b8bf4de85d260ec2be028"},
+    "DDSM210-20250725.pdf": {"member": "DDSM210-step/ddsm210图纸1 Model (1).pdf", "sha256": "9edc71d7bc127212f93f8b3af01afe914747cc485bec2ead631558f2ae17dc94"}
+  },
+  "selection": "Unmodified matching current model/drawing from the nested folder; the older top-level drawing and STEP describe a different tyre. Confirm purchased revision. Vendor reference, not a print file."
+}

@@ -1,0 +1,388 @@
+{
+  "id": "body_shell",
+  "command": [
+    "print-check",
+    "check",
+    "cad/step/body_shell.step",
+    "--printer",
+    "bambu_a1_mini",
+    "--material",
+    "petg",
+    "--up",
+    "0",
+    "0",
+    "1",
+    "--format",
+    "json"
+  ],
+  "returncode": 1,
+  "stderr": "",
+  "report": {
+    "schema_version": 1,
+    "tool_version": "0.1.0",
+    "exit_code": 1,
+    "results": [
+      {
+        "path": "cad/step/body_shell.step",
+        "mode": "solid",
+        "status": "fail",
+        "rules_run": [
+          "solids",
+          "sliver",
+          "build_volume",
+          "overhang",
+          "floating",
+          "hole_ceiling",
+          "stability",
+          "warp_risk",
+          "pin",
+          "projection_ratio",
+          "bed_bevel",
+          "concave_cosmetic",
+          "min_wall"
+        ],
+        "context": {
+          "bed": [
+            180.0,
+            180.0,
+            180.0
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "overhang_limit": 45.0,
+          "bridge_limit": 30.0,
+          "overhang_reach": 1.0,
+          "forward": null,
+          "projection_limit": 2.5,
+          "cosmetic_chamfer": 1.0,
+          "min_wall": 1.0,
+          "sliver_area": 1.0,
+          "warp_area": 20000.0,
+          "warp_radius": 8.0,
+          "material": "petg",
+          "accepted": {}
+        },
+        "stats": {
+          "solids": 1,
+          "extents_mm": [
+            168.0000002000042,
+            164.36788328825983,
+            108.23196480984676
+          ]
+        },
+        "findings": [
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "45deg unsupported over 375.1mm2, limit 45deg",
+            "value": 45.0,
+            "where": [
+              166.69,
+              15.69,
+              6.74
+            ],
+            "plain": "an underside leaning 45 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "45deg unsupported over 375.1mm2, limit 45deg",
+            "value": 45.0,
+            "where": [
+              13.31,
+              15.69,
+              6.74
+            ],
+            "plain": "an underside leaning 45 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "45deg unsupported over 375.9mm2, limit 45deg",
+            "value": 45.0,
+            "where": [
+              13.31,
+              165.31,
+              6.74
+            ],
+            "plain": "an underside leaning 45 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "45deg unsupported over 375.9mm2, limit 45deg",
+            "value": 45.0,
+            "where": [
+              166.69,
+              165.31,
+              6.74
+            ],
+            "plain": "an underside leaning 45 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "39deg face meets the build plate over 246.2mm2, which is polish on the first layer",
+            "value": 246.23,
+            "where": [
+              90.0,
+              13.86,
+              0.75
+            ],
+            "plain": "a chamfer along 246mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "39deg face meets the build plate over 45.5mm2, which is polish on the first layer",
+            "value": 45.52,
+            "where": [
+              163.74,
+              18.09,
+              0.75
+            ],
+            "plain": "a chamfer along 46mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "45deg face meets the build plate over 45.5mm2, which is polish on the first layer",
+            "value": 45.52,
+            "where": [
+              16.26,
+              18.09,
+              0.75
+            ],
+            "plain": "a chamfer along 46mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "45deg face meets the build plate over 263.0mm2, which is polish on the first layer",
+            "value": 262.97,
+            "where": [
+              12.02,
+              90.3,
+              0.75
+            ],
+            "plain": "a chamfer along 263mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "45deg face meets the build plate over 263.0mm2, which is polish on the first layer",
+            "value": 262.97,
+            "where": [
+              167.98,
+              90.3,
+              0.75
+            ],
+            "plain": "a chamfer along 263mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "45deg face meets the build plate over 48.2mm2, which is polish on the first layer",
+            "value": 48.19,
+            "where": [
+              16.26,
+              162.51,
+              0.75
+            ],
+            "plain": "a chamfer along 48mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "45deg face meets the build plate over 48.2mm2, which is polish on the first layer",
+            "value": 48.19,
+            "where": [
+              163.74,
+              162.51,
+              0.75
+            ],
+            "plain": "a chamfer along 48mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "45deg face meets the build plate over 269.5mm2, which is polish on the first layer",
+            "value": 269.47,
+            "where": [
+              90.0,
+              166.75,
+              0.75
+            ],
+            "plain": "a chamfer along 269mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "4deg face meets the build plate over 33.0mm2, which is polish on the first layer",
+            "value": 32.95,
+            "where": [
+              121.08,
+              120.29,
+              0.88
+            ],
+            "plain": "a chamfer along 33mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "10deg face meets the build plate over 128.1mm2, which is polish on the first layer",
+            "value": 128.06,
+            "where": [
+              88.75,
+              122.91,
+              1.2
+            ],
+            "plain": "a chamfer along 128mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "10deg face meets the build plate over 33.0mm2, which is polish on the first layer",
+            "value": 32.95,
+            "where": [
+              56.42,
+              120.29,
+              0.88
+            ],
+            "plain": "a chamfer along 33mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "4deg face meets the build plate over 33.0mm2, which is polish on the first layer",
+            "value": 32.95,
+            "where": [
+              56.42,
+              87.72,
+              1.52
+            ],
+            "plain": "a chamfer along 33mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "10deg face meets the build plate over 128.1mm2, which is polish on the first layer",
+            "value": 128.06,
+            "where": [
+              88.75,
+              85.1,
+              1.2
+            ],
+            "plain": "a chamfer along 128mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "10deg face meets the build plate over 33.0mm2, which is polish on the first layer",
+            "value": 32.95,
+            "where": [
+              121.08,
+              87.72,
+              1.52
+            ],
+            "plain": "a chamfer along 33mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.1mm strip sitting in a concave junction over 143.2mm2, which is polish where a structural chamfer belongs",
+            "value": 1.12,
+            "where": [
+              90.0,
+              165.4,
+              2.8
+            ],
+            "plain": "a 1.1mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "min_wall",
+            "severity": "warn",
+            "message": "0.59mm section, under the 1.00mm this printer lays down reliably",
+            "value": 0.588,
+            "where": [
+              35.0,
+              18.4,
+              66.56
+            ],
+            "plain": "0.59mm section, under the 1.00mm this printer lays down reliably",
+            "label": "thin wall"
+          },
+          {
+            "rule": "overhang",
+            "severity": "warn",
+            "message": "124mm bridge over 1552.1mm2, past the 30mm this printer spans",
+            "value": 123.8,
+            "where": [
+              7.63,
+              90.5,
+              6.74
+            ],
+            "plain": "a 124mm gap to cross in mid-air; this printer holds a span up to 30mm",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "warn",
+            "message": "124mm bridge over 1552.1mm2, past the 30mm this printer spans",
+            "value": 123.8,
+            "where": [
+              172.37,
+              90.5,
+              6.74
+            ],
+            "plain": "a 124mm gap to cross in mid-air; this printer holds a span up to 30mm",
+            "label": "steep slope"
+          },
+          {
+            "rule": "sliver",
+            "severity": "warn",
+            "message": "3 faces under 1.0mm2, 0 accounted for",
+            "value": 0.0,
+            "where": [
+              46.0,
+              169.79,
+              13.01
+            ],
+            "plain": "3 details too small to print cleanly, coming out as smears rather than shapes",
+            "label": "tiny detail"
+          }
+        ],
+        "limitations": [
+          "Heuristic findings, not proof of printability or mechanical safety.",
+          "Curved faces and wall thickness are sampled; local defects can be missed.",
+          "build_volume may find another orientation while other rules use the requested up axis.",
+          "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+          "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+        ]
+      }
+    ]
+  },
+  "step_sha256": "267aa5986c38f96c400cb361a362d784d485768d71f76963347fde305c389cc7"
+}

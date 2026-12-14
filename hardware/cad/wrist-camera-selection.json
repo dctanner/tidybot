@@ -1,0 +1,39 @@
+{
+  "schema_version": 4,
+  "status": "selected_design_physical_checks_pending",
+  "camera": {
+    "manufacturer": "Waveshare",
+    "model": "IMX335 5MP USB Camera (B)",
+    "sku": "26719",
+    "product_url": "https://www.waveshare.com/imx335-5mp-usb-camera-b.htm",
+    "outline_url": "https://www.waveshare.com/img/devkit/accBoard/IMX335-5MP-USB-Camera-B/IMX335-5MP-USB-Camera-B-details-size.jpg",
+    "outline_sha256": "274ada72ff5800fc5699be1a52ffe9b606213800ddb1414382682028de2f1623",
+    "listed_fov_degrees": 175,
+    "focus": "fixed",
+    "board_mm": [25, 24, 1.6],
+    "holes_mm": {"diameter": 2.2, "pitch": [21, 13.5], "rows_from_non_connector_edge": [1.5, 15]},
+    "lens_from_non_connector_edge_mm": 8.25
+  },
+  "mount": {
+    "id": "wrist_camera_mount",
+    "qty": 1,
+    "material": "petg",
+    "file": "cad/step/wrist_camera_mount.step",
+    "source": "tools/cad_wrist.py",
+    "orientation": "as exported, side down",
+    "attachment": "SO-101 hex nut recesses, two M3 x 8 button heads on 8.1 mm centres",
+    "camera_fasteners": "Four M2 x 8 into tapped flush PETG rails; connector at free end",
+    "component_clearance": "23 x 9.5 mm through-slot, 17 mm wide pocket up to 4 mm deep open to connector end"
+  },
+  "integration": {
+    "camera_geometry": "nominal envelopes in fit tests only",
+    "assembly_fit": false,
+    "calibration": false,
+    "runtime_migrated": false
+  },
+  "physical_checks": [
+    "PCB tolerances, flush rail contact, screw seating, insulation, connector and rear component clearance",
+    "Grip and roll travel with slack, strain relief and the actual cable",
+    "Near focus, image orientation, wide-angle calibration, gripper occlusion and simultaneous USB loads"
+  ]
+}

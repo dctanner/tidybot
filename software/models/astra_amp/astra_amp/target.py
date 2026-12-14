@@ -1,0 +1,181 @@
+"""Single source for the printed metric corner, detector and simulated target."""
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+ROWS, COLS = 6, 8
+PITCH, SIZE = 0.022, 0.016
+WIDTH, HEIGHT = 0.190, 0.144
+SEAM = 0.285
+DICT = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_250)
+FACES = ("floor", "upright")
+
+
+def marker_ids(face):
+    start = 100 * FACES.index(face)
+    return range(start, start + ROWS * COLS)
+
+
+def layout(marker):
+    face = FACES[marker // 100]
+    if marker not in marker_ids(face):
+        raise ValueError("unknown marker")
+    row, col = divmod(marker % 100, COLS)
+    # (right, down) on the printed panel in metres, measured from trim.
+    return face, np.array([WIDTH / 2 + (col - 3.5) * PITCH, HEIGHT / 2 + (row - 2.5) * PITCH])
+
+
+def world(face, xy, seam=SEAM):
+    u, v = np.asarray(xy).T
+    if face == "floor":
+        return np.stack((seam - v, WIDTH / 2 - u, 0 * v), axis=-1)
+    return np.stack((seam + 0 * v, WIDTH / 2 - u, HEIGHT - v), axis=-1)
+
+
+def corners(marker, seam=SEAM):
+    face, center = layout(marker)
+    return world(face, center + SIZE / 2 * np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]]), seam)
+
+
+def ink(face):
+    for marker in marker_ids(face):
+        _, center = layout(marker)
+        grid = cv2.aruco.generateImageMarker(DICT, marker, 6)
+        for row in range(6):
+            start = None
+            for col, black in enumerate([*(grid[row] == 0), False]):
+                if black and start is None:
+                    start = col
+                if not black and start is not None:
+                    a = center + SIZE * (np.array([start, row]) / 6 - 0.5)
+                    yield a, SIZE * (col - start) / 6, SIZE / 6
+                    start = None
+
+
+def print_pdf(path):
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.units import mm
+    from reportlab.pdfgen.canvas import Canvas
+
+    c = Canvas(str(path), pagesize=A4, invariant=1)
+    c.setTitle("TidyBot | Metric calibration corner v1")
+    for n, face in enumerate(FACES):
+        c.setFillColorRGB(0.05, 0.15, 0.22)
+        c.setFont("Helvetica-Bold", 20)
+        c.drawString(10 * mm, 273 * mm, f"TidyBot  /  {face.upper()}")
+        c.setFont("Helvetica", 11)
+        c.drawRightString(200 * mm, 274 * mm, f"CAL 01    /    {n + 1} of 2")
+        c.drawString(
+            10 * mm,
+            262 * mm,
+            "A4 portrait   |   Actual size 100%   |   No scaling or fit   |   Matte white paper",
+        )
+        c.setFont("Helvetica-Bold", 11)
+        c.drawCentredString(
+            105 * mm,
+            247 * mm,
+            "SEAM  /  far edge, meet the upright sheet here"
+            if not n
+            else "TOP  /  outward from the seam",
+        )
+        c.setStrokeColorRGB(0.5, 0.5, 0.5)
+        c.setDash(2, 2)
+        c.rect(10 * mm, 95 * mm, 190 * mm, 144 * mm)
+        c.setDash()
+        c.setFillColorRGB(0, 0, 0)
+        for (x, y), w, h in ink(face):
+            c.rect(
+                (10 + x * 1000) * mm,
+                (239 - (y + h) * 1000) * mm,
+                w * 1000 * mm,
+                h * 1000 * mm,
+                stroke=0,
+                fill=1,
+            )
+        c.drawCentredString(
+            105 * mm,
+            85 * mm,
+            "NEAR  /  toward the robot"
+            if not n
+            else "SEAM  /  bottom edge, meet the floor sheet here",
+        )
+        c.setFont("Helvetica", 10)
+        lines = [
+            "Trim on the dotted rectangle: 190 x 144 mm. Mark the midpoint of the seam on the back.",
+            "Align both midpoints on the gripper centreline. Face the upright grid toward the robot.",
+            "Measure from the floor below the shoulder axis to the seam: 285 mm nominal. Check 90 degrees.",
+            "Use rigid, flat backing. No overlap, gloss or tape on the markers. Check the scale before use.",
+        ]
+        for i, line in enumerate(lines):
+            c.drawString(10 * mm, (71 - 6 * i) * mm, line)
+        c.setLineWidth(0.3 * mm)
+        c.setStrokeColorRGB(0, 0, 0)
+        c.line(55 * mm, 32 * mm, 155 * mm, 32 * mm)
+        for j in range(11):
+            x = (55 + j * 10) * mm
+            c.line(x, 32 * mm, x, (37 if j % 5 == 0 else 35) * mm)
+        c.setFont("Helvetica-Bold", 11)
+        c.drawCentredString(105 * mm, 23 * mm, "100 mm  /  measure between end ticks")
+        c.showPage()
+    c.save()
+    return Path(path)
+
+
+@dataclass(frozen=True)
+class Detections:
+    ids: tuple
+    uv: np.ndarray
+    shape: tuple
+
+    def xyz(self, seam):
+        return np.concatenate([corners(i, seam) for i in self.ids])
+
+    @property
+    def counts(self):
+        return {face: sum(i in marker_ids(face) for i in self.ids) for face in FACES}
+
+
+def detect(image):
+    if image is None or image.ndim not in (2, 3):
+        raise ValueError("missing image")
+    params = cv2.aruco.DetectorParameters()
+    params.cornerRefinementMethod = cv2.aruco.CORNER_REFINE_SUBPIX
+    params.cornerRefinementWinSize = 3
+    params.minMarkerPerimeterRate = 0.02
+    params.errorCorrectionRate = 0.3
+    quads, ids, _ = cv2.aruco.ArucoDetector(DICT, params).detectMarkers(image)
+    found = {}
+    for quad, i in zip(quads, ids.ravel() if ids is not None else []):
+        if not any(i in marker_ids(face) for face in FACES):
+            continue
+        if i in found:
+            raise ValueError("duplicate marker")
+        found[int(i)] = quad.reshape(4, 2)
+    uv = np.concatenate(list(found.values())).astype(float) if found else np.empty((0, 2))
+    return Detections(tuple(found), uv, image.shape[:2])
+
+
+def simulation_grid(seam=SEAM):
+    # Thin visual-only ink cells. No collision or calibration truth in camera input.
+    parts = []
+
+    def box(face, coords, w, h, color, offset):
+        xyz = world(face, coords + np.array([w / 2, h / 2]), seam)
+        if face == "floor":
+            xyz[2] += offset
+            size = (h / 2, w / 2, 0.00001)
+        else:
+            xyz[0] -= offset
+            size = (0.00001, w / 2, h / 2)
+        parts.append(
+            f'<geom type="box" pos="{" ".join(map(str, xyz))}" size="{" ".join(map(str, size))}" rgba="{color} {color} {color} 1" contype="0" conaffinity="0"/>'
+        )
+
+    for face in FACES:
+        box(face, np.zeros(2), WIDTH, HEIGHT, 1, 0.00005)
+        for a, w, h in ink(face):
+            box(face, a, w, h, 0, 0.00009)
+    return "".join(parts)

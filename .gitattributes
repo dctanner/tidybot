@@ -1,0 +1,5 @@
+# CAD exchange files are hash-pinned machine output, even when ASCII encoded.
+# Preserve bytes (including vendor line endings); do not text-merge or reflow.
+*.step binary
+*.stp binary
+*.brep binary
