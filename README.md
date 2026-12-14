@@ -1,5 +1,9 @@
 # TidyBot V1
 
+[![TidyBot beside a box of toys on a wooden floor. Watch the video on X.](hardware/docs/img/promo-frame.jpg)](https://x.com/dctanner/status/2132143352288297267?s=46)
+
+**[▶ Watch the TidyBot video on X](https://x.com/dctanner/status/2132143352288297267?s=46)**
+
 TidyBot is a small Raspberry Pi robot designed to pick up toys and put them away. You can try a pickup on your computer before buying a single part.
 
 [Run a simulation](#run-tidybot-in-studio) · [Navigate a playroom](#navigate-a-playroom) · [Plan your build](#plan-your-build) · [How the brain works](#how-the-tidybot-brain-works) · [Future TODOs](#future-todos)
