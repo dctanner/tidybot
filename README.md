@@ -119,11 +119,11 @@ The planner doesn't grade its own work. A separate check uses the simulated phys
 
 ## Future TODOs
 
-- [ ] **Verify macOS compatibility.** Test the full desktop workflow on a Mac, including installation, simulation, navigation, Studio, the Build Guide, Astra’s isolated Python runner and USB calibration. Document any gaps and Mac-specific setup steps.
-- [ ] **Find a lower-cost alternative to the Orbbec Gemini 335.** Compare total installed cost, close-range depth accuracy, field of view and driver support on desktop and Raspberry Pi. Check that cheaper cameras still work for grasping and navigation.
-- [ ] **Add an optional Explore Room mode for larger playrooms.** Keep the fixed 7 × 7 m map as the simple default. In Explore Room mode, TidyBot would drive through known free space to viewpoints near unmapped areas, scan again and grow the map as needed. The map could expand, but the user’s driving boundary would stay fixed.
-- [ ] **Make a version of TidyBot with SO-ARM 102 support.**
-- [ ] **Reduce built cost by replacing screws and bolts with 3d printed fixings and push fit parts where possible**
+- Verify macOS compatibility. Test the full desktop workflow on a Mac, including installation, simulation, navigation, Studio, the Build Guide, Astra’s isolated Python runner and USB calibration. Document any gaps and Mac-specific setup steps.
+- Find a lower-cost alternative to the Orbbec Gemini 335. E.g. LD06 / LD19 / Waveshare sells it as D500 - they're basically the same lidar, pretty cheap, around 20-30 dollars on AliExpress. Plus basic forward looking usb camera.
+- Add an Explore Room mode for mapping larger rooms. 
+- Make a version of TidyBot with SO-ARM 102 support.
+- Reduce built cost by replacing screws and bolts with 3d printed fixings and push fit parts where possible
 
 [More simulations and optional Astra setup](software/models/astra_amp/README.md) · [Simulation results](software/models/astra_amp/DESKTOP_RESULTS.md) · [Read-only USB setup](software/models/astra_amp/BENCH.md) · [Hardware credits and licenses](hardware/NOTICE.md)
 
