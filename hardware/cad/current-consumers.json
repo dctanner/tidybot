@@ -1,6 +1,6 @@
 {
-  "links": "cad/generated/current-model/exports/ka12-wheel-links",
-  "prints": "cad/generated/current-model/exports/ka12-wheel-prints",
-  "assembly": "cad/generated/current-model/exports/ka12-wheel-assembly",
-  "mechanism": "cad/generated/current-model/exports/ka12-wheel-mechanism"
+  "links": "cad/generated/current-model/exports/upright-wheel-links",
+  "prints": "cad/generated/current-model/exports/upright-wheel-prints",
+  "assembly": "cad/generated/current-model/exports/upright-wheel-assembly",
+  "mechanism": "cad/generated/current-model/exports/upright-wheel-mechanism"
 }

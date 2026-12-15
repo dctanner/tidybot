@@ -362,7 +362,7 @@
     {
       "id": "wheel_mount_left",
       "file": "cad/step/wheel_mount_left.step",
-      "sha256": "a4af86c71ead58aa7f63b1eda9312059afd2f7513c699bfe9a2212d53be062ad",
+      "sha256": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
       "qty": 1,
       "material": "petg",
       "material_label": "PETG, graphite",
@@ -384,7 +384,7 @@
         14.0
       ],
       "min_xy_margin_mm": 70.0,
-      "volume_mm3": 7644.190508963485,
+      "volume_mm3": 8047.886367922283,
       "bed_from_source": [
         [
           0.0,
@@ -416,7 +416,7 @@
     {
       "id": "wheel_mount_right",
       "file": "cad/step/wheel_mount_right.step",
-      "sha256": "125227748bc0e9acc5528dd70e27bf6376ee1a9cc83e1e947c46371a3c99fc60",
+      "sha256": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
       "qty": 1,
       "material": "petg",
       "material_label": "PETG, graphite",
@@ -438,7 +438,7 @@
         14.0
       ],
       "min_xy_margin_mm": 70.0,
-      "volume_mm3": 7644.190508963725,
+      "volume_mm3": 8047.886367922366,
       "bed_from_source": [
         [
           0.0,
@@ -1021,10 +1021,10 @@
     "tools/cad_shell.py": "a78bea239ac7300dd956a7ae24ac4600060420b9b29e591f56fb3af6a07f5c3b",
     "tools/cad_shoulder.py": "6d80e0d0b475cfa07f772df60170cb0d9eeb1b07154a48af964aeb2a000ea447",
     "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
-    "tools/cad_wheels.py": "785ff8f77c6010d9bb1cd453175995241cb6df25e79e3633a98730afff24cfcd",
+    "tools/cad_wheels.py": "ca5abf2349b95cf832b6208b4b1bc82e3bbd47aaabd3b96223106c50af630d89",
     "tools/cad_wrist.py": "76aad16a919323f2377c2d7a1c6007f574c2532deab7200ab3e0416c226e4dfa",
     "tools/datums.py": "fca361a11a3b42174744e3490020c2347560d69048205c672057ec9b981bed32",
-    "tools/params.py": "d269595de5c57139b79591f3722c43ac72b1ba1439d5fe87690a7cfe79d50477",
+    "tools/params.py": "528a3363405f3bfc6f4726046629e000834eb15542ab4926f7adfa7ca2c48889",
     "tools/release_step.py": "1d0bafaa7b804e8e306453b7318b077d4871bec5c07750b1a429cbd49cf4ca96"
   }
 }

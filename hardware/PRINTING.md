@@ -14,7 +14,7 @@ Start with PETG, 0.4 mm nozzle, 0.2 mm layers. Ready-to-import Bambu Studio A1 m
 
 **Suggested order.** Print the small pieces first and check them before the long prints:
 
-1. One wheel mount and the caster mount. Check that a DIN 985 M3 locknut slides into each wheel foot without spinning. Dry-fit the stationary flats between the stops. Test an M3 × 8 in a spare Ø2.5 mm PETG pilot before starting the shell.
+1. One wheel mount and the caster mount. Check that a DIN 985 M3 locknut slides into each wheel foot without spinning. Dry-fit both ribs on the upper stationary flats with the lead exiting below. Test an M3 × 8 in a spare Ø2.5 mm PETG pilot before starting the shell.
 2. `body_front_panel`, then a 25 mm-tall test strip of the shell's nose, to check that the hook slot stays open and the panel swings shut.
 3. A 30 mm-tall test cut of the `chassis` shoulder pocket (in Bambu Studio), to dry-fit the `shoulder_lift` servo and its four M2 screws before committing to the full chassis print.
 4. Dry-fit `chassis`, `caster_mount`, the fixed `battery_deck`, `battery_hatch` and `electronics_deck` with an inert pack. Check the push-fit hinge, swing, lower catches, panel openings, pack and cable withdrawal before any powered build.

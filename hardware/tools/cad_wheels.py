@@ -9,7 +9,7 @@ import numpy as np
 from cad_common import box, cyl, union, xf, hull_points
 from params import (AXLE_Y, AXLE_Z, WHEEL_MOUNT_X, WHEEL_R, GROUND, FLOOR_TOP,
                     M3_CLEAR_R, WHEEL_LOCK_H, WHEEL_NUT_LAND, WHEEL_NUT_SLOT,
-                    WHEEL_STOP_GAP, WHEEL_STOP_DEPTH)
+                    WHEEL_STOP_DEPTH, WHEEL_STOP_LEAD_IN)
 
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR_STEP = ROOT / 'cad/vendor/waveshare/ddsm210/DDSM210-20250219.step'
@@ -30,8 +30,8 @@ KA_TOP_X = SEAT_X + RECESS_R - KA_R - KA_HEAD_H
 PRINTABLE_IDS = ('wheel_mount_left', 'wheel_mount_right')
 FOOT_X = WHEEL_MOUNT_X - 7
 FOOT_Y = (AXLE_Y - 15, AXLE_Y + 15)
-MOUNT_YZ = tuple((AXLE_Y+y, AXLE_Z+z) for y,z in
-                 ((9.,0.), (-4.5,9*math.sqrt(3)/2), (-4.5,-9*math.sqrt(3)/2)))
+K = math.sqrt(3)/2
+MOUNT_YZ = ((AXLE_Y, AXLE_Z+9.), (AXLE_Y-9*K, AXLE_Z-4.5), (AXLE_Y+9*K, AXLE_Z-4.5))
 
 
 def handed(shape, side):
@@ -43,14 +43,13 @@ def handed(shape, side):
 def robot_from_vendor(side):
     """Rigid STEP transform. Vendor +Y is inboard; mount face at vendor Y17.5.
 
-    Clock the off-axis pigtail aft. The left assembly is rotated, never
-    mirror-manufactured; its three-hole pattern remains symmetric in Z.
+    One pilot up, pigtail down. Turn the left motor 180° about vertical
+    through the axle centre; never mirror the purchased component.
     """
-    c, s = -.5, math.sqrt(3)/2
-    t = np.array([[0.,-1.,0.,WHEEL_MOUNT_X+17.5], [c,0.,-s,AXLE_Y], [s,0.,c,AXLE_Z], [0.,0.,0.,1.]])
+    t = np.array([[0.,-1.,0.,WHEEL_MOUNT_X+17.5], [-K,0.,.5,AXLE_Y], [-.5,0.,-K,AXLE_Z], [0.,0.,0.,1.]])
     if side == 'right': return t
     if side != 'left': raise ValueError(side)
-    return np.array([[-1.,0,0,0],[0,1,0,0],[0,0,-1,2*AXLE_Z],[0,0,0,1]]) @ t
+    return np.array([[-1.,0,0,0],[0,-1,0,2*AXLE_Y],[0,0,1,0],[0,0,0,1]]) @ t
 
 
 @lru_cache(maxsize=1)
@@ -69,18 +68,20 @@ def dressed_lead(side):
     """Model the two flexible STEP jacket spans as a constant-length 90° bend.
 
     Retain the actual wire fanout (first 5.75 mm from the mounting face) and
-    rigid connector. Bend the next 35 mm upward and 20° aft, retaining
+    rigid connector. Bend the next 35 mm upward, retaining
     the developed length. No cut wires or scaling of the purchased connector.
     """
     t = robot_from_vendor(side)
     sign = 1 if side == 'right' else -1
     start = (t @ [4.775,23.25,8.27,1])[:3]
     tangent = np.array([-sign,0.,0.])
-    pitch = math.radians(20)
-    up = np.array([0.,-math.sin(pitch),math.cos(pitch)])
+    up = np.array([0.,0.,1.])
     end = start + BEND_R * (tangent + up)
     arc = b.Edge.make_tangent_arc(start,tangent,end)
-    section = b.Face(b.Wire.make_circle(JACKET_R,b.Plane(origin=start,z_dir=tangent)))
+    # Vendor jacket is Ø3 with a flattened 4.67 mm fanout at the hub.
+    # Reserve a 6.4 x 4 mm obround around the bend, Ø6.4 on the stem.
+    plane = b.Plane(origin=start,x_dir=(0,1,0),z_dir=tangent)
+    section = (plane * b.SlotOverall(2*JACKET_R,4.)).face()
     bend = b.Solid.sweep(section,arc)
     straight = 35. - math.pi*BEND_R/2
     stem = b.Solid.make_cylinder(JACKET_R,straight,b.Plane(origin=end,z_dir=up))
@@ -117,13 +118,16 @@ def rotation_reservation(side='right', radial_allowance=.5, axial_allowance=.5):
 def hub_stop(direction):
     """The two long flats in the vendor STEP are 8.5 mm from the axis.
 
-    Local u is normal to a flat, v runs along it towards the nose. Keep
-    the short end inside the floor edge and the long end off the corner.
+    Local u is normal to an upper flat, v runs uphill toward the apex.
+    Seat both ribs on the flats nominally, not on the radiused corners.
     """
-    k = math.sqrt(3)/2
-    return hull_points([(WHEEL_MOUNT_X+dx, AXLE_Y+.5*u+k*v, AXLE_Z+direction*(k*u-.5*v))
-                        for dx in (0.,WHEEL_STOP_DEPTH) for v in (-5.,8.)
-                        for u in (8.5+WHEEL_STOP_GAP,10.5+WHEEL_STOP_GAP)])
+    # Keep insertion clearance at the tips only. A gap along the whole
+    # slope would give twice that much vertical play before taking load.
+    depth = WHEEL_STOP_DEPTH
+    section = [(0.,8.5), (depth-.4,8.5), (depth,8.5+WHEEL_STOP_LEAD_IN),
+               (depth,10.5), (0.,10.5)]
+    return hull_points([(WHEEL_MOUNT_X+dx, AXLE_Y+direction*(K*u-.5*v), AXLE_Z+.5*u+K*v)
+                        for dx,u in section for v in (-6.5,6.5)])
 
 
 def taper(x, y, z, r0, r1, length):
@@ -153,10 +157,9 @@ def wheel_mount(side):
         plate = plate+foot
     for direction in (-1,1):
         plate += hub_stop(direction)
-    # Constant-section opening accepts the terminated cable sideways and
-    # clears its upward bend without a cantilever above the print bed.
-    relief = [(-21,-3.75),(-12,-3.75),(-11,-4.35),(-7,-4.35),(-6,-3.75),
-              (-4,-3.75),(-4,3.75),(-6,3.75),(-8.5,6.65),(-21,6.65)]
+    # Slip the lead in from below before bolting down the feet. Chamfer
+    # the slot shoulders to retain stock around the lower countersinks.
+    relief = [(-4.4,-14),(-4.4,-7),(-2.6,-4.5),(2.6,-4.5),(4.4,-7),(4.4,-14)]
     wire = b.Wire.make_polygon([(back-1,AXLE_Y+y,AXLE_Z+z) for y,z in relief])
     plate -= b.Solid.extrude(b.Face(wire),(PLATE_T+2,0,0))
     for y,z in MOUNT_YZ:

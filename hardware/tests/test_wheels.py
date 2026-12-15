@@ -21,6 +21,7 @@ class Evidence(unittest.TestCase):
         self.assertEqual(sum(i['check'].startswith('shell covers ') for i in e['checks']),50)
         self.assertEqual(sum(i['check'].startswith('vendor 6mm pilot ') for i in r['checks']),6)
         self.assertEqual(sum('to fixed flat' in i['check'] for i in r['checks']),4)
+        self.assertEqual(sum('vertical bearing probe' in i['check'] for i in r['checks']),4)
         for label,expected in [('KA2.5 entry',5.),('KA2.5 bottom',1.),('KA2.5 straight',2.)]:
             readings=[i['value'] for i in r['checks'] if i['check'].startswith(label)]
             self.assertEqual(len(readings),6)
@@ -31,6 +32,16 @@ class Evidence(unittest.TestCase):
 
 @unittest.skipUnless(HAS_CAD,'needs the CAD environment')
 class Geometry(unittest.TestCase):
+    def test_both_upper_flats_seat_under_vertical_load(self):
+        self.assertEqual(max(w.MOUNT_YZ, key=lambda p:p[1]),(w.AXLE_Y,w.AXLE_Z+9.))
+        for side in ('left','right'):
+            hub=w.purchased_wheel(side,'stationary').solids()[0]
+            for d in (-1,1):
+                rib=w.handed(w.hub_stop(d),side)
+                self.assertLess(collision(rib,hub),1e-5)
+                self.assertGreater(collision(rib.translate((0,0,-.02)),hub),.17)
+                self.assertGreater(rib.translate((0,0,.2)).distance_to(hub),.09)
+
     def test_countersunk_heads_stop_at_recess_not_on_bore(self):
         for side,sign in [('left',-1),('right',1)]:
             m=w.wheel_mount(side)

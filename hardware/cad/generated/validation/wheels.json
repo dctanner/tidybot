@@ -8,8 +8,8 @@
     "electronics_deck": "563fc697acfe12ab327f8147d888f105ac6da7efbb6fdd2e92d94556909a78c3",
     "gemini_bracket_left": "ab9bed825da4e53fe81154af30e78d89a47bd64c6e77cf603b18a1e89f2f3271",
     "gemini_bracket_right": "845cb3b7768e720a51f2b492dd9aa7cb6c55395af5d9033c12dbb3ee100546c5",
-    "wheel_mount_left": "a4af86c71ead58aa7f63b1eda9312059afd2f7513c699bfe9a2212d53be062ad",
-    "wheel_mount_right": "125227748bc0e9acc5528dd70e27bf6376ee1a9cc83e1e947c46371a3c99fc60",
+    "wheel_mount_left": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
+    "wheel_mount_right": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
     "body_shell": "267aa5986c38f96c400cb361a362d784d485768d71f76963347fde305c389cc7",
     "body_front_panel": "0f1d87ecff38fe8262fa9cc9d548c41e5879aba4932303e6a44f48b229bab18c",
     "battery_hatch": "e4d49b4248d04a7a69b45f1f2a0f13685b5702c1a0bc926be00b133253b7ba42",
@@ -355,17 +355,27 @@
     },
     {
       "check": "left cable bend to printed mount, mm",
-      "value": 1.1497286969292944,
+      "value": 1.0712955201961096,
+      "passed": true
+    },
+    {
+      "check": "left cable bend to chassis, mm",
+      "value": 0.7004699107027079,
       "passed": true
     },
     {
       "check": "left stop -1 on print",
-      "value": 0.9999999999999998,
+      "value": 1.0000000000000002,
       "passed": true
     },
     {
       "check": "left stop -1 to fixed flat, mm",
-      "value": 0.14999999999998317,
+      "value": 0.0,
+      "passed": true
+    },
+    {
+      "check": "left stop -1 vertical bearing probe, mm\u00b2",
+      "value": 18.917331966885182,
       "passed": true
     },
     {
@@ -375,12 +385,17 @@
     },
     {
       "check": "left stop 1 on print",
-      "value": 0.9999999999999999,
+      "value": 1.0000000000000002,
       "passed": true
     },
     {
       "check": "left stop 1 to fixed flat, mm",
-      "value": 0.14999999999999508,
+      "value": 3.552713678800501e-15,
+      "passed": true
+    },
+    {
+      "check": "left stop 1 vertical bearing probe, mm\u00b2",
+      "value": 18.91733196691895,
       "passed": true
     },
     {
@@ -489,422 +504,427 @@
       "passed": true
     },
     {
-      "check": "vendor 6mm pilot left 20.00,35.25",
+      "check": "left straight bench lead and hub/mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "pilot bottom left 20.00,35.25",
+      "check": "vendor 6mm pilot left 11.00,44.25",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "pilot bottom left 11.00,44.25",
       "value": 1.0,
       "passed": true
     },
     {
-      "check": "mount bearing land left 20.00,35.25",
+      "check": "mount bearing land left 11.00,44.25",
       "value": 1.0,
       "passed": true
     },
     {
-      "check": "hub clamp land left 20.00,35.25",
-      "value": 1.0000000000000002,
+      "check": "hub clamp land left 11.00,44.25",
+      "value": 1.0,
       "passed": true
     },
     {
-      "check": "plate screw bore left 20.00,35.25",
+      "check": "plate screw bore left 11.00,44.25",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "head access left 20.00,35.25",
+      "check": "head access left 11.00,44.25",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "hub driver left 20.00,35.25/bench bracket",
+      "check": "hub driver left 11.00,44.25/bench bracket",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "hub driver left 20.00,35.25/hub + cable",
+      "check": "hub driver left 11.00,44.25/hub + straight lead",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "KA2.5 entry including point left 20.00,35.25",
+      "check": "KA2.5 entry including point left 11.00,44.25",
       "value": 4.999999999999993,
       "passed": true
     },
     {
-      "check": "KA2.5 bottom clearance left 20.00,35.25",
+      "check": "KA2.5 bottom clearance left 11.00,44.25",
       "value": 1.000000000000007,
       "passed": true
     },
     {
-      "check": "KA2.5 straight shank in pilot left 20.00,35.25",
+      "check": "KA2.5 straight shank in pilot left 11.00,44.25",
       "value": 1.999999999999993,
       "passed": true
     },
     {
-      "check": "KA2.5 positive seat left 20.00,35.25",
-      "value": 0.4021615135576359,
+      "check": "KA2.5 positive seat left 11.00,44.25",
+      "value": 0.40216151355605745,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/chassis",
+      "check": "installed KA2.5 left 11.00,44.25/chassis",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/caster_mount",
+      "check": "installed KA2.5 left 11.00,44.25/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/battery_deck",
+      "check": "installed KA2.5 left 11.00,44.25/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/electronics_deck",
+      "check": "installed KA2.5 left 11.00,44.25/electronics_deck",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/gemini_bracket_left",
+      "check": "installed KA2.5 left 11.00,44.25/gemini_bracket_left",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/gemini_bracket_right",
+      "check": "installed KA2.5 left 11.00,44.25/gemini_bracket_right",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/wheel_mount_left",
+      "check": "installed KA2.5 left 11.00,44.25/wheel_mount_left",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/wheel_mount_right",
+      "check": "installed KA2.5 left 11.00,44.25/wheel_mount_right",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/body_shell",
+      "check": "installed KA2.5 left 11.00,44.25/body_shell",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/body_front_panel",
+      "check": "installed KA2.5 left 11.00,44.25/body_front_panel",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/battery_hatch",
+      "check": "installed KA2.5 left 11.00,44.25/battery_hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/rear_caster",
+      "check": "installed KA2.5 left 11.00,44.25/rear_caster",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/front_caster",
+      "check": "installed KA2.5 left 11.00,44.25/front_caster",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/camera",
+      "check": "installed KA2.5 left 11.00,44.25/camera",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/pack withdrawal",
+      "check": "installed KA2.5 left 11.00,44.25/pack withdrawal",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 20.00,35.25/open hatch",
+      "check": "installed KA2.5 left 11.00,44.25/open hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "vendor 6mm pilot left 6.50,43.04",
+      "check": "vendor 6mm pilot left 3.21,30.75",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "pilot bottom left 6.50,43.04",
+      "check": "pilot bottom left 3.21,30.75",
       "value": 1.0,
       "passed": true
     },
     {
-      "check": "mount bearing land left 6.50,43.04",
+      "check": "mount bearing land left 3.21,30.75",
       "value": 1.0,
       "passed": true
     },
     {
-      "check": "hub clamp land left 6.50,43.04",
-      "value": 1.0000000000000004,
-      "passed": true
-    },
-    {
-      "check": "plate screw bore left 6.50,43.04",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "head access left 6.50,43.04",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "hub driver left 6.50,43.04/bench bracket",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "hub driver left 6.50,43.04/hub + cable",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "KA2.5 entry including point left 6.50,43.04",
-      "value": 4.999999999999993,
-      "passed": true
-    },
-    {
-      "check": "KA2.5 bottom clearance left 6.50,43.04",
-      "value": 1.000000000000007,
-      "passed": true
-    },
-    {
-      "check": "KA2.5 straight shank in pilot left 6.50,43.04",
-      "value": 1.999999999999993,
-      "passed": true
-    },
-    {
-      "check": "KA2.5 positive seat left 6.50,43.04",
-      "value": 0.4021615135558365,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/gemini_bracket_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/gemini_bracket_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/wheel_mount_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/wheel_mount_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/body_shell",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/rear_caster",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/front_caster",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/pack withdrawal",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 6.50,43.04/open hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "vendor 6mm pilot left 6.50,27.46",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "pilot bottom left 6.50,27.46",
-      "value": 1.0,
-      "passed": true
-    },
-    {
-      "check": "mount bearing land left 6.50,27.46",
-      "value": 1.0,
-      "passed": true
-    },
-    {
-      "check": "hub clamp land left 6.50,27.46",
+      "check": "hub clamp land left 3.21,30.75",
       "value": 1.0000000000000007,
       "passed": true
     },
     {
-      "check": "plate screw bore left 6.50,27.46",
+      "check": "plate screw bore left 3.21,30.75",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "head access left 6.50,27.46",
+      "check": "head access left 3.21,30.75",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "hub driver left 6.50,27.46/bench bracket",
+      "check": "hub driver left 3.21,30.75/bench bracket",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "hub driver left 6.50,27.46/hub + cable",
+      "check": "hub driver left 3.21,30.75/hub + straight lead",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "KA2.5 entry including point left 6.50,27.46",
+      "check": "KA2.5 entry including point left 3.21,30.75",
       "value": 4.999999999999993,
       "passed": true
     },
     {
-      "check": "KA2.5 bottom clearance left 6.50,27.46",
+      "check": "KA2.5 bottom clearance left 3.21,30.75",
       "value": 1.000000000000007,
       "passed": true
     },
     {
-      "check": "KA2.5 straight shank in pilot left 6.50,27.46",
+      "check": "KA2.5 straight shank in pilot left 3.21,30.75",
       "value": 1.999999999999993,
       "passed": true
     },
     {
-      "check": "KA2.5 positive seat left 6.50,27.46",
-      "value": 0.40216151355768404,
+      "check": "KA2.5 positive seat left 3.21,30.75",
+      "value": 0.4021615135533551,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/chassis",
+      "check": "installed KA2.5 left 3.21,30.75/chassis",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/caster_mount",
+      "check": "installed KA2.5 left 3.21,30.75/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/battery_deck",
+      "check": "installed KA2.5 left 3.21,30.75/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/electronics_deck",
+      "check": "installed KA2.5 left 3.21,30.75/electronics_deck",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/gemini_bracket_left",
+      "check": "installed KA2.5 left 3.21,30.75/gemini_bracket_left",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/gemini_bracket_right",
+      "check": "installed KA2.5 left 3.21,30.75/gemini_bracket_right",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/wheel_mount_left",
+      "check": "installed KA2.5 left 3.21,30.75/wheel_mount_left",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/wheel_mount_right",
+      "check": "installed KA2.5 left 3.21,30.75/wheel_mount_right",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/body_shell",
+      "check": "installed KA2.5 left 3.21,30.75/body_shell",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/body_front_panel",
+      "check": "installed KA2.5 left 3.21,30.75/body_front_panel",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/battery_hatch",
+      "check": "installed KA2.5 left 3.21,30.75/battery_hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/rear_caster",
+      "check": "installed KA2.5 left 3.21,30.75/rear_caster",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/front_caster",
+      "check": "installed KA2.5 left 3.21,30.75/front_caster",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/camera",
+      "check": "installed KA2.5 left 3.21,30.75/camera",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/pack withdrawal",
+      "check": "installed KA2.5 left 3.21,30.75/pack withdrawal",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 6.50,27.46/open hatch",
+      "check": "installed KA2.5 left 3.21,30.75/open hatch",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "vendor 6mm pilot left 18.79,30.75",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "pilot bottom left 18.79,30.75",
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "check": "mount bearing land left 18.79,30.75",
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "check": "hub clamp land left 18.79,30.75",
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "check": "plate screw bore left 18.79,30.75",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "head access left 18.79,30.75",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "hub driver left 18.79,30.75/bench bracket",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "hub driver left 18.79,30.75/hub + straight lead",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "KA2.5 entry including point left 18.79,30.75",
+      "value": 4.999999999999993,
+      "passed": true
+    },
+    {
+      "check": "KA2.5 bottom clearance left 18.79,30.75",
+      "value": 1.000000000000007,
+      "passed": true
+    },
+    {
+      "check": "KA2.5 straight shank in pilot left 18.79,30.75",
+      "value": 1.999999999999993,
+      "passed": true
+    },
+    {
+      "check": "KA2.5 positive seat left 18.79,30.75",
+      "value": 0.40216151355657775,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/caster_mount",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/battery_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/electronics_deck",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/gemini_bracket_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/gemini_bracket_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/wheel_mount_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/wheel_mount_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/body_front_panel",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/battery_hatch",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/rear_caster",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/front_caster",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/camera",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/pack withdrawal",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "installed KA2.5 left 18.79,30.75/open hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1500,17 +1520,27 @@
     },
     {
       "check": "right cable bend to printed mount, mm",
-      "value": 1.1502713030706886,
+      "value": 1.0712955201980194,
+      "passed": true
+    },
+    {
+      "check": "right cable bend to chassis, mm",
+      "value": 0.7004699107027079,
       "passed": true
     },
     {
       "check": "right stop -1 on print",
-      "value": 0.9999999999999999,
+      "value": 1.0,
       "passed": true
     },
     {
       "check": "right stop -1 to fixed flat, mm",
-      "value": 0.14999999999999508,
+      "value": 4.6074255521944e-15,
+      "passed": true
+    },
+    {
+      "check": "right stop -1 vertical bearing probe, mm\u00b2",
+      "value": 18.91733196687794,
       "passed": true
     },
     {
@@ -1520,12 +1550,17 @@
     },
     {
       "check": "right stop 1 on print",
-      "value": 1.0000000000000002,
+      "value": 1.0,
       "passed": true
     },
     {
       "check": "right stop 1 to fixed flat, mm",
-      "value": 0.14999999999998448,
+      "value": 0.0,
+      "passed": true
+    },
+    {
+      "check": "right stop 1 vertical bearing probe, mm\u00b2",
+      "value": 18.917331966905817,
       "passed": true
     },
     {
@@ -1634,422 +1669,427 @@
       "passed": true
     },
     {
-      "check": "vendor 6mm pilot right 20.00,35.25",
+      "check": "right straight bench lead and hub/mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "pilot bottom right 20.00,35.25",
+      "check": "vendor 6mm pilot right 11.00,44.25",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "pilot bottom right 11.00,44.25",
       "value": 1.0,
       "passed": true
     },
     {
-      "check": "mount bearing land right 20.00,35.25",
+      "check": "mount bearing land right 11.00,44.25",
       "value": 1.0,
       "passed": true
     },
     {
-      "check": "hub clamp land right 20.00,35.25",
-      "value": 1.0000000000000002,
+      "check": "hub clamp land right 11.00,44.25",
+      "value": 1.0,
       "passed": true
     },
     {
-      "check": "plate screw bore right 20.00,35.25",
+      "check": "plate screw bore right 11.00,44.25",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "head access right 20.00,35.25",
+      "check": "head access right 11.00,44.25",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "hub driver right 20.00,35.25/bench bracket",
+      "check": "hub driver right 11.00,44.25/bench bracket",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "hub driver right 20.00,35.25/hub + cable",
+      "check": "hub driver right 11.00,44.25/hub + straight lead",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "KA2.5 entry including point right 20.00,35.25",
+      "check": "KA2.5 entry including point right 11.00,44.25",
       "value": 4.999999999999993,
       "passed": true
     },
     {
-      "check": "KA2.5 bottom clearance right 20.00,35.25",
+      "check": "KA2.5 bottom clearance right 11.00,44.25",
       "value": 1.000000000000007,
       "passed": true
     },
     {
-      "check": "KA2.5 straight shank in pilot right 20.00,35.25",
+      "check": "KA2.5 straight shank in pilot right 11.00,44.25",
       "value": 1.999999999999993,
       "passed": true
     },
     {
-      "check": "KA2.5 positive seat right 20.00,35.25",
-      "value": 0.4021615135567285,
+      "check": "KA2.5 positive seat right 11.00,44.25",
+      "value": 0.4021615135558415,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/chassis",
+      "check": "installed KA2.5 right 11.00,44.25/chassis",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/caster_mount",
+      "check": "installed KA2.5 right 11.00,44.25/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/battery_deck",
+      "check": "installed KA2.5 right 11.00,44.25/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/electronics_deck",
+      "check": "installed KA2.5 right 11.00,44.25/electronics_deck",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/gemini_bracket_left",
+      "check": "installed KA2.5 right 11.00,44.25/gemini_bracket_left",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/gemini_bracket_right",
+      "check": "installed KA2.5 right 11.00,44.25/gemini_bracket_right",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/wheel_mount_left",
+      "check": "installed KA2.5 right 11.00,44.25/wheel_mount_left",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/wheel_mount_right",
+      "check": "installed KA2.5 right 11.00,44.25/wheel_mount_right",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/body_shell",
+      "check": "installed KA2.5 right 11.00,44.25/body_shell",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/body_front_panel",
+      "check": "installed KA2.5 right 11.00,44.25/body_front_panel",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/battery_hatch",
+      "check": "installed KA2.5 right 11.00,44.25/battery_hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/rear_caster",
+      "check": "installed KA2.5 right 11.00,44.25/rear_caster",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/front_caster",
+      "check": "installed KA2.5 right 11.00,44.25/front_caster",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/camera",
+      "check": "installed KA2.5 right 11.00,44.25/camera",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/pack withdrawal",
+      "check": "installed KA2.5 right 11.00,44.25/pack withdrawal",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 20.00,35.25/open hatch",
+      "check": "installed KA2.5 right 11.00,44.25/open hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "vendor 6mm pilot right 6.50,43.04",
+      "check": "vendor 6mm pilot right 3.21,30.75",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "pilot bottom right 6.50,43.04",
+      "check": "pilot bottom right 3.21,30.75",
       "value": 1.0,
       "passed": true
     },
     {
-      "check": "mount bearing land right 6.50,43.04",
+      "check": "mount bearing land right 3.21,30.75",
       "value": 1.0,
       "passed": true
     },
     {
-      "check": "hub clamp land right 6.50,43.04",
-      "value": 1.0000000000000002,
+      "check": "hub clamp land right 3.21,30.75",
+      "value": 1.0000000000000004,
       "passed": true
     },
     {
-      "check": "plate screw bore right 6.50,43.04",
+      "check": "plate screw bore right 3.21,30.75",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "head access right 6.50,43.04",
+      "check": "head access right 3.21,30.75",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "hub driver right 6.50,43.04/bench bracket",
+      "check": "hub driver right 3.21,30.75/bench bracket",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "hub driver right 6.50,43.04/hub + cable",
+      "check": "hub driver right 3.21,30.75/hub + straight lead",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "KA2.5 entry including point right 6.50,43.04",
+      "check": "KA2.5 entry including point right 3.21,30.75",
       "value": 4.999999999999993,
       "passed": true
     },
     {
-      "check": "KA2.5 bottom clearance right 6.50,43.04",
+      "check": "KA2.5 bottom clearance right 3.21,30.75",
       "value": 1.000000000000007,
       "passed": true
     },
     {
-      "check": "KA2.5 straight shank in pilot right 6.50,43.04",
+      "check": "KA2.5 straight shank in pilot right 3.21,30.75",
       "value": 1.999999999999993,
       "passed": true
     },
     {
-      "check": "KA2.5 positive seat right 6.50,43.04",
-      "value": 0.40216151355481305,
+      "check": "KA2.5 positive seat right 3.21,30.75",
+      "value": 0.40216151355595503,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/chassis",
+      "check": "installed KA2.5 right 3.21,30.75/chassis",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/caster_mount",
+      "check": "installed KA2.5 right 3.21,30.75/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/battery_deck",
+      "check": "installed KA2.5 right 3.21,30.75/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/electronics_deck",
+      "check": "installed KA2.5 right 3.21,30.75/electronics_deck",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/gemini_bracket_left",
+      "check": "installed KA2.5 right 3.21,30.75/gemini_bracket_left",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/gemini_bracket_right",
+      "check": "installed KA2.5 right 3.21,30.75/gemini_bracket_right",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/wheel_mount_left",
+      "check": "installed KA2.5 right 3.21,30.75/wheel_mount_left",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/wheel_mount_right",
+      "check": "installed KA2.5 right 3.21,30.75/wheel_mount_right",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/body_shell",
+      "check": "installed KA2.5 right 3.21,30.75/body_shell",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/body_front_panel",
+      "check": "installed KA2.5 right 3.21,30.75/body_front_panel",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/battery_hatch",
+      "check": "installed KA2.5 right 3.21,30.75/battery_hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/rear_caster",
+      "check": "installed KA2.5 right 3.21,30.75/rear_caster",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/front_caster",
+      "check": "installed KA2.5 right 3.21,30.75/front_caster",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/camera",
+      "check": "installed KA2.5 right 3.21,30.75/camera",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/pack withdrawal",
+      "check": "installed KA2.5 right 3.21,30.75/pack withdrawal",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,43.04/open hatch",
+      "check": "installed KA2.5 right 3.21,30.75/open hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "vendor 6mm pilot right 6.50,27.46",
+      "check": "vendor 6mm pilot right 18.79,30.75",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "pilot bottom right 6.50,27.46",
+      "check": "pilot bottom right 18.79,30.75",
       "value": 1.0,
       "passed": true
     },
     {
-      "check": "mount bearing land right 6.50,27.46",
+      "check": "mount bearing land right 18.79,30.75",
       "value": 1.0,
       "passed": true
     },
     {
-      "check": "hub clamp land right 6.50,27.46",
-      "value": 1.0000000000000002,
+      "check": "hub clamp land right 18.79,30.75",
+      "value": 1.0,
       "passed": true
     },
     {
-      "check": "plate screw bore right 6.50,27.46",
+      "check": "plate screw bore right 18.79,30.75",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "head access right 6.50,27.46",
+      "check": "head access right 18.79,30.75",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "hub driver right 6.50,27.46/bench bracket",
+      "check": "hub driver right 18.79,30.75/bench bracket",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "hub driver right 6.50,27.46/hub + cable",
+      "check": "hub driver right 18.79,30.75/hub + straight lead",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "KA2.5 entry including point right 6.50,27.46",
+      "check": "KA2.5 entry including point right 18.79,30.75",
       "value": 4.999999999999993,
       "passed": true
     },
     {
-      "check": "KA2.5 bottom clearance right 6.50,27.46",
+      "check": "KA2.5 bottom clearance right 18.79,30.75",
       "value": 1.000000000000007,
       "passed": true
     },
     {
-      "check": "KA2.5 straight shank in pilot right 6.50,27.46",
+      "check": "KA2.5 straight shank in pilot right 18.79,30.75",
       "value": 1.999999999999993,
       "passed": true
     },
     {
-      "check": "KA2.5 positive seat right 6.50,27.46",
-      "value": 0.4021615135550655,
+      "check": "KA2.5 positive seat right 18.79,30.75",
+      "value": 0.4021615135568104,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/chassis",
+      "check": "installed KA2.5 right 18.79,30.75/chassis",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/caster_mount",
+      "check": "installed KA2.5 right 18.79,30.75/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/battery_deck",
+      "check": "installed KA2.5 right 18.79,30.75/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/electronics_deck",
+      "check": "installed KA2.5 right 18.79,30.75/electronics_deck",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/gemini_bracket_left",
+      "check": "installed KA2.5 right 18.79,30.75/gemini_bracket_left",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/gemini_bracket_right",
+      "check": "installed KA2.5 right 18.79,30.75/gemini_bracket_right",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/wheel_mount_left",
+      "check": "installed KA2.5 right 18.79,30.75/wheel_mount_left",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/wheel_mount_right",
+      "check": "installed KA2.5 right 18.79,30.75/wheel_mount_right",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/body_shell",
+      "check": "installed KA2.5 right 18.79,30.75/body_shell",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/body_front_panel",
+      "check": "installed KA2.5 right 18.79,30.75/body_front_panel",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/battery_hatch",
+      "check": "installed KA2.5 right 18.79,30.75/battery_hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/rear_caster",
+      "check": "installed KA2.5 right 18.79,30.75/rear_caster",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/front_caster",
+      "check": "installed KA2.5 right 18.79,30.75/front_caster",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/camera",
+      "check": "installed KA2.5 right 18.79,30.75/camera",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/pack withdrawal",
+      "check": "installed KA2.5 right 18.79,30.75/pack withdrawal",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 6.50,27.46/open hatch",
+      "check": "installed KA2.5 right 18.79,30.75/open hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -4458,7 +4498,7 @@
   "holds": [
     "Confirm motor revision, tyre runout and loaded radius; sweep allowance 0.5 mm axial/radial is not measured.",
     "KA2.5 \u00d7 12 from Waveshare UGV Suspension B CAD. Check actual head, 5 mm projection including point, pilot depth and retention. Smooth screw envelopes cannot qualify thread engagement or torque.",
-    "14 mm bend radius is a dressed-wire reservation, not a specified minimum. Confirm pigtail length, strain relief, mated extension and abrasion clearance at assembly.",
+    "14 mm bend radius and 6.4 \u00d7 4 mm bend section are reservations, not vendor limits. Drive screws before bending the lead up. Confirm floor clearance, pigtail length, strain relief and mated extension.",
     "Axial wheel installation sampled on bare chassis. No print, strength, fatigue, tip stability, traction, hand access, or ingress qualification."
   ]
 }

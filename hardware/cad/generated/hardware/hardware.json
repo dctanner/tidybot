@@ -1,9 +1,9 @@
 {
  "by":"public_snapshot.py",
  "glb":"cad/generated/hardware/hardware.glb",
- "glb_sha256":"2a32ab95085f41dd3deae3f3186714835c980cfaa7c6f564379bb8520fad4395",
+ "glb_sha256":"a899305adaacdc0a479472832738b5ba3ad6614375bc3431fc2f7d22f6970da6",
  "inputs_sha256":{
-  "cad/generated/current-model/catalogue.json":"003d73b74c1d33fcd30606f0b9fe26626fdeb6f8e3300e63044dcfba4a43b8ed"
+  "cad/generated/current-model/catalogue.json":"c73d884ea08fa4a332d7488ea95104d85a019894ee0985ef2aca714fc1876369"
  },
  "note":"Simplified display shape only. Not a fit gauge or manufacturing model.",
  "parts":{
@@ -710,19 +710,19 @@
    "bb":[
     [
      -58.0,
-     4.6608,
-     25.6166
+     1.3666,
+     28.9108
     ],
     [
      -46.0,
-     21.8392,
-     44.8834
+     20.6334,
+     46.0892
     ]
    ],
    "c":[
     -52.0,
-    13.25,
-    35.25
+    11.0,
+    37.5
    ],
    "provenance":"tools/guide_hardware.py",
    "product":""
@@ -740,19 +740,19 @@
    "bb":[
     [
      46.0,
-     4.6608,
-     25.6166
+     1.3666,
+     28.9108
     ],
     [
      58.0,
-     21.8392,
-     44.8834
+     20.6334,
+     46.0892
     ]
    ],
    "c":[
     52.0,
-    13.25,
-    35.25
+    11.0,
+    37.5
    ],
    "provenance":"tools/guide_hardware.py",
    "product":""
@@ -1118,5 +1118,5 @@
    "product":""
   }
  },
- "source_record_sha256":"465c512171a51e21047ea988b3a6332c25edf5b68277b577d3f6fb5eb81946b7"
+ "source_record_sha256":"4afa4099e6547435ccfd498897978ae89262c5d6afed3cb3254999cf2a361d36"
 }

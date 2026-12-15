@@ -19,12 +19,18 @@
     "Wrist_Roll_Follower_SO101",
     "Moving_Jaw_SO101"
   ],
-  "frame": "bed",
+  "frame": "robot",
   "formats": [
-    "stl"
+    "glb"
   ],
-  "pose": {},
-  "assembly": false,
+  "pose": {
+    "shoulder_lift": 0,
+    "elbow_flex": 1.457,
+    "wrist_flex": -1.2,
+    "wrist_roll": 0,
+    "gripper": 0.2
+  },
+  "assembly": true,
   "tolerance_mm": 0.02,
   "angle_degrees": 5,
   "inputs_sha256": {
@@ -40,17 +46,17 @@
     "tools/cad_shell.py": "a78bea239ac7300dd956a7ae24ac4600060420b9b29e591f56fb3af6a07f5c3b",
     "tools/cad_shoulder.py": "6d80e0d0b475cfa07f772df60170cb0d9eeb1b07154a48af964aeb2a000ea447",
     "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
-    "tools/cad_wheels.py": "785ff8f77c6010d9bb1cd453175995241cb6df25e79e3633a98730afff24cfcd",
+    "tools/cad_wheels.py": "ca5abf2349b95cf832b6208b4b1bc82e3bbd47aaabd3b96223106c50af630d89",
     "tools/cad_wrist.py": "76aad16a919323f2377c2d7a1c6007f574c2532deab7200ab3e0416c226e4dfa",
     "tools/datums.py": "fca361a11a3b42174744e3490020c2347560d69048205c672057ec9b981bed32",
-    "tools/params.py": "d269595de5c57139b79591f3722c43ac72b1ba1439d5fe87690a7cfe79d50477",
+    "tools/params.py": "528a3363405f3bfc6f4726046629e000834eb15542ab4926f7adfa7ca2c48889",
     "tools/release_step.py": "1d0bafaa7b804e8e306453b7318b077d4871bec5c07750b1a429cbd49cf4ca96",
     "tools/textcad_frames.py": "aab38d0d2979459b99ff5afae26d370f02cfa055f016f7a58e2a6391ee5cfe57",
     "cad/vendor/so101/so101_new_calib.urdf": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
     "cad/vendor/so101/so101_new_calib_camera.urdf": "4bc858e08883abfd6d5febeb07d5c4b7f682a4cd34c0ec35f821c5feac166060",
     "cad/vendor/so101/assets/motor_holder_so101_base_v1.stl": "31242ae6fb59d8b15c66617b88ad8e9bded62d57c35d11c0c43a70d2f4caa95b",
-    "cad/generated/step-manifest.json": "b6238589ea3e11799f8220851544dc1c7e36c29273d9f806a437cf73803cad1a",
-    "cad/generated/current-model/frames.json": "f72f25d884c42fa84c2ef1079544e37f69494b3e61a2d7a3cd35e9a872ac287f",
+    "cad/generated/step-manifest.json": "cd86e72d6026125c0ddf5a4149f21a8acc68a4ed814d4208596c2e4dcf9989b5",
+    "cad/generated/current-model/frames.json": "891b0ce6975c5205e61cb691933fd1b1f58df4da56af2af59ce84d5d2f5b1fa9",
     "tools/textcad_catalog.py": "01c088bbd8ee458e14178331bbc8643a4be783bd55852bf68fa50eb7331586b4",
     "cad/wrist-camera-selection.json": "36d863b3006f87b561139ba3b3636034234e35b4ac7e469455786fc435fc5683",
     "cad/vendor/so101/step/provenance.json": "30091e9add4b7a22a9ed599f8f53d967c31f716b084ecb6536274f4c986279a5",
@@ -66,10 +72,10 @@
     "cad/generated/print-check/gemini_bracket_left.json": "1844365322a4f6b2c3c23d710f368c47a1a7b75db04000c939603bb3bd4a84f6",
     "cad/step/gemini_bracket_right.step": "845cb3b7768e720a51f2b492dd9aa7cb6c55395af5d9033c12dbb3ee100546c5",
     "cad/generated/print-check/gemini_bracket_right.json": "568ae34176f2a21ba056a09c274b8bdaa67a85338deaeb8411dc3431b495be1d",
-    "cad/step/wheel_mount_left.step": "a4af86c71ead58aa7f63b1eda9312059afd2f7513c699bfe9a2212d53be062ad",
-    "cad/generated/print-check/wheel_mount_left.json": "3e352170be83820b6f92cd5d2345867862cb4f0c1ceefce2a777eece145b6d68",
-    "cad/step/wheel_mount_right.step": "125227748bc0e9acc5528dd70e27bf6376ee1a9cc83e1e947c46371a3c99fc60",
-    "cad/generated/print-check/wheel_mount_right.json": "0d85ca4c3038960fbc0a7134712e1f163e228ed205864ea1894f8297288926ca",
+    "cad/step/wheel_mount_left.step": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
+    "cad/generated/print-check/wheel_mount_left.json": "38a74dac440c93209dab6136af5f66b3bbc3eb15ebf92216e9a33a0876980cf9",
+    "cad/step/wheel_mount_right.step": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
+    "cad/generated/print-check/wheel_mount_right.json": "9d6be72c648bc2eec4f14aba0a8281bc22cca897863dc07d1dc8a08f4a8f31c4",
     "cad/step/body_shell.step": "267aa5986c38f96c400cb361a362d784d485768d71f76963347fde305c389cc7",
     "cad/generated/print-check/body_shell.json": "df6a2b24fadb2cd987d708805131c85a53b08f125fcd018c3cb4f3eb69a4d9ca",
     "cad/step/body_front_panel.step": "0f1d87ecff38fe8262fa9cc9d548c41e5879aba4932303e6a44f48b229bab18c",
@@ -96,12 +102,12 @@
     "cad/step/so101/Moving_Jaw_SO101.step": "76b31d9de9a86337b3e584e5bd9ca2662585fb456bb1b894b0f55e3f27299296",
     "cad/print/so101/Moving_Jaw_SO101.stl": "403763bbab8656cc7ce5ea6374741d0860bd19426b5b4b0041de3a2c1275f90b",
     "cad/vendor/so101/print/Moving_Jaw_SO101.stl": "403763bbab8656cc7ce5ea6374741d0860bd19426b5b4b0041de3a2c1275f90b",
-    "cad/generated/current-model/catalogue.json": "fd484490a6a39f35e73c026abb9781f46aa4db55b817ba14721028b857488ab6",
+    "cad/generated/current-model/catalogue.json": "11574c60a4fb5587094152e46557e75b23d338bd662d0b68a18359d264448c5e",
     "tools/textcad_native.py": "96a2c386147edd753ca62b85ad3833bd22343dd28effddbbbcaeacfeb3c41313",
     "tools/textcad.py": "8623d16b8c5e3a0b9a28c920d16b4ca943dee7957d892b0b1c980b41be54b7d4",
     "requirements-texttocad.lock": "4102187c18f6b9fac39afa1669ee69b337b18e5fc2c3f194bbcba8b49991c5db"
   },
-  "allow_unverified_reference": false,
+  "allow_unverified_reference": true,
   "placement_status": {
     "chassis": "nominal_design",
     "caster_mount": "nominal_design",
@@ -123,26 +129,27 @@
     "Moving_Jaw_SO101": "nominal_design"
   },
   "outputs_sha256": {
-    "gemini_bracket_right.stl": "6fbf5c9f1ba8ba842e687c1e6f134e3b23af41a5afef9b83bc96b45d6830a9a2",
-    "battery_hatch.stl": "368347dfa90b5191078bb839b65c8fa27c14f21496d5329dd8093565dada8829",
-    "request.json": "97f3ac60fa8ff16ec528281c41cff17398210c927dcf3aaf19c11d3c652c32ee",
-    "electronics_deck.stl": "8d6308c3c73fbc92d88efac64abc4e9f5aac6fa3f747135fbdf22664eacb881c",
-    "gemini_bracket_left.stl": "1185015240db94460d69160c81eb22ccbd6aca7573e20a0b7be030bdd164fc0a",
-    "Wrist_Roll_Pitch_SO101.stl": "14eb2f45ab1b279025ed2aea358f0091aad6aff967faef58527fd216f28fb6e5",
-    "wheel_mount_left.stl": "ad3f35bd39afe64acbe928b91073a895b399ad3cd711614f1a5d42ba43327c25",
-    "wrist_camera_mount.stl": "fe7ebb157e4353693373bb86a330f158102793e60d84fe029c13a8eaf1d08e61",
-    "Motor_holder_SO101_Wrist.stl": "936c84ed2c918b3ec14e2c3ec3f742f47bed10a4e3d0a2c9bf7869d0a2a55149",
-    "Wrist_Roll_Follower_SO101.stl": "3f47a4b889b95a4c71046bda9ddfc9399d96d80a57ad7fc079700e240323a302",
-    "wheel_mount_right.stl": "0ddba6d49772ee3cb3929d75e0b6e6ceff2b3bf0c21e491717edf1b56320eae2",
-    "models.py": "11f46455b0b9b3481bbbb55c3cb95334758e1182a520ccdaced64ad8d34484ba",
-    "body_front_panel.stl": "8f8144f3f4b91a2035e3a1d9967725141c92d8db9718836e6ee67fc38f251214",
-    "caster_mount.stl": "da2740dc9a12a8aa3e84b20838ce3cf34b9f018ecef262ecac37bd993375b05a",
-    "chassis.stl": "a80f29781263bc1a4da7f98b659d7a165f486064e4a2afe77605f3921959e16a",
-    "Under_arm_SO101.stl": "537b03e68ff7c061da4cc70bf0b5a61018a76c00bccc72d61f022d1644230db5",
-    "Moving_Jaw_SO101.stl": "403763bbab8656cc7ce5ea6374741d0860bd19426b5b4b0041de3a2c1275f90b",
-    "Upper_arm_SO101.stl": "96333913c296b13ecb1c81e63e57e4352fb6b5dea7722c84ec1fbd5073e23865",
-    "battery_deck.stl": "53b9b81c49ea941c66bd783341de509cc08b95df93cdb5fe803f653230d78710",
-    "body_shell.stl": "ccb2f1d81981acdc700e3a48696cc99b941bf381d9c88a55e8066752dbbbb8fc"
+    "caster_mount.glb": "20ff9fad29d34a77c164bd1f69ead49f387db6e02bb7e2208a4e6ad9d90f5cb3",
+    "request.json": "6a96053b38bdb9d4c1c20bba7b9989670d5764ae2a145f63ea413c608eb9c737",
+    "electronics_deck.glb": "ebca68d76a840b2a160f353cc80a933a2f27e7b665bbbc2726dc8804be778b69",
+    "body_shell.glb": "368cd2171ca097b1d6de73458de059e986afb2871d37e767d484ca13c723f329",
+    "assembly.glb": "88cc9cf251ae4ed3c9efcd63dda6207bdaa82f9dd5a92481ab5824fcc36a7f00",
+    "Under_arm_SO101.glb": "c9fdfae3458443f879f89dafe05f6ec2c951d8216a616592862bb5f3869156cc",
+    "wheel_mount_left.glb": "1404cc33be742dbbf5dfdf19f029ea0965da23aee315068671983e9f6cc6d3d1",
+    "Wrist_Roll_Follower_SO101.glb": "99701cde4597c55259602487de2cf8bd4bd4c4f9c273f4941683cefdc7ec876d",
+    "Upper_arm_SO101.glb": "29e4668292791894ca8c263a45cc530993781f1a8640dd9fa00beeeb66ace4cb",
+    "body_front_panel.glb": "5544ed2cc3ec9e0e29c0db6dae10af9dfb02404560cbd1b8aa7e4b437afa7307",
+    "wrist_camera_mount.glb": "7b62d9c982ae95f4798aa6336f6ddcdae83aacf069eaf038a9b9c34879426433",
+    "battery_deck.glb": "10b693460ed98954b65e21b509365d7fa05ea5412e626f51ffc2a260d872cb16",
+    "models.py": "daf783837e24a190e20aed48bdf8fc8eda287fd72f5bac127ac3fb6b8057c788",
+    "battery_hatch.glb": "03f520672fb2961e53c258b996ddfb9705e33272025ea34e553f52f2a090149d",
+    "Wrist_Roll_Pitch_SO101.glb": "449b838dc36d7920e44fa3ee792523ae6df45c795aa3dc3d4fe189c5d3a24f18",
+    "gemini_bracket_left.glb": "3e1cee100fcf0501ef209779b755f9b6be2aab4675a9efdbaa721b474109522e",
+    "chassis.glb": "9c37200c0c0f024eca4c9126d83a47a6625605011f56343664e5ff5d32cae161",
+    "gemini_bracket_right.glb": "3bdf8d4c4d9dee5537cb21cc3598b71bdfd0151c58e975e577d324ba29a9d0b6",
+    "wheel_mount_right.glb": "21876786a34dd407af1304ee2011639170e724f800930f412c05e3786ae7b8f6",
+    "Moving_Jaw_SO101.glb": "c613d4a67c51c125248c56d61d76429f76faa1fcf209a949da1ecf7ed8b80457",
+    "Motor_holder_SO101_Wrist.glb": "8d29c972b6491b1b8a33f8be6408512939eecaa956877fb18a532de274981b65"
   },
   "checks": {
     "chassis": {
@@ -162,25 +169,7 @@
         "file": "cad/step/chassis.step",
         "sha256": "66bcaf3efbe7b1955bbcbec6d4261886b92a5bed8260c0bf5be830ae990f6e23"
       },
-      "mesh": {
-        "triangles": 31434,
-        "degenerate_triangles": 0,
-        "boundary_edges": 0,
-        "nonmanifold_edges": 0,
-        "watertight": true,
-        "bounds_mm": [
-          [
-            8.899999618530273,
-            17.419313430786133,
-            1.000000082740371e-07
-          ],
-          [
-            171.10000610351562,
-            162.5806884765625,
-            97.33573150634766
-          ]
-        ]
-      }
+      "mesh": null
     },
     "caster_mount": {
       "print_check": {
@@ -199,25 +188,7 @@
         "file": "cad/step/caster_mount.step",
         "sha256": "5a239e8b82ba056e7771e0468e90e92793d6582a9879f441b5c401238ae31edf"
       },
-      "mesh": {
-        "triangles": 5678,
-        "degenerate_triangles": 0,
-        "boundary_edges": 0,
-        "nonmanifold_edges": 0,
-        "watertight": true,
-        "bounds_mm": [
-          [
-            64.26294708251953,
-            67.6500015258789,
-            -3.552713678800501e-15
-          ],
-          [
-            115.73705291748047,
-            112.3459701538086,
-            5.599999904632568
-          ]
-        ]
-      }
+      "mesh": null
     },
     "battery_deck": {
       "print_check": {
@@ -236,25 +207,7 @@
         "file": "cad/step/battery_deck.step",
         "sha256": "70e892077185727b2345423c199503e360b5b4aa30605b2aec5aa16f011decd5"
       },
-      "mesh": {
-        "triangles": 6864,
-        "degenerate_triangles": 0,
-        "boundary_edges": 0,
-        "nonmanifold_edges": 0,
-        "watertight": true,
-        "bounds_mm": [
-          [
-            23.0,
-            51.375,
-            0.0
-          ],
-          [
-            157.0,
-            128.625,
-            31.0
-          ]
-        ]
-      }
+      "mesh": null
     },
     "electronics_deck": {
       "print_check": {
@@ -273,25 +226,7 @@
         "file": "cad/step/electronics_deck.step",
         "sha256": "563fc697acfe12ab327f8147d888f105ac6da7efbb6fdd2e92d94556909a78c3"
       },
-      "mesh": {
-        "triangles": 10520,
-        "degenerate_triangles": 0,
-        "boundary_edges": 0,
-        "nonmanifold_edges": 0,
-        "watertight": true,
-        "bounds_mm": [
-          [
-            23.5,
-            59.5,
-            0.0
-          ],
-          [
-            156.5,
-            120.5,
-            6.0
-          ]
-        ]
-      }
+      "mesh": null
     },
     "gemini_bracket_left": {
       "print_check": {
@@ -310,25 +245,7 @@
         "file": "cad/step/gemini_bracket_left.step",
         "sha256": "ab9bed825da4e53fe81154af30e78d89a47bd64c6e77cf603b18a1e89f2f3271"
       },
-      "mesh": {
-        "triangles": 944,
-        "degenerate_triangles": 0,
-        "boundary_edges": 0,
-        "nonmanifold_edges": 0,
-        "watertight": true,
-        "bounds_mm": [
-          [
-            60.45045471191406,
-            76.6162338256836,
-            0.0
-          ],
-          [
-            119.54954528808594,
-            103.3837661743164,
-            15.0
-          ]
-        ]
-      }
+      "mesh": null
     },
     "gemini_bracket_right": {
       "print_check": {
@@ -347,30 +264,12 @@
         "file": "cad/step/gemini_bracket_right.step",
         "sha256": "845cb3b7768e720a51f2b492dd9aa7cb6c55395af5d9033c12dbb3ee100546c5"
       },
-      "mesh": {
-        "triangles": 946,
-        "degenerate_triangles": 0,
-        "boundary_edges": 0,
-        "nonmanifold_edges": 0,
-        "watertight": true,
-        "bounds_mm": [
-          [
-            60.45045471191406,
-            76.6162338256836,
-            0.0
-          ],
-          [
-            119.54954528808594,
-            103.3837661743164,
-            15.0
-          ]
-        ]
-      }
+      "mesh": null
     },
     "wheel_mount_left": {
       "print_check": {
         "file": "cad/generated/print-check/wheel_mount_left.json",
-        "sha256": "3e352170be83820b6f92cd5d2345867862cb4f0c1ceefce2a777eece145b6d68",
+        "sha256": "38a74dac440c93209dab6136af5f66b3bbc3eb15ebf92216e9a33a0876980cf9",
         "status": "pass",
         "exit": 0,
         "scope": "print-check report for this STEP file; all 13 rules"
@@ -378,36 +277,18 @@
       "release_approved": false,
       "source": {
         "file": "cad/step/wheel_mount_left.step",
-        "sha256": "a4af86c71ead58aa7f63b1eda9312059afd2f7513c699bfe9a2212d53be062ad"
+        "sha256": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde"
       },
       "selected": {
         "file": "cad/step/wheel_mount_left.step",
-        "sha256": "a4af86c71ead58aa7f63b1eda9312059afd2f7513c699bfe9a2212d53be062ad"
+        "sha256": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde"
       },
-      "mesh": {
-        "triangles": 6696,
-        "degenerate_triangles": 0,
-        "boundary_edges": 0,
-        "nonmanifold_edges": 0,
-        "watertight": true,
-        "bounds_mm": [
-          [
-            77.375,
-            70.0,
-            -2.942091121135783e-16
-          ],
-          [
-            102.625,
-            110.0,
-            14.0
-          ]
-        ]
-      }
+      "mesh": null
     },
     "wheel_mount_right": {
       "print_check": {
         "file": "cad/generated/print-check/wheel_mount_right.json",
-        "sha256": "0d85ca4c3038960fbc0a7134712e1f163e228ed205864ea1894f8297288926ca",
+        "sha256": "9d6be72c648bc2eec4f14aba0a8281bc22cca897863dc07d1dc8a08f4a8f31c4",
         "status": "pass",
         "exit": 0,
         "scope": "print-check report for this STEP file; all 13 rules"
@@ -415,31 +296,13 @@
       "release_approved": false,
       "source": {
         "file": "cad/step/wheel_mount_right.step",
-        "sha256": "125227748bc0e9acc5528dd70e27bf6376ee1a9cc83e1e947c46371a3c99fc60"
+        "sha256": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f"
       },
       "selected": {
         "file": "cad/step/wheel_mount_right.step",
-        "sha256": "125227748bc0e9acc5528dd70e27bf6376ee1a9cc83e1e947c46371a3c99fc60"
+        "sha256": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f"
       },
-      "mesh": {
-        "triangles": 6696,
-        "degenerate_triangles": 0,
-        "boundary_edges": 0,
-        "nonmanifold_edges": 0,
-        "watertight": true,
-        "bounds_mm": [
-          [
-            77.375,
-            70.0,
-            -2.942091121135783e-16
-          ],
-          [
-            102.625,
-            110.0,
-            14.0
-          ]
-        ]
-      }
+      "mesh": null
     },
     "body_shell": {
       "print_check": {
@@ -458,25 +321,7 @@
         "file": "cad/step/body_shell.step",
         "sha256": "267aa5986c38f96c400cb361a362d784d485768d71f76963347fde305c389cc7"
       },
-      "mesh": {
-        "triangles": 51268,
-        "degenerate_triangles": 0,
-        "boundary_edges": 0,
-        "nonmanifold_edges": 0,
-        "watertight": true,
-        "bounds_mm": [
-          [
-            6.0,
-            7.816071510314941,
-            9.999998695775503e-08
-          ],
-          [
-            174.0,
-            172.18394470214844,
-            108.23196411132812
-          ]
-        ]
-      }
+      "mesh": null
     },
     "body_front_panel": {
       "print_check": {
@@ -495,25 +340,7 @@
         "file": "cad/step/body_front_panel.step",
         "sha256": "0f1d87ecff38fe8262fa9cc9d548c41e5879aba4932303e6a44f48b229bab18c"
       },
-      "mesh": {
-        "triangles": 3232,
-        "degenerate_triangles": 0,
-        "boundary_edges": 0,
-        "nonmanifold_edges": 0,
-        "watertight": true,
-        "bounds_mm": [
-          [
-            30.0,
-            54.689998626708984,
-            7.111482796140923e-15
-          ],
-          [
-            150.0,
-            125.30999755859375,
-            16.27497673034668
-          ]
-        ]
-      }
+      "mesh": null
     },
     "battery_hatch": {
       "print_check": {
@@ -532,25 +359,7 @@
         "file": "cad/step/battery_hatch.step",
         "sha256": "e4d49b4248d04a7a69b45f1f2a0f13685b5702c1a0bc926be00b133253b7ba42"
       },
-      "mesh": {
-        "triangles": 1844,
-        "degenerate_triangles": 0,
-        "boundary_edges": 0,
-        "nonmanifold_edges": 0,
-        "watertight": true,
-        "bounds_mm": [
-          [
-            34.900001525878906,
-            67.69999694824219,
-            -2.2183327020469136e-16
-          ],
-          [
-            145.10000610351562,
-            112.30000305175781,
-            20.700000762939453
-          ]
-        ]
-      }
+      "mesh": null
     },
     "wrist_camera_mount": {
       "print_check": {
@@ -569,25 +378,7 @@
         "file": "cad/step/wrist_camera_mount.step",
         "sha256": "9d8a2fd678938c7bb331e06fe422f3a663d8e0517184574bdf058f124cc4115d"
       },
-      "mesh": {
-        "triangles": 4264,
-        "degenerate_triangles": 0,
-        "boundary_edges": 0,
-        "nonmanifold_edges": 0,
-        "watertight": true,
-        "bounds_mm": [
-          [
-            62.2981071472168,
-            70.01545715332031,
-            0.0
-          ],
-          [
-            117.70189666748047,
-            109.98456573486328,
-            26.0
-          ]
-        ]
-      }
+      "mesh": null
     },
     "Motor_holder_SO101_Wrist": {
       "print_check": {

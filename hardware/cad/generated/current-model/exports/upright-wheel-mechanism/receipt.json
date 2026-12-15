@@ -26,12 +26,12 @@
   "assets/tidybot_mechanism_part17.stl":"dfa92dd627a7efa51720f497e4c495a193106ea88597d7adbf6ee113a76219b8",
   "assets/tidybot_mechanism_part24.stl":"23a4712eb582a701e5801874939772970e434cfe6fa2e80bb6e6176b198aee20",
   "assets/tidybot_mechanism_part25.stl":"c7444c5b9021ce6d22ff3d4b9d0cf563503c6db33a48c1b7943f427698bd1726",
-  "assets/tidybot_mechanism_wheel_mount_left.stl":"c4aeac527b3d117ce666dc5cf3f1300166df525d3bc6f2bbe9d9b6b8b4e83de7",
-  "assets/tidybot_mechanism_wheel_mount_right.stl":"e7f02120d460d8a36227c31d801f61cc396cdf1d9c782453ff429011c9092c6f",
-  "mechanism.xml":"eb0a9c0bda83551b6f7e687f07196a6329635c814259cdd2b116cf239d8845e0",
+  "assets/tidybot_mechanism_wheel_mount_left.stl":"ab6cf8344a913842c01c898de304ab1b0c471a8f5f42e6d00042f0a56b034e4c",
+  "assets/tidybot_mechanism_wheel_mount_right.stl":"ceb9d66067e6912ee2c3c04991192da55bd61f6f5b1ea5b67bce819862bed235",
+  "mechanism.xml":"7785024483d83598130357e1fc88157e9baaeb800ea0c9d568ec8a8a68741047",
   "scene.xml":"85bada6496657a71900e32c8c31ddd54577376c81c6d3129071c13b1a31218b8"
  },
- "source_record_sha256":"bbe7ff73383924e7ba7637af61899f31195cefaecaebfdfff62a65e7b60ee34b",
+ "source_record_sha256":"56a788595d12895fed1b375a0c571cf324505619d982ea573ea518ed32f766ed",
  "poses":{
   "zero":{},
   "review":{
@@ -50,7 +50,7 @@
   }
  },
  "inputs_sha256":{
-  "cad/generated/current-model/catalogue.json":"003d73b74c1d33fcd30606f0b9fe26626fdeb6f8e3300e63044dcfba4a43b8ed"
+  "cad/generated/current-model/catalogue.json":"c73d884ea08fa4a332d7488ea95104d85a019894ee0985ef2aca714fc1876369"
  },
  "wheel_limits":"Continuous wheel joints in native mechanism and policy adapter"
 }

@@ -46,11 +46,18 @@ def wheel_checks(parts):
         empty(side+' dressed cable/rotor reserve',w.dressed_lead(side),rotor)
         gap=w.dressed_lead(side).distance_to(mount)
         value(side+' cable bend to printed mount, mm',gap,gap>=1.)
+        gap=w.dressed_lead(side).distance_to(parts['chassis'])
+        value(side+' cable bend to chassis, mm',gap,gap>=.69)
+        hub=fixed.solids()[0]
         for d in (-1,1):
             stop=w.handed(w.hub_stop(d),side)
             full(f'{side} stop {d} on print',stop,mount)
-            gap=stop.distance_to(fixed)
-            value(f'{side} stop {d} to fixed flat, mm',gap,abs(gap-.15)<.001)
+            gap=stop.distance_to(hub)
+            value(f'{side} stop {d} to fixed flat, mm',gap,gap<.001)
+            # A 0.02 mm downward probe closes 0.01 mm normal to each flat.
+            # Require broad bearing, not just a point touching a corner.
+            area=collision(stop.translate((0,0,-.02)),hub)/.01
+            value(f'{side} stop {d} vertical bearing probe, mm²',area,area>17.)
             gap=stop.distance_to(rotor)
             value(f'{side} stop {d} to rotor reserve, mm',gap,gap>=.849)
         # Fit each preassembled wheel unit from outboard to its floor seats
@@ -63,6 +70,10 @@ def wheel_checks(parts):
             gap=rotor.distance_to(fixtures[k]);value(f'{side} reserved running clearance to {k}, mm',gap,gap>.25)
         # Proof of actual Ø2.3 pilot material, depth and full flat seat, not
         # just nominal clearance in the printed plate. Self-tappers form threads.
+        # Drive on the bench with the lead straight; the dressed stem
+        # crosses the top driver's path and is formed after tightening.
+        bench=w.purchased_wheel(side,'vendor_straight')
+        empty(side+' straight bench lead and hub/mount',bench,mount)
         for y,z in w.MOUNT_YZ:
             tag=f'{side} {y:.2f},{z:.2f}';x=w.WHEEL_MOUNT_X
             empty('vendor 6mm pilot '+tag,axial(1.14,5.98,x+.01,y,z),fixed)
@@ -77,7 +88,7 @@ def wheel_checks(parts):
             # 6 mm extension stays outside; specify a slim 4 mm shaft for the
             # last 8 mm. A blunt 5 mm bit fouls the cone at the seated head.
             driver=axial(3.,80,w.KA_TOP_X-88,y,z)+axial(2.,8,w.KA_TOP_X-8,y,z)
-            for n,s in [('bench bracket',mount),('hub + cable',fixed)]:empty('hub driver '+tag+'/'+n,driver,s)
+            for n,s in [('bench bracket',mount),('hub + straight lead',bench)]:empty('hub driver '+tag+'/'+n,driver,s)
             screw=w.handed(w.hub_screw(y,z),side)
             entry=float(max(abs(bounds(screw)[:,0]))-x)
             value('KA2.5 entry including point '+tag,entry,abs(entry-5.)<.001)
@@ -143,7 +154,7 @@ def main():
                        axle_z_mm=w.AXLE_Z,ground_z_mm=w.GROUND_Z,mount_face_x_mm=w.WHEEL_MOUNT_X),
            holds=['Confirm motor revision, tyre runout and loaded radius; sweep allowance 0.5 mm axial/radial is not measured.',
                   'KA2.5 × 12 from Waveshare UGV Suspension B CAD. Check actual head, 5 mm projection including point, pilot depth and retention. Smooth screw envelopes cannot qualify thread engagement or torque.',
-                  '14 mm bend radius is a dressed-wire reservation, not a specified minimum. Confirm pigtail length, strain relief, mated extension and abrasion clearance at assembly.',
+                  '14 mm bend radius and 6.4 × 4 mm bend section are reservations, not vendor limits. Drive screws before bending the lead up. Confirm floor clearance, pigtail length, strain relief and mated extension.',
                   'Axial wheel installation sampled on bare chassis. No print, strength, fatigue, tip stability, traction, hand access, or ingress qualification.'])
     (ROOT/'cad/generated/validation/wheels.json').write_text(json.dumps(r,indent=2)+'\n')
     print('wheel checks:',len(rows),'failed:',failed,[x for x in rows if not x['passed']]);return int(bool(failed))
