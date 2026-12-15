@@ -70,6 +70,28 @@ def test_http_local_read_only_and_serve_only_known_files(tmp_path):
         assert get(server, "/api/state/pi")["state"] == "unconfigured"
 
 
+def test_local_framing_opt_in_only_for_html(tmp_path):
+    nav = {"Sec-Fetch-Site": "same-site", "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "iframe"}
+    with serving(studio.create_server(0, tmp_path)) as server:
+        get(server, "/", 403, **nav)
+    with serving(studio.create_server(0, tmp_path, local_frame_port=5173)) as server:
+        conn = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=6)
+        try:
+            conn.request("GET", "/", headers=nav)
+            res = conn.getresponse()
+            assert res.status == 200
+            assert res.getheader("Content-Security-Policy").endswith(
+                "frame-ancestors 'self' http://127.0.0.1:5173 http://localhost:5173"
+            )
+        finally:
+            conn.close()
+        get(server, "/", 403, Host="example.org", **nav)
+        get(server, "/", 403, Origin="https://example.org", **nav)
+        get(server, "/api/index", 403, **nav)
+        get(server, "/api/state/usb", 403, **nav)
+        get(server, "/studio.js", 403, **nav)
+
+
 def packet(**kwargs):
     return dict(
         {

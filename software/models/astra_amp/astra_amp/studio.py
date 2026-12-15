@@ -61,8 +61,20 @@ def simulation():
 
 
 class Controller(t.LocalHandler):
+    def local_frame(self):
+        # Only the HTML shell may be navigated to by a local launcher. CSP
+        # checks the actual parent even when it suppresses the Referer.
+        return (
+            self.server.local_frame_port is not None
+            and self.path == "/"
+            and self.local_host()
+            and "Origin" not in self.headers
+            and self.headers.get("Sec-Fetch-Mode") == "navigate"
+            and self.headers.get("Sec-Fetch-Dest") == "iframe"
+        )
+
     def do_GET(self):
-        if not self.allowed():
+        if not self.allowed() and not self.local_frame():
             return self.respond({"error": "local access only"}, status=403)
         try:
             self.route(self.path.split("?", 1)[0])
@@ -93,6 +105,10 @@ class Controller(t.LocalHandler):
             )
         if path in STATIC:
             file, mime = STATIC[path]
+            if self.local_frame():
+                port = self.server.local_frame_port
+                ancestors = f"'self' http://127.0.0.1:{port} http://localhost:{port}"
+                return self.respond(binary(WEB / file), mime, ancestors=ancestors)
             return self.respond(binary(WEB / file), mime)
         if path in ("/three.module.min.js", "/OrbitControls.js", "/LICENSE-three.txt"):
             content = binary(VENDOR / path[1:])
@@ -149,8 +165,11 @@ class Controller(t.LocalHandler):
         self.respond({"error": "not found"}, status=404)
 
 
-def create_server(port, runs, pi_port=None):
+def create_server(port, runs, pi_port=None, *, local_frame_port=None):
+    if local_frame_port is not None and not 1 <= local_frame_port <= 65535:
+        raise ValueError("Invalid local frame port")
     server = ThreadingHTTPServer(("127.0.0.1", port), Controller)
+    server.local_frame_port = local_frame_port
     server.library = Library(runs)
     server.pi_port = pi_port
     return server
@@ -159,6 +178,9 @@ def create_server(port, runs, pi_port=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--port", default=8740, type=int)
+    p.add_argument(
+        "--local-frame-port", type=int, help="Allow framing by an HTTP loopback UI on this port"
+    )
     p.add_argument("--runs", type=Path, default=DEFAULT_RUNS)
     p.add_argument(
         "--pi-port",
@@ -170,7 +192,9 @@ def main():
         args.pi_port == args.port or not 1024 <= args.pi_port <= 65535
     ):
         p.error("use a separate high port for the Pi relay")
-    with create_server(args.port, args.runs, args.pi_port) as server:
+    with create_server(
+        args.port, args.runs, args.pi_port, local_frame_port=args.local_frame_port
+    ) as server:
         index = server.library.index()
         if index["runs"]:
             key = index["runs"][0]["key"]

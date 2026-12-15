@@ -143,11 +143,15 @@ def state(file):
 
 
 class LocalHandler(BaseHTTPRequestHandler):
-    def allowed(self):
+    def local_host(self):
         port = self.server.server_port
         host = self.headers.get("Host")
-        if host not in (f"127.0.0.1:{port}", f"localhost:{port}"):
+        return host in (f"127.0.0.1:{port}", f"localhost:{port}")
+
+    def allowed(self):
+        if not self.local_host():
             return False
+        host = self.headers["Host"]
         return self.headers.get(
             "Origin", f"http://{host}"
         ) == f"http://{host}" and self.headers.get("Sec-Fetch-Site", "none") in (
@@ -155,7 +159,7 @@ class LocalHandler(BaseHTTPRequestHandler):
             "none",
         )
 
-    def respond(self, data, mime="application/json", status=200):
+    def respond(self, data, mime="application/json", status=200, *, ancestors="'self'"):
         if mime == "application/json":
             data = json.dumps(data, allow_nan=False, separators=(",", ":")).encode()
         self.send_response(status)
@@ -164,7 +168,9 @@ class LocalHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; img-src 'self' data:; connect-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'",
+            "default-src 'self'; img-src 'self' data:; connect-src 'self'; "
+            "style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; "
+            f"frame-ancestors {ancestors}",
         )
         self.send_header("Cross-Origin-Resource-Policy", "same-origin")
         self.send_header("Referrer-Policy", "no-referrer")
