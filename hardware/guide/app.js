@@ -29,7 +29,16 @@ const buyParts = G.bom.purchased.filter(p => p.supply === 'buy');
 const buyHardware = G.bom.hardware.filter(h => h.supply === 'buy');
 const optionalParts = G.bom.purchased.filter(p => p.supply === 'optional');
 const included = [...G.bom.hardware, ...G.bom.purchased].filter(p => p.supply === 'included');
-const priceable = [...buyParts, ...optionalParts];
+const priceable = [...buyParts, ...buyHardware, ...optionalParts];
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const dollars = cents => usd.format(cents / 100);
+const subtotal = items => dollars(items.reduce((sum, p) => sum + p.qty * p.unit_usd_cents, 0));
+function estimate(p) {
+  const each = dollars(p.unit_usd_cents);
+  const multiple = p.supply === 'buy' && p.qty > 1;
+  return `<span class="estimate">${p.allowance ? '≈' : ''}${multiple ? dollars(p.unit_usd_cents * p.qty) : each}</span>` +
+    (multiple ? `<small>${each} each</small>` : '');
+}
 const stepIx = Object.fromEntries(STEPS.map((s, i) => [s.id, i]));
 const stageOf = Object.fromEntries(G.stages.map(s => [s.n, s]));
 const installedIn = {};                       // node -> first step where it arrives
@@ -37,7 +46,7 @@ for (const s of STEPS) for (const [n, d] of Object.entries(s.scene.nodes)) if (d
 
 // ================================================================ progress (localStorage)
 const KEY = 'tidybot-guide-current-v3';
-const blank = () => ({ printed: {}, bought: {}, hardware: {}, steps: {}, prices: {}, currency: '', last: '' });
+const blank = () => ({ printed: {}, bought: {}, hardware: {}, steps: {}, prices: {}, currency: '$', last: '' });
 let P = blank();
 try { P = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* keep blank */ }
 // The combined screw row is complete only if both old allocations were covered.
@@ -291,7 +300,7 @@ function renderHome() {
   $('#view-home').innerHTML = `
   <div class="cards">
     ${card('#/print', '1 · Print', pc, PRINTS.length, `${G.printer.totals.custom_definitions} custom + ${G.printer.totals.so101_definitions} SO-101 parts on a ${esc(G.printer.name)}`)}
-    ${card('#/buy', '2 · Buy', bc, bt, `${buyParts.length} purchased items + ${buyHardware.length} hardware lines`)}
+    ${card('#/buy', '2 · Buy', bc, bt, `${dollars(G.bom.total_usd_cents)} USD estimated · ${buyParts.length} items + ${buyHardware.length} hardware lines`)}
     ${card('#/step', '3 · Assemble', sc, STEPS.length, `${G.stages.length} stages; each shown in 3D`)}
     <a class="card" href="#/step/${next.id}" style="background:var(--ink);color:#fff"><h3 style="color:#c9c9c9">${sc ? 'Continue' : 'Start'}</h3><h2>${next.id}: ${esc(next.title)}</h2><span style="opacity:.75">Stage ${next.stage}: ${esc(stageOf[next.stage].name)} →</span></a>
   </div>
@@ -381,11 +390,12 @@ function harnessOverview() {
       <div class="box warn"><b class="h">Unpowered fit check only</b>Confirm the pre-made holder takes a regular MINI blade. Do not use its supplied 15 A fuse. There is no automatic low-voltage cutoff. Read the <a href="#/power/wiring">wiring and protection requirements</a>.</div>
       <p>Ticks are shared with <a href="#/buy">Buy</a>. Expand a part to check its specification.</p>
       <div class="tablewrap"><table class="bom" id="power-list">
-        <tr><th>Have</th><th>Qty</th><th>Part &amp; specification</th><th>Source</th></tr>
+        <tr><th>Have</th><th>Qty</th><th>Part &amp; specification</th><th>Line (USD)</th><th>Source</th></tr>
         ${parts.map(p => `<tr class="${P.bought[p.id] ? 'done' : ''}">
           <td><input type="checkbox" data-buy="${p.id}" ${P.bought[p.id] ? 'checked' : ''} aria-label="have ${esc(p.item)}"></td>
           <td>${esc(p.qty_text)}</td>
           <td><details><summary>${p.item_html}</summary><p>${p.notes_html}</p></details></td>
+          <td class="cost">${estimate(p)}</td>
           <td>${p.source_html}</td></tr>`).join('')}
       </table></div>
     </section>
@@ -420,40 +430,53 @@ function renderPower(topic) {
 // ---- buy
 let buyQ = '', buyHide = false;
 function renderBuy() {
-  const priced = G.bom.prices_documented;
-  const total = Object.entries(P.prices).reduce((a, [k, v]) => a + (priceable.some(p => p.id === k) && isFinite(+v) ? +v : 0), 0);
-  const nPriced = priceable.filter(p => P.prices[p.id] !== undefined && P.prices[p.id] !== '').length;
+  const paid = priceable.map(p => P.prices[p.code || p.id]).filter(Number.isFinite);
+  const spent = paid.reduce((sum, value) => sum + Math.round(value * 100), 0);
   const q = buyQ.toLowerCase();
   const matches = p => !q || [p.code, p.item, p.notes_html, p.use_html].join(' ').toLowerCase().includes(q);
   const wanted = p => matches(p) && !(buyHide && P.bought[p.id]);
   const rows = buyParts.filter(wanted), extras = optionalParts.filter(wanted);
   const hw = buyHardware.filter(h => matches(h) && !(buyHide && P.hardware[h.code]));
   const supplied = buyHide ? [] : included.filter(matches);
-  const partsTable = items => `<div class="tablewrap"><table class="bom"><tr><th>Have</th><th>Item</th><th>Qty</th><th>Use / spec</th><th>Source</th><th>Steps</th><th>Line price</th></tr>
-    ${items.map(p => `<tr class="${P.bought[p.id] ? 'done' : ''}"><td><input type="checkbox" data-buy="${p.id}" ${P.bought[p.id] ? 'checked' : ''} aria-label="have ${esc(p.item)}"></td><td>${p.item_html}</td><td class="q">${esc(p.qty_text)}</td><td>${p.notes_html}${p.not_installed ? `<br><span class="chip">${esc(p.not_installed)}</span>` : ''}</td><td class="s">${p.source_html || '<span style="color:var(--mute)">no source listed</span>'}</td><td>${p.steps.map(link).join(' ')}</td><td><input class="price" type="number" min="0" step="0.01" data-price="${p.id}" value="${P.prices[p.id] ?? ''}" aria-label="price paid for ${esc(p.item)}"></td></tr>`).join('')}
+  const partsTable = (items, optional = false) => `<div class="tablewrap"><table class="bom">
+    <tr><th>Have</th><th>Item</th><th>Qty</th><th class="cost">${optional ? 'Each' : 'Line'} (USD)</th><th>Use / spec</th><th>Source</th><th>Steps</th><th>Paid / line</th></tr>
+    ${items.map(p => {
+      const key = p.code || p.id, have = p.code ? P.hardware[key] : P.bought[key];
+      const steps = p.steps || STEPS.filter(s => s.fasteners.some(f => f.code === key)).map(s => s.id);
+      return `<tr class="${have ? 'done' : ''}">
+        <td><input type="checkbox" ${p.code ? 'data-hw' : 'data-buy'}="${key}" ${have ? 'checked' : ''} aria-label="have ${esc(p.code || p.item)}"></td>
+        <td>${p.code ? `<code>${p.code}</code><br>` : ''}${p.item_html}</td>
+        <td class="q">${esc(p.qty_text)}</td><td class="cost">${estimate(p)}</td>
+        <td>${p.use_html || p.notes_html}${p.not_installed ? `<br><span class="chip">${esc(p.not_installed)}</span>` : ''}</td>
+        <td class="s">${p.source_html || '—'}</td><td>${steps.map(link).join(' ')}</td>
+        <td><input class="price" type="number" min="0" step="0.01" data-price="${key}" value="${esc(P.prices[key] ?? '')}" aria-label="price paid for ${esc(p.item)}"></td>
+      </tr>`;
+    }).join('')}
     </table></div>`;
   $('#view-buy').innerHTML = `
   <div class="cards">
-    <div class="card"><h3>Purchased items</h3><div class="big">${partsDone()} <span style="color:var(--mute);font-weight:400">/ ${buyParts.length}</span></div></div>
-    <div class="card"><h3>Hardware lines</h3><div class="big">${hardwareDone()} <span style="color:var(--mute);font-weight:400">/ ${buyHardware.length}</span></div></div>
-    <div class="card"><h3>Running cost (your prices)</h3><div class="big" id="total">${esc(P.currency)}${total.toFixed(2)}</div>
-      <span style="color:var(--mute)">${priced ? '' : 'BOM.md documents no prices, so none are shown. '}Type what you paid per line to keep a total; <span id="npriced">${nPriced}</span> of ${priceable.length} lines priced. Currency symbol: <input id="cur" value="${esc(P.currency)}" size="2" maxlength="3" style="font:inherit;width:38px;text-align:center;border:1px solid #d9d5ce;border-radius:8px"></span></div>
+    <div class="card"><h3>Estimated total · USD</h3><div class="big" id="total">${dollars(G.bom.total_usd_cents)}</div>
+      <p class="sub">All ${buyTotal} required lines</p></div>
+    <div class="card"><h3>Purchased items</h3><div class="big">${partsDone()} <span style="color:var(--mute);font-weight:400">/ ${buyParts.length}</span></div>
+      <p class="sub">${subtotal(buyParts)} estimated</p></div>
+    <div class="card"><h3>Hardware lines</h3><div class="big">${hardwareDone()} <span style="color:var(--mute);font-weight:400">/ ${buyHardware.length}</span></div>
+      <p class="sub">${subtotal(buyHardware)} estimated</p></div>
+    <div class="card"><h3>Paid so far · your entries</h3><div class="big" id="spent">${esc(P.currency)}${(spent / 100).toFixed(2)}</div>
+      <label class="sub">${paid.length} of ${priceable.length} lines entered · Symbol <input id="cur" value="${esc(P.currency)}" size="2" maxlength="3"></label></div>
   </div>
   ${G.bom.notes.map(n => `<div class="box note">${n}</div>`).join('')}
   <div class="card" style="margin-top:12px">
     <div class="tools"><input type="search" id="bq" placeholder="Filter items…" value="${esc(buyQ)}"><label><input type="checkbox" id="bh" ${buyHide ? 'checked' : ''}> hide what I already have</label></div>
-    ${supplied.length ? `<details id="included-parts" open class="box ok"><summary>Included in kits (${supplied.length}) · already checked, no separate order</summary>
-      ${supplied.map(p => `<label style="display:block;margin-top:8px"><input type="checkbox" data-supplied="${esc(p.code || p.id)}" checked disabled>
-        <b>${esc(p.qty_text)} · ${p.item_html}</b> — ${p.use_html || p.notes_html}</label>`).join('')}</details>` : ''}
     <h3>Purchased (${rows.length})</h3>
     ${partsTable(rows)}
     <h3 style="margin-top:18px">Hardware (${hw.length})</h3>
     <p>One M3 button-head family (6, 8 and 50 mm), one M3 nut size. No inserts or washers. Both ends of the board stack use M2.5 × 10 screws. Check both HAT kits for matching parts first.</p>
-    <div class="tablewrap"><table class="bom"><tr><th>Have</th><th>Code</th><th>Item</th><th>Qty</th><th>Use</th><th>Source</th><th>Steps</th></tr>
-    ${hw.map(h => `<tr class="${P.hardware[h.code] ? 'done' : ''}"><td><input type="checkbox" data-hw="${h.code}" ${P.hardware[h.code] ? 'checked' : ''} aria-label="have ${h.code}"></td><td><code>${h.code}</code></td><td>${h.item_html}</td><td class="q">${esc(h.qty_text)}</td><td>${h.use_html}</td><td class="s">${h.source_html || '<span style="color:var(--mute)">—</span>'}</td><td>${STEPS.filter(s => s.fasteners.some(f => f.code === h.code)).map(s => link(s.id)).join(' ')}</td></tr>`).join('')}
-    </table></div>
+    ${partsTable(hw)}
+    ${supplied.length ? `<details id="included-parts" open class="box ok"><summary>Included in kits (${supplied.length}) · already checked, no separate order</summary>
+      ${supplied.map(p => `<label style="display:block;margin-top:8px"><input type="checkbox" data-supplied="${esc(p.code || p.id)}" checked disabled>
+        ${estimate(p)} · <b>${esc(p.qty_text)} · ${p.item_html}</b> — ${p.use_html || p.notes_html}</label>`).join('')}</details>` : ''}
     ${extras.length ? `<h3 style="margin-top:18px">Optional or replacement only (${extras.length})</h3>
-      <p>These do not count toward required purchases. Each Waveshare HAT already includes a USB cable.</p>${partsTable(extras)}` : ''}
+      <p>Unit prices below are excluded from the estimate. Each Waveshare HAT already includes a USB cable.</p>${partsTable(extras, true)}` : ''}
   </div>`;
   $('#bq').oninput = e => { buyQ = e.target.value; renderBuy(); const i = $('#bq'); i.focus(); i.setSelectionRange(buyQ.length, buyQ.length); };
   $('#bh').onchange = e => { buyHide = e.target.checked; renderBuy(); };
@@ -468,7 +491,11 @@ function updatePurchase(e) {
     else renderBuy();
   }
   else if (d.hw) { P.hardware[d.hw] = e.target.checked; save(); renderBuy(); }
-  else if (d.price) { if (e.target.value === '') delete P.prices[d.price]; else P.prices[d.price] = +e.target.value; save(); renderBuy(); }
+  else if (d.price) {
+    if (!e.target.reportValidity()) return;
+    if (e.target.value === '') delete P.prices[d.price]; else P.prices[d.price] = e.target.valueAsNumber;
+    save(); renderBuy();
+  }
 }
 $('#view-buy').addEventListener('change', updatePurchase);
 $('#view-power').addEventListener('change', updatePurchase);

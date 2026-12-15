@@ -73,6 +73,7 @@ def check(doc):
     text = GD.section('PRINTING.md', 'Print inventory')
     need(set(re.findall(r'^\| `([^`]+)` \|', text, re.M)) == ids, 'PRINTING inventory differs')
     expected = GD.parse_bom()
+    need(doc['bom']['total_usd_cents'] == expected['total_usd_cents'], 'estimated total differs from BOM')
     articles = doc['articles']
     need({a['file'] for a in articles} == set(doc['documents']) - {'BOM.md'},
          'every guide document must be readable in the app; the BOM is the Buy view')

@@ -107,9 +107,30 @@ table.bom th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:
 table.bom td{border-bottom:1px solid #f0ede7}
 table.bom tr.done td{color:#8a8d90}table.bom tr.done td:nth-child(2){text-decoration:line-through;text-decoration-color:#0003}
 table.bom input[type=checkbox]{width:16px;height:16px;accent-color:var(--ok);cursor:pointer}
-table.bom input.price{width:74px;font:inherit;padding:2px 6px;border:1px solid #d9d5ce;border-radius:8px;text-align:right}
-table.bom td.q{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
-table.bom td.s a{white-space:nowrap}
+table.bom input.price,#cur{width:84px;font:inherit;padding:2px 6px;border:1px solid #d9d5ce;border-radius:8px;text-align:right}
+#cur{width:42px;text-align:center}
+#total{color:var(--ok)}
+.estimate,table.bom td.q{font-variant-numeric:tabular-nums;font-weight:600}
+table.bom .cost{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.bom .cost small{display:block;color:var(--mute)}
+#view-buy table.bom td:nth-child(2){width:21%;overflow-wrap:anywhere}
+#view-buy table.bom td.s{width:16%;overflow-wrap:anywhere}
+#view-buy table.bom td{padding-block:9px}
+#view-buy table.bom .chip{white-space:normal}
+@media(max-width:760px){
+  #view-buy .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #view-buy .cards .card{padding:12px}
+  #view-buy .cards .sub{font-size:12px}
+  #view-buy table.bom,#view-buy tbody{display:block}
+  #view-buy tr:first-child{display:block;position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+  #view-buy tr:not(:first-child){display:grid;grid-template-columns:26px minmax(0,1fr) auto;padding:10px 0;border-bottom:1px solid var(--line)}
+  #view-buy table.bom tr td:nth-child(n){grid-column:2/4;width:auto;padding:3px 0;border:0;overflow-wrap:anywhere}
+  #view-buy table.bom tr td:first-child{grid-area:1/1}
+  #view-buy table.bom tr td.q{grid-area:2/2;color:var(--mute)}
+  #view-buy td.q::before{content:"Qty: "}
+  #view-buy table.bom tr td.cost{grid-area:2/3}
+  #view-buy td:last-child::before{content:"Paid / line: ";color:var(--mute)}
+}
 footer{padding:0 26px 22px;color:var(--mute);max-width:1100px;font-size:13px}
 
 .home-power{margin-bottom:14px}
@@ -152,7 +173,8 @@ footer{padding:0 26px 22px;color:var(--mute);max-width:1100px;font-size:13px}
   #power-list tr:first-child{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}
   #power-list tr:not(:first-child){display:grid;grid-template-columns:26px minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line)}
   #power-list td{padding:2px 0;border:0;overflow-wrap:anywhere}
-  #power-list td:nth-child(1){grid-row:1/4}
+  #power-list td:nth-child(1){grid-row:1/5}
+  #power-list td.cost{text-align:left}
   #power-list td:nth-child(2){font-size:12px;color:var(--mute)}
   #power-list td:nth-child(2)::before{content:"Qty: "}
   #power-list td:last-child{width:auto;font-size:13px}

@@ -114,7 +114,24 @@ class Docs(unittest.TestCase):
         hat_leads, = [p for p in bom['purchased'] if p['item'].startswith('Short USB-A')]
         self.assertEqual((hat_leads['supply'],hat_leads['qty']),('optional',0))
         with self.assertRaisesRegex(ValueError,'Duplicate hardware code'):
-            parse_bom('## Hardware\n| F-X | Bolt | 4 | Deck | — |\n## Included hardware\n| F-X | Bolt | 4 | Deck | — |')
+            parse_bom('## Hardware\n| F-X | Bolt | 4 | $0.50 | Deck | — |\n## Included hardware\n| F-X | Bolt | 4 | $0.00 | Deck | — |')
+
+    def test_bom_prices(self):
+        from guide_data import parse_bom
+        bom = parse_bom()
+        published = json.loads((ROOT / 'guide/data/guide.json').read_text())['bom']
+        for group in ('purchased', 'hardware'):
+            for row, shown in zip(bom[group], published[group], strict=True):
+                self.assertEqual(row['unit_usd_cents'], shown['unit_usd_cents'])
+                self.assertEqual(row['allowance'], shown['allowance'])
+                self.assertEqual(row['unit_usd_cents'] == 0, row['supply'] == 'included')
+        total = sum(p['unit_usd_cents'] * p['qty'] for p in bom['purchased'] + bom['hardware']
+                    if p['supply'] == 'buy')
+        self.assertEqual(published['total_usd_cents'], total)
+        self.assertIn(f'Estimated total: ${total/100:,.2f} USD', (ROOT / 'BOM.md').read_text().splitlines()[0])
+        for invalid in ('', '$0.00', '-$1.00', '£4.50', '$1.005'):
+            with self.assertRaises(ValueError):
+                parse_bom(f'## Purchased\n| Example | 1 | {invalid} | Test | — |')
 
     def test_bambu_profiles_cover_every_print_part(self):
         index = json.loads((ROOT / "cad/bambu/profiles.json").read_text())

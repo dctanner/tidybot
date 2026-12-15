@@ -69,6 +69,8 @@ def main():
             power = pg.locator('#power-list input[data-buy]')
             if power.evaluate_all('els => els.map(el => el.dataset.buy)') != doc['power_items']:
                 fails.append('power: expected harness BOM rows in wiring order')
+            if pg.locator('#power-list .estimate').count() != len(doc['power_items']):
+                fails.append('power: missing line prices')
             if not pg.locator('#power-list a[href*="hobbyking.com"]').count():
                 fails.append('power: missing pack purchase link')
             if shots: pg.screenshot(path=str(EVIDENCE / 'power.png'))
@@ -118,6 +120,26 @@ def main():
             got = (pg.locator('#view-buy input[data-buy]').count(), pg.locator('#view-buy input[data-hw]').count())
             if got != want: fails.append(f'buy: expected {want[0]} purchased / {want[1]} hardware rows, found {got[0]} / {got[1]}')
             required = sum(r['supply']=='buy' for r in bom['purchased']+bom['hardware'])
+            prices, total = {}, 0
+            for part in bom['purchased'] + bom['hardware']:
+                cents = part['unit_usd_cents']
+                if part['supply'] == 'buy':
+                    cents *= part['qty']
+                    total += cents
+                prices[part.get('code') or part['id']] = ('≈' if part['allowance'] else '') + f'${cents/100:,.2f}'
+            shown = pg.locator('#view-buy .estimate').evaluate_all('''els => Object.fromEntries(els.map(el => {
+                const d = el.closest('tr,label').querySelector('input').dataset;
+                return [d.buy || d.hw || d.supplied, el.textContent];
+            }))''')
+            if shown != prices: fails.append('buy: missing or incorrect USD row estimates')
+            estimate = f'${total/100:,.2f}'
+            if pg.inner_text('#total') != estimate: fails.append('buy: incorrect required total')
+            pg.fill('[data-price="F-M3x6"]', '2.25')
+            pg.press('[data-price="F-M3x6"]', 'Tab')
+            if pg.inner_text('#spent') != '$2.25' or pg.inner_text('#total') != estimate:
+                fails.append('buy: paid hardware cost not tracked separately')
+            pg.fill('[data-price="F-M3x6"]', '')
+            pg.press('[data-price="F-M3x6"]', 'Tab')
             if pg.inner_text('#n-buy') != f'0/{required}': fails.append('buy: supplied or optional items affect progress')
             if pg.locator('#view-buy [data-hw="F-PI-POST"]').count(): fails.append('buy: included lower posts are orderable')
             supplied = [p.get('code',p.get('id')) for p in bom['hardware']+bom['purchased'] if p['supply']=='included']
@@ -128,6 +150,7 @@ def main():
             if pg.locator('#included-parts').count(): fails.append('buy: supplied items not hidden')
             pg.uncheck('#bh')
             pg.fill('#bq', 'female–female')
+            if pg.inner_text('#total') != estimate: fails.append('buy: search changed total')
             if not pg.locator('#included-parts label').filter(has_text='20 mm').is_visible():
                 fails.append('buy: supplied posts not searchable')
             pg.fill('#bq','')
@@ -135,6 +158,7 @@ def main():
             optional = next(p for p in bom['purchased'] if p['supply']=='optional')
             box = pg.locator(f'#view-buy input[data-buy="{optional["id"]}"]')
             box.check()
+            if pg.inner_text('#total') != estimate: fails.append('buy: optional tick changed total')
             if pg.inner_text('#n-buy') != f'0/{required}': fails.append('buy: optional tick affected progress')
             box.uncheck()
             shot('buy')
