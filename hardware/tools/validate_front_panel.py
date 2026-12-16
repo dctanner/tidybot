@@ -1,8 +1,8 @@
 """Checks of the screwless front panel joint on the exported STEP files.
 
 The panel hooks behind the main-shell lip and is swung shut about its top
-exterior edge; the two underside front chassis screws close the swing. It can
-only be opened with the shell off the chassis. Swing, unhook and withdrawal are
+exterior edge; two horizontal tabs close on the underside. The panel comes
+off before the shell, leaving the camera fixed. Swing, unhook and withdrawal are
 sampled positions of the exact solids, not continuous sweeps. Not a fit, load
 or creep qualification.
 """
@@ -14,10 +14,10 @@ import datums as ref
 from cad_common import box, cyl, xf, union, hull_points
 from cad_front_panel import (FRONT_ID, INNER, OUTER, TOP, HALF_WIDTH, GAP, WEB, KEY_X, SWING_DEG,
                              robot, local, key_shapes, swing)
-from cad_shell import shell_bosses, bracket_bosses
+from cad_locks import SIDE_X, SIDE_BOSS_Y, SIDE_THROW, FRONT_THROW, NOSE_Y, panel_tab
 from cad_custom import camera_envelope
 from cad_hatch import pack
-from cad_gemini import GEMINI_IDS, camera_screw
+from cad_gemini import camera_screw
 from cad_wheels import purchased_wheel, rotation_reservation
 from release_step import ROOT, sha, bounds
 from validate_liners import collision
@@ -41,12 +41,6 @@ def main():
         missing=probe.volume-overlap(probe,shape)
         checks.append(dict(check=label,missing_mm3=missing,passed=abs(missing)<=EPS))
     empty('main/panel separation',shell,panel)
-    for group,z in ((shell_bosses(),22.),(bracket_bosses(),26.)):
-        for i,(x,y) in enumerate(group[2]):
-            boss = panel if i < 2 else shell
-            empty(f'M3 pilot {x}/{z}',cyl(1.24,8.8,'z',(x,y,z)),boss)
-            ring=cyl(3.2,8.8,'z',(x,y,z))-cyl(1.26,8.8,'z',(x,y,z))
-            full(f'M3 thread stock {x}/{z}',ring,boss)
     fixtures={n:s for n,s in parts.items() if n not in ('body_shell',FRONT_ID)}
     fixtures['camera']=camera_envelope()
     fixtures['battery_wrap']=pack()
@@ -86,47 +80,54 @@ def main():
     # Installation swing about the top exterior edge, sampled every 0.5 degrees.
     angles=[round(a,2) for a in np.arange(.5,SWING_DEG+.01,.5)]
     for a in angles:empty(f'panel swing {a}deg/main',swung(panel,a),shell)
-    # Underside chassis screw driver access. Drivers end below the chassis.
-    for x,y in shell_bosses()[2][:2]:
-        driver=cyl(2.5,99.9,'z',(x,y,-80))
-        for n,s in {**parts}.items():empty(f'front chassis driver {x}/{n}',driver,s)
-    # Bench service with the shell off the chassis: camera, arms and base screws
-    # stay on the panel, cable unplugged. The panel swings open, unhooks along
-    # its own (swung) plane and leaves outward.
-    moving={'camera':camera_envelope(),**{n:parts[n] for n in GEMINI_IDS}}
-    for x in (-22.5,22.5):moving[f'camera_screw_{x}']=camera_screw(x)
-    for x,y in bracket_bosses()[2]:
-        moving[f'base_screw_{x}']=cyl(2.85,2,'z',(x,y,21.2))+cyl(1.5,8,'z',(x,y,23.2))
-    moving['compact_usb_plug']=robot(box(-56,-45,-6,6,-24,-8))
-    for n,s in moving.items():
-        empty(f'closed bench assembly {n}/main',s,shell)
-        for a in angles[1::2]:
-            empty(f'bench swing {a}deg {n}/body_shell',swung(s,a),shell)
-    moving[FRONT_ID]=panel
+    # Release the two arms only. The chassis, camera and compact lead stay fixed.
+    floor=parts['chassis']
+    tabs=union([panel_tab(sign) for sign in (-1,1)])
+    full('both tabs on panel',tabs,panel)
+    released=(panel-tabs)+union([panel_tab(sign,FRONT_THROW) for sign in (-1,1)])
+    fixed={'main':shell,'chassis':floor,'camera':camera_envelope(),
+           'compact':robot(box(-56,-45,-6,6,-26,-10))}
+    for x in (-22.5,22.5):fixed[f'screw {x}']=camera_screw(x)
+    for deg in [0,.1,.25,*angles]:
+        moving=swung(released if deg<2 else panel,deg)
+        for name,stationary in fixed.items():
+            empty(f'detached tab swing {deg}/{name}',moving,stationary)
     a=math.radians(SWING_DEG)
     down=-(cam[:3,1]*math.cos(a)-cam[:3,2]*math.sin(a))   # swung panel -Y
     out=cam[:3,1]*math.sin(a)+cam[:3,2]*math.cos(a)       # swung panel normal
-    for n,s in moving.items():
-        open_=swung(s,SWING_DEG)
+    open_=swung(panel,SWING_DEG)
+    for n,s in fixed.items():
         for step in (1,2,3,4):
-            empty(f'bench unhook {step}mm {n}/main',open_.translate(tuple(down*step)),shell)
+            empty(f'unhook {step}mm /{n}',open_.translate(tuple(down*step)),s)
         for step in (2,5,10,20,40,60):
-            empty(f'bench withdraw {step}mm {n}/body_shell',open_.translate(tuple(down*4+out*step)),shell)
+            empty(f'withdraw {step}mm /{n}',open_.translate(tuple(down*4+out*step)),s)
     blocked('between-sample obstruction is detected by swing samples',swung(panel,10.),swung(robot(box(-2,2,-30,-28,-1,5)),10.))
-    # With the chassis fitted, the panel's two shell bosses sit on the chassis
-    # screw axes: those two underside screws retain the panel (nominal geometry).
-    for x,y in shell_bosses()[2][:2]:
-        full(f'front chassis screw boss on panel {x}',cyl(3.2,8.8,'z',(x,y,22.))-cyl(2.01,8.8,'z',(x,y,22.)),panel)
-        blocked(f'chassis under front boss {x}',cyl(3.,1.,'z',(x,y,21.)),parts['chassis'])
+    relieved=floor
+    for sign in (-1,1):
+        u,y=sign*SIDE_X,SIDE_BOSS_Y
+        hook=shell & box(u-4,u+4,y-3,y+3,17,23)
+        blocked(f'floor catches lifted hook {u}',hook.translate((0,0,1)),floor)
+        empty(f'floor release slot {u}',box(u-sign*4.7-.45,u-sign*4.7+.45,y-2,y+2,5,22.9),floor)
+        full(f'hook web {u}',box(u-1,u+1,y-2,y+2,20,24),shell)
+        relieved-=box(*sorted((u-sign*(1.95+SIDE_THROW),u-sign*1.95)),y-3,y+3,19,24)
+        tab=panel_tab(sign)
+        blocked(f'front tab blocks opening {sign}',swung(tab,.5),floor)
+        blocked(f'front tab blocks lateral shift {sign}',tab.translate((sign*.1,0,0)),floor)
+        seat=shell & box(*sorted((sign*60.9,sign*68.1)),54,61,22,29)
+        blocked(f'front stop takes rearward pull {sign}',seat.translate((0,-.1,0)),floor)
+        blocked(f'front landing takes downforce {sign}',seat.translate((0,0,-.1)),floor)
+    for h in (0,.25,.5,1,2,3,4,5,10,20,30,40,50,60,65):
+        empty(f'shell lowering, side springs released {h}',shell.translate((0,0,h)),relieved)
+    blocked('opening swing with chassis on',swung(panel,.5),floor)
     # Full-size right-angle USB-C plug envelope, both boot directions: seated,
-    # and whether it could ride the swing (it is unplugged for service).
+    # and during removal of the panel from the stationary camera.
     for direction in (-1,1):
         z0,z1=sorted((-16-direction*6.2,-16+direction*21.75))
         plug=robot(box(-65.3,-45,-3.25,3.25,z0,z1))
         for n,s in (('main',shell),('panel',panel)):
             empty(f'usb plug seated direction{direction}/{n}',plug,s,plugs)
         for deg in (5.,10.,15.,20.,25.):
-            empty(f'usb plug swing {deg}deg direction{direction}/main',swung(plug,deg),shell,plugs)
+            empty(f'usb plug swing {deg}deg direction{direction}/panel',swung(panel,deg),plug,plugs)
     # Depth field of view 90 x 65 degrees, 50 mm baseline, 5 mm lens entrance radius.
     for x in (-25.,25.):
         points=[(x+sx*(5+z),sy*(5+z*math.tan(math.radians(32.5))),z)
@@ -145,10 +146,10 @@ def main():
                 step_sha256={p['id']:p['sha256'] for p in manifest['parts']},
                 visible_front_fasteners=0,swing_deg=SWING_DEG,swing_sample_deg=.5,seam_mm=GAP,half_width_mm=HALF_WIDTH,
                 panel_lower_edge_robot_z_mm=float(bounds(panel)[0,2]),
-                limitations=['Swing, unhook and withdrawal are sampled positions of the exact solids (0.5 deg panel, 1 deg carried parts, 1-20 mm steps), not continuous sweeps.',
-                             'Hook and key retention is nominal geometry: 0.2 mm key clearance, 0.15 mm hook play, zero-gap web bearing. PETG tolerance, elephant foot on the tongue, creep and rattle are untested.',
-                             'Closure relies on the two front chassis screws through the panel bosses; no load or impact qualification.',
-                             'The panel can only be opened with the shell off the chassis and the camera unplugged.',
+                limitations=['Swing, unhook and withdrawal are sampled positions; the camera remains fixed.',
+                             'Nominal zero-play keys and flare. PETG tolerance, elephant foot on the tongue, creep and rattle are untested.',
+                             'Closure relies on the two front floor catches; no force, fatigue or impact qualification.',
+                             'Idealized 0.70 mm front tab travel and 0.725 mm lateral tongue clearance, not elastic simulation.',
                              'The full-size USB plug envelope is provisional; no cable is selected.',
                              'Depth field of view uses nominal 90 x 65 degrees, not measured optical centres.',
                              'No hand or tool model. passed is always false: this is a prototype check, not a release.'])

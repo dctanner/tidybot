@@ -14,6 +14,7 @@ import datums as ref
 from datums import P2R
 from params import *
 from cad_common import box, cyl, rrect_prism, xf, union, hull_points, intersect, trim_above
+from cad_locks import shell_hooks, nose_seats
 
 # Each arc interval is interpolated at this many sections (not mesh facets).
 BLEND_SECTIONS = 9
@@ -73,61 +74,37 @@ def envelopes():
     return (_envelope(0.0, 126.0), _envelope(SHELL_T, 130.0), _envelope(SHELL_T + FIT, 130.0))
 
 
-def _boss(wall, c, inward, z0, h=14.0, bore=9.0):
-    if wall == 'y':
-        y = front_y(SHELL_ZB) - 1
-        ya, yb = sorted([y, y + inward * 13])
-        lo, hi = (c - 5, min(ya, y - inward * 8)), (c + 5, max(yb, y - inward * 8))
-        line = [(c - 5, y - inward * 8), (c + 5, y - inward * 8)]
-        p = (c, y + inward * 7.0)
-    elif wall == 'x':
-        x = -inward * (SHELL_W / 2 - 1)
-        xa, xb = sorted([x, x + inward * 13])
-        lo, hi = (xa, c - 5), (xb, c + 5)
-        line = [(x, c - 5), (x, c + 5)]
-        p = (x + inward * 7.0, c)
-    else:
-        raise ValueError("wall must be 'x' or 'y'")
+def _boss(wall, c, inward, z0, h=14.0):
+    if wall != 'x':
+        raise ValueError('Only the shell sides have ramped bosses')
+    x = -inward * (SHELL_W / 2 - 1)
+    xa, xb = sorted([x, x + inward * 9.5])
+    lo, hi = (xa, c - 5), (xb, c + 5)
+    line = [(x, c - 5), (x, c + 5)]
+    p = (x + inward * 7.0, c)
     block = box(lo[0], hi[0], lo[1], hi[1], z0, z0 + h)
-    # Front-panel bosses print exterior-face-down and need only the block.
-    # Side-shell bosses still need their ramp for the roof-down orientation.
-    if wall == 'x':
-        # Exactly six intentional design vertices, never tessellated surface points.
-        wedge = hull_points([[lo[0], lo[1], z0+h], [hi[0], lo[1], z0+h],
-                             [lo[0], hi[1], z0+h], [hi[0], hi[1], z0+h]] +
-                            [[a, b, z0+h+18] for a, b in line])
-        block = union([block, wedge])
-    return block, cyl(M3_PILOT_R, bore, 'z', (p[0], p[1], z0-0.1), 24), p
+    wedge = hull_points([[lo[0], lo[1], z0+h], [hi[0], lo[1], z0+h],
+                         [lo[0], hi[1], z0+h], [hi[0], hi[1], z0+h]] +
+                        [[a, b, z0+h+18] for a, b in line])
+    block = union([block, wedge])
+    return block, p
 
 
 @lru_cache(maxsize=1)
 def shell_bosses():
-    bs = [_boss('y', sx*40.0, -1, SHELL_ZB) for sx in (-1, 1)]
-    bs += [_boss('x', ref.SIDE_BOSS_Y, -sx, SHELL_ZB) for sx in (-1, 1)]
-    return intersect(union(b[0] for b in bs), envelopes()[0]), union(b[1] for b in bs), [b[2] for b in bs]
-
-
-@lru_cache(maxsize=1)
-def bracket_bosses():
-    bs = [_boss('y', sx*ref.BRACKET_BOSS_X, -1, ref.BRACKET_BOSS_Z, h=10.0) for sx in (-1, 1)]
-    return intersect(union(b[0] for b in bs), envelopes()[0]), union(b[1] for b in bs), [b[2] for b in bs]
-
-
-@lru_cache(maxsize=1)
-def shell_boss_keepout():
-    bosses = union([shell_bosses()[0], bracket_bosses()[0]])
-    return union(bosses.translate((dx, dy, 0)) for dx in (-0.6, 0.6) for dy in (-0.6, 0.6))
+    sides = [_boss('x', ref.SIDE_BOSS_Y, -sx, FLOOR_TOP) for sx in (-1, 1)]
+    blocks=shell_hooks(union(b[0] for b in sides))+nose_seats()
+    return intersect(blocks,envelopes()[0]), [b[1] for b in sides]
 
 
 def _unsplit_shell():
-    """Construction solid before the front panel is split off, and the chassis screw points."""
+    """Construction solid before the panel split, and side catch positions."""
     outer, inner, _ = envelopes()
     # Cut the whole skin on the V1 horizontal rim plane in the robot frame.
     # Wheel faces remain covered above it, with no wheel arch or local drop.
     shell = trim_above(outer - inner, SHELL_ZB)
-    bosses, holes, points = shell_bosses()
-    bracket, bracket_holes, _ = bracket_bosses()
-    shell = union([shell, bosses, bracket]) - holes - bracket_holes
+    bosses, points = shell_bosses()
+    shell = union([shell, bosses])
     w, h = WINDOW['w'], WINDOW['h']
     window = rrect_prism(-w/2, w/2, -h/2, h/2, h/2-0.01, -8, 16)
     shell = shell - xf(window, ref.CAMT)
@@ -158,5 +135,5 @@ def build_shell_parts():
 
 
 def build_shell():
-    """Main shell only, and the four chassis screw points."""
-    return build_shell_parts()['body_shell'], shell_bosses()[2]
+    """Main shell and the two side catch stations."""
+    return build_shell_parts()['body_shell'], shell_bosses()[1]

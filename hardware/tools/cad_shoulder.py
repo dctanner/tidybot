@@ -2,14 +2,12 @@
 
 Replaces the stock SO-101 base, shoulder_pan servo, Rotation_Pitch cradle,
 Motor_holder_SO101_Base sleeve and any bolted shoulder joint with a single
-continuous tower grown straight out of the chassis floor. Transverse root webs
-and four 45-degree longitudinal floor ribs stiffen the floor fore
-and aft. The STS3215 shoulder_lift servo drops directly into an analytic pocket
-and bolts through four 2.2 mm clamp lands with its supplied M2 screws. An
-internal hollow stem and 41-degree chute route the arm servo lead and wrist
-camera cable straight from the servo's -X connector bay out the rear gabled arch
-toward the HAT and Pi. Prints floor-down with zero supports and no flat internal
-ceilings.
+continuous tapered tower with diagonal webs and a radiused foot. The camera seat grows from
+its front skin, with no separate pedestal or external reinforcement blocks.
+The STS3215 shoulder_lift servo drops directly into an analytic pocket
+and bolts through four 2.2 mm clamp lands with its supplied M2 screws.
+The leads exit an open notch at -X and run outside the tower. The hollow
+core has a pitched ceiling beneath the full servo seat.
 """
 import math
 
@@ -20,6 +18,7 @@ import datums as ref
 from params import *
 from cad_common import box, cyl, rrect_prism, rrect_wire, xf, union, hull_points
 from cad_vendor import load_source
+from cad_tower_skin import tower_skin
 
 
 def placed_vendor(name, mesh_name, link, pose):
@@ -27,13 +26,6 @@ def placed_vendor(name, mesh_name, link, pose):
         if filename.endswith(mesh_name + ".stl"):
             return xf(load_source(name), pose[link] @ origin)
     raise KeyError(mesh_name)
-
-
-def upper_arm_relief():
-    """Cylindrical clearance scoop around the shoulder_lift axis across the full collar width."""
-    _, y, z = ref.LIFT
-    x0, x1 = ref.INSERT_PLAN[:2]
-    return cyl(12.0 + RELIEF_GAP, (x1 - x0) + 4.0, "x", (x0 - 2.0, y, z))
 
 
 # Lower four M2 mounting-hole axes of the STS3215 shoulder_lift servo, expressed
@@ -56,10 +48,6 @@ RIB_RELIEF_Y = (6.50, 21.50)
 BULGE_RELIEF_X = (-17.40, -14.5)  # clears the -X electronics cover (X=-16.96, Y=4.8..23.2, Z>=96.85)
 BULGE_RELIEF_Y = (4.55, 23.45)
 BULGE_RELIEF_Z = 96.60
-BAY_OPEN_Z = 98.8                 # above -X screw teardrop peaks (97.20) for full 3-pin plug room
-BAY_OPEN_Y = (4.6, 23.4)
-CHUTE_Z0 = 56.0                   # start of 41-degree internal cable chute (zero bridges)
-REAR_ARCH_Z0 = FLOOR_TOP + 3.0    # bottom of 22 mm rear gabled cable arch (Z=26.0..49.0)
 
 
 def servo_screw_axes():
@@ -79,93 +67,94 @@ def _teardrop_x(r, x0, length, yc, zc):
                   _roofed_x([(-k, k), (k, k), (0, 2 * k)], x0, length, yc, zc)])
 
 
-def roof_slab(x0, x1, y0, y1, radius, bottom, edge=0):
-    low = rrect_wire(x0, x1, y0, y1, radius, bottom)
-    # A shear maps a horizontal plan wire onto the roof plane while keeping
-    # XY dimensions unchanged. It is analytic geometry, not STL reconstruction.
-    shear = np.eye(4)
-    shear[2, 1] = -math.tan(THETA)
-    shear[2, 3] = roof_z(0) - edge
-    rim = rrect_wire(x0, x1, y0, y1, radius).transform_geometry(b.Matrix(shear.tolist()))
-    lower = b.Solid.make_loft([low, rim], ruled=True)
-    if not edge:
-        return lower
-    shear[2, 3] = roof_z(0)
-    top = rrect_wire(x0 + edge, x1 - edge, y0 + edge, y1 - edge,
-                     max(0.5, radius - edge)).transform_geometry(b.Matrix(shear.tolist()))
-    return union([lower, b.Solid.make_loft([rim, top], ruled=True)])
+def truss_windows():
+    """Stacked X webs. Leave the camera bearing area intact on the front."""
+    p, w = ref.LIFT[1], TRUSS_HALF
+    profiles = [
+        [(-w,29), (w,29), (0,29+1.1*w)],
+        [(0,46), (w,56.5), (0,67), (-w,56.5)],
+        [(0,73), (5.5,79.5), (0,86), (-5.5,79.5)],
+    ]
+    for z in (42.5,70.):
+        for u in (-w,w):
+            profiles.append([(u,z-8.5), (u*0.26,z), (u,z+8.5)])
+    for profile in profiles:
+        wire = b.Wire.make_polygon([(-35,p+y,z) for y,z in profile])
+        tool = b.Solid.extrude(b.Face(wire), (70,0,0))
+        yield tool.fillet(TRUSS_RADIUS, tool.edges().filter_by(b.Axis.X))
+
+        # In the upper storeys stop in the cavity. The front face there
+        # already supports the full camera contact patch and lip.
+        through = max(z for x,z in profile) < 52
+        if min(z for x,z in profile) >= 73:
+            continue
+        wire = b.Wire.make_polygon([(x,-15,z) for x,z in profile])
+        if through and max(z for x,z in profile)>44:
+            # End the two front returns below the start of the camera lip.
+            extra = b.Wire.make_polygon([((x+math.copysign(4.,x))*.7,14,39.5+(z-42.5)*.65)
+                                         for x,z in profile])
+            front = b.Solid.extrude(b.Face(extra),(0,35,0))
+            yield front.fillet(TRUSS_RADIUS,front.edges().filter_by(b.Axis.Y))
+            through = False
+        tool = b.Solid.extrude(b.Face(wire), (0,66 if through else 23,0))
+        yield tool.fillet(TRUSS_RADIUS, tool.edges().filter_by(b.Axis.Y))
+
+
+def vaulted_core():
+    """A hollow frame capped by two slopes under the unbroken servo floor."""
+    t = STEM_WALL
+    x = POST_HW - t
+    y0, y1 = STEM_Y
+    w = TOWER_BELT_HW - t
+    v0, v1 = TOWER_BELT_Y
+    core = b.Solid.make_loft([
+        rrect_wire(-x,x,y0+t,y1-t,6.-t,FLOOR_TOP),
+        rrect_wire(-x,x,y0+t,y1-t,6.-t,STEM_TOP),
+        rrect_wire(-w,w,v0+t,v1-t,6.5-t,TOWER_BELT_Z),
+        rrect_wire(-16.65,16.65,1.8,26.2,3.,TOWER_WAIST_Z),
+        rrect_wire(-16.,16.,4.,24.,2.,SERVO_FLOOR_Z),
+    ], ruled=True)
+    gable = hull_points([(x,y,h) for x in (-45.,45.)
+                         for y,h in [(-42.,0.),(70.,0.),(70.,30.),
+                                     (14.,VAULT_PEAK),(-42.,30.)]])
+    return core & gable
+
+
+def cable_notch():
+    """One short drop-in notch at the lip below the two plug sockets."""
+    r = CABLE_NOTCH / 2
+    return box(HOUSING_X[0]-1.,-14.5,LIFT_Y-r,LIFT_Y+r,
+               HOUSING_Z[1]-CABLE_NOTCH_DEPTH,HOUSING_Z[1]+1.)
+
+
+def housing_reliefs():
+    """Lighten the motor surround without changing the fit or M2 lands."""
+    # SO-101-style openings in the front and rear walls. Retain the full
+    # lower seat, four corner registers, central web and continuous rim.
+    for mid in (-7.,7.):
+        wire = b.Wire.make_polygon([(mid+x,-15.,99.+z) for x,z in
+                                   [(0,-5.25),(4.8,0),(0,5.25),(-4.8,0)]])
+        tool = b.Solid.extrude(b.Face(wire), (0,60,0))
+        yield tool.fillet(1.5, tool.edges().filter_by(b.Axis.Y))
 
 
 def shoulder_tower_features():
     """Return (additive_solid, subtractive_cuts) for the chassis-integrated shoulder tower."""
-    x0, x1, y0, y1 = ref.INSERT_PLAN
-    hx0, hx1 = HOUSING_X
+    x0, x1 = HOUSING_X
     sx0, sx1 = -POST_HW, POST_HW
     sy0, sy1 = STEM_Y
-    fz0, fz1 = FLARE_Z
 
-    # 1. Outer tower body growing straight out of the chassis floor (Z=23..roof_z).
-    stem = rrect_prism(sx0, sx1, sy0, sy1, 6.0, FLOOR_TOP - 0.5, fz0)
-    flare = b.Solid.make_loft([
-        rrect_wire(sx0, sx1, sy0, sy1, 6.0, fz0),
-        rrect_wire(hx0, hx1, y0, y1, 7.0, fz1),
-    ], ruled=True)
-    housing = rrect_prism(hx0, hx1, y0, y1, 7.0, fz1, CORNICE_Z)
-    cornice = b.Solid.make_loft([
-        rrect_wire(hx0, hx1, y0, y1, 7.0, CORNICE_Z),
-        rrect_wire(x0, x1, y0, y1, POD_R, COLLAR_Z),
-    ], ruled=True)
-    collar = roof_slab(x0, x1, y0, y1, POD_R, COLLAR_Z, POD_EDGE)
+    # The shell opening clears the arm. It need not be filled with plastic.
+    stem = rrect_prism(sx0, sx1, sy0, sy1, 6.0, FLOOR_TOP - 0.5, STEM_TOP)
+    surround = rrect_prism(*HOUSING_X,*HOUSING_Y,HOUSING_R,*HOUSING_Z)
+    additive = union([stem, tower_skin(TOWER_SKIN), surround])
 
-    # Root webs and four longitudinal gussets stiffen the independent tower base.
-    ties = []
-    for sx in (-1, 1):
-        xa, xb = sorted([sx * 14.5, sx * 19.5])
-        ties.append(box(xa, xb, 18.0, 28.5, FLOOR_TOP - 0.5, 40.0))
-        ties.append(box(xa, xb, -4.5, 2.0, FLOOR_TOP - 0.5, FLOOR_TOP + 4.0))
-        ga, gb = sorted([sx * 11.2, sx * 14.4])
-        ties.append(hull_points([
-            (x, py, pz) for x in (ga, gb)
-            for py, pz in [(-12.5, FLOOR_TOP - 0.5), (sy0 + 1.5, FLOOR_TOP - 0.5),
-                           (-12.5, FLOOR_TOP + 2.0), (sy0 + 1.5, FLOOR_TOP + 2.0 + (sy0 + 1.5 + 12.5))]
-        ]))
-        ties.append(hull_points([
-            (x, py, pz) for x in (ga, gb)
-            for py, pz in [(sy1 - 1.5, FLOOR_TOP - 0.5), (40.5, FLOOR_TOP - 0.5),
-                           (40.5, FLOOR_TOP + 2.0), (sy1 - 1.5, FLOOR_TOP + 2.0 + (40.5 - (sy1 - 1.5)))]
-        ]))
-
-    additive = union([stem, flare, housing, cornice, collar] + ties)
-
-    # 3. Internal hollow cable chase: starts at FLOOR_TOP (solid floor Z=20..23 below),
-    #    transitions through a 41-degree chute to the -X connector bay. Zero flat ceilings.
-    cav_x0, cav_x1 = sx0 + STEM_WALL, sx1 - STEM_WALL
-    cav_y0, cav_y1 = sy0 + STEM_WALL, sy1 - STEM_WALL
-    bx0, bx1 = CABLE_BAY_X
-    by0, by1 = CABLE_BAY_Y
-
-    lower_cav = rrect_prism(cav_x0, cav_x1, cav_y0, cav_y1, 3.0, FLOOR_TOP, CHUTE_Z0)
-    chute = b.Solid.make_loft([
-        rrect_wire(cav_x0, cav_x1, cav_y0, cav_y1, 3.0, CHUTE_Z0),
-        rrect_wire(bx0, bx1, by0, by1, 2.0, SERVO_FLOOR_Z),
-    ], ruled=True)
-    bay_low = rrect_prism(bx0, bx1, by0, by1, 2.0, SERVO_FLOOR_Z, 130.0)
-    bay_hi = box(bx0, -14.5, *BAY_OPEN_Y, BAY_OPEN_Z, 130.0)
-    rear_arch = hull_points([
-        (x, y, z) for y in (sy0 - 2.0, cav_y0 + 2.0)
-        for x, z in [(-11.0, REAR_ARCH_Z0), (11.0, REAR_ARCH_Z0),
-                     (11.0, REAR_ARCH_Z0 + 12.0), (0.0, REAR_ARCH_Z0 + 23.0), (-11.0, REAR_ARCH_Z0 + 12.0)]
-    ])
-
-    # 4. Direct STS3215 servo pocket with reliefs for the +X central rib and -X cover bulge.
+    # 2. Direct STS3215 servo pocket with reliefs for the +X central rib and -X cover bulge.
     pocket_main = box(*POCKET_X, *POCKET_Y, SERVO_FLOOR_Z, 130.0)
     pocket_r_rib = box(*RIB_RELIEF_X, *RIB_RELIEF_Y, SERVO_FLOOR_Z, 130.0)
-    pocket_l_bulge = union([
-        box(*BULGE_RELIEF_X, *BULGE_RELIEF_Y, BULGE_RELIEF_Z, 130.0),
-        box(-21.0, -14.5, by0, by1, BULGE_RELIEF_Z, 130.0),
-    ])
+    pocket_l_bulge = box(*BULGE_RELIEF_X, *BULGE_RELIEF_Y, BULGE_RELIEF_Z, 130.0)
 
-    # 5. Four direct M2 servo screw holes (2.2 mm clamp land + Ø4.6 mm teardrop access bore).
+    # 3. Four direct M2 servo screw holes (2.2 mm clamp land + Ø4.6 mm teardrop access bore).
     screw_cuts = []
     for side, y, z in servo_screw_axes():
         if side < 0:
@@ -177,6 +166,21 @@ def shoulder_tower_features():
             screw_cuts.append(_teardrop_x(SCREW_CLEARANCE_R, POCKET_X[1] - 1.0, SERVO_LAND_T + 1.5, y, z))
             screw_cuts.append(_teardrop_x(SCREW_ACCESS_R, x_land_out, (x1 + 2.0) - x_land_out, y, z))
 
-    cuts = [union([lower_cav, chute, bay_low]), bay_hi, rear_arch,
-            pocket_main, pocket_r_rib, pocket_l_bulge, upper_arm_relief(), *screw_cuts]
+    cuts = [vaulted_core(), cable_notch(), *truss_windows(),
+            pocket_main, pocket_r_rib, pocket_l_bulge, *screw_cuts,
+            *housing_reliefs()]
     return additive, cuts
+
+
+def blend_foot(body):
+    """Round only the eight edges where the closed stem meets the floor."""
+    edges=[]
+    for edge in body.edges():
+        bb=edge.bounding_box()
+        if (abs(bb.min.Z-FLOOR_TOP)<1e-5 and abs(bb.max.Z-FLOOR_TOP)<1e-5
+                and bb.min.X>=-POST_HW-.01 and bb.max.X<=POST_HW+.01
+                and bb.min.Y>=STEM_Y[0]-.01 and bb.max.Y<=STEM_Y[1]+.01):
+            edges.append(edge)
+    if len(edges)!=8:
+        raise ValueError(f'Unexpected tower footprint: {len(edges)} edges')
+    return body.solids()[0].fillet(STEM_ROOT_R,edges)

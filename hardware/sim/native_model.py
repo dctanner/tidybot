@@ -18,8 +18,8 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from textcad_native import part_shape
 from textcad_catalog import read_catalogue, link_poses, sha, verify_hashes, OPTIONAL
 
-from cad_wheels import purchased_wheel, VENDOR_STEP as WHEEL, WHEEL_CENTER_X
-from params import AXLE_Y, AXLE_Z
+from cad_common import cyl
+from params import AXLE_Y, AXLE_Z, WHEEL_R
 BODY_NAMES = {'robot': 'base', 'shoulder_link': 'base', 'upper_arm_link': 'upper_arm',
               'lower_arm_link': 'lower_arm', 'wrist_link': 'wrist', 'gripper_link': 'gripper',
               'moving_jaw_so101_v1_link': 'moving_jaw', 'wheel_left': 'wheel_left', 'wheel_right': 'wheel_right'}
@@ -28,8 +28,8 @@ POSES = {'zero': {}, 'review': {'shoulder_lift': .2, 'elbow_flex': .7, 'wrist_fl
 
 
 def local_rotor(side):
-    x = WHEEL_CENTER_X if side == 'right' else -WHEEL_CENTER_X
-    rotor = purchased_wheel(side, 'rotor').translate((-x, -AXLE_Y, -AXLE_Z))
+    # Public visual only. Keep the vendor geometry in the engineering checks.
+    rotor = cyl(WHEEL_R,20,'x',(-10,0,0)) + cyl(22,21,'x',(-10.5,0,0))
     rotor.label = 'ddsm210_' + side
     return rotor
 
@@ -54,9 +54,10 @@ def tidybot_mechanism():
             continue
         name = BODY_NAMES[p['link']]
         groups.setdefault(name, []).append(part_shape(p, c, 'robot'))
-    for side in ('left', 'right'):
-        groups['wheel_' + side] = [purchased_wheel(side, 'rotor')]
-        groups['base'].append(purchased_wheel(side, 'stationary'))
+    for side, sign in [('left',-1), ('right',1)]:
+        centre = np.asarray(c['frames']['robot_from_wheel'][side])[:3,3]
+        groups['wheel_' + side] = [local_rotor(side).translate(tuple(centre))]
+        groups['base'].append(cyl(12.5,14.5,'x',(sign*54.25-7.25,AXLE_Y,AXLE_Z)))
     bodies = {name: b.Compound(children=shapes, label=name) for name, shapes in groups.items()}
     for name, j in c['frames']['joints'].items():
         if j['type'] != 'revolute' or name == 'shoulder_pan':
@@ -80,7 +81,7 @@ def export_mechanism(out):
     """Bind the evaluated inputs, refusing a receipt if they change mid-export."""
     c = read_catalogue()
     paths = ['sim/native_model.py', 'tools/textcad_native.py', 'tools/textcad_catalog.py',
-             'cad/generated/current-model/catalogue.json', 'requirements-texttocad.lock', str(WHEEL.relative_to(ROOT))]
+             'cad/generated/current-model/catalogue.json', 'requirements-texttocad.lock']
     inputs = dict(c['inputs_sha256'])
     inputs.update({p: sha(ROOT / p) for p in paths})
     verify_hashes(inputs)
@@ -92,7 +93,7 @@ def export_mechanism(out):
         model.export(fn(), out / ('ddsm210_' + side + '.stl'), tolerance=.02, angle=5)
     verify_hashes(inputs)
     result = dict(inputs_sha256=inputs, outputs_sha256={str(p.relative_to(out)): sha(p) for p in out.rglob('*') if p.is_file()},
-                  purpose='Native seven-joint mechanism and purchased wheel visual exports; not dynamics or print qualification',
+                  purpose='Native seven-joint mechanism with illustrative wheels; not dynamics or print qualification',
                   wheel_limits='Continuous wheel joints in native mechanism and policy adapter', poses=POSES)
     (out / 'receipt.json').write_text(json.dumps(result, indent=2) + '\n')
 
@@ -112,7 +113,7 @@ def main():
     args = ap.parse_args()
     out = args.output.resolve()
     export_mechanism(out)
-    print('Native TidyBot mechanism and genuine purchased wheel visuals:', out.relative_to(ROOT))
+    print('Native TidyBot mechanism and illustrative wheel visuals:', out.relative_to(ROOT))
 
 
 if __name__ == '__main__':

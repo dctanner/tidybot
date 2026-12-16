@@ -6,7 +6,8 @@ SOURCES = ['docs/ASSEMBLY.md', 'BOM.md', 'PRINTING.md', 'docs/WRIST_CAMERA.md',
            'docs/WHEEL_LINERS.md', 'docs/GEMINI_MOUNT.md',
            'docs/FRONT_PANEL.md', 'docs/REAR_CONTROLS.md', 'docs/SHOULDER_INSERT.md', 'docs/STATUS.md', 'POWER.md',
            'docs/ELECTRONICS.md', 'docs/DDSM_STACK.md', 'docs/OPERATION.md',
-           'docs/CAMERA_CALIBRATION.md', 'docs/CAD_WORKFLOW.md', 'docs/PRINT_CHECK_FINDINGS.md']
+           'docs/CAMERA_CALIBRATION.md', 'docs/CAD_WORKFLOW.md', 'docs/PRINT_CHECK_FINDINGS.md',
+           'fit-check/README.md']
 
 def sha(rel):
     return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
@@ -15,6 +16,7 @@ def source_hashes():
     return {s: sha(s) for s in SOURCES}
 
 def article_id(path):
+    if path == 'fit-check/README.md': return 'fit-check'
     return 'wiring' if path == 'POWER.md' else slug(Path(path).stem)
 
 def inline(s):

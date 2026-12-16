@@ -1,6 +1,6 @@
 {
-  "links": "cad/generated/current-model/exports/upright-wheel-links",
-  "prints": "cad/generated/current-model/exports/upright-wheel-prints",
-  "assembly": "cad/generated/current-model/exports/upright-wheel-assembly",
-  "mechanism": "cad/generated/current-model/exports/upright-wheel-mechanism"
+  "links": "cad/generated/current-model/exports/motor-wrap-links",
+  "prints": "cad/generated/current-model/exports/motor-wrap-prints",
+  "assembly": "cad/generated/current-model/exports/motor-wrap-assembly",
+  "mechanism": "cad/generated/current-model/exports/motor-wrap-mechanism"
 }

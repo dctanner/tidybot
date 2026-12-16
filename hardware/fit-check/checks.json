@@ -1,0 +1,1790 @@
+[
+  {
+    "id": "board_frame",
+    "command": [
+      "print-check",
+      "check",
+      "parts/board_frame.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/board_frame.step",
+          "mode": "solid",
+          "status": "pass",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              65.6,
+              61.0,
+              7.0500000000000425
+            ]
+          },
+          "findings": [],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "604574db5c115140f29ef9b103da054e43d2a5402820b652a71c3a4cd8800427"
+  },
+  {
+    "id": "pcb_clip_rear_left",
+    "command": [
+      "print-check",
+      "check",
+      "parts/pcb_clip_rear_left.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/pcb_clip_rear_left.step",
+          "mode": "solid",
+          "status": "warn",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              53.82600000000001,
+              18.19999999999999,
+              3.4
+            ]
+          },
+          "findings": [
+            {
+              "rule": "sliver",
+              "severity": "warn",
+              "message": "1 faces under 1.0mm2, 0 accounted for",
+              "value": 0.85,
+              "where": [
+                106.89,
+                81.03,
+                1.7
+              ],
+              "plain": "1 detail too small to print cleanly, coming out as smears rather than shapes",
+              "label": "tiny detail"
+            }
+          ],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "2907bf86b0ca413f3724c7aefe773b8ff7a594eb0c3b07c4cb973eb83a3a9bbd"
+  },
+  {
+    "id": "pcb_clip_rear_right",
+    "command": [
+      "print-check",
+      "check",
+      "parts/pcb_clip_rear_right.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/pcb_clip_rear_right.step",
+          "mode": "solid",
+          "status": "warn",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              53.82599999999999,
+              18.19999999999999,
+              3.399999999999999
+            ]
+          },
+          "findings": [
+            {
+              "rule": "sliver",
+              "severity": "warn",
+              "message": "1 faces under 1.0mm2, 0 accounted for",
+              "value": 0.85,
+              "where": [
+                106.89,
+                81.03,
+                1.7
+              ],
+              "plain": "1 detail too small to print cleanly, coming out as smears rather than shapes",
+              "label": "tiny detail"
+            }
+          ],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "e98135619c650fe0a6bb92be69c831b4381dc5a75a89db2573905be50e4cf2ea"
+  },
+  {
+    "id": "pcb_clip_front_left",
+    "command": [
+      "print-check",
+      "check",
+      "parts/pcb_clip_front_left.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/pcb_clip_front_left.step",
+          "mode": "solid",
+          "status": "warn",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              53.82600000000001,
+              18.200000000000017,
+              3.4
+            ]
+          },
+          "findings": [
+            {
+              "rule": "sliver",
+              "severity": "warn",
+              "message": "1 faces under 1.0mm2, 0 accounted for",
+              "value": 0.85,
+              "where": [
+                106.89,
+                98.97,
+                1.7
+              ],
+              "plain": "1 detail too small to print cleanly, coming out as smears rather than shapes",
+              "label": "tiny detail"
+            }
+          ],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "5e36584edb2b251041dfd6cdf6272d8aa256f2378cd6c8b3ad0091017b1c8eaa"
+  },
+  {
+    "id": "pcb_clip_front_right",
+    "command": [
+      "print-check",
+      "check",
+      "parts/pcb_clip_front_right.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/pcb_clip_front_right.step",
+          "mode": "solid",
+          "status": "warn",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              53.82599999999999,
+              18.200000000000017,
+              3.399999999999999
+            ]
+          },
+          "findings": [
+            {
+              "rule": "sliver",
+              "severity": "warn",
+              "message": "1 faces under 1.0mm2, 0 accounted for",
+              "value": 0.85,
+              "where": [
+                106.89,
+                98.97,
+                1.7
+              ],
+              "plain": "1 detail too small to print cleanly, coming out as smears rather than shapes",
+              "label": "tiny detail"
+            }
+          ],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f"
+  },
+  {
+    "id": "screw_card",
+    "command": [
+      "print-check",
+      "check",
+      "parts/screw_card.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/screw_card.step",
+          "mode": "solid",
+          "status": "pass",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              22.0,
+              14.0,
+              1.6
+            ]
+          },
+          "findings": [],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "a6315e5fd76a4bb4237539efefaa3864676b987d9d270809cc4a83be240043a0"
+  },
+  {
+    "id": "slide_key",
+    "command": [
+      "print-check",
+      "check",
+      "parts/slide_key.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/slide_key.step",
+          "mode": "solid",
+          "status": "pass",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              9.0,
+              14.699999999999989,
+              7.3500000000000085
+            ]
+          },
+          "findings": [],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "7aa61503cdc8525112a0b913e1920e51034f1793cb2a49d320f1d78c343d90f1"
+  },
+  {
+    "id": "slide_lock",
+    "command": [
+      "print-check",
+      "check",
+      "parts/slide_lock.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/slide_lock.step",
+          "mode": "solid",
+          "status": "warn",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              12.400000000000006,
+              25.099999999999994,
+              3.0000000000039995
+            ]
+          },
+          "findings": [
+            {
+              "rule": "sliver",
+              "severity": "warn",
+              "message": "1 faces under 1.0mm2, 0 accounted for",
+              "value": 0.807,
+              "where": [
+                92.19,
+                95.05,
+                0.95
+              ],
+              "plain": "1 detail too small to print cleanly, coming out as smears rather than shapes",
+              "label": "tiny detail"
+            }
+          ],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "d12c44dd3233cb8e3532bd0bb5f34db61d5e98c2d1b7cc8d095223424129a982"
+  },
+  {
+    "id": "caster_pilots",
+    "command": [
+      "print-check",
+      "check",
+      "parts/caster_pilots.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/caster_pilots.step",
+          "mode": "solid",
+          "status": "pass",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              36.0,
+              21.599999999999994,
+              4.8
+            ]
+          },
+          "findings": [],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "3e35121016e7e7c00ee2f18ac7a8441e88dff805cbc1e9f2be6a9e2b8b40d308"
+  },
+  {
+    "id": "gemini_seat",
+    "command": [
+      "print-check",
+      "check",
+      "parts/gemini_seat.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/gemini_seat.step",
+          "mode": "solid",
+          "status": "warn",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              8.900000200000406,
+              5.1827932831323835,
+              11.75714305714768
+            ]
+          },
+          "findings": [
+            {
+              "rule": "bed_bevel",
+              "severity": "warn",
+              "message": "42deg face meets the build plate over 11.3mm2, which is polish on the first layer",
+              "value": 11.26,
+              "where": [
+                91.83,
+                89.18,
+                1.37
+              ],
+              "plain": "a chamfer along 11mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+              "label": "poor bed grip"
+            }
+          ],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "567f016321f6dd6bbb01867ac17ff704ba1b0575c1239b8516be96ce82b1c3f8"
+  },
+  {
+    "id": "nose_panel",
+    "command": [
+      "print-check",
+      "check",
+      "parts/nose_panel.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/nose_panel.step",
+          "mode": "solid",
+          "status": "warn",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              22.0,
+              75.71401373806825,
+              23.041277223403107
+            ]
+          },
+          "findings": [
+            {
+              "rule": "min_wall",
+              "severity": "warn",
+              "message": "0.72mm section, under the 1.00mm this printer lays down reliably",
+              "value": 0.724,
+              "where": [
+                97.0,
+                58.57,
+                3.64
+              ],
+              "plain": "0.72mm section, under the 1.00mm this printer lays down reliably",
+              "label": "thin wall"
+            }
+          ],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "c5aaa2c59dc25ace17b770cade51fc31935b3fe4012c5707c01d805f5679b3af"
+  },
+  {
+    "id": "nose_slot",
+    "command": [
+      "print-check",
+      "check",
+      "parts/nose_slot.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/nose_slot.step",
+          "mode": "solid",
+          "status": "warn",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              12.000000200000017,
+              14.183941744120148,
+              24.501516766594
+            ]
+          },
+          "findings": [
+            {
+              "rule": "bed_bevel",
+              "severity": "warn",
+              "message": "45deg face meets the build plate over 25.5mm2, which is polish on the first layer",
+              "value": 25.46,
+              "where": [
+                90.0,
+                91.66,
+                0.75
+              ],
+              "plain": "a chamfer along 25mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+              "label": "poor bed grip"
+            },
+            {
+              "rule": "concave_cosmetic",
+              "severity": "warn",
+              "message": "1.0mm strip sitting in a concave junction over 13.5mm2, which is polish where a structural chamfer belongs",
+              "value": 1.03,
+              "where": [
+                90.0,
+                90.31,
+                2.8
+              ],
+              "plain": "a 1.0mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+              "label": "inside corner"
+            },
+            {
+              "rule": "concave_cosmetic",
+              "severity": "warn",
+              "message": "1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs",
+              "value": 1.6,
+              "where": [
+                91.0,
+                92.89,
+                20.48
+              ],
+              "plain": "a 1.6mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+              "label": "inside corner"
+            },
+            {
+              "rule": "min_wall",
+              "severity": "warn",
+              "message": "0.54mm section, under the 1.00mm this printer lays down reliably",
+              "value": 0.537,
+              "where": [
+                89.88,
+                94.69,
+                20.04
+              ],
+              "plain": "0.54mm section, under the 1.00mm this printer lays down reliably",
+              "label": "thin wall"
+            },
+            {
+              "rule": "sliver",
+              "severity": "warn",
+              "message": "1 faces under 1.0mm2, 0 accounted for",
+              "value": 0.1,
+              "where": [
+                90.0,
+                94.7,
+                13.13
+              ],
+              "plain": "1 detail too small to print cleanly, coming out as smears rather than shapes",
+              "label": "tiny detail"
+            },
+            {
+              "rule": "stability",
+              "severity": "warn",
+              "message": "center of mass falls outside the footprint, it will tip",
+              "value": null,
+              "where": [
+                89.98,
+                92.14,
+                11.28
+              ],
+              "plain": "top-heavy: its weight sits outside what it stands on, so it tips over",
+              "label": "tips over"
+            }
+          ],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "2206e423f3128444f10ef48f242e4009c631bc6875e1d4be937d1d977f44bc40"
+  },
+  {
+    "id": "nose_floor",
+    "command": [
+      "print-check",
+      "check",
+      "parts/nose_floor.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/nose_floor.step",
+          "mode": "solid",
+          "status": "pass",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              12.0,
+              22.01476282176735,
+              3.000000000005115
+            ]
+          },
+          "findings": [],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "d025bd49f51e4b0df6fce8b1776bcb7e4be42a8c59b1a7cdabb840f0b00d3a6e"
+  },
+  {
+    "id": "wheel_foot",
+    "command": [
+      "print-check",
+      "check",
+      "parts/wheel_foot.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/wheel_foot.step",
+          "mode": "solid",
+          "status": "pass",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              8.500000000002117,
+              10.000000000000895,
+              12.0
+            ]
+          },
+          "findings": [],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "e6ce77dce59749c84a2db88f5fc8c54065fdc9dc654949a3d2148ac45678468b"
+  },
+  {
+    "id": "wheel_floor",
+    "command": [
+      "print-check",
+      "check",
+      "parts/wheel_floor.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/wheel_floor.step",
+          "mode": "solid",
+          "status": "pass",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              12.0,
+              10.0,
+              2.9999999999999845
+            ]
+          },
+          "findings": [],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "f98fb77659c2dd22b6752220f4a0caf695a42a05d252a62b391020cb145fd9e7"
+  },
+  {
+    "id": "shell_hook",
+    "command": [
+      "print-check",
+      "check",
+      "parts/shell_hook.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/shell_hook.step",
+          "mode": "solid",
+          "status": "warn",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              7.675000000002385,
+              10.678297708213563,
+              8.841155223640637
+            ]
+          },
+          "findings": [
+            {
+              "rule": "bed_bevel",
+              "severity": "warn",
+              "message": "10deg face meets the build plate over 21.6mm2, which is polish on the first layer",
+              "value": 21.63,
+              "where": [
+                89.91,
+                95.08,
+                1.42
+              ],
+              "plain": "a chamfer along 22mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+              "label": "poor bed grip"
+            },
+            {
+              "rule": "min_wall",
+              "severity": "warn",
+              "message": "0.69mm section, under the 1.00mm this printer lays down reliably",
+              "value": 0.689,
+              "where": [
+                93.47,
+                90.96,
+                6.68
+              ],
+              "plain": "0.69mm section, under the 1.00mm this printer lays down reliably",
+              "label": "thin wall"
+            }
+          ],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "c683b35808c7273f441ee44d7367e8d17eb7f1dd2de0070b20e2d71b1c8fd1a5"
+  },
+  {
+    "id": "floor_catch",
+    "command": [
+      "print-check",
+      "check",
+      "parts/floor_catch.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/floor_catch.step",
+          "mode": "solid",
+          "status": "pass",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              13.400000200000008,
+              27.000000200002006,
+              3.0000001999999846
+            ]
+          },
+          "findings": [],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "4e204ff53ec4fc31f88c450e17ed0552a8a671a8e407b9da92e5ee6429ce42f9"
+  },
+  {
+    "id": "wrist_saddle",
+    "command": [
+      "print-check",
+      "check",
+      "parts/wrist_saddle.step",
+      "--printer",
+      "bambu_a1_mini",
+      "--material",
+      "petg",
+      "--up",
+      "0",
+      "0",
+      "1",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "report": {
+      "schema_version": 1,
+      "tool_version": "0.1.0",
+      "exit_code": 0,
+      "results": [
+        {
+          "path": "parts/wrist_saddle.step",
+          "mode": "solid",
+          "status": "pass",
+          "rules_run": [
+            "solids",
+            "sliver",
+            "build_volume",
+            "overhang",
+            "floating",
+            "hole_ceiling",
+            "stability",
+            "warp_risk",
+            "pin",
+            "projection_ratio",
+            "bed_bevel",
+            "concave_cosmetic",
+            "min_wall"
+          ],
+          "context": {
+            "bed": [
+              180.0,
+              180.0,
+              180.0
+            ],
+            "up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "overhang_limit": 45.0,
+            "bridge_limit": 30.0,
+            "overhang_reach": 1.0,
+            "forward": null,
+            "projection_limit": 2.5,
+            "cosmetic_chamfer": 1.0,
+            "min_wall": 1.0,
+            "sliver_area": 1.0,
+            "warp_area": 20000.0,
+            "warp_radius": 8.0,
+            "material": "petg",
+            "accepted": {}
+          },
+          "stats": {
+            "solids": 1,
+            "extents_mm": [
+              15.0,
+              19.649999999995003,
+              17.5
+            ]
+          },
+          "findings": [],
+          "limitations": [
+            "Heuristic findings, not proof of printability or mechanical safety.",
+            "Curved faces and wall thickness are sampled; local defects can be missed.",
+            "build_volume may find another orientation while other rules use the requested up axis.",
+            "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+            "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+          ]
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "dcddcd148d97478785eff67d4427804801b2853df7d8fc47eab8f4c826d68e56"
+  }
+]

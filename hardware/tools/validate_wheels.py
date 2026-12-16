@@ -6,8 +6,8 @@ from release_step import ROOT, sha, bounds
 from validate_liners import collision, exported_parts, EPS
 from cad_custom import camera_envelope, caster_envelopes
 from cad_hatch import pack_sweep, door_open, keeper
-from cad_fixings import bolted_joints
-from datums import CAMT, DECK_POSTS, CASTER_PTS, CASTER_LEGS
+from cad_fixings import wheel_joints, caster_screws
+from datums import CAMT, DECK_POSTS, CASTER_PTS
 from params import FLOOR_Z0, FLOOR_TOP, DECK_Z, DECK_T, CASTER_MOUNT_Z, CASTER_H, ANTITIP_MOUNT_Z, ANTITIP_H
 import cad_wheels as w
 
@@ -62,7 +62,7 @@ def wheel_checks(parts):
             value(f'{side} stop {d} to rotor reserve, mm',gap,gap>=.849)
         # Fit each preassembled wheel unit from outboard to its floor seats
         # with the shell, pack and decks off. Samples, not a continuous proof.
-        for dx in (2.,5.,10.,20.,40.):
+        for dx in (.25,.5,1.,2.,4.,6.,8.,10.,12.,20.,40.):
             for n,s in [('rotor',rotor),('fixed',fixed),('mount',mount)]:
                 empty(f'{side} installation {dx} mm {n}/chassis',
                       s.translate((sign*dx,0,0)),parts['chassis'])
@@ -105,7 +105,7 @@ def wheel_checks(parts):
             full('floor screw bearing '+tag,foot(3.,2.99,FLOOR_Z0)-foot(1.71,2.99,FLOOR_Z0),parts['chassis'])
             empty('mount bolt clearance '+tag,foot(1.69,9,FLOOR_TOP),mount)
             full('mount nut bearing '+tag,foot(2.7,2.99,FLOOR_TOP)-foot(2.41,2.99,FLOOR_TOP),mount)
-            # Nut slides straight in from the open edge before hub installation.
+            # Check the inboard insertion path before mounting the hub.
             empty('nut insertion '+tag,w.handed(box(w.FOOT_X-10,w.FOOT_X+3.18,y-2.75,y+2.75,
                   FLOOR_TOP+3.,FLOOR_TOP+7.),side),mount)
             for n,s in [('mount',mount),('chassis',parts['chassis'])]:
@@ -115,17 +115,13 @@ def wheel_checks(parts):
             for n,s in {**fixtures,'wheel reserve':rotor,'fixed':fixed}.items():empty('floor driver '+tag+'/'+n,driver,s)
         for x,y in DECK_POSTS:
             if sign*x>0:
-                empty(f'{side} deck driver {x},{y}/wheel',cyl(2.85,45,at=(x,y,DECK_Z+DECK_T)),rotor)
+                empty(f'{side} shelf key approach {x},{y}/wheel',cyl(4.,45,at=(x,y,33)),rotor)
     for n,s in caster_envelopes().items():
         for target in ('chassis','caster_mount'):empty(n+'/'+target,s,parts[target])
-    for x,y in CASTER_LEGS:
-        empty(f'caster leg pilot {x}',cyl(1.24,5.6,at=(x,y,FLOOR_TOP)),parts['caster_mount'])
-        full(f'caster thread stock {x}',cyl(3,5,at=(x,y,FLOOR_TOP))-
-             cyl(1.26,5,at=(x,y,FLOOR_TOP)),parts['caster_mount'])
     for x,y in CASTER_PTS:
-        empty(f'caster flange bolt clearance {x}',cyl(1.69,1.6,at=(x,y,CASTER_MOUNT_Z)),parts['caster_mount'])
-        full(f'caster nut bearing {x}',cyl(3,1.6,at=(x,y,CASTER_MOUNT_Z))-
-             cyl(1.71,1.6,at=(x,y,CASTER_MOUNT_Z)),parts['caster_mount'])
+        empty(f'caster flange pilot {x}',cyl(1.39,5,at=(x,y,CASTER_MOUNT_Z)),parts['caster_mount'])
+        full(f'caster thread stock {x}',cyl(3,4.7,at=(x,y,CASTER_MOUNT_Z))-
+             cyl(1.41,4.7,at=(x,y,CASTER_MOUNT_Z)),parts['caster_mount'])
     # The purchased caster envelope is solid at the flange. Check its actual
     # grip separately on receipt, not against that placeholder.
     obstacles = {**parts,'open hatch':door_open(parts['battery_hatch']),'pack strap':keeper(),
@@ -133,14 +129,18 @@ def wheel_checks(parts):
     for side in ('left','right'):
         obstacles[side+' rotor'] = w.rotation_reservation(side)
         obstacles[side+' hub'] = w.purchased_wheel(side,'stationary')
-    for joint,pairs in bolted_joints().items():
-        for i,(bolt,nut) in enumerate(pairs):
-            tip = (bounds(nut)[0,2]-bounds(bolt)[0,2] if joint=='deck'
-                   else bounds(bolt)[1,2]-bounds(nut)[1,2])
-            value(f'{joint} {i} beyond nut, mm',float(tip),tip>=(1. if joint=='wheel' else .35))
-            for k,s in obstacles.items():
-                empty(f'{joint} {i} bolt/{k}',bolt,s)
-                empty(f'{joint} {i} nut/{k}',nut,s)
+    for i,bolt in enumerate(caster_screws()):
+        tip = bounds(bolt)[1,2]-CASTER_MOUNT_Z
+        value(f'caster {i} PETG engagement',float(tip),4 <= tip <= 4.5)
+        for k,s in obstacles.items():
+            if k != 'caster_mount':
+                empty(f'caster {i} screw/{k}',bolt,s)
+    for i,(bolt,nut) in enumerate(wheel_joints()):
+        tip=bounds(bolt)[1,2]-bounds(nut)[1,2]
+        value(f'wheel {i} beyond nut, mm',float(tip),tip>=1.)
+        for k,s in obstacles.items():
+            empty(f'wheel {i} bolt/{k}',bolt,s)
+            empty(f'wheel {i} nut/{k}',nut,s)
     ground=nominal_ground();value('loaded geometry not simulated: nominal caster contact',ground,abs(ground['rear_contact_error_mm'])<1e-6 and 1<=ground['anti_tip_gap_mm']<=2)
     return rows
 

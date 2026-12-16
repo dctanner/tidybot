@@ -1,0 +1,178 @@
+{
+  "units": "mm",
+  "printer": "bambu_a1_mini",
+  "material": "petg",
+  "status": "Prototype fit gauges only",
+  "inputs": {
+    "cad/step/body_front_panel.step": "15ad5a7165d457b48364767c927bb7565c808ae4689ca2f61de8b3b0df75041f",
+    "cad/step/body_shell.step": "a4c8d6cf51ddbfb83f7f9226247e30dad3a49e395a1249432a51691bef9db490",
+    "cad/step/caster_mount.step": "198f5f163c9707635d3d5b0c3d04a308378a1c178ccae690a69096a4b00d68cd",
+    "cad/step/chassis.step": "a0f683d0bf3b03880adc5016fb4888910d7845ea22aa2b283619e97936e361b3",
+    "cad/step/electronics_deck.step": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51",
+    "cad/step/pcb_clip_front_left.step": "5e36584edb2b251041dfd6cdf6272d8aa256f2378cd6c8b3ad0091017b1c8eaa",
+    "cad/step/pcb_clip_front_right.step": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f",
+    "cad/step/pcb_clip_rear_left.step": "2907bf86b0ca413f3724c7aefe773b8ff7a594eb0c3b07c4cb973eb83a3a9bbd",
+    "cad/step/pcb_clip_rear_right.step": "e98135619c650fe0a6bb92be69c831b4381dc5a75a89db2573905be50e4cf2ea",
+    "cad/step/wheel_mount_right.step": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
+    "cad/step/wrist_camera_mount.step": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f"
+  },
+  "script_sha256": "9758b7f035ec31f2ce56500044124918c512d54e4c80599026aab082e1430c5c",
+  "parts": {
+    "board_frame": {
+      "centre": [
+        45,
+        110
+      ],
+      "volume_mm3": 2654.307
+    },
+    "pcb_clip_rear_left": {
+      "centre": [
+        111,
+        145
+      ],
+      "volume_mm3": 584.133
+    },
+    "pcb_clip_rear_right": {
+      "centre": [
+        111,
+        122
+      ],
+      "volume_mm3": 584.133
+    },
+    "pcb_clip_front_left": {
+      "centre": [
+        111,
+        99
+      ],
+      "volume_mm3": 584.133
+    },
+    "pcb_clip_front_right": {
+      "centre": [
+        111,
+        76
+      ],
+      "volume_mm3": 584.133
+    },
+    "screw_card": {
+      "centre": [
+        33,
+        57
+      ],
+      "volume_mm3": 421.819
+    },
+    "slide_key": {
+      "centre": [
+        56,
+        57
+      ],
+      "volume_mm3": 259.63
+    },
+    "slide_lock": {
+      "centre": [
+        74,
+        55
+      ],
+      "volume_mm3": 762.496
+    },
+    "caster_pilots": {
+      "centre": [
+        29,
+        26
+      ],
+      "volume_mm3": 2117.442
+    },
+    "gemini_seat": {
+      "centre": [
+        56,
+        30
+      ],
+      "volume_mm3": 241.92
+    },
+    "nose_panel": {
+      "centre": [
+        155,
+        111
+      ],
+      "volume_mm3": 3115.334
+    },
+    "nose_slot": {
+      "centre": [
+        113,
+        54
+      ],
+      "volume_mm3": 1268.348
+    },
+    "nose_floor": {
+      "centre": [
+        92,
+        51
+      ],
+      "volume_mm3": 686.731
+    },
+    "wheel_foot": {
+      "centre": [
+        69,
+        23
+      ],
+      "volume_mm3": 761.557
+    },
+    "wheel_floor": {
+      "centre": [
+        88,
+        23
+      ],
+      "volume_mm3": 332.762
+    },
+    "shell_hook": {
+      "centre": [
+        111,
+        35
+      ],
+      "volume_mm3": 417.556
+    },
+    "floor_catch": {
+      "centre": [
+        135,
+        35
+      ],
+      "volume_mm3": 874.222
+    },
+    "wrist_saddle": {
+      "centre": [
+        156,
+        35
+      ],
+      "volume_mm3": 1252.081
+    }
+  },
+  "outputs": {
+    "Gemini-only.stl": "f0eeb0131c75f5b563c9f7414fbe99fbde7d825b13e7da07aebbf3cbb93dfa64",
+    "Hardware-only.stl": "626a3f533906b5fbf2a9965ce7a07e677826576cd2fcb135c9256951982cf7b3",
+    "Mounts-only.stl": "e3992f39c92c7fb449b21bdec6de0086f45a0a0e1cb345f6ff53e6f0853890a1",
+    "Nose-only.stl": "f71a065bb6ebc07f4d946c61d7231e15df66449a5c7bcfe115ca47911f90f05f",
+    "PCB-only.stl": "c495715fac00ded42abf2ca0d9b819aec03034ced7b17e08ef399df6936a005c",
+    "Retest.stl": "9c98ff1cb7c7dd1669ef632d7006f7730f6fd579260439b6fa3eaddee44537e2",
+    "Servo-spares.stl": "697af0ef9a5beebdebda1cb123c777d8d7fdf5709207db69952c023b844ea746",
+    "TidyBot-fit.3mf": "a4ac5ee1251a5977db25334019d854ec688d5b8f3314cfd482d80de585574f95",
+    "TidyBot-fit.stl": "d82971d158e71be77354c0601bacac51ddbce50326e2384327a2bb065c6e4138",
+    "checks.json": "1867ad2bdcd77bfd037e4c85182795fd58ef375f15057e45f06eb0eff98455c8",
+    "parts/board_frame.step": "604574db5c115140f29ef9b103da054e43d2a5402820b652a71c3a4cd8800427",
+    "parts/caster_pilots.step": "3e35121016e7e7c00ee2f18ac7a8441e88dff805cbc1e9f2be6a9e2b8b40d308",
+    "parts/floor_catch.step": "4e204ff53ec4fc31f88c450e17ed0552a8a671a8e407b9da92e5ee6429ce42f9",
+    "parts/gemini_seat.step": "567f016321f6dd6bbb01867ac17ff704ba1b0575c1239b8516be96ce82b1c3f8",
+    "parts/nose_floor.step": "d025bd49f51e4b0df6fce8b1776bcb7e4be42a8c59b1a7cdabb840f0b00d3a6e",
+    "parts/nose_panel.step": "c5aaa2c59dc25ace17b770cade51fc31935b3fe4012c5707c01d805f5679b3af",
+    "parts/nose_slot.step": "2206e423f3128444f10ef48f242e4009c631bc6875e1d4be937d1d977f44bc40",
+    "parts/pcb_clip_front_left.step": "5e36584edb2b251041dfd6cdf6272d8aa256f2378cd6c8b3ad0091017b1c8eaa",
+    "parts/pcb_clip_front_right.step": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f",
+    "parts/pcb_clip_rear_left.step": "2907bf86b0ca413f3724c7aefe773b8ff7a594eb0c3b07c4cb973eb83a3a9bbd",
+    "parts/pcb_clip_rear_right.step": "e98135619c650fe0a6bb92be69c831b4381dc5a75a89db2573905be50e4cf2ea",
+    "parts/screw_card.step": "a6315e5fd76a4bb4237539efefaa3864676b987d9d270809cc4a83be240043a0",
+    "parts/shell_hook.step": "c683b35808c7273f441ee44d7367e8d17eb7f1dd2de0070b20e2d71b1c8fd1a5",
+    "parts/slide_key.step": "7aa61503cdc8525112a0b913e1920e51034f1793cb2a49d320f1d78c343d90f1",
+    "parts/slide_lock.step": "d12c44dd3233cb8e3532bd0bb5f34db61d5e98c2d1b7cc8d095223424129a982",
+    "parts/wheel_floor.step": "f98fb77659c2dd22b6752220f4a0caf695a42a05d252a62b391020cb145fd9e7",
+    "parts/wheel_foot.step": "e6ce77dce59749c84a2db88f5fc8c54065fdc9dc654949a3d2148ac45678468b",
+    "parts/wrist_saddle.step": "dcddcd148d97478785eff67d4427804801b2853df7d8fc47eab8f4c826d68e56"
+  }
+}

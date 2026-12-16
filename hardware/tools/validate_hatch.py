@@ -1,5 +1,5 @@
 """Reload STEP in robot coordinates. Screen hinge installation, flap swing and pack access."""
-import json,subprocess
+import json
 import numpy as np,build123d as b
 from cad_common import box,cyl,xf
 from release_step import ROOT,MANIFEST,bounds,sha
@@ -7,7 +7,7 @@ from validate_step import overlap
 from cad_custom import camera_envelope,caster_envelopes
 from cad_wheels import purchased_wheel, rotation_reservation
 from panel_envelopes import volumes
-from params import DECK_Z, PI_STACK_X, PI_POST_HEIGHT
+from params import DECK_Z, PI_STACK_X, PI_STACK_Y, PI_POST_HEIGHT
 
 def fixtures():
     m=json.loads(MANIFEST.read_text()); f={}
@@ -19,17 +19,19 @@ def fixtures():
         f['hub_sweep_'+side]=rotation_reservation(side)
         f['hub_stationary_'+side]=purchased_wheel(side,'stationary')
     # Pi, lower HAT and boots follow the common stack datum. Upper board,
-    # both sets of posts and mated plugs are screened in validate_ddsm_hat.
+    # combs and mated plugs are screened in validate_ddsm_hat.
     dz=DECK_Z-74
     for n,x0,x1,y0,y1,z0,z1 in [('Pi 5',-51.95,36.55,-79.64,-22,78.55,97.53),('HAT',-51.52,13.65,-78.60,-20.98,92.40,113.56),('Pi USB plugs',36.5,58.,-57.7,-22.2,80.5,96.5),('HAT XT60 plug',11.5,32.7,-70.3,-54.4,99.45,107.55)]:
         shift = dz + (PI_POST_HEIGHT-18 if n in ('HAT','HAT XT60 plug') else 0)
-        f[n]=box(x0+PI_STACK_X,x1+PI_STACK_X,y0,y1,z0+shift,z1+shift)
+        f[n]=box(x0+PI_STACK_X,x1+PI_STACK_X,y0+PI_STACK_Y,y1+PI_STACK_Y,z0+shift,z1+shift)
     return f,m
 import cad_hatch as H
 from datums import LIFT
 from params import GROUND,SHELL_Y0,SHELL_Y1,SHELL_W,ROOF_REAR,ROOF_FRONT,SHELL_ZB
 BASE='36034ce7deffff99330efef01db4ff42149d9ffc'
-def original(rel):return json.loads(subprocess.check_output(['git','show',BASE+':'+rel],cwd=ROOT))
+# Archived reference from the published hatch report. The private commit
+# and its pre-compact guide do not exist in the public repository.
+ORIGINAL_HEIGHT = 132.1630719880678
 def main():
     f,m=fixtures();del f['pack_service'];door=f.pop('battery_hatch');tray=f.pop('battery_deck');shell=f['body_shell'];rows=[]
     def vol(a,b):
@@ -124,7 +126,7 @@ def main():
     for n,a in paths.items():
         for k,b in {**f,'operating tray':tray,'attached open flap':opened}.items():clear(n+'/'+k,a,b)
     check('negative: closed door blocks exit',vol(door,travel)>10)
-    oldheight=original('guide/data/guide.json')['parts']['body_shell']['bb'][1][2]-GROUND;htop=bounds(shell)[1,2]-GROUND
+    oldheight=ORIGINAL_HEIGHT;htop=bounds(shell)[1,2]-GROUND
     j=dict(check_count=len(rows),failures=[r for r in rows if not r['ok']],passed_geometry=all(r['ok'] for r in rows),physical_release=False,units='mm',v1_commit=BASE,step_sha256={p['id']:p['sha256'] for p in m['parts']},
       v1_shell_top_above_ground_mm=oldheight,compact_shell_top_above_ground_mm=round(htop,3),shell_height_reduction_mm=round(oldheight-htop,3),shell_width_mm=SHELL_W,rear_wall_y_mm=SHELL_Y0,nose_roof_y_mm=SHELL_Y1,rear_roof_reference_mm=ROOF_REAR,nose_roof_reference_mm=ROOF_FRONT,shoulder_lift_axis_mm=LIFT.tolist(),
       hinge_axis='robot X',hinge_center_mm=H.PIN,door_open_deg=H.OPEN_DEG,fit_angle_deg=fit_angle,

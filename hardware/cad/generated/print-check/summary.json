@@ -29,7 +29,7 @@
           {
             "path": "cad/step/chassis.step",
             "mode": "solid",
-            "status": "pass",
+            "status": "warn",
             "rules_run": [
               "solids",
               "sliver",
@@ -73,11 +73,38 @@
               "solids": 1,
               "extents_mm": [
                 162.20000020000003,
-                145.16137486385338,
-                97.33572922546087
+                145.16137486384298,
+                86.50000020000186
               ]
             },
-            "findings": [],
+            "findings": [
+              {
+                "rule": "concave_cosmetic",
+                "severity": "warn",
+                "message": "0.1mm strip sitting in a concave junction over 0.2mm2, which is polish where a structural chamfer belongs",
+                "value": 0.07,
+                "where": [
+                  93.97,
+                  57.82,
+                  1.5
+                ],
+                "plain": "a 0.1mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+                "label": "inside corner"
+              },
+              {
+                "rule": "sliver",
+                "severity": "warn",
+                "message": "2 faces under 1.0mm2, 0 accounted for",
+                "value": 0.208,
+                "where": [
+                  93.97,
+                  57.82,
+                  1.5
+                ],
+                "plain": "2 details too small to print cleanly, coming out as smears rather than shapes",
+                "label": "tiny detail"
+              }
+            ],
             "limitations": [
               "Heuristic findings, not proof of printability or mechanical safety.",
               "Curved faces and wall thickness are sampled; local defects can be missed.",
@@ -88,7 +115,7 @@
           }
         ]
       },
-      "step_sha256": "66bcaf3efbe7b1955bbcbec6d4261886b92a5bed8260c0bf5be830ae990f6e23"
+      "step_sha256": "a0f683d0bf3b03880adc5016fb4888910d7845ea22aa2b283619e97936e361b3"
     },
     {
       "id": "caster_mount",
@@ -160,9 +187,9 @@
             "stats": {
               "solids": 1,
               "extents_mm": [
-                51.47410645952199,
-                44.7,
-                5.600000000000003
+                54.04337824151571,
+                45.2,
+                14.5
               ]
             },
             "findings": [],
@@ -176,7 +203,7 @@
           }
         ]
       },
-      "step_sha256": "5a239e8b82ba056e7771e0468e90e92793d6582a9879f441b5c401238ae31edf"
+      "step_sha256": "198f5f163c9707635d3d5b0c3d04a308378a1c178ccae690a69096a4b00d68cd"
     },
     {
       "id": "battery_deck",
@@ -205,7 +232,7 @@
           {
             "path": "cad/step/battery_deck.step",
             "mode": "solid",
-            "status": "pass",
+            "status": "warn",
             "rules_run": [
               "solids",
               "sliver",
@@ -248,12 +275,26 @@
             "stats": {
               "solids": 1,
               "extents_mm": [
-                134.0,
-                77.25000000002501,
-                31.0
+                143.60000000000002,
+                78.750000000026,
+                36.35
               ]
             },
-            "findings": [],
+            "findings": [
+              {
+                "rule": "sliver",
+                "severity": "warn",
+                "message": "4 faces under 1.0mm2, 0 accounted for",
+                "value": 0.096,
+                "where": [
+                  36.39,
+                  129.26,
+                  2.9
+                ],
+                "plain": "4 details too small to print cleanly, coming out as smears rather than shapes",
+                "label": "tiny detail"
+              }
+            ],
             "limitations": [
               "Heuristic findings, not proof of printability or mechanical safety.",
               "Curved faces and wall thickness are sampled; local defects can be missed.",
@@ -264,7 +305,7 @@
           }
         ]
       },
-      "step_sha256": "70e892077185727b2345423c199503e360b5b4aa30605b2aec5aa16f011decd5"
+      "step_sha256": "8bead79ac276e91d1573b188f75a7781beb458a8458f05afced575b156244884"
     },
     {
       "id": "electronics_deck",
@@ -293,7 +334,7 @@
           {
             "path": "cad/step/electronics_deck.step",
             "mode": "solid",
-            "status": "pass",
+            "status": "warn",
             "rules_run": [
               "solids",
               "sliver",
@@ -336,12 +377,26 @@
             "stats": {
               "solids": 1,
               "extents_mm": [
-                133.0,
+                127.80000000000001,
                 61.0,
-                6.0
+                9.0
               ]
             },
-            "findings": [],
+            "findings": [
+              {
+                "rule": "sliver",
+                "severity": "warn",
+                "message": "2 faces under 1.0mm2, 0 accounted for",
+                "value": 0.807,
+                "where": [
+                  149.89,
+                  102.8,
+                  0.95
+                ],
+                "plain": "2 details too small to print cleanly, coming out as smears rather than shapes",
+                "label": "tiny detail"
+              }
+            ],
             "limitations": [
               "Heuristic findings, not proof of printability or mechanical safety.",
               "Curved faces and wall thickness are sampled; local defects can be missed.",
@@ -352,14 +407,14 @@
           }
         ]
       },
-      "step_sha256": "563fc697acfe12ab327f8147d888f105ac6da7efbb6fdd2e92d94556909a78c3"
+      "step_sha256": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51"
     },
     {
-      "id": "gemini_bracket_left",
+      "id": "battery_stop",
       "command": [
         "print-check",
         "check",
-        "cad/step/gemini_bracket_left.step",
+        "cad/step/battery_stop.step",
         "--printer",
         "bambu_a1_mini",
         "--material",
@@ -379,7 +434,7 @@
         "exit_code": 0,
         "results": [
           {
-            "path": "cad/step/gemini_bracket_left.step",
+            "path": "cad/step/battery_stop.step",
             "mode": "solid",
             "status": "pass",
             "rules_run": [
@@ -424,9 +479,9 @@
             "stats": {
               "solids": 1,
               "extents_mm": [
-                59.099086887511945,
-                26.767525156818323,
-                15.0
+                104.5,
+                26.599999999999994,
+                7.4
               ]
             },
             "findings": [],
@@ -440,14 +495,14 @@
           }
         ]
       },
-      "step_sha256": "ab9bed825da4e53fe81154af30e78d89a47bd64c6e77cf603b18a1e89f2f3271"
+      "step_sha256": "56f7cd660d84db7de576e7d522d82bfb734fdff4e4a48e6262d96b0bec789db9"
     },
     {
-      "id": "gemini_bracket_right",
+      "id": "pcb_clip_rear_left",
       "command": [
         "print-check",
         "check",
-        "cad/step/gemini_bracket_right.step",
+        "cad/step/pcb_clip_rear_left.step",
         "--printer",
         "bambu_a1_mini",
         "--material",
@@ -467,9 +522,9 @@
         "exit_code": 0,
         "results": [
           {
-            "path": "cad/step/gemini_bracket_right.step",
+            "path": "cad/step/pcb_clip_rear_left.step",
             "mode": "solid",
-            "status": "pass",
+            "status": "warn",
             "rules_run": [
               "solids",
               "sliver",
@@ -512,12 +567,26 @@
             "stats": {
               "solids": 1,
               "extents_mm": [
-                59.09908688750523,
-                26.76752515681902,
-                15.0
+                53.82600000000001,
+                18.19999999999999,
+                3.4
               ]
             },
-            "findings": [],
+            "findings": [
+              {
+                "rule": "sliver",
+                "severity": "warn",
+                "message": "1 faces under 1.0mm2, 0 accounted for",
+                "value": 0.85,
+                "where": [
+                  106.89,
+                  81.03,
+                  1.7
+                ],
+                "plain": "1 detail too small to print cleanly, coming out as smears rather than shapes",
+                "label": "tiny detail"
+              }
+            ],
             "limitations": [
               "Heuristic findings, not proof of printability or mechanical safety.",
               "Curved faces and wall thickness are sampled; local defects can be missed.",
@@ -528,7 +597,313 @@
           }
         ]
       },
-      "step_sha256": "845cb3b7768e720a51f2b492dd9aa7cb6c55395af5d9033c12dbb3ee100546c5"
+      "step_sha256": "2907bf86b0ca413f3724c7aefe773b8ff7a594eb0c3b07c4cb973eb83a3a9bbd"
+    },
+    {
+      "id": "pcb_clip_front_left",
+      "command": [
+        "print-check",
+        "check",
+        "cad/step/pcb_clip_front_left.step",
+        "--printer",
+        "bambu_a1_mini",
+        "--material",
+        "petg",
+        "--up",
+        "0",
+        "0",
+        "1",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "report": {
+        "schema_version": 1,
+        "tool_version": "0.1.0",
+        "exit_code": 0,
+        "results": [
+          {
+            "path": "cad/step/pcb_clip_front_left.step",
+            "mode": "solid",
+            "status": "warn",
+            "rules_run": [
+              "solids",
+              "sliver",
+              "build_volume",
+              "overhang",
+              "floating",
+              "hole_ceiling",
+              "stability",
+              "warp_risk",
+              "pin",
+              "projection_ratio",
+              "bed_bevel",
+              "concave_cosmetic",
+              "min_wall"
+            ],
+            "context": {
+              "bed": [
+                180.0,
+                180.0,
+                180.0
+              ],
+              "up": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "overhang_limit": 45.0,
+              "bridge_limit": 30.0,
+              "overhang_reach": 1.0,
+              "forward": null,
+              "projection_limit": 2.5,
+              "cosmetic_chamfer": 1.0,
+              "min_wall": 1.0,
+              "sliver_area": 1.0,
+              "warp_area": 20000.0,
+              "warp_radius": 8.0,
+              "material": "petg",
+              "accepted": {}
+            },
+            "stats": {
+              "solids": 1,
+              "extents_mm": [
+                53.82600000000001,
+                18.200000000000017,
+                3.4
+              ]
+            },
+            "findings": [
+              {
+                "rule": "sliver",
+                "severity": "warn",
+                "message": "1 faces under 1.0mm2, 0 accounted for",
+                "value": 0.85,
+                "where": [
+                  106.89,
+                  98.97,
+                  1.7
+                ],
+                "plain": "1 detail too small to print cleanly, coming out as smears rather than shapes",
+                "label": "tiny detail"
+              }
+            ],
+            "limitations": [
+              "Heuristic findings, not proof of printability or mechanical safety.",
+              "Curved faces and wall thickness are sampled; local defects can be missed.",
+              "build_volume may find another orientation while other rules use the requested up axis.",
+              "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+              "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+            ]
+          }
+        ]
+      },
+      "step_sha256": "5e36584edb2b251041dfd6cdf6272d8aa256f2378cd6c8b3ad0091017b1c8eaa"
+    },
+    {
+      "id": "pcb_clip_rear_right",
+      "command": [
+        "print-check",
+        "check",
+        "cad/step/pcb_clip_rear_right.step",
+        "--printer",
+        "bambu_a1_mini",
+        "--material",
+        "petg",
+        "--up",
+        "0",
+        "0",
+        "1",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "report": {
+        "schema_version": 1,
+        "tool_version": "0.1.0",
+        "exit_code": 0,
+        "results": [
+          {
+            "path": "cad/step/pcb_clip_rear_right.step",
+            "mode": "solid",
+            "status": "warn",
+            "rules_run": [
+              "solids",
+              "sliver",
+              "build_volume",
+              "overhang",
+              "floating",
+              "hole_ceiling",
+              "stability",
+              "warp_risk",
+              "pin",
+              "projection_ratio",
+              "bed_bevel",
+              "concave_cosmetic",
+              "min_wall"
+            ],
+            "context": {
+              "bed": [
+                180.0,
+                180.0,
+                180.0
+              ],
+              "up": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "overhang_limit": 45.0,
+              "bridge_limit": 30.0,
+              "overhang_reach": 1.0,
+              "forward": null,
+              "projection_limit": 2.5,
+              "cosmetic_chamfer": 1.0,
+              "min_wall": 1.0,
+              "sliver_area": 1.0,
+              "warp_area": 20000.0,
+              "warp_radius": 8.0,
+              "material": "petg",
+              "accepted": {}
+            },
+            "stats": {
+              "solids": 1,
+              "extents_mm": [
+                53.82599999999999,
+                18.19999999999999,
+                3.399999999999999
+              ]
+            },
+            "findings": [
+              {
+                "rule": "sliver",
+                "severity": "warn",
+                "message": "1 faces under 1.0mm2, 0 accounted for",
+                "value": 0.85,
+                "where": [
+                  106.89,
+                  81.03,
+                  1.7
+                ],
+                "plain": "1 detail too small to print cleanly, coming out as smears rather than shapes",
+                "label": "tiny detail"
+              }
+            ],
+            "limitations": [
+              "Heuristic findings, not proof of printability or mechanical safety.",
+              "Curved faces and wall thickness are sampled; local defects can be missed.",
+              "build_volume may find another orientation while other rules use the requested up axis.",
+              "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+              "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+            ]
+          }
+        ]
+      },
+      "step_sha256": "e98135619c650fe0a6bb92be69c831b4381dc5a75a89db2573905be50e4cf2ea"
+    },
+    {
+      "id": "pcb_clip_front_right",
+      "command": [
+        "print-check",
+        "check",
+        "cad/step/pcb_clip_front_right.step",
+        "--printer",
+        "bambu_a1_mini",
+        "--material",
+        "petg",
+        "--up",
+        "0",
+        "0",
+        "1",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "report": {
+        "schema_version": 1,
+        "tool_version": "0.1.0",
+        "exit_code": 0,
+        "results": [
+          {
+            "path": "cad/step/pcb_clip_front_right.step",
+            "mode": "solid",
+            "status": "warn",
+            "rules_run": [
+              "solids",
+              "sliver",
+              "build_volume",
+              "overhang",
+              "floating",
+              "hole_ceiling",
+              "stability",
+              "warp_risk",
+              "pin",
+              "projection_ratio",
+              "bed_bevel",
+              "concave_cosmetic",
+              "min_wall"
+            ],
+            "context": {
+              "bed": [
+                180.0,
+                180.0,
+                180.0
+              ],
+              "up": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "overhang_limit": 45.0,
+              "bridge_limit": 30.0,
+              "overhang_reach": 1.0,
+              "forward": null,
+              "projection_limit": 2.5,
+              "cosmetic_chamfer": 1.0,
+              "min_wall": 1.0,
+              "sliver_area": 1.0,
+              "warp_area": 20000.0,
+              "warp_radius": 8.0,
+              "material": "petg",
+              "accepted": {}
+            },
+            "stats": {
+              "solids": 1,
+              "extents_mm": [
+                53.82599999999999,
+                18.200000000000017,
+                3.399999999999999
+              ]
+            },
+            "findings": [
+              {
+                "rule": "sliver",
+                "severity": "warn",
+                "message": "1 faces under 1.0mm2, 0 accounted for",
+                "value": 0.85,
+                "where": [
+                  106.89,
+                  98.97,
+                  1.7
+                ],
+                "plain": "1 detail too small to print cleanly, coming out as smears rather than shapes",
+                "label": "tiny detail"
+              }
+            ],
+            "limitations": [
+              "Heuristic findings, not proof of printability or mechanical safety.",
+              "Curved faces and wall thickness are sampled; local defects can be missed.",
+              "build_volume may find another orientation while other rules use the requested up axis.",
+              "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+              "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+            ]
+          }
+        ]
+      },
+      "step_sha256": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f"
     },
     {
       "id": "wheel_mount_left",
@@ -1030,16 +1405,68 @@
                 "label": "inside corner"
               },
               {
+                "rule": "concave_cosmetic",
+                "severity": "warn",
+                "message": "1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs",
+                "value": 1.6,
+                "where": [
+                  126.0,
+                  167.98,
+                  20.48
+                ],
+                "plain": "a 1.6mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+                "label": "inside corner"
+              },
+              {
+                "rule": "concave_cosmetic",
+                "severity": "warn",
+                "message": "1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs",
+                "value": 1.6,
+                "where": [
+                  102.0,
+                  167.98,
+                  20.48
+                ],
+                "plain": "a 1.6mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+                "label": "inside corner"
+              },
+              {
+                "rule": "concave_cosmetic",
+                "severity": "warn",
+                "message": "1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs",
+                "value": 1.6,
+                "where": [
+                  78.0,
+                  167.98,
+                  20.48
+                ],
+                "plain": "a 1.6mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+                "label": "inside corner"
+              },
+              {
+                "rule": "concave_cosmetic",
+                "severity": "warn",
+                "message": "1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs",
+                "value": 1.6,
+                "where": [
+                  54.0,
+                  167.98,
+                  20.48
+                ],
+                "plain": "a 1.6mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+                "label": "inside corner"
+              },
+              {
                 "rule": "min_wall",
                 "severity": "warn",
-                "message": "0.59mm section, under the 1.00mm this printer lays down reliably",
-                "value": 0.588,
+                "message": "0.56mm section, under the 1.00mm this printer lays down reliably",
+                "value": 0.564,
                 "where": [
-                  35.0,
-                  18.4,
-                  66.56
+                  145.94,
+                  169.78,
+                  13.73
                 ],
-                "plain": "0.59mm section, under the 1.00mm this printer lays down reliably",
+                "plain": "0.56mm section, under the 1.00mm this printer lays down reliably",
                 "label": "thin wall"
               },
               {
@@ -1074,9 +1501,9 @@
                 "message": "3 faces under 1.0mm2, 0 accounted for",
                 "value": 0.0,
                 "where": [
-                  46.0,
+                  134.0,
                   169.79,
-                  13.01
+                  13.13
                 ],
                 "plain": "3 details too small to print cleanly, coming out as smears rather than shapes",
                 "label": "tiny detail"
@@ -1092,7 +1519,7 @@
           }
         ]
       },
-      "step_sha256": "267aa5986c38f96c400cb361a362d784d485768d71f76963347fde305c389cc7"
+      "step_sha256": "a4c8d6cf51ddbfb83f7f9226247e30dad3a49e395a1249432a51691bef9db490"
     },
     {
       "id": "body_front_panel",
@@ -1165,8 +1592,8 @@
               "solids": 1,
               "extents_mm": [
                 120.0,
-                70.6200000000002,
-                16.274977313957002
+                75.71401373806845,
+                23.041277223402336
               ]
             },
             "findings": [],
@@ -1180,7 +1607,7 @@
           }
         ]
       },
-      "step_sha256": "0f1d87ecff38fe8262fa9cc9d548c41e5879aba4932303e6a44f48b229bab18c"
+      "step_sha256": "15ad5a7165d457b48364767c927bb7565c808ae4689ca2f61de8b3b0df75041f"
     },
     {
       "id": "battery_hatch",
@@ -1268,7 +1695,7 @@
           }
         ]
       },
-      "step_sha256": "e4d49b4248d04a7a69b45f1f2a0f13685b5702c1a0bc926be00b133253b7ba42"
+      "step_sha256": "59c48fd87e182eeb3c33281a0788d4ba15be2f30dfd89a58da5e5e73568e7439"
     },
     {
       "id": "wrist_camera_mount",
@@ -1340,8 +1767,8 @@
             "stats": {
               "solids": 1,
               "extents_mm": [
-                55.403788784641996,
-                39.969128342987005,
+                66.40378878464199,
+                51.813179520185,
                 26.0
               ]
             },
@@ -1356,7 +1783,7 @@
           }
         ]
       },
-      "step_sha256": "9d8a2fd678938c7bb331e06fe422f3a663d8e0517184574bdf058f124cc4115d"
+      "step_sha256": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f"
     }
   ]
 }

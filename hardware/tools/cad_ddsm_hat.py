@@ -16,8 +16,7 @@ from OCP.TopLoc import TopLoc_Location
 
 from cad_common import box
 from cad_pi5 import PI_SEAT, SERVO_TOP, DDSM_FACE, stack_transforms
-from cad_hat_mount import mounting_hardware
-from params import PI_STACK_X
+from params import PI_STACK_X, PI_STACK_Y
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = json.loads((ROOT/'cad/vendor/waveshare-ddsm-driver-hat-a/provenance.json').read_text())['boards']
@@ -79,4 +78,4 @@ def lead_allocations():
         for h,row in [(0,'low'),(8,'high')]:
             groups[f'Pi {col} {row}'] = [(36.5,58,y-7,y+7,PI_SEAT+1.3+h,PI_SEAT+8.3+h),
                                          (57,69,y-2.5,y+2.5,PI_SEAT+2.2+h,PI_SEAT+7.2+h)]
-    return {k:[box(*args).translate((PI_STACK_X,0,0)) for args in v] for k,v in groups.items()}
+    return {k:[box(*args).translate((PI_STACK_X,PI_STACK_Y,0)) for args in v] for k,v in groups.items()}

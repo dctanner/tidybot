@@ -27,25 +27,21 @@ The BOM needs about 0.75 m each of red and black 16 AWG, and 0.3 m of 24 AWG.
 | **24 AWG silicone, button to switch** | [Logic RC 24 AWG, 1 m black + 1 m red](https://www.ebay.co.uk/itm/404992509856) (jadlamracing) | **£4.49** |
 | 24 AWG, alternative | [Logic RC 24 AWG, 1 m black + 1 m red](https://www.ebay.co.uk/itm/152736186695) (midlandhelicopters) | £4.21 |
 
-## Standoffs
+## Board mounting
 
-| BOM item | Source | Price | Match |
-|---|---|---|---|
-| Pi to Bus Servo HAT, M2.5 (F-PI-POST) | Four 20 mm female–female posts supplied with the Waveshare boards | No separate purchase | Check the seated header and thread depth. The deck seats are printed. The four upper posts are [M2.5 male–female, 20 mm body + 6 mm stud](https://www.vital-parts.co.uk/threaded-hex-standoffs-male-female/11325-hmf-m25-20-s5-npb); see [stack schedule](../docs/DDSM_STACK.md). |
+Print the [four PCB clips](../docs/DDSM_STACK.md) in PETG. Use the supplied stacking header; no board hardware needs ordering.
 
-## Screws, nuts and inserts
+## Screws
 
-Use the [hardware checklist](../BOM.md#hardware) for the complete order. These are alternative suppliers, not additional parts. Check kit head and standoff sizes first.
+Use the [hardware checklist](../BOM.md#hardware) for the complete order. These are alternative suppliers, not additional parts. Check spare horn screws for head size, thread pitch and under-head length before ordering.
 
 Accu sells single screws, with prices falling as quantity rises. Supplier pack sizes are not installation counts.
 
 | BOM code | Qty | Accu listing | Price at that qty |
 |---|---:|---|---|
-| F-M3x8 M3 × 8 button head (head 5.7 mm) | 15 | [SSB-M3-8-A2](https://www.accu.co.uk/socket-button-screws/8102-SSB-M3-8-A2) | Check at order |
-| F-M3x6 M3 × 6 button head | 3 + 2 = 5 | [SSB-M3-6-A2](https://www.accu.co.uk/socket-button-screws/8101-SSB-M3-6-A2) | £0.43 each at 2+ |
-| F-M3-NUT M3 hex nut | 13 | [HPN-M3-A2](https://www.accu.co.uk/hexagon-nuts/7888-HPN-M3-A2) | Check at order |
-| F-M3x50 M3 × 50 button head | 4 | [SSB-M3-50-A2](https://www.accu.co.uk/socket-button-screws/8115-SSB-M3-50-A2) | Check at order |
-| F-M25x10 M2.5 × 10 socket cap | 8 | [SSCF-M2.5-10-A2](https://www.accu.co.uk/metric-cap-head-screws/3806-SSCF-M2-5-10-A2) | Check both HAT kits first |
+| F-M3x6 M3 × 6 button head | 7 less checked spares | [SSB-M3-6-A2](https://www.accu.co.uk/socket-button-screws/8101-SSB-M3-6-A2) | £0.43 each at 2+ |
+| F-M3x12 M3 × 12 button head | 4 | [SSB-M3-12-A2](https://www.accu.co.uk/socket-button-screws/8104-SSB-M3-12-A2) | Check at order |
+| F-M3-LOCK M3 locknut | 4 | [HNN-M3-A2](https://www.accu.co.uk/hexagon-nylon-locking-nuts/7944-HNN-M3-A2) | Check at order |
 
 ## Straps, ties and tape (RS)
 
@@ -65,8 +61,7 @@ UK sellers, read 2026-11-18. Most of these listings offer several sizes or pack 
 | 7.5 A MINI blade fuse | [10 × 7.5 A mini blade fuse, 32 V DC](https://www.ebay.co.uk/itm/253030084585) | £3.79 for 10 | Generic, not Littelfuse. Unbranded fuses are less certain to open at their rating: the Littelfuse part is the safer choice for F1 |
 | MINI inline fuse holder | [In-line mini blade fuse holder](https://www.ebay.co.uk/itm/402943931078) | from £2.89 | Generic. Check the wire gauge (the BOM uses 14–16 AWG) and the body size against the F1 space in the left side bay |
 | Rear button, 12 mm momentary | none suitable found | — | eBay had mostly latching or 25 mm buttons; the Bulgin MAV0120 is not listed. Stay with the RS/Digi-Key Bulgin |
-| M3 button head screws (6 and 8 mm) | [Bolt Base M3 A2 button head, ISO 7380](https://www.ebay.co.uk/itm/221299712136) | from about £1.55 per pack | Separate packs; M3 head listed as Ø5.7 × 1.65 mm. Confirm received dimensions and seating. |
-| M3 hex nuts | [A2 hex full nuts, DIN 934, M2–M16](https://www.ebay.co.uk/itm/305434480639) | price not read | Same plain nuts for wheel feet, decks, rear caster and wrist. |
+| M3 button head screws (6 mm) | [Bolt Base M3 A2 button head, ISO 7380](https://www.ebay.co.uk/itm/221299712136) | from about £1.55 per pack | Head listed as Ø5.7 × 1.65 mm. Confirm received dimensions and seating. |
 
 Worth noting: Accu also sells on eBay (for example [100 × Accu M3 × 25 countersunk](https://www.ebay.co.uk/itm/406570092610)), but its own site sells single screws, which is cheaper for this BOM.
 

@@ -178,7 +178,7 @@ def build_catalogue(root=ROOT, frames_path=FRAMES):
                           source_frame=p['source_frame'], source_from_reference=np.linalg.inv(rigid(p['bed_from_source'])).tolist(),
                           bed_from_source=p['bed_from_source'], **f,
                           volume_mm3=p['volume_mm3'], reference_bounds_mm=p['bounds_mm'],
-                          provenance='cad/vendor/so101/step/provenance.json' if stock else manifest_path,
+                          provenance='cad/sources/so101/step/provenance.json' if stock else manifest_path,
                           print_check=check, placement_status='unverified_reference' if name == OPTIONAL else 'nominal_design',
                           release_approved=False))
     mount = selection['mount']

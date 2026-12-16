@@ -24,7 +24,7 @@ class Docs(unittest.TestCase):
         parts = manifest()["parts"]
         custom = {p["id"]: p["file"] for p in parts if p["material"] == "petg"}
         official = {p["id"]: f"cad/print/so101/{p['id']}.stl" for p in parts if p["material"] != "petg"}
-        self.assertEqual((len(custom), len(official)), (12, 6))
+        self.assertEqual((len(custom), len(official)), (15, 6))
         self.assertIn("wrist_camera_mount", custom)
         self.assertEqual(rows, {**custom, **official})
         for file in rows.values():
@@ -49,12 +49,13 @@ class Docs(unittest.TestCase):
 
     def test_guide_matches_its_sources(self):
         guide = json.loads((ROOT / "guide/data/guide.json").read_text())
-        self.assertEqual((len(guide["prints"]), len(guide["steps"])), (18, 18))
+        self.assertEqual((len(guide["prints"]), len(guide["steps"])), (21, 18))
         self.assertFalse(any(p['id'].startswith('ddsm_') for p in guide['prints']))
         for i in (4,11):
             step = guide['steps'][i-1]
-            self.assertTrue({'F-HAT-POST','F-M25x10'} <= {f['code'] for f in step['fasteners']})
-            self.assertTrue({'hw_pi_fixings','hw_hat_supports','hw_hat_top'} <= set(step['purchased']))
+            self.assertIn('F-PI-HAT',{f['code'] for f in step['fasteners']})
+            self.assertTrue({'hw_pi5','hw_hat','hw_ddsm_hat'} <= set(step['purchased']))
+            self.assertEqual(sum(n.startswith('pcb_clip_') for n in step['printed']),4)
         self.assertFalse(guide["release_approved"])
         for file, digest in guide["generated"]["sources"].items():
             self.assertEqual(sha(ROOT / file), digest, f"guide.json is stale for {file}: regenerate the guide")
@@ -75,40 +76,37 @@ class Docs(unittest.TestCase):
         rows = {h['code']: h for h in parse_bom()['hardware']}
         buttons = {code: row['qty'] for code, row in rows.items()
                    if row['item'].startswith('M3 × ') and 'button head' in row['item']}
-        self.assertEqual(buttons, {'F-M3x6': 3+2, 'F-M3x8': 4+2+3+2, 'F-M3x12': 4, 'F-M3x50': 4})
-        self.assertEqual(rows['F-M3-NUT']['qty'], 3+4+2)
+        self.assertEqual(buttons, {'F-M3x6': 3+2+2, 'F-M3x12': 4})
         self.assertEqual(rows['F-M3-LOCK']['qty'],4)
-        for code in ('F-M3x12','F-M3-LOCK'):
+        self.assertIn('DIN 985',rows['F-M3-LOCK']['item'])
+        self.assertFalse({'F-M3x8','F-M3-NUT'} & rows.keys())
+        for code in ('F-M3x6','F-M3x12','F-M3-LOCK'):
             self.assertIn('https://www.accu.co.uk/', rows[code]['source_html'])
         self.assertIn('KA2.5 × 12',rows['F-HUB']['item'])
         self.assertIn('countersunk',rows['F-HUB']['item'])
         self.assertIn('waveshare.com/wiki/UGV_Suspension',rows['F-HUB']['source_html'])
-        self.assertEqual(rows['F-M25x10']['qty'], 4+4)
+        self.assertFalse({'F-M25x10','F-HAT-POST','F-PI-POST','F-M3x50'} & rows.keys())
         self.assertFalse({'F-INS','F-TRAY','F-PI-DECK','F-HAT-TOP'} & rows.keys())
         self.assertNotIn('F-WRIST-SP',rows)
         self.assertEqual(rows['F-WRIST-M2']['qty'],4)
-        self.assertEqual(len([h for h in rows.values() if h['supply']=='buy']),10)
+        self.assertEqual(rows['F-WRIST-M2']['unit_usd_cents'],0)
+        buy=[h for h in rows.values() if h['supply']=='buy']
+        self.assertEqual((len(buy),sum(h['qty'] for h in buy)),(4,21))
+        self.assertEqual(sum(h['qty']*h['unit_usd_cents'] for h in buy),800)
         self.assertEqual(rows['F-HUB']['qty'], 6)
         self.assertIn('self-tapping', rows['F-HUB']['item'])
-        for code,kind in [('F-PI-POST','female–female'),('F-HAT-POST','male–female')]:
-            self.assertIn('20 mm',rows[code]['item'])
-            self.assertIn(kind,rows[code]['item'])
-        for code in ('F-PI-POST','F-HAT-POST'):
-            self.assertEqual(rows[code]['qty'],4)
-            self.assertIn('https://',rows[code]['source_html'])
 
     def test_buy_list_does_not_charge_for_kit_contents(self):
         from guide_data import parse_bom
         from guide_steps import HARDWARE_USE
         bom = parse_bom()
         self.assertEqual({r['code'] for r in bom['hardware'] if r['supply']=='included'},
-                         {'F-PI-POST','F-PI-HAT','F-955','F-SERVO'})
-        self.assertEqual(HARDWARE_USE['F-M3x6'], [9,14])
+                         {'F-PI-HAT','F-955','F-SERVO','F-WRIST-M2'})
+        self.assertEqual(HARDWARE_USE['F-WRIST-M2'],[17])
+        self.assertEqual(HARDWARE_USE['F-M3x6'], [8,9,17])
         self.assertIn(11,HARDWARE_USE['F-SERVO'])
-        self.assertEqual(HARDWARE_USE['F-M3-NUT'],[9,11,12,16,17])
         self.assertEqual({code for code,steps in HARDWARE_USE.items() if 10 in steps},
-                         {'F-HUB','F-M3-LOCK','F-M3x12'})
-        self.assertEqual(HARDWARE_USE['F-M3x50'],[11,12])
+                         {'F-HUB','F-M3x12','F-M3-LOCK'})
         camera_lead, = [p for p in bom['purchased'] if 'IMX335-B supplied' in p['item']]
         self.assertEqual(camera_lead['supply'],'included')
         hat_leads, = [p for p in bom['purchased'] if p['item'].startswith('Short USB-A')]

@@ -1,11 +1,11 @@
 """Robot-from-vendor datums (mm); nominal hardware targets, not kit measurements."""
 import numpy as np
 
-from params import DECK_Z, DECK_T, PI_BOSS_H, PI_POST_HEIGHT, HAT_FACE_SPACING, PI_STACK_X
+from params import DECK_Z, DECK_T, PI_BOSS_H, PI_POST_HEIGHT, HAT_FACE_SPACING, PI_STACK_X, PI_STACK_Y
 
 PI_X0 = -51.5 + PI_STACK_X
-PI_XY = ((PI_X0, PI_X0+85.), (-78., -22.))
-PI_HOLES = tuple((x, y) for x in (PI_X0+3.5, PI_X0+61.5) for y in (-74.5, -25.5))
+PI_XY = ((PI_X0, PI_X0+85.), (-78.+PI_STACK_Y, -22.+PI_STACK_Y))
+PI_HOLES = tuple((x, y+PI_STACK_Y) for x in (PI_X0+3.5, PI_X0+61.5) for y in (-74.5, -25.5))
 # OBJ8569 (bare PCB) in Raspberry Pi Ltd's rpi-5b_no_graphics.step.
 PI_STEP_BOTTOM, PI_STEP_TOP = .030, 1.306
 PI_SEAT = DECK_Z + DECK_T + PI_BOSS_H
@@ -32,4 +32,6 @@ def stack_transforms():
     pi, servo = normal_stack_transforms(pi_seating_z=PI_SEAT, kit_gap=KIT_GAP)
     ddsm = np.array([[0,-1,0,PI_X0+65.], [-1,0,0,-22.],
                      [0,0,-1,DDSM_FACE], [0,0,0,1.]])
+    for board in (pi, servo, ddsm):
+        board[1,3] += PI_STACK_Y
     return {'pi5': pi, 'servo_hat': servo, 'ddsm_hat': ddsm}

@@ -322,16 +322,68 @@
             "label": "inside corner"
           },
           {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.6,
+            "where": [
+              126.0,
+              167.98,
+              20.48
+            ],
+            "plain": "a 1.6mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.6,
+            "where": [
+              102.0,
+              167.98,
+              20.48
+            ],
+            "plain": "a 1.6mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.6,
+            "where": [
+              78.0,
+              167.98,
+              20.48
+            ],
+            "plain": "a 1.6mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.6,
+            "where": [
+              54.0,
+              167.98,
+              20.48
+            ],
+            "plain": "a 1.6mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
             "rule": "min_wall",
             "severity": "warn",
-            "message": "0.59mm section, under the 1.00mm this printer lays down reliably",
-            "value": 0.588,
+            "message": "0.56mm section, under the 1.00mm this printer lays down reliably",
+            "value": 0.564,
             "where": [
-              35.0,
-              18.4,
-              66.56
+              145.94,
+              169.78,
+              13.73
             ],
-            "plain": "0.59mm section, under the 1.00mm this printer lays down reliably",
+            "plain": "0.56mm section, under the 1.00mm this printer lays down reliably",
             "label": "thin wall"
           },
           {
@@ -366,9 +418,9 @@
             "message": "3 faces under 1.0mm2, 0 accounted for",
             "value": 0.0,
             "where": [
-              46.0,
+              134.0,
               169.79,
-              13.01
+              13.13
             ],
             "plain": "3 details too small to print cleanly, coming out as smears rather than shapes",
             "label": "tiny detail"
@@ -384,5 +436,5 @@
       }
     ]
   },
-  "step_sha256": "267aa5986c38f96c400cb361a362d784d485768d71f76963347fde305c389cc7"
+  "step_sha256": "a4c8d6cf51ddbfb83f7f9226247e30dad3a49e395a1249432a51691bef9db490"
 }

@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Purchased parts and leads for the build guide's 3D view. Display only.
 
-Each part is drawn from the vendor's own 3D model where one was found
-(cad/vendor/*, hashes in each provenance.json) and otherwise as a simple shape
-at the datasheet size. Positions come from params.py, datums.py, cad_pi5.py,
+Purchased parts use simple shapes sized from reference bounds or
+datasheet dimensions. Positions come from params.py, datums.py, cad_pi5.py,
 the rear-control envelopes and the harness table in docs/ELECTRONICS.md.
 Leads are tubes along the harness routes. None of this is a fit check: the
 Pi/HAT stack height is a display value (the kit is unmeasured), and lead paths
@@ -27,9 +26,9 @@ OUT = ROOT / 'cad/generated/hardware'
 VIEW_FROM_ROBOT = np.array([[.001, 0, 0, 0], [0, 0, .001, 0], [0, -.001, 0, 0], [0, 0, 0, 1]])
 
 # Display heights for the unmeasured Pi/HAT stack (see docs/ELECTRONICS.md).
-from params import PI_STACK_X, PI_POST_HEIGHT, HAT_FACE_SPACING
+from params import PI_STACK_X, PI_STACK_Y
 from cad_pi5 import PI_SEAT as PI_BOARD_Z, SERVO_TOP
-DISPLAY_STACK = 'Both tiers use 20 mm bodies per the builder’s fit check. Confirm actual GPIO engagement.'
+DISPLAY_STACK = 'Four printed combs set two 20 mm gaps. Confirm actual GPIO engagement.'
 
 COLOURS = dict(pcb='#1f6b3a', pcb_blue='#1d3f73', metal='#b8bcc2', black='#26282b', red='#c0392b',
                cell='#2f6fb3', yellow='#e3b505', servo='#2b2d30', usb='#3a3d42', white='#e9e6df', wire_sig='#d9a400')
@@ -131,68 +130,50 @@ LEADS = [
     ('lead_pack', 'Factory pack lead to removable coupling', '3S drone LiPo', 'pair', 1.2,
      [(-32,-62,46),(-33,-69,46),(-29,-74,46),(-24,-74,46)]),
     ('lead_pack_pos', 'Shared XT60 input to F1; remaining harness not routed', 'MINI inline fuse holder', 'red', 1.25,
-     [(15,-74,46),(21,-74,46),(23,-68,47),(16,-66,48),(0,-66,48),(-50,-66,48),(-55,-62,48),(-59,-54,48)]),
+     [(15,-74,46),(21,-74,46),(23,-68,47),(16,-66,48),(0,-66,48),(-50,-66,48),(-55,-62,48),(-63,-54,48)]),
     ('lead_servo_arm', 'Included servo lead: HAT H2 → shoulder_lift servo', 'Feetech STS3215', 'servo', 1.1,
-     [(-45+PI_STACK_X, -62, SERVO_TOP+6), (-56+PI_STACK_X, -61, SERVO_TOP+14), (-64, -40, 100), (-55, -14, 95), (-25, -13, 80), (-4, -10, 36), (-4, 8, 36), (-8, 12, 62), (-21, 12, 92), (-21, 10, 112), (-18, 10, 112.7)]),
+     [(-45+PI_STACK_X, -62, SERVO_TOP+6), (-56+PI_STACK_X, -61, SERVO_TOP+14), (-64, -40, 100), (-55, -14, 95), (-34, -12, 67), (-27, -4, 58), (-24, 8, 61), (-24, 12.15, 75), (-23.5, 12.15, 95), (-22.5, 12.15, 102), (-20.1, 12.15, 105), (-20.1, 12.15, 107), (-21, 10, 112), (-20, 10, 112.7)]),
 
     # starts at the USB-C socket in Orbbec's model: camera left end, about 18 mm behind the face
     ('lead_usb_gemini', 'Gemini USB cable', 'Right-angle USB-C', 'usb', 2.0,
      [(-44.7, 53.4, 67.2), (-55, 53.4, 67.2), (-55, 50, 78), (-54, 30, 80), (-50, 5, 88), (-40, -12, 92), (40, -12, 92), (70, -24, 88), (70, -49.7, 74.5), (58+PI_STACK_X, -49.7, 74.5)]),
     ('lead_usb_wrist', 'IMX335-B cable (from the shoulder)', 'IMX335-B supplied', 'usb', 1.6,
-     [(-22, 18, 116), (-22, 17, 94), (-4, 14, 62), (4, 8, 36), (4, -10, 36), (12, -12, 84), (66, -16, 88), (70, -30, 74.5), (58+PI_STACK_X, -30, 74.5)]),
+     [(-36, 14, 120), (-32, 14, 115.6), (-30, 14, 112), (-26, 15, 110), (-22, 15.3, 108), (-20.4, 15.3, 105.7), (-23, 15.3, 102), (-24, 15.3, 74), (-25, 14, 56), (-26, 5, 48), (-23, -7, 45), (-16, -10, 50), (12, -12, 84), (66, -16, 88), (70, -30, 74.5), (58+PI_STACK_X, -30, 74.5)]),
 ]
 
 
 # ------------------------------------------------------------------ parts
 def pi_stack():
-    from cad_pi5 import PI_X0, stack_transforms
-    from cad_ddsm_hat import positioned_boards, mounting_hardware, lead_allocations
-    pi = Vendor('cad/vendor/raspberry-pi-5/raspberry-pi-5.glb')
-    hat = Vendor('cad/vendor/waveshare-bus-servo-hat-a/waveshare-bus-servo-hat-a.glb')
-    # Pi: STEP board corner at the origin, ports toward +x, GPIO along +y, board underside at z 0.
-    m_pi = pi.mesh(); m_pi.apply_transform(stack_transforms()['pi5'])
-    # HAT: the frame of cad_pi5.normal_stack_transforms (hat y runs right to left), board top at z 0.
-    m_hat = hat.mesh()
-    m_hat.apply_transform(stack_transforms()['servo_hat'])
-    upper = positioned_boards()['ddsm_hat']
-    # The vendor STEP includes faces without a display triangulation. OCCT's
-    # STL writer emits available triangles without altering the exact fit model.
-    import build123d as b
-    from tempfile import TemporaryDirectory
-    with TemporaryDirectory() as tmp:
-        path = Path(tmp) / 'upper.stl'
-        if not b.export_stl(upper, path, tolerance=.12, angular_tolerance=.35):
-            raise ValueError('Could not tessellate the DDSM HAT for display')
-        upper_mesh = paint([(trimesh.load(path, force='mesh'), '#284e72')])
-    hardware = mounting_hardware()
-    def fixings(*prefixes):
-        return paint([(from_shape(s), '#c99141' if 'post' in k else '#b7c8d4')
-                      for k,s in hardware.items() if k.startswith(prefixes)])
+    from cad_pi5 import PI_X0, DDSM_FACE
+    from cad_ddsm_hat import lead_allocations
+    def pcb(width,y0,y1,z,t,colour):
+        return paint([(box(PI_X0,PI_X0+width,y0+PI_STACK_Y,y1+PI_STACK_Y,z,z+t),colour)])
+    m_pi = pcb(85,-78,-22,PI_BOARD_Z,1.276,'#287852')
+    m_hat = pcb(65,-78,-21,SERVO_TOP-1.6,1.6,'#365187')
+    upper_mesh = pcb(85,-79,-22,DDSM_FACE,1.6,'#284e72')
     ports = lead_allocations()
     def ends(names, color):
         return paint([(from_shape(s), color) for n in names for s in ports[n]])
     # Active Cooler: no vendor model. A block over the SoC at roughly its published size.
     cooler = paint([(box(PI_X0 + 20, PI_X0 + 66, -70, -28, PI_BOARD_Z + 1.4, PI_BOARD_Z + 14.5), '#3b3f45'),
                     (cylinder(14, (PI_X0 + 43, -49, PI_BOARD_Z + 14.4), (PI_X0 + 43, -49, PI_BOARD_Z + 14.6)), '#202226')])
+    cooler.apply_translation([0,PI_STACK_Y,0])
     return [
-        dict(id='hw_ddsm_hat', label='DDSM Driver HAT (A), components down', bom='Waveshare DDSM Driver', group='pi', mesh=upper_mesh, approx='Display triangulation of populated vendor STEP in screened pose; fit checks use the exact STEP.'),
-        dict(id='hw_pi_fixings', label=f'Pi: four 10 mm screws and four {PI_POST_HEIGHT:g} mm female–female posts', bom='Waveshare Bus Servo Driver', group='pi', mesh=fixings('deck screw','Pi post'), approx='Separate M2.5 hardware. Check supplied posts against F-PI-POST.'),
-        dict(id='hw_hat_supports', label=f'Four M2.5 × {HAT_FACE_SPACING:g} mm male–female standoffs', bom='Waveshare DDSM Driver', group='pi', mesh=fixings('HAT post'), approx='6 mm studs point down through the Bus Servo board into the lower posts. No threads drawn.'),
-        dict(id='hw_hat_top', label='Four M2.5 × 10 mm socket caps', bom='Waveshare DDSM Driver', group='pi', mesh=fixings('top screw'), approx='Same screws as below the Pi. Check ≥9 mm female thread depth, roof and pad clearance.'),
+        dict(id='hw_ddsm_hat', label='DDSM Driver HAT (A), components down', bom='Waveshare DDSM Driver', group='pi', mesh=upper_mesh, approx='PCB outline only. ' + DISPLAY_STACK),
         dict(id='lead_usb_hat', label='USB ends, both HATs', bom='Short USB-A', group='usb', mesh=ends(['servo Type_C1','DDSM ESP32 Type_C2'],'#45494a'), approx='The upper USB-C boot overlaps the rear switch allowance. Check the actual plug and insulated terminals, unpowered.'),
         dict(id='lead_ddsm', label='Wheel ports P3/P4', bom='Waveshare DDSM210', group='leads', mesh=ends(['DDSM P3 TTL','DDSM P4 TTL'],'#45494a'), approx='Boot and first bends only; dress extensions clear of tyres.'),
         dict(id='hw_xt60_ddsm', label='Y output 2 → DDSM HAT XT60', bom='XT60 parallel Y', group='leads', mesh=ends(['DDSM XT60'],'#d3ae24'), approx='Protected branch; mated end only.'),
-        dict(id='hw_pi5', label='Raspberry Pi 5', bom='Raspberry Pi 5', group='pi', mesh=m_pi, source=pi,
-             approx='Raspberry Pi Ltd 3D model (MIT), small surface parts left out. ' + DISPLAY_STACK),
+        dict(id='hw_pi5', label='Raspberry Pi 5', bom='Raspberry Pi 5', group='pi', mesh=m_pi,
+             approx='PCB outline only. ' + DISPLAY_STACK),
         dict(id='hw_cooler', label='Active Cooler', bom='Active Cooler', group='pi', mesh=cooler,
              approx='Simple shape: Raspberry Pi publishes no 3D model of the Active Cooler. ' + DISPLAY_STACK),
-        dict(id='hw_hat', label='Bus Servo Driver HAT (A)', bom='Waveshare Bus Servo Driver', group='pi', mesh=m_hat, source=hat,
-             approx='Waveshare 3D model, small surface parts left out. ' + DISPLAY_STACK),
+        dict(id='hw_hat', label='Bus Servo Driver HAT (A)', bom='Waveshare Bus Servo Driver', group='pi', mesh=m_hat,
+             approx='PCB outline only. ' + DISPLAY_STACK),
     ]
 
 
 # F1 centred in Y between the revised deck stands; robot-frame mm.
-FUSE_BOUNDS = (-66,-58,-62.5,-40.5,39,53)
+FUSE_BOUNDS = (-69,-61,-63.5,-41.5,39,53)
 
 def power_parts():
     from cad_hatch import pack as shape_pack, keeper
@@ -247,21 +228,17 @@ def drive_parts():
     return out
 
 
-def through_bolts():
-    from cad_fixings import bolted_joints
+def chassis_screws():
+    from cad_fixings import wheel_joints, caster_screws
     from cad_wheels import MOUNT_YZ, hub_screw, handed
-    stock = {'deck': ('F-M3x50', 'Decks to floor', 'pi'),
-             'caster': ('F-M3x6', 'Rear caster flange', 'casters'),
-             'wheel': ('F-M3x12', 'Wheel feet', 'casters')}
-    out = []
-    for name,pairs in bolted_joints().items():
-        code,label,group = stock[name]
-        mesh = paint([(from_shape(shape),colour) for pair in pairs
-                      for shape,colour in zip(pair, ('#aabac5','#db9a49'))])
-        nuts = 'DIN 985 M3 locknuts, nylon up' if name=='wheel' else 'plain M3 nuts'
-        out.append(dict(id='hw_bolts_'+name, label=f'{label}: {len(pairs)} bolts and nuts',
-                        bom=code, group=group, mesh=mesh,
-                        approx=f'{code} and {nuts} (gold). Nominal envelopes; no threads.'))
+    out = [dict(id='hw_bolts_caster',label='Rear caster: three M3 × 6 screws',
+                bom='F-M3x6',group='casters',mesh=paint([(from_shape(s),'#aabac5') for s in caster_screws()]),
+                approx='Form threads in the PETG carrier; check flange grip.')]
+    out.append(dict(id='hw_bolts_wheel',label='Wheel feet: four M3 × 12 bolts and four locknuts',
+                    bom='F-M3x12',group='casters',
+                    mesh=paint([(from_shape(s),colour) for pair in wheel_joints()
+                                for s,colour in zip(pair,('#aabac5','#db9a49'))]),
+                    approx='DIN 985 M3 locknuts (gold), nylon up. Nominal envelopes without threads.'))
     for side in ('left','right'):
         screws = [handed(hub_screw(y,z),side) for y,z in MOUNT_YZ]
         out.append(dict(id='hw_hub_screws_'+side, label=f'{side.title()} hub: 3 KA2.5 × 12 self-tappers',
@@ -271,16 +248,14 @@ def through_bolts():
 
 
 def camera_parts():
-    from datums import CAMT
-    cam = Vendor('cad/vendor/orbbec-gemini-335/orbbec-gemini-335.glb')
-    m = cam.mesh(drop_colours={(255, 255, 0), (255, 255, 62)}, recolour={(0, 133, 255): '#3a3d42'})   # drop field-of-view markers
-    lo, hi = m.bounds
-    if abs((hi[0] - lo[0]) - 89.4) > 1 or abs((hi[1] - lo[1]) - 25) > 1:
-        raise ValueError('Gemini model size changed')
-    m.apply_translation([0, 0, -11.4])   # housing face to z 0, body behind it, as camera_envelope()
-    m.apply_transform(CAMT)
-    return [dict(id='hw_gemini', label='Orbbec Gemini 335', bom='Orbbec Gemini', group='camera', mesh=m, source=cam,
-                 approx='Orbbec 3D model (V2.0 housing; its blue body recoloured dark grey), placed on the camera envelope datum.')]
+    from cad_custom import camera_envelope
+    from cad_gemini import CAMERA_HOLE_X, camera_screw
+    return [dict(id='hw_gemini',label='Orbbec Gemini 335',bom='Orbbec Gemini',group='camera',
+                 mesh=paint([(from_shape(camera_envelope()),'#353c43')]),
+                 approx='Rounded housing envelope on the tower wall, not on the panel.'),
+            dict(id='hw_camera_screws',label='Gemini: two M3 × 6 buttons',bom='F-M3x6',group='camera',
+                 mesh=paint([(from_shape(camera_screw(x)),'#db9a49') for x in CAMERA_HOLE_X]),
+                 approx='Hold the camera on the 4 mm lip. Insert straight from behind through plain holes. Maximum entry 3 mm.')]
 
 
 def arm_servos():
@@ -343,8 +318,32 @@ EXPLODE = dict(pi=[0, 0, 40], deck=[0, 0, -30], battery=[0, -72, 0], bay=[-40, 0
 
 
 def items():
-    result = pi_stack() + power_parts() + controls_parts() + drive_parts() + through_bolts() + camera_parts() + arm_servos() + leads()
+    result = pi_stack() + power_parts() + controls_parts() + drive_parts() + chassis_screws() + camera_parts() + arm_servos() + leads()
     for it in result:
+        # Public checkout: never distribute purchased-part triangulations.
+        # Only take measurements from them; retain authored leads/fasteners.
+        name = it['id']
+        if it.get('source') or name.startswith(('hw_arm_servo_', 'hw_wheel_')):
+            lo,hi = it['mesh'].bounds
+            center = (lo+hi)/2
+            if name.startswith('hw_wheel_'):
+                sign = 1 if name.endswith('right') else -1
+                def hub(x,r,length):
+                    return cylinder(r,(sign*x-length/2,11,35.25),(sign*x+length/2,11,35.25),64)
+                pieces = [(hub(67.5,37.25,20),'#2b3034'), (hub(67.5,22,21),'#747c82'),
+                          (hub(53,12.5,14),'#575f68')]
+            elif name.startswith('hw_caster_'):
+                r = (hi[2]-lo[2])*.44
+                ball = trimesh.creation.icosphere(subdivisions=2,radius=r)
+                ball.apply_translation([*center[:2],lo[2]+r])
+                seat = cylinder(min(hi[:2]-lo[:2])/2,(*center[:2],hi[2]-.32*(hi[2]-lo[2])),(*center[:2],hi[2]))
+                pieces = [(ball,'#dedede'),(seat,'#505259')]
+            else:
+                m = trimesh.creation.box(hi-lo).apply_translation(center)
+                pieces = [(m,'#e6ac42' if name=='hw_xt60_pack' else '#353c43')]
+            it['mesh'] = paint(pieces)
+            it.pop('source',None)
+            it['approx'] = 'Illustrative purchased part only. Not a fit gauge.'
         e = EXPLODE[it['group']]
         if e is None:
             e = [-45 if 'left' in it['id'] else 45, 0, 0]
@@ -372,7 +371,7 @@ def main():
         meta[it['id']] = dict(label=it['label'], bom=it['bom'], group=it['group'], explode=it['explode'], approx=it['approx'],
                               bb=np.round(bb, 4).tolist(), c=np.round((bb[0] + bb[1]) / 2, 4).tolist(),
                               provenance=src.provenance if src else 'tools/guide_hardware.py', product=src.product if src else '')
-    inputs = {p: sha(ROOT / p) for p in INPUTS}
+    inputs = {p: sha(ROOT / p) for p in INPUTS if not p.startswith('cad/vendor/')}
     for it in found:
         if it.get('source'):
             inputs[it['source'].rel] = sha(it['source'].path)

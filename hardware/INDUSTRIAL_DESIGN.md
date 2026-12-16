@@ -15,7 +15,7 @@ The approved picture fixes the character and the architecture. It is not a dimen
 
 ## Materials and detail
 
-Warm chalk (white) PETG for the shell, front panel and chassis (with its integral flush shoulder collar). Graphite at real joints, in the camera window, on the removable wheel mounts and on internal brackets and mounts. Dark tyres and honest metal hardware. No logo, light bar, texture or dark body belt.
+Warm chalk (white) PETG for the shell, front panel and chassis (with its integral open shoulder frame). Graphite at real joints, in the camera window, on the removable wheel mounts and on internal brackets and mounts. Dark tyres and honest metal hardware. No logo, light bar, texture or dark body belt.
 
 The shell is one piece, printed roof-down, so the roof takes the texture of the build plate. Its roof edges start with a 45° chamfer and blend into a radius so they print without supports. All fasteners are underneath. The only seams on the chalk surfaces are around the front panel and the shoulder insert. Layer lines and seams are shown as they are; a print is not passed off as a moulding.
 

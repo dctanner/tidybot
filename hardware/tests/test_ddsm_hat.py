@@ -35,25 +35,34 @@ class DDSMStackGeometry(unittest.TestCase):
     def test_all_four_columns_are_coaxial(self):
         import numpy as np
         from cad_pi5 import DDSM_FACE, PI_HOLES, SERVO_TOP, stack_transforms
-        from cad_hat_mount import mounting_hardware
+        from cad_hat_mount import CLIPS
+        from _common import robot_parts
+        from validate_step import overlap
+        from cad_common import box
         t = stack_transforms()['ddsm_hat']
         np.testing.assert_allclose(t[:3,:3]@[0,0,1],[0,0,-1])
         self.assertAlmostEqual(np.linalg.det(t[:3,:3]),1.)
         actual = {tuple((t@[x,y,0,1])[:3]) for x in (3.5,52.5) for y in (3.5,61.5)}
-        self.assertEqual(actual,{(x,y,DDSM_FACE) for x,y in PI_HOLES})
+        np.testing.assert_allclose(sorted(actual),sorted((x,y,DDSM_FACE) for x,y in PI_HOLES))
         self.assertEqual(DDSM_FACE-SERVO_TOP,20.)
-        hardware = mounting_hardware()
-        self.assertEqual(len(hardware),16)
-        for i,xy in enumerate(PI_HOLES):
-            deck,base,post,top = [hardware[f'{k} {i}'].bounding_box()
-                                  for k in ('deck screw','Pi post','HAT post','top screw')]
-            for bb in (deck,base,post,top):
-                np.testing.assert_allclose(list(bb.center())[:2],xy,atol=1e-6)
-            self.assertAlmostEqual(base.size.Z,20.)
-            self.assertAlmostEqual(post.size.Z,20.+6.)  # body plus male thread
-            self.assertAlmostEqual(deck.max.Z-base.min.Z,2.724)
-            self.assertAlmostEqual(base.max.Z-post.min.Z,4.4)
-            self.assertAlmostEqual(post.max.Z,DDSM_FACE)
-            self.assertAlmostEqual(post.max.Z-top.min.Z,8.4)
-            self.assertAlmostEqual(top.max.Z-DDSM_FACE,4.1)
-            self.assertAlmostEqual(top.size.Z,deck.size.Z)
+        parts=robot_parts('electronics_deck',*CLIPS)
+        self.assertEqual(set(CLIPS.values()),set(PI_HOLES))
+        for name,(x,y) in CLIPS.items():
+            clip=parts[name]
+            from cad_common import cyl
+            for lo in (SERVO_TOP-1.6,DDSM_FACE):
+                for z in (lo,lo+1.51):
+                    nib=cyl(.74,.09,at=(x,y,z))
+                    self.assertAlmostEqual(overlap(clip,nib),nib.volume)
+                board=box(x-1.65,x+1.65,y-1.6,y+1.6,lo,lo+1.6)
+                hole=cyl(1.5,2,at=(x,y,lo-.2))
+                self.assertLess(overlap(clip,board-hole),1e-5)
+                self.assertGreater(overlap(clip,board-hole.translate((1,0,0))),.1)
+            deck=parts['electronics_deck']
+            self.assertLess(overlap(clip,deck),1e-5)
+            # Shoe must not pull out or lift free while latched.
+            for delta in [(0,-2 if y<-50 else 2,0),(0,0,1)]:
+                self.assertGreater(overlap(clip.translate(delta),deck),1)
+            for z in [SERVO_TOP-1.6,DDSM_FACE]:
+                land=box(x-1,x+1,y-1,y+1,z-.1,z)
+                self.assertAlmostEqual(overlap(clip,land),land.volume)

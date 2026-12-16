@@ -10,7 +10,7 @@ Read the [print-check skill](../.pi/skills/print-check/SKILL.md) before changing
 |---|---|
 | Dimensions | `tools/params.py` |
 | Arm placement, kinematics, fixed interface positions | `tools/datums.py` |
-| Part geometry | `tools/cad_*.py`: `cad_shell` (shell), `cad_front_panel`, `cad_hatch` (rear door, shelf, shared deck stands and keyed rocker opening), `cad_custom` (chassis with integral shoulder tower, caster mount, electronics deck, Gemini arms and caster envelopes), `cad_shoulder` (shoulder tower), `cad_wheels` (DDSM210 and removable mount), `cad_gemini`, `cad_pi5`, `cad_hat_mount` and `cad_ddsm_hat` (stack, standoffs, fasteners and plug allowances) |
+| Part geometry | `tools/cad_*.py`: `cad_shell` (shell), `cad_front_panel`, `cad_hatch` (rear door, indexed battery stop, shelf and keyed rocker opening), `cad_locks` (rail keys, floor snaps and caster bayonet), `cad_custom` (chassis with integral shoulder tower, caster mount, electronics deck, tower-braced camera wall and caster envelopes), `cad_shoulder` (shoulder tower), `cad_wheels` (DDSM210 and removable mount), `cad_gemini`, `cad_pi5`, `cad_hat_mount` and `cad_ddsm_hat` (stack, printed clips and plug allowances) |
 | Exported print files | `cad/step/*.step` (custom), `cad/step/so101/*.step` (CAD copies of the official arm parts, for assembly checks only) |
 | Manifest | `cad/generated/step-manifest.json`: every STEP file, its hash, bed placement and source hashes |
 | Official print files | `cad/print/so101/*.stl`, unmodified |
@@ -51,10 +51,11 @@ Run from `hardware/` with `export PYTHONPATH="$PWD/tools"`.
    for v in step front_panel rear_controls hatch liners wheels gemini pi5; do .venv-cad/bin/python tools/validate_$v.py; done
    .venv-cad/bin/python -m unittest discover -s tests
    ```
-   `validate_gemini.py` currently exits 1 for the known open issues in [STATUS.md](STATUS.md).
+   `validate_gemini.py` and `validate_pi5.py` currently exit 1 for the known open issues in [STATUS.md](STATUS.md).
 5. Refresh the preview sheet, guide and CAD exports (`NEW-TAG` must be a new name):
    ```sh
    .venv-cad/bin/python tools/render_preview.py
+   .venv-cad/bin/python tools/render_clip_section.py
    .venv-cad/bin/python tools/textcad.py frames
    .venv-cad/bin/python tools/textcad.py catalogue
    .venv-cad/bin/python tools/textcad_pipeline.py generate --refresh NEW-TAG

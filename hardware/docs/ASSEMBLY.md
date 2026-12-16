@@ -1,6 +1,6 @@
 # Assembly
 
-**Nothing has been bought, printed, assembled or powered. This is a build plan, not a tested procedure.** Parts are in [BOM.md](../BOM.md) and [PRINTING.md](../PRINTING.md); power ratings are in [POWER.md](../POWER.md). Open issues are listed in [STATUS.md](STATUS.md).
+**This is a build plan, not a qualified assembly procedure.** Parts are in [BOM.md](../BOM.md) and [PRINTING.md](../PRINTING.md); power ratings are in [POWER.md](../POWER.md). Review the wrist hold and other open issues in [STATUS.md](STATUS.md).
 
 Work through the numbered sections in order. Sections 1 to 4 are done on the bench before the robot is put together.
 
@@ -8,7 +8,7 @@ Work through the numbered sections in order. Sections 1 to 4 are done on the ben
 
 Count **five** 12 V arm servos, **two DDSM210** motor wheels, a Pi 5, Active Cooler and two different Waveshare HATs. Check the rocker, fuse holder, pre-made leads and parallel Y. Dry-fit with an inert 100 × 46 × 21 mm pack gauge.
 
-Fit the Active Cooler. Dry-fit the Pi on the deck's integral seats. Check the Bus Servo Driver HAT (A) with its header fully seated and four female–female M2.5 posts: 20 mm from Pi top to lower PCB underside. Stop if the header and posts disagree. Fit the DDSM board components down on [four 20 mm standoffs](DDSM_STACK.md) directly above the lower posts, GPIO **unmated**. Check roof, rocker, cables and pad isolation.
+Fit the Active Cooler. Dry-fit the Pi on the four locating pins and seat the Bus Servo Driver HAT (A) on the supplied header. Dry-fit the [four printed clips](DDSM_STACK.md). Check the 20 mm clear gap at **each** tier. Stop if any clip would bend a board or load a connector. DDSM goes components down, GPIO **unmated**. Check roof, rocker, cables and pad isolation.
 
 Dry-fit the round rocker, four insulated spades and both Y ends. Check the lower XT60 side exit, USB plugs and wire bends with the shelf and shell installed. Do not force straight plugs into the reserved space. [Panel and hatch](REAR_CONTROLS.md).
 
@@ -45,36 +45,41 @@ The DDSM HAT is a **separate USB device and address space**, not arm bus IDs 6 a
 
 ## 5. Mechanical assembly
 
-Sort the M3 button heads by length under the head: **6 mm for the rear ball and Gemini, 8 mm for caster legs, Gemini bases, wrist and body, 12 mm for wheel feet, 50 mm through the decks**. Separate the nine plain M3 nuts from the four taller wheel locknuts. Keep the motor self-tappers separate. No heat-set inserts or washers.
+Set aside the screws needed for the arm itself. Count remaining [checked horn screws](../fit-check/README.md) toward **seven M3 × 6 button heads**: three rear caster, two wrist saddle and two Gemini. Reserve **four M3 × 12 through-bolts and four DIN 985 M3 locknuts** for the drive wheels. Keep the pointed motor self-tappers separate. No inserts or washers.
 
-Test a Ø2.5 mm PETG pilot on scrap. Start an M3 × 8 squarely by hand, backing off if it binds. Use a 2 mm hex key, not a power driver. Only the six shell/panel bosses and three caster legs form threads this way. If a boss splits, spins or needs excessive torque, stop. On reassembly turn backwards until the screw finds the existing thread. Inspect retention after vibration and heat cycling.
+Five M3 screws use Ø2.8 mm PETG pilots. Check the vertical and horizontal test samples first, including thread retention. Leave clearance holes and bought parts untouched. Start squarely with a 2 mm hex key, not a power driver. Stop for cracking, binding or spinning. Check every snap returns fully. Never use the shell, a PCB or the pack to force a tight latch.
+
+Mount the [Gemini on the tower](GEMINI_MOUNT.md) **before** fitting the wheels, shoulder servo, electronics or shell. With the camera off, seat both M3 × 6 buttons on the flat backs of the wings and measure tip projection past each inclined ear. Reject any that could exceed 3 mm. Remove them. Hold the camera against both ears with its rear edge on the thin 4 mm lip. Support it until both screws are secure. Use a slim 2 mm hex driver from behind.
 
 ### Chassis, drive and wheels
 
-- Fit the two DDSM210 hubs on the bench. Disconnect power. With one pilot up and the lead down, seat both ribs on the upper stationary flats. Slide one M3 DIN 985 locknut into each foot from inboard, nylon up. Use three **KA2.5 × 12 countersunk self-tappers** per hub. Check each seated screw projects 5 mm including the point before fitting the motor. Keep the lead straight until the screws are tight, then bend it up clear of the floor. See [hub mounting and lead dress](WHEEL_LINERS.md). Offer each unit from outboard and fit two **M3 × 12 button heads** up through the floor. Check nylon engagement, then spin by hand before and after lowering the shell.
-- Screw the caster mount to the floor from below with three M3 × 8 screws directly into its legs, disc uppermost. Before installing the shelf, fit the rear caster base under the disc with three M3 × 6 screws up through the flange and three plain M3 nuts on top. Check full thread engagement, ball rotation and shelf clearance. Stop if the disc bows or contacts the shelf. Fit the front caster flat under the floor using its two supplied screws and nuts. Omit caster spacers.
-- Fit the fixed battery shelf loosely on the short posts after wrapping the 20 mm keeper around its waist. Before installing the shell, tilt the flap bottom out about 25° and push its top hinge bosses onto the two inward-facing shelf pivots. Check both ears spring back and the flap swings freely. Leave the pack out. The electronics deck secures both decks. See [rear hatch](REAR_CONTROLS.md).
+- Fit the two DDSM210 hubs on the bench. Disconnect power. Slide one M3 DIN 985 locknut into each foot from inboard, metal face down and nylon up. With one pilot up and the lead down, seat both ribs on the upper stationary flats. Use three **KA2.5 × 12 countersunk self-tappers** per hub. Check each seated screw projects 5 mm including the point before fitting the motor. Keep the lead straight until the screws are tight, then bend it up clear of the floor. See [hub mounting and lead dress](WHEEL_LINERS.md). Offer each unit from outboard and fit two **M3 × 12 button heads** up through the floor. Check the bolts extend past the nylon and the feet sit flat, then spin by hand before and after lowering the shell.
+- Lock the caster mount from **above** the floor. Start with the three toes in the wide entries, disc uppermost. Turn **16° counterclockwise as seen from above** until the forward floor detent returns behind the stem. Check all toes beneath the floor, all three pads seated and no reverse rotation. Fit the rear caster from below with three M3 × 6 screws through the flange into the disc. Measure flange grip first: 1.6 mm gives 4.4 mm in the 4.8 mm disc. Reject projecting tips, bowing or contact with the keeper. Check ball rotation. For removal unload the caster, remove shelf and caster, ease the front detent towards the ball opening and reverse the turn. Fit the front caster flat with its two supplied screws and nuts. Omit spacers.
+- Fit the fixed battery shelf with the 20 mm keeper around its waist. Set it 5 mm aft, drop the four wide openings over the lower keys and slide towards the nose until both outer spring fingers return. Verify it cannot lift or slide back. Fit the [indexed stop and push-fit hinge](REAR_CONTROLS.md) before the electronics deck. Leave the pack out.
 
 ### Deck and shoulder
 
-- Drop the shoulder_lift servo straight into the chassis's integral shoulder tower pocket and fit all four supplied M2 servo screws through the teardrop access bores in the tower's side walls ([SHOULDER_INSERT.md](SHOULDER_INSERT.md)). Route the arm servo lead and wrist camera cable through the −X connector bay, down the internal 41° chute and out the rear arch. The shell covers the side screw bores, so fasten the servo before the shell goes on.
-- Fit the electronics deck **first on the bench**: run four M2.5 × 10 screws up through the integrated seats and Pi into the supplied 20 mm female–female posts. Lower the deck onto the tray pillars at Z64. Pass four M3 × 50 bolts down through both decks and the chassis, with four M3 nuts under the floor. Hold the nuts with a 5.5 mm driver and snug evenly. Check full engagement, bowing and pack clearance. Seat the Bus Servo HAT face up on the lower 2×20 coupler.
-- Fit the four standoffs directly above the lower posts. Screw the 6 mm male ends of the 20 mm M2.5 standoffs through the Bus Servo HAT into the 20 mm posts. These hold the lower board down. Start all four by hand before snugging.
-- Fit the inverted DDSM board on the same four axes after dressing both boards' leads. Leave the upper GPIO socket empty. Use four more M2.5 × 10 screws, only with ≥9 mm usable thread in the upper posts. With power disconnected check the [roof and rear switch clearances](DDSM_STACK.md). The upper USB-C boot in CAD overlaps the switch allowance. Do not force the plug or press it against the terminals. Verify no unintended continuity through the hardware.
+- Drop the shoulder_lift servo straight into the chassis's integral shoulder tower pocket and fit all four supplied M2 servo screws through the teardrop access bores before fitting the shell ([SHOULDER_INSERT.md](SHOULDER_INSERT.md)). Lay the arm servo lead and wrist camera cable side by side into the open −X notch. Run them down the outside of the tower, inside the shell. Keep the moving cable clear of the horn and roof edge. Do not thread the leads through the lattice.
+- Fit the electronics deck on the bench first. Seat the Pi on all four printed pins, USB ports to robot right. Mate the Bus Servo HAT face up on the supplied 2×20 coupler. Support the board at the intended height, not by its pins.
+- Fit the inverted DDSM board after dressing the leads. Leave the upper GPIO socket empty. Support both boards parallel at the 20 mm clear gaps while aligning their mounting holes. Do not let the upper board rest on components.
+- Slide the four clips onto the notched deck edges from front and rear. Feed the edges of both HATs into their slots together. Check the round bumps nest in the mounting holes from above and below, each shoe latches underneath the deck and neither board bows. Do not lever against components. Lower the completed deck onto the shelf keys 5 mm aft, slide forward and check both front fingers have latched. Dress the wires and retain separate strain relief. Check [roof and rear switch clearances](DDSM_STACK.md). The upper USB-C boot overlaps the switch allowance. Do not force it against the terminals.
+
+### Fit the shell
+
+- Leave the front panel off. Fit the rocker, dress the insulated harness, and check the compact Gemini cable and the leads beside the servo clear the shell. Remove all power sources. Support the camera cable independently.
+- Lower the open-front shell vertically. Check both side latches return under the floor. The two front corners should land on the chassis against the solid locator shoulders. Stop if either corner rocks or the camera touches anything.
 
 ### Front panel and shell
 
-- Fit the two Gemini arms and the camera to the front panel on the bench ([GEMINI_MOUNT.md](GEMINI_MOUNT.md)).
-- Hold the panel tilted about 25° with its bottom edge outward. Hook its top tongue up behind the lip in the shell, then swing the bottom in until it lies against the shell and the four keys enter their sockets. Do not force it. See [FRONT_PANEL.md](FRONT_PANEL.md).
-- The front panel is located but not retained. Fit the rocker on the rear shell first, route the detachable insulated harness clear of the hinge and lower catches, and lower the shell with all sources removed. Fit four M3 × 8 screws from below; the front two retain the panel.
+- Hold the bottom of the panel tilted outward about 25°. Hook the upper tongue into the shell, then swing the bottom in. The four arc keys follow their sockets. Depress both horizontal tabs just enough to slip under the floor. Check both teeth have risen into their windows. Alternate light pressure at the corners: no rocking or rattle. Never pull a misaligned shell into place with these tabs. See [FRONT_PANEL.md](FRONT_PANEL.md).
 - Check the hatch again with the shell fitted. Pull the bottom edge out from below, swing the flap up and hold it open. The top hinge stays attached. Lower the flap and press the bottom corners closed. Test retention with an inert pack.
-- To service electronics: disconnect and remove the pack through the hatch; unplug external power and all other feeds. Support and remove the upper arm, disconnect the camera and panel loom, remove the shell screws and lift off. Do not pry out a live rocker.
+- For service, disconnect all feeds and remove the pack. **Remove the panel before lifting the shell.** Press both tabs down, swing the panel out and unhook it. The camera stays on the chassis. Support and remove the upper arm. Disconnect the rocker harness, move both side tongues toward the centreline and lift the shell vertically. Release the deck fingers, slide the electronics deck 5 mm aft and lift. The shelf releases separately. Remove the decks before loosening the camera.
 
 ### Arm
 
 Assemble the official SO-101 follower from the upper arm outward, following the [official guide](https://github.com/TheRobotStudio/SO-ARM100) but leaving out the base and shoulder-pan parts. The shoulder_lift servo is already in the shoulder insert; fit the upper arm to it after the shell is on. The shell cannot be lifted off again until the upper arm is removed. Keep the arm supported whenever servo torque is off.
 
-Seat the wrist holder’s two M3 nuts before installing the gripper servo. Fit the [IMX335-B and custom holder](WRIST_CAMERA.md) with power disconnected and the USB connector at the free end.
+**Wrist hold:** test the [IMX335-B saddle](WRIST_CAMERA.md) off the arm first. The target 3 mm projection into the follower conflicts with the modeled servo clearance requirement. Do not seat the screws on the robot until the clearance check passes. Do not use the follower allowance for the Gemini.
 
 ## 6. Tests before closing or operating
 

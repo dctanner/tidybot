@@ -25,7 +25,7 @@
       {
         "path": "cad/step/chassis.step",
         "mode": "solid",
-        "status": "pass",
+        "status": "warn",
         "rules_run": [
           "solids",
           "sliver",
@@ -69,11 +69,38 @@
           "solids": 1,
           "extents_mm": [
             162.20000020000003,
-            145.16137486385338,
-            97.33572922546087
+            145.16137486384298,
+            86.50000020000186
           ]
         },
-        "findings": [],
+        "findings": [
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.1mm strip sitting in a concave junction over 0.2mm2, which is polish where a structural chamfer belongs",
+            "value": 0.07,
+            "where": [
+              93.97,
+              57.82,
+              1.5
+            ],
+            "plain": "a 0.1mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "sliver",
+            "severity": "warn",
+            "message": "2 faces under 1.0mm2, 0 accounted for",
+            "value": 0.208,
+            "where": [
+              93.97,
+              57.82,
+              1.5
+            ],
+            "plain": "2 details too small to print cleanly, coming out as smears rather than shapes",
+            "label": "tiny detail"
+          }
+        ],
         "limitations": [
           "Heuristic findings, not proof of printability or mechanical safety.",
           "Curved faces and wall thickness are sampled; local defects can be missed.",
@@ -84,5 +111,5 @@
       }
     ]
   },
-  "step_sha256": "66bcaf3efbe7b1955bbcbec6d4261886b92a5bed8260c0bf5be830ae990f6e23"
+  "step_sha256": "a0f683d0bf3b03880adc5016fb4888910d7845ea22aa2b283619e97936e361b3"
 }

@@ -25,12 +25,27 @@
             "petg": "cad/bambu/process/tidybot_structural_petg.json",
             "pla": "cad/bambu/process/tidybot_structural_pla.json"
         },
-        "gemini_bracket_left": {
+        "battery_stop": {
             "default": "petg",
             "petg": "cad/bambu/process/tidybot_structural_petg.json",
             "pla": "cad/bambu/process/tidybot_structural_pla.json"
         },
-        "gemini_bracket_right": {
+        "pcb_clip_rear_left": {
+            "default": "petg",
+            "petg": "cad/bambu/process/tidybot_structural_petg.json",
+            "pla": "cad/bambu/process/tidybot_structural_pla.json"
+        },
+        "pcb_clip_front_left": {
+            "default": "petg",
+            "petg": "cad/bambu/process/tidybot_structural_petg.json",
+            "pla": "cad/bambu/process/tidybot_structural_pla.json"
+        },
+        "pcb_clip_rear_right": {
+            "default": "petg",
+            "petg": "cad/bambu/process/tidybot_structural_petg.json",
+            "pla": "cad/bambu/process/tidybot_structural_pla.json"
+        },
+        "pcb_clip_front_right": {
             "default": "petg",
             "petg": "cad/bambu/process/tidybot_structural_petg.json",
             "pla": "cad/bambu/process/tidybot_structural_pla.json"

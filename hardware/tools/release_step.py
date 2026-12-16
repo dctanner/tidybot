@@ -19,10 +19,9 @@ import numpy as np
 from datums import P2R
 from cad_common import xf
 from cad_vendor import load_source
-from cad_gemini import GEMINI_IDS
 from cad_wheels import PRINTABLE_IDS as WHEEL_IDS, WHEEL_RADIUS, WHEEL_CENTER_X, GROUND_Z, VENDOR_PROVENANCE
 from cad_front_panel import FRONT_ID, face_down_rotation
-from cad_shell import envelopes, shell_bosses, bracket_bosses, shell_boss_keepout, build_shell_parts
+from cad_shell import envelopes, build_shell_parts
 from cad_custom import build_parts
 from cad_wrist import build_wrist_mount
 from params import AXLE_Z
@@ -61,6 +60,10 @@ def bounds(shape):
 
 
 def rotation(name):
+    if name.startswith('pcb_clip_'):
+        return RYM90
+    if name == 'battery_stop':
+        return RXM90
     if name == 'battery_hatch':
         return np.array([[1,0,0],[0,0,-1],[0,1,0]])  # exterior face down
     if name in STOCK_ROTATIONS:
@@ -73,8 +76,6 @@ def rotation(name):
         return np.linalg.inv(P2R())[:3, :3]
     if name == "caster_mount":   # top face down
         return np.diag([1, -1, -1])
-    if name in GEMINI_IDS:
-        return RYM90 if name.endswith("left") else RY90
     return np.eye(3)
 
 
@@ -94,7 +95,7 @@ def placement_ok(shape):
 
 
 def build_all():
-    parts = build_parts(envelopes, shell_bosses, bracket_bosses, shell_boss_keepout)
+    parts = build_parts(envelopes)
     parts.update(build_shell_parts())
     from cad_hatch import build_door
     parts['battery_hatch']=build_door()
@@ -118,6 +119,17 @@ def manifest_part_path(entry):
     return path
 
 
+def integrated_volume(shape):
+    """Adaptive quadrature for curved, trimmed surfaces in a STEP round trip."""
+    from OCP.BRepGProp import BRepGProp
+    from OCP.GProp import GProp_GProps
+    props = GProp_GProps()
+    error = BRepGProp.VolumeProperties_s(shape.wrapped, props, 1e-9)
+    if not 0 <= error < 1e-6:
+        raise ValueError(f"Volume integration did not converge: {error}")
+    return props.Mass()
+
+
 def same_geometry(candidate, actual, exact=True):
     """Does a solid built from source match the STEP file on disk?
 
@@ -130,7 +142,11 @@ def same_geometry(candidate, actual, exact=True):
     if not np.allclose(bounds(candidate), bounds(actual), atol=.01, rtol=0):
         return False
     # Vendor spline solids shift by up to ~1e-5 of their volume in a STEP round trip.
-    if not np.isclose(candidate.volume, actual.volume, rtol=1e-6 if exact else 1e-4, atol=1e-4):
+    # Fixed-order integration of spline trims can change with the STEP
+    # parametrisation. Compare both solids at the same precision; keep
+    # the original tolerance and independent Boolean difference below.
+    measure = integrated_volume if exact else lambda shape: shape.volume
+    if not np.isclose(measure(candidate), measure(actual), rtol=1e-6 if exact else 1e-4, atol=1e-4):
         return False
     if not exact:   # vendor solids: bounds and volume only
         return True

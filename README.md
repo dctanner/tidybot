@@ -91,7 +91,7 @@ python3 hardware/guide/serve.py
 
 Open the **[Build Guide](http://127.0.0.1:8770/)**. Try [step 15](http://127.0.0.1:8770/#/step/G-15) first, then use the tabs to plan your build. Your browser saves your progress.
 
-- **Print** — Preview and download all 18 parts: 12 custom parts in PETG and 6 SO-101 parts in PLA+. The design targets a Bambu A1 mini. Start with [small fit tests](hardware/PRINTING.md) before printing the shell.
+- **Print** — Preview and download all 21 parts: 15 custom parts in PETG and 6 SO-101 parts in PLA+. The design targets a Bambu A1 mini. Start with [small fit tests](hardware/PRINTING.md) before printing the shell.
 - **Buy** — Check quantities, follow supplier links, and enter your own prices. Review the [parts list](hardware/BOM.md) and [open hardware issues](hardware/docs/STATUS.md) before ordering.
 - **Assemble** — Follow 18 steps, rotate the model, and use **Explode** to see how parts fit. Start with an unpowered dry fit. The animations illustrate the [assembly instructions](hardware/docs/ASSEMBLY.md); they don't prove the parts fit.
 

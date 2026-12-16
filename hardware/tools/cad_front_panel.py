@@ -9,27 +9,25 @@ in the main shell and bears on a backed web. The panel is offered up tilted,
 bottom outward, and swung shut about its top exterior edge (HINGE). Four keys
 on the panel back are annular sectors coaxial with that edge, so they enter
 matching web sockets during the swing and then resist lift, sink and side
-motion. Nothing in the joint resists the opening swing: the two underside
-front chassis screws into the panel bosses do that once the chassis is fitted.
-
-The front chassis bosses and Gemini bosses are part of the panel. Service is
-bench-only: lift the shell off the chassis, then swing the panel open.
+motion. The horizontal hooks pull against two shell-to-floor seats.
+Fit this panel last and remove it before lifting the shell.
 """
 import numpy as np
 import datums as ref
 from cad_common import box, cyl, xf, union, intersect, hull_points
+from cad_locks import panel_tab
 
 FRONT_ID = 'body_front_panel'
 HALF_WIDTH = 60.    # exact end of the flat nose (SHELL_W/2-PLAN_R)
 TOP = 24.9          # flared tongue and lip stay inside the flat nose (camera Y<26.39)
 GAP = .25
-BOTTOM = -44.8  # flat print footprint supports unchanged tilted chassis bosses
+BOTTOM = -46.3  # integral tab roots reach the first layer
 INNER = .8
 OUTER = 3.2
 LAND = 1.0          # square exterior land on both tongue and main-shell lip
 TIP = .3            # blunt inner tongue tip, not a knife edge
 FLARE = .92         # tongue grows .92 over the remaining 1.1: 39.9 deg, support-free
-HOOK_PLAY = .15     # outward travel before flare faces meet (seam itself stays GAP)
+HOOK_PLAY = 0.      # contact on the captive face only; preserve the exterior reveal
 HINGE = (TOP, OUTER)            # (camera Y, Z) of the swing axis, along X
 SWING_DEG = 25.                 # tongue is below the lip from about 21 deg
 WEB = (-44., 44., 14.7, 27., -3.2)   # inboard of the full-plug X-65.3...-45 corridor
@@ -37,7 +35,7 @@ KEY_X = (-36., -12., 12., 36.)
 KEY_W = 6.
 KEY_R = (6.6, 8.4)              # radii about HINGE
 KEY_DEPTH = 1.8
-KEY_CLEAR = .2
+KEY_CLEAR = 0.
 
 
 def robot(shape):
@@ -114,8 +112,7 @@ def _swing_relief():
 def split_front(one_piece, outer_envelope):
     original = local(one_piece)
     panel = intersect(original, _cutter())
-    # A continuous 2.4 mm apron extends the exterior to robot Z19.35, below the
-    # shell's Z22 lower edge, so the tilted boss toes print from layer one.
+    # Back the tabs with the flat face, not a pair of massive screw bosses.
     panel += box(-HALF_WIDTH, HALF_WIDTH, BOTTOM, -40.5, INNER, OUTER)
     # Camera window: a true 96.02 x 29 mm capsule.
     window = union([box(-33.51,33.51,-14.5,14.5,-8,16),
@@ -128,4 +125,7 @@ def split_front(one_piece, outer_envelope):
     for key, socket in zip(key_shapes(), key_shapes(KEY_CLEAR)):
         panel += key
         main -= socket
-    return {'body_shell': robot(main), FRONT_ID: robot(panel)}
+    face=robot(panel)
+    for sign in (-1,1):
+        face+=panel_tab(sign)
+    return {'body_shell': robot(main), FRONT_ID: face}

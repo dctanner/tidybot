@@ -50,19 +50,19 @@ class Geometry(unittest.TestCase):
         from cad_pi5 import PI_HOLES
         from cad_common import cyl
         from params import DECK_Z
-        from validate_pi5 import bore_clear, seating_fraction
+        from validate_pi5 import pin_fits, seating_fraction
         deck = robot_parts("electronics_deck")["electronics_deck"]
-        self.assertEqual(PI_HOLES, ((-51., -74.5), (-51., -25.5), (7., -74.5), (7., -25.5)))
+        self.assertEqual(PI_HOLES, ((-51., -72.9), (-51., -23.9), (7., -72.9), (7., -23.9)))
         for x, y in PI_HOLES:
-            self.assertTrue(bore_clear(deck, x, y))
+            self.assertTrue(pin_fits(deck, x, y))
             self.assertGreater(seating_fraction(deck, x, y), .99)
-            self.assertFalse(bore_clear(deck, x+2, y))
-            self.assertFalse(bore_clear(deck + cyl(1.41, 3, "z", (x, y, DECK_Z)), x, y))
+            self.assertFalse(pin_fits(deck, x+2, y))
+            self.assertFalse(pin_fits(deck + cyl(1.41, 3, "z", (x, y, DECK_Z+5)), x, y))
             self.assertLess(seating_fraction(deck - cyl(3, 8, "z", (x, y, DECK_Z-1)), x, y), .01)
 
     def test_stack_transforms_need_measured_heights(self):
         import numpy as np
-        from cad_pi5 import normal_stack_transforms, PI_HOLES
+        from cad_pi5 import normal_stack_transforms, stack_transforms, PI_HOLES
         with self.assertRaises(ValueError):
             normal_stack_transforms()
         with self.assertRaises(ValueError):
@@ -72,7 +72,7 @@ class Geometry(unittest.TestCase):
             np.testing.assert_allclose(t[:3, :3].T @ t[:3, :3], np.eye(3))
             self.assertAlmostEqual(np.linalg.det(t[:3, :3]), 1)
         for x, y in ((3.5, 3.5), (3.5, 52.5), (61.5, 3.5), (61.5, 52.5)):
-            self.assertIn(tuple((pi @ np.array([x, y, 0, 1]))[:2]), PI_HOLES)
+            self.assertIn(tuple((stack_transforms()['pi5'] @ np.array([x, y, 0, 1]))[:2].round(6)), PI_HOLES)
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ import build123d as b
 import numpy as np
 import trimesh
 
-from cad_common import xf
+from cad_common import xf, box
 from cad_shoulder import placed_vendor
 import datums as ref
 from release_step import bounds, sha, placement_ok, STOCK_ROTATIONS
@@ -77,6 +77,22 @@ def overlap(a, b_):
     return result.volume
 
 
+def arm_chassis_gap(arm, chassis):
+    """Exact near-field distance with a certified lower bound for the rest.
+
+    OCCT can classify a distant point on the arm as inside a trimmed spline
+    even above the chassis bounding box. Bound the search by a horizontal
+    plane. Never discard the lower portion if it could be closer.
+    """
+    z = 91.45
+    lo, hi = bounds(chassis)
+    cap = chassis & box(lo[0]-1,hi[0]+1,lo[1]-1,hi[1]+1,z,hi[2]+1)
+    distance = arm.distance_to(cap)
+    if distance >= bounds(arm)[0,2]-z:
+        return arm.distance_to(chassis)
+    return distance
+
+
 def main():
     manifest = json.loads((ROOT / "cad/generated/step-manifest.json").read_text())
     solids, tessellations = {}, []
@@ -103,7 +119,9 @@ def main():
         pose = ref.U.fk({"shoulder_lift": angle}, base=ref.BASE)
         arm = placed_vendor("Upper_arm_SO101", "upper_arm_so101_v1", "upper_arm_link", pose)
         for name in ("body_shell", "body_front_panel", "chassis"):
-            volume, distance = overlap(arm, solids[name]), arm.distance_to(solids[name])
+            volume = overlap(arm, solids[name])
+            distance = (arm_chassis_gap(arm,solids[name]) if name == "chassis"
+                        else arm.distance_to(solids[name]))
             arm_checks.append(dict(shoulder_lift_rad=float(angle), against=name, overlap_mm3=volume,
                                    clearance_mm=distance, passed=volume <= 1e-5 and distance > 1))
     result = dict(

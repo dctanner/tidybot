@@ -50,9 +50,11 @@ def download_allowlist(root=ROOT):
         receipt = json.loads(checked_path(root, receipt_path).read_text())
         if receipt['frame'] != frame or receipt['outputs_sha256'].get(basename) != doc['generated']['sources'].get(path):
             raise ValueError('Derivative is not bound to the required native frame')
-    if (len(selected) != 18 or len(doc['prints']) != 18
+    inventory = json.loads(checked_path(root, 'cad/generated/step-manifest.json').read_text())['parts']
+    if (not selected or len(selected) != len(inventory) or len(doc['prints']) != len(inventory)
+            or {p['id'] for p in inventory} != set(selected)
             or {p['id'] for p in doc['prints']} != set(selected)):
-        raise ValueError('Expected the 18 current DDSM210 prints')
+        raise ValueError('Expected the complete current print inventory')
     allow = {}
     for p in doc['prints']:
         if selected.get(p['id']) != dict(file=p['file'], sha256=p['sha256']):
@@ -82,6 +84,10 @@ def download_allowlist(root=ROOT):
         raise ValueError('Unexpected purchased-part layer')
     allow[hardware['file']] = hardware['sha256']
     allow['docs/img/pi5-hatch.jpg'] = doc['generated']['sources']['docs/img/pi5-hatch.jpg']
+    for filename in ('README.md','map.png','joints.png','nose.png','cradle.png','Gemini-only.stl','Retest.stl','Nose-only.stl','bench.html','TidyBot-fit.3mf','TidyBot-fit.stl',
+                     'PCB-only.stl','Hardware-only.stl','Servo-spares.stl','Mounts-only.stl'):
+        path='fit-check/'+filename
+        allow[path]=doc['generated']['sources'][path]
     # Only source documents actually bound to this guide, not private markdown.
     allow.update({p: h for p, h in doc['generated']['sources'].items() if p.endswith('.md') and
                   (p.startswith('docs/') or p in {'BOM.md', 'POWER.md', 'PRINTING.md', 'cad/bambu/README.md',
@@ -94,6 +100,7 @@ def download_allowlist(root=ROOT):
 
 mimetypes.add_type('model/gltf-binary', '.glb')
 mimetypes.add_type('model/stl', '.stl')
+mimetypes.add_type('model/3mf', '.3mf')
 mimetypes.add_type('model/step', '.step')
 mimetypes.add_type('application/json', '.json')
 mimetypes.add_type('text/javascript', '.js')

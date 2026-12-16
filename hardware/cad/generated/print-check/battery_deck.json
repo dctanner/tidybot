@@ -25,7 +25,7 @@
       {
         "path": "cad/step/battery_deck.step",
         "mode": "solid",
-        "status": "pass",
+        "status": "warn",
         "rules_run": [
           "solids",
           "sliver",
@@ -68,12 +68,26 @@
         "stats": {
           "solids": 1,
           "extents_mm": [
-            134.0,
-            77.25000000002501,
-            31.0
+            143.60000000000002,
+            78.750000000026,
+            36.35
           ]
         },
-        "findings": [],
+        "findings": [
+          {
+            "rule": "sliver",
+            "severity": "warn",
+            "message": "4 faces under 1.0mm2, 0 accounted for",
+            "value": 0.096,
+            "where": [
+              36.39,
+              129.26,
+              2.9
+            ],
+            "plain": "4 details too small to print cleanly, coming out as smears rather than shapes",
+            "label": "tiny detail"
+          }
+        ],
         "limitations": [
           "Heuristic findings, not proof of printability or mechanical safety.",
           "Curved faces and wall thickness are sampled; local defects can be missed.",
@@ -84,5 +98,5 @@
       }
     ]
   },
-  "step_sha256": "70e892077185727b2345423c199503e360b5b4aa30605b2aec5aa16f011decd5"
+  "step_sha256": "8bead79ac276e91d1573b188f75a7781beb458a8458f05afced575b156244884"
 }

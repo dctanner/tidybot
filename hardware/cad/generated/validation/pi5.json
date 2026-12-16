@@ -7,64 +7,64 @@
   "passed_deck_mounting": true,
   "checks": [
     {
-      "check": "Pi hole -51.0,-74.5",
+      "check": "Pi register -51.0,-72.9",
       "passed": true
     },
     {
-      "check": "Pi spacer bearing -51.0,-74.5",
+      "check": "Pi spacer bearing -51.0,-72.9",
       "fraction": 1.0,
       "passed": true
     },
     {
-      "check": "Pi hole -51.0,-25.5",
+      "check": "Pi register -51.0,-23.9",
       "passed": true
     },
     {
-      "check": "Pi spacer bearing -51.0,-25.5",
+      "check": "Pi spacer bearing -51.0,-23.9",
       "fraction": 1.0,
       "passed": true
     },
     {
-      "check": "Pi hole 7.0,-74.5",
+      "check": "Pi register 7.0,-72.9",
       "passed": true
     },
     {
-      "check": "Pi spacer bearing 7.0,-74.5",
+      "check": "Pi spacer bearing 7.0,-72.9",
       "fraction": 1.0,
       "passed": true
     },
     {
-      "check": "Pi hole 7.0,-25.5",
+      "check": "Pi register 7.0,-23.9",
       "passed": true
     },
     {
-      "check": "Pi spacer bearing 7.0,-25.5",
+      "check": "Pi spacer bearing 7.0,-23.9",
       "fraction": 1.0,
       "passed": true
     },
     {
-      "check": "deck mounting hole -62.0,-68.0",
+      "check": "deck captured -58.6,-68.0",
       "passed": true
     },
     {
-      "check": "deck mounting hole -62.0,-35.0",
+      "check": "deck captured -58.6,-36.8",
       "passed": true
     },
     {
-      "check": "deck mounting hole 62.0,-68.0",
+      "check": "deck captured 58.6,-68.0",
       "passed": true
     },
     {
-      "check": "deck mounting hole 62.0,-35.0",
+      "check": "deck captured 58.6,-36.8",
       "passed": true
     }
   ],
   "missing": [
     "received lower 2x20 coupler at target PCB gap",
-    "real posts, pad isolation and screw engagement",
+    "clip retention, pad isolation and hot creep",
     "seated cooler and both wire looms",
     "installation/service and thermal tests"
   ],
   "design_revision": "tidybot-v1-ddsm210",
-  "step_sha256": "563fc697acfe12ab327f8147d888f105ac6da7efbb6fdd2e92d94556909a78c3"
+  "step_sha256": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51"
 }

@@ -1,4 +1,4 @@
-"""Screwless front panel joint and Gemini arms."""
+"""Removable fascia, reaction stops and integral Gemini wall."""
 import json
 import unittest
 from _common import ROOT, HAS_CAD, manifest, validation, robot_parts
@@ -21,21 +21,30 @@ class Evidence(unittest.TestCase):
     def test_gemini_validation_is_current(self):
         r = validation("gemini")
         self.assertEqual(r["step_sha256"], {p["id"]: p["sha256"] for p in manifest()["parts"]})
-        self.assertTrue(r["passed_arms_and_hardware"])
+        self.assertTrue(r["passed_wall_and_hardware"])
         self.assertFalse(r["passed"])
         failed = [c for c in r["checks"] if not c["passed"]]
         self.assertEqual(len(failed), r["usb_plug_failures"])
         self.assertTrue(all(c["check"].startswith("usb_plug") for c in failed))
         self.assertEqual(len(r["head_clearances"]), 2)
         for entry in r["head_clearances"]:
-            self.assertGreater(entry["chassis_reference_probe_mm"], 5.0)
-            self.assertGreater(entry["minimum_insert_clearance_mm"], 3.8)
+            self.assertGreater(entry['driver_min_mm'],1.)
+            self.assertGreater(entry['head_edge_margin_mm'],2.)
+        self.assertEqual(r['driver_angle_deg'],0)
+        self.assertEqual(r['shelf_reach_mm'],4.)
+        self.assertEqual(r['grip_mm'],3.)
+        for label,count in [('flat bearing coverage',4),('shelf contact',2),
+                            ('continuous head feed',2),('closed upper rim',2),
+                            ('negative reject',4)]:
+            self.assertEqual(sum(label in c['check'] for c in r['checks']),count)
 
-    def test_gemini_arms_have_no_print_findings(self):
-        for side in ("left", "right"):
-            record = json.loads((ROOT / f"cad/generated/print-check/gemini_bracket_{side}.json").read_text())
-            self.assertEqual(record["returncode"], 0)
-            self.assertEqual(record["report"]["results"][0]["findings"], [])
+    def test_camera_wall_on_chassis_and_panel_prints_cleanly(self):
+        self.assertFalse(any(p['id'].startswith('gemini_bracket') for p in manifest()['parts']))
+        record=json.loads((ROOT/'cad/generated/print-check/chassis.json').read_text())
+        self.assertEqual(record['returncode'],0)
+        # No warning in the wall region, even if the caster detent has one.
+        for finding in record['report']['results'][0]['findings']:
+            self.assertLess(finding['where'][1],120)
         panel = json.loads((ROOT / "cad/generated/print-check/body_front_panel.json").read_text())
         self.assertEqual(panel["report"]["results"][0]["findings"], [])
 
@@ -47,34 +56,32 @@ class Geometry(unittest.TestCase):
         cls.parts = robot_parts("body_shell", "body_front_panel")
         cls.m = manifest()
 
-    def test_front_panel_bosses_are_boxes_with_direct_m3_pilots(self):
-        import datums
-        from cad_shell import _boss
-        from params import SHELL_ZB, front_y
-        from release_step import bounds
-        for x, z, height in ((sx * x, z, height)
-                             for sx in (-1, 1)
-                             for x, z, height in ((40., SHELL_ZB, 14.),
-                                                  (datums.BRACKET_BOSS_X, datums.BRACKET_BOSS_Z, 10.))):
-            with self.subTest(x=x, z=z):
-                boss, bore, point = _boss('y', x, -1, z, h=height)
-                self.assertAlmostEqual(boss.volume, 10 * 21 * height, places=5)
-                self.assertEqual(len(boss.faces()), 6)
-                self.assertAlmostEqual(bounds(boss)[1, 2], z + height)
-                self.assertEqual(point, (x, front_y(SHELL_ZB) - 8))
-                self.assertAlmostEqual(bounds(bore)[0, 2], z - .1)
-                self.assertAlmostEqual(bounds(bore)[1, 2], z + 8.9)
-                self.assertAlmostEqual(bounds(bore)[1, 0] - x, 1.25)
+    def test_front_clips_and_locator_seats(self):
+        from cad_common import box
+        from cad_locks import panel_tab,FRONT_THROW
+        from validate_liners import collision
+        panel = self.parts['body_front_panel']
+        floor=robot_parts('chassis')['chassis']
+        for sign in (-1,1):
+            tab=panel_tab(sign)
+            self.assertAlmostEqual(collision(panel,tab),tab.volume,places=4)
+            self.assertLess(collision(tab,floor),1e-5)
+            for delta in [(0,.05,0),(.05,0,0),(0,0,.05)]:
+                self.assertGreater(collision(tab.translate(delta),floor),.01)
+            self.assertLess(collision(panel_tab(sign,FRONT_THROW),floor),1e-5)
+            stop=box(*sorted((sign*61,sign*68)),55,60,23,27)
+            self.assertAlmostEqual(collision(stop,self.parts['body_shell']),stop.volume,places=4)
+            self.assertGreater(collision(stop.translate((0,-.05,0)),floor),1)
 
     def test_side_shell_bosses_keep_roof_down_ramps(self):
         import datums
         from cad_shell import _boss
-        from params import SHELL_ZB
+        from params import FLOOR_TOP
         from release_step import bounds
         for inward in (-1, 1):
-            boss, _, _ = _boss('x', datums.SIDE_BOSS_Y, inward, SHELL_ZB)
-            self.assertAlmostEqual(bounds(boss)[1, 2], SHELL_ZB + 14 + 18)
-            self.assertAlmostEqual(boss.volume, 13 * 10 * (14 + 18 / 2), places=5)
+            boss, _ = _boss('x', datums.SIDE_BOSS_Y, inward, FLOOR_TOP)
+            self.assertAlmostEqual(bounds(boss)[1, 2], FLOOR_TOP + 14 + 18)
+            self.assertAlmostEqual(boss.volume, 9.5 * 10 * (14 + 18 / 2), places=5)
 
     def test_exterior_face_is_on_the_bed(self):
         import numpy as np
@@ -127,9 +134,41 @@ class Geometry(unittest.TestCase):
         from release_step import bounds
         inverse = np.linalg.inv(camera_frame())
         for x in CAMERA_HOLE_X:
-            self.assertAlmostEqual(bounds(xf(camera_screw(x), inverse))[1, 2], 2.4, places=5)
-            self.assertAlmostEqual(bounds(xf(camera_screw(x, 2.7, 6.2), inverse))[1, 2], 2.6, places=5)
+            self.assertAlmostEqual(bounds(xf(camera_screw(x), inverse))[1, 2], 3., places=5)
+            self.assertGreater(bounds(xf(camera_screw(x, 2.7, 6.2), inverse))[1, 2], 3.)
             self.assertGreater(bounds(xf(camera_screw(x, 3., 7.), inverse))[1, 2], 3.)   # too long is caught
+
+    def test_separate_ears_lip_and_straight_tool_lanes(self):
+        import numpy as np
+        from cad_common import box, cyl, xf
+        from cad_gemini import camera_frame
+        from validate_liners import collision
+        chassis=robot_parts('chassis')['chassis']
+        t=camera_frame()
+        for x in (-22.5,22.5):
+            # The head passes beside the tower and stops on the rear plane.
+            feed=xf(cyl(3.,100,at=(x,0,-103.05)),t)
+            self.assertLess(collision(feed,chassis),1e-5)
+            self.assertGreater(collision(feed.translate(tuple(t[:3,2]*.2)),chassis),1.)
+            # A round bore must block motion in *all* four directions.
+            for dx,dy in ((0,.4),(0,-.4),(.4,0),(-.4,0)):
+                shank=xf(cyl(1.5,2.9,at=(x+dx,dy,-2.95)),t)
+                self.assertGreater(collision(shank,chassis),.5)
+        for half,reach in [(8,3.25),(2,3.95)]:
+            shelf=xf(box(-half,half,-12.6,-12.5,.01,reach),t)
+            self.assertAlmostEqual(collision(shelf,chassis),shelf.volume,places=4)
+        self.assertLess(collision(xf(box(-29,29,-12.6,-12.51,4.02,12),t),chassis),1e-5)
+        self.assertLess(collision(xf(box(-29,29,-23,-12.51,4.4,12),t),chassis),1e-5)
+        centre=xf(box(-10,10,-10,5,-.4,0),t)
+        self.assertLess(collision(centre,chassis),1e-5)
+        # Two coplanar lands, one complete hole per ear.
+        plate=xf(chassis,np.linalg.inv(t))
+        contacts=[f for f in plate.faces() if abs(f.center().Z)<1e-5
+                  and f.normal_at(f.center()).Z>.999 and f.area>100]
+        self.assertEqual(len(contacts),2)
+        for contact in contacts:
+            self.assertAlmostEqual(contact.area,148.38,delta=.1)
+            self.assertEqual(len(contact.inner_wires()),1)
 
 
 if __name__ == "__main__":

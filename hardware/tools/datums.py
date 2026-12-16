@@ -150,13 +150,12 @@ MOUNT_FROM_BOARD = _tr(WRIST_BOARD_ORIGIN) @ _R([0, 0, -1], [-_c, _s, 0], [_s, _
 GRIPPER_FROM_WRIST_CAMERA = WRIST_MOUNT_JOINT @ MOUNT_FROM_BOARD
 
 # ------------------------------------------------------- fixed interface data
-SIDE_BOSS_Y = -50.0                              # rear pair of shell bosses, on the side walls behind the wheel arches
-BRACKET_BOSS_X = 26.0                            # Gemini arm bosses on the front panel
-BRACKET_BOSS_Z = FLOOR_TOP + 3.0
-BRACKET_TRIM_Y = HOLDER_BOUNDS[1][1] + 3.6       # nothing on the Gemini arms may be behind this
+SIDE_BOSS_Y = -47.5                              # centre floor latch between the two shelf stands
 CASTER_PTS = [(CASTER_HOLE_R * math.cos(math.radians(90 + 120 * k)), CASTER_Y + CASTER_HOLE_R * math.sin(math.radians(90 + 120 * k))) for k in range(3)]
-DECK_POSTS = [(x,y) for x in (-62.,62.) for y in (-68.,-35.)]  # outside the battery rail/strap
-CASTER_LEG_R = 22.6                              # caster mount legs: three direct M3 pilots
+RAIL_ROWS = (-68.,-36.8)  # keep the forward key entry aft of the tyre sweep
+DECK_POSTS = [(x,y) for x in (-66.5,66.5) for y in RAIL_ROWS]
+UPPER_POSTS = [(x,y) for x in (-58.6,58.6) for y in RAIL_ROWS]
+CASTER_LEG_R = 23.8                              # bayonet track centre radius
 CASTER_LEGS = [(CASTER_LEG_R * math.cos(math.radians(a)), CASTER_Y + CASTER_LEG_R * math.sin(math.radians(a))) for a in (90, 200, 340)]
 ANTITIP_HOLES = [(-7.75, ANTITIP_Y), (7.75, ANTITIP_Y)]
 DECK_SLOTS = [(-48, -8), (20, 46)]

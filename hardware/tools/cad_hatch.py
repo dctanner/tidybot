@@ -1,7 +1,8 @@
 """Rear battery bay. Robot millimetres; +Y forward, Z up."""
 from build123d import Axis, Plane
 from cad_common import box, cyl, rrect_prism, union, hull_points
-from datums import DECK_POSTS as POSTS
+from datums import DECK_POSTS as POSTS, UPPER_POSTS
+from cad_locks import keyed_plate, rail_key
 from params import (FLOOR_TOP, FLOOR_Z0, SHELL_ZB, SHELL_Y0, SHELL_T,
                     DECK_Z as PI_DECK_Z, DECK_POST_R, DECK_POST_ROOT_R, DECK_POST_FLARE)
 
@@ -24,7 +25,7 @@ DOOR_FACE = DOOR_IN-SHELL_T
 EAR_X, EAR_T, JOURNAL_X = 52.95, 2.5, 52.6
 PEG_R, PEG_L, BORE_R = 1.65, 1.9, 1.95
 SPREAD = 1.8
-CATCH_T, DROP = 1.6, 1.65
+CATCH_T, DROP = 1.6, .825
 ROCKER_XZ = (45., 100.)
 ROCKER_D, ROCKER_KEY_W, ROCKER_KEY_DEPTH = 20.2, 2.2, 11.
 
@@ -104,17 +105,19 @@ def journal(side):
 
 def catch(side, drop=0.):
     """Hidden pull-release detent, outside the pack sweep at every angle."""
-    top = DECK_Z-.35
+    # The shank needs sweep relief near the hinge; the seated crest and
+    # pocket have no clearance. Effective tooth engagement is 0.70 mm.
+    top = DECK_Z-.15
     def dz(y):
-        u = min(1., (y-DOOR_IN)/14.)
+        u = min(1., (y-DOOR_IN)/9.4)
         return drop*u*u*(3-u)/2
     def prism(points):
         return hull_points([(x,y,top+z-dz(y)) for x in (50.95,55.) for y,z in points])
     ys=[DOOR_IN,-72.5]
     if drop:
-        ys[1:1]=[-86.,-82.,-78.,DOOR_IN+14.]
+        ys[1:1]=[-88.,-85.,-83.,DOOR_IN+9.4]
     parts=[prism([(y,z) for y in (a,b) for z in (-CATCH_T,0.)]) for a,b in zip(ys,ys[1:])]
-    parts.append(prism([(-78.4,-.2),(-76.2,1.75),(-75.5,1.75),(-73.,-.2)]))
+    parts.append(prism([(-82.2,-.20),(-80.7,.85),(-79.4,.85),(-77.9,-.20)]))
     return handed(union(parts),side)
 
 
@@ -141,24 +144,43 @@ def build_door():
 
 def tray():
     # Broad, uninterrupted skid surface; no screw pockets or strap slots under cells.
-    s = rrect_prism(-WAIST, WAIST, EDGE_Y+2.2, -13, 1., DECK_Z, PACK_REST)
+    s = rrect_prism(-WAIST, WAIST, EDGE_Y+2.2, -11.5, 1., DECK_Z, PACK_REST)
     for y in POST_ROWS:
-        w = max(x for x, _ in POSTS)+5
+        w = max(x for x, _ in POSTS)+4.5
         s += rrect_prism(-w, w, y-5, y+5, 4., DECK_Z, PACK_REST)
-    for x, y in POSTS:
-        s += cyl(DECK_POST_R, PI_DECK_Z-PACK_REST, at=(x, y, PACK_REST))
-        s -= cyl(1.8, PI_DECK_Z-DECK_Z+2, at=(x, y, DECK_Z-1))
+    s = keyed_plate(s, POSTS, DECK_Z)
+    for x, y in UPPER_POSTS:
+        s += cyl(4.1, PI_DECK_Z-PACK_REST, at=(x, y, PACK_REST))
+        s += rail_key(x,y,PI_DECK_Z)
     for side in (-1,1):
         pad = box(50.8, EAR_X+EAR_T, DOOR_IN+.55, -72., DECK_Z, PACK_REST)
         s += handed(pad,side)+ear(side)
-        s -= handed(box(50.6,56.,-78.05,-73.45,DECK_Z-1,DECK_Z+1.85),side)
-    for x in (-RAIL_X-2, RAIL_X):
-        s += box(x, x+2, PACK_BACK+1, -13, PACK_REST-.1, PACK_REST+4.6)
-    return s + box(-51, 51, PACK_FRONT+.7, -13, PACK_REST-.1, PACK_REST+4.6)
+        s -= handed(box(50.95,56.,-81.7,-78.4,DECK_Z-1,DECK_Z+.70),side)
+    for side in (-1,1):
+        rail = box(RAIL_X, RAIL_X+3, PACK_BACK+1, -11.5, PACK_REST-.1, PACK_REST+5.8)
+        for y in STOP_ROWS:
+            rail -= box(50,52.55,y-.25,y+2.65,PACK_REST,43)
+        s += handed(rail,side)
+    return s
+
+
+# The stop slides down into one pair of grooves. Two end flags terminate
+# just below the electronics deck, so the bar cannot jump out in use.
+STOP_ROWS = (-15.3,-21.8,-28.3)
+
+
+def pack_stop(y=STOP_ROWS[0]):
+    bar = box(-52.25,52.25,y,y+2.4,PACK_REST,44)
+    for side in (-1,1):
+        flag = box(42,48,y,y+2.4,43,62.6)
+        # Keep the forward flags beneath the actual front edge of the deck.
+        flag += box(42,48,y-5,y+2.4,59.4,62.6)
+        bar += handed(flag,side)
+    return bar
 
 
 def stands():
-    """Solid bosses; the common through bores are cut after joining the floor."""
+    """Flared load-bearing stands and integral sliding keys."""
     return [cyl(DECK_POST_ROOT_R, DECK_POST_FLARE+.1, at=(x, y, FLOOR_TOP-.1), r2=DECK_POST_R)
             + cyl(DECK_POST_R, DECK_Z-FLOOR_TOP-DECK_POST_FLARE, at=(x, y, FLOOR_TOP+DECK_POST_FLARE))
-            for x, y in POSTS]
+            + rail_key(x,y,DECK_Z) for x, y in POSTS]

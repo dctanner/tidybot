@@ -28,7 +28,7 @@ MASS_G = {
     "wrist_camera_and_mount": (15, 20, 35),        # IMX335-B and holder (outside robot-frame volume), unweighed
     "usb_cables": (30, 45, 70),
     "fuse_and_wiring": (30, 45, 70),
-    "fasteners": (37, 55, 77),                      # includes the deck bolts and M3 nuts; weigh the actual set
+    "fasteners": (37, 55, 77),                      # conservative allowance including kit hardware; weigh the actual set
     "rear_controls_and_leads": (15, 20, 30),
 }
 

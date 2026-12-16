@@ -1,6 +1,6 @@
 # Electronics
 
-**Architecture and plan. Nothing has been bought, powered, fitted or tested.** Power ratings and wiring are in [POWER.md](../POWER.md); cameras are in [SENSING.md](../SENSING.md).
+**Architecture and plan. The populated stack is not qualified for power.** Power ratings and wiring are in [POWER.md](../POWER.md); cameras are in [SENSING.md](../SENSING.md).
 
 ## System
 
@@ -30,7 +30,7 @@ The [power source index](../research/pi5-power/sources.json) records the origina
 
 ## Mechanical
 
-The 3 mm Pi deck sits at Z64, above the separate fixed battery rail. Its four Pi holes have integral 3 mm seats. Use the lower HAT's supplied GPIO stacking header and 20 mm M2.5 female–female posts. Check screw engagement, cooler gap, HAT plugs and USB boots. The inverted upper HAT uses four 20 mm male–female posts directly above the lower posts. `validate_pi5.py` checks deck mounting and runs the populated [two-HAT clearance screen](DDSM_STACK.md). Both tiers use 20 mm standoff bodies, excluding the upper studs. The builder checked board fit, not electrical engagement. The modelled upper USB-C plug overlaps the rear switch allowance; check the real plug and insulated terminals with all power removed. Recheck actual cabling, terminal insertion, switch retention and temperatures before use.
+The 3 mm Pi deck sits at Z64, above the separate fixed battery rail. The Pi sits on four integral seats with locating pins. Use the lower HAT's supplied GPIO stacking header and four printed clips. Leave the inverted upper HAT's GPIO socket empty. `validate_pi5.py` checks deck mounting and runs the populated [two-HAT clearance screen](DDSM_STACK.md). Both tiers have 20 mm clear gaps. The builder checked board fit, not electrical engagement. The modelled upper USB-C plug overlaps the rear switch allowance; check the real plug and insulated terminals with all power removed. Recheck actual cabling, terminal insertion, switch retention and temperatures before use.
 
 ## Harness
 

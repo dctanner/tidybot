@@ -2,22 +2,24 @@
   "units": "mm",
   "inputs_sha256": {
     "tools/cad_common.py": "8c498f46bbbace1d85c2e611c650bcd7e2301ab5142b9fd9fc02062d4d27d7bc",
-    "tools/cad_custom.py": "23d47a0a1d89bd251d2901b7972438d09cc90202c144d592b03338e2f1e7ccc8",
-    "tools/cad_ddsm_hat.py": "75f99035f8c7a4cf442590a41b898a3ee6bdf4722cf55f569ecb069c07f04837",
-    "tools/cad_fixings.py": "f96424192bfcf12575769f2ff93116aa325a9199b7da968fe3560484bd222c17",
-    "tools/cad_front_panel.py": "74a9c02db4980eea4e0e526c003ebc79ba94bc01de2a3854531add943fdaea4f",
-    "tools/cad_gemini.py": "f0171a44ea478461a7a5da68c0fff10ec2ea3d907cd75583059ea4ea5d2710b0",
-    "tools/cad_hat_mount.py": "7fe6c57c528ca4704185566800f701b421b124c1ba1be27bb6996e2eb3f38807",
-    "tools/cad_hatch.py": "514ca4d916c08628bb027a6753648d84bb6cc4e4b8d69d4caf7fc8654aabd7d4",
-    "tools/cad_pi5.py": "a0916a853a41aff05cb86fecfade7b8522da6c4fc0bf0a3d3e00ddd723258336",
-    "tools/cad_shell.py": "a78bea239ac7300dd956a7ae24ac4600060420b9b29e591f56fb3af6a07f5c3b",
-    "tools/cad_shoulder.py": "6d80e0d0b475cfa07f772df60170cb0d9eeb1b07154a48af964aeb2a000ea447",
+    "tools/cad_custom.py": "d2addaebe4b306c07f37cad9b15f85e8abf7b1fa865f820f82ba6482e3e7ceb5",
+    "tools/cad_ddsm_hat.py": "c8213a67cad8f75e4cd9816c4664d045a58b3a16b427a9b99a6fead14b9c309f",
+    "tools/cad_fixings.py": "de56f76ec44e73e3ab9cba15bc8b078a2b05d475140474d98a1563d46c0b33e9",
+    "tools/cad_front_panel.py": "9473ea3b58e12f80ae8d6d91acc966816256096dc5b3823fc4fce241f5a53ce5",
+    "tools/cad_gemini.py": "00ad5e3e6acd91cdb5b63cee2c8ff3444efb72a95445480a0d9fa4385acea47b",
+    "tools/cad_hat_mount.py": "07ceb42fc3af406d82f0b14b4854c28fd8a12c6cb8d47d84b8184b9241202a61",
+    "tools/cad_hatch.py": "2757a3c2b6c47c55e4d503f23abf6fdbef2ea0bd6300b239503bb5349fa1baf9",
+    "tools/cad_locks.py": "50e0b30bb41565f693e373539ec0cb9c9dbe47b481af2981800fe11d3102da8d",
+    "tools/cad_pi5.py": "3513de6dde4d90fd1584588edf1731786ff745e6b4d2a18efd5e3ddfa0be035e",
+    "tools/cad_shell.py": "69a07dfe5355173585d16810ec04a9543d978abad2fce31cb01dae6fdda1737a",
+    "tools/cad_shoulder.py": "026e0faec5a5fe71f57235e9afca1f2671472e1eae224b598c2385fa0f97b094",
+    "tools/cad_tower_skin.py": "c8f66ebc153ca4d52c91bee02f97ed3421a46944f05f714c0299fb66a5b9628d",
     "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
     "tools/cad_wheels.py": "ca5abf2349b95cf832b6208b4b1bc82e3bbd47aaabd3b96223106c50af630d89",
-    "tools/cad_wrist.py": "76aad16a919323f2377c2d7a1c6007f574c2532deab7200ab3e0416c226e4dfa",
-    "tools/datums.py": "fca361a11a3b42174744e3490020c2347560d69048205c672057ec9b981bed32",
-    "tools/params.py": "528a3363405f3bfc6f4726046629e000834eb15542ab4926f7adfa7ca2c48889",
-    "tools/release_step.py": "1d0bafaa7b804e8e306453b7318b077d4871bec5c07750b1a429cbd49cf4ca96",
+    "tools/cad_wrist.py": "0590a8cad534edb2653afe96939fd516fa8ada7f42926aa99779ddf4db9b32c0",
+    "tools/datums.py": "dbac1d87fa16c733cd8c01441b168b579dee18b4c73ff614e9a8a559fbeb75eb",
+    "tools/params.py": "dafc6c9436bfbd49c5dff7930645926bc06e7be29ef260a3f64e06edd952e6d2",
+    "tools/release_step.py": "4b53c139fbd4e84ea032feb9c075894fc8d2d7db69ed905cce07e9189b2b8ccb",
     "tools/textcad_frames.py": "aab38d0d2979459b99ff5afae26d370f02cfa055f016f7a58e2a6391ee5cfe57",
     "cad/vendor/so101/so101_new_calib.urdf": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
     "cad/vendor/so101/so101_new_calib_camera.urdf": "4bc858e08883abfd6d5febeb07d5c4b7f682a4cd34c0ec35f821c5feac166060",
@@ -140,7 +142,7 @@
         ]
       ]
     },
-    "gemini_bracket_left": {
+    "battery_stop": {
       "link": "robot",
       "link_from_source": [
         [
@@ -169,7 +171,94 @@
         ]
       ]
     },
-    "gemini_bracket_right": {
+    "pcb_clip_rear_left": {
+      "link": "robot",
+      "link_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "pcb_clip_front_left": {
+      "link": "robot",
+      "link_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "pcb_clip_rear_right": {
+      "link": "robot",
+      "link_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "pcb_clip_front_right": {
       "link": "robot",
       "link_from_source": [
         [

@@ -46,7 +46,7 @@ def main():
             pg.goto(base); pg.wait_for_function('window.__guide && window.__guide.ready', timeout=60000)
             G = pg.evaluate('({steps: __guide.steps, prints: __guide.prints})')
             doc = pg.request.get(base + 'data/guide.json').json()
-            if len(G['prints']) != 18 or len(G['steps']) != 18: fails.append('wrong current inventory/step count')
+            if len(G['prints']) != 21 or len(G['steps']) != 18: fails.append('wrong current inventory/step count')
             # Geometry loaded by the actual browser must preserve native hierarchy,
             # units and the optional reference correction, not just nonempty pixels.
             bounds = pg.evaluate('__guide.geometryBounds()')
@@ -141,7 +141,8 @@ def main():
             pg.fill('[data-price="F-M3x6"]', '')
             pg.press('[data-price="F-M3x6"]', 'Tab')
             if pg.inner_text('#n-buy') != f'0/{required}': fails.append('buy: supplied or optional items affect progress')
-            if pg.locator('#view-buy [data-hw="F-PI-POST"]').count(): fails.append('buy: included lower posts are orderable')
+            if {'F-PI-POST','F-HAT-POST','F-M25x10','F-M3x50'} & {p['code'] for p in bom['hardware']}:
+                fails.append('buy: board or deck fasteners should not be listed')
             supplied = [p.get('code',p.get('id')) for p in bom['hardware']+bom['purchased'] if p['supply']=='included']
             checked = pg.locator('#included-parts input[data-supplied]:checked:disabled')
             if checked.evaluate_all('els => els.map(e => e.dataset.supplied)') != supplied:
@@ -149,12 +150,19 @@ def main():
             pg.check('#bh')
             if pg.locator('#included-parts').count(): fails.append('buy: supplied items not hidden')
             pg.uncheck('#bh')
-            pg.fill('#bq', 'female–female')
+            pg.fill('#bq', 'stacking header')
             if pg.inner_text('#total') != estimate: fails.append('buy: search changed total')
-            if not pg.locator('#included-parts label').filter(has_text='20 mm').is_visible():
-                fails.append('buy: supplied posts not searchable')
+            if not pg.locator('#included-parts label').filter(has_text='2×20').is_visible():
+                fails.append('buy: supplied header not searchable')
             pg.fill('#bq','')
             if pg.locator('#view-buy [data-hw="F-M3x6"]').count()!=1: fails.append('buy: M3 × 6 not consolidated')
+            for n in (4,7,0):
+                pg.select_option('#horn-spares',str(n))
+                if pg.inner_text('#horn-shortfall')!=str(7-n): fails.append('wrong spare screw shortfall')
+                if pg.inner_text('#total')!=f'${(total-50*n)/100:,.2f}': fails.append('incorrect spare credit')
+                if pg.locator('#view-buy [data-hw="F-M3x6"]').count()!=int(n<7): fails.append('covered screws still orderable')
+                for code in ('F-M3x12','F-M3-LOCK'):
+                    if pg.locator(f'#view-buy [data-hw="{code}"]').count()!=1: fails.append(f'wheel hardware missing: {code}')
             optional = next(p for p in bom['purchased'] if p['supply']=='optional')
             box = pg.locator(f'#view-buy input[data-buy="{optional["id"]}"]')
             box.check()
@@ -188,8 +196,9 @@ def main():
                     diagram = pg.locator('#step-info img[src="/wheel-mount.png"]')
                     if not diagram.count() or not diagram.evaluate('async img => { await img.decode(); return img.naturalWidth > 0 }'):
                         fails.append('G-10: wheel mount diagram missing')
-                    if pg.locator('#step-info table.mini a[href^="https://www.accu.co.uk/"]').count()!=2:
-                        fails.append('G-10: expected two Accu links for floor hardware')
+                    for code in ('SSB-M3-12-A2','HNN-M3-A2'):
+                        if pg.locator(f'#step-info table.mini a[href*="{code}"]').count()!=1:
+                            fails.append(f'G-10: missing wheel hardware link {code}')
                     if not pg.locator('#step-info table.mini a[href*="UGV_Suspension"]').count() or 'KA2.5 × 12' not in pg.inner_text('#step-info'):
                         fails.append('G-10: expected Waveshare reference and countersunk screw size')
                 if sid == 'G-12':
@@ -245,7 +254,7 @@ def main():
             if shots: pg.screenshot(path=str(EVIDENCE / 'step-G-15-identify.png'))
             pg.click('#b-isolate')
             if not pg.evaluate('__guide.state().isolate'): fails.append('isolation toggle failed')
-            if set(pg.evaluate('__guide.visible()')) != {'body_shell', 'body_front_panel', 'gemini_bracket_left', 'gemini_bracket_right', 'hw_gemini', 'lead_usb_gemini'}: fails.append('isolated wrong geometry')
+            if set(pg.evaluate('__guide.visible()')) != {'body_front_panel','body_shell','chassis','hw_gemini'}: fails.append('isolated wrong geometry')
             pg.click('#b-isolate')
             pg.click('#b-ghost')
             # persistence + deep link

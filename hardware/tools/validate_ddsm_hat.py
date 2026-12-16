@@ -10,10 +10,12 @@ import numpy as np
 import build123d as b
 
 from cad_common import box, cyl, xf
-from cad_ddsm_hat import SOURCES, ROOT, board_location, lead_allocations, mounting_hardware, vendor_board
+from cad_ddsm_hat import SOURCES, ROOT, board_location, lead_allocations, vendor_board
+from cad_hat_mount import CLIPS
 from cad_pi5 import DDSM_FACE, PI_HOLES, PI_SEAT, SERVO_TOP, stack_transforms
-from params import PI_STACK_X, PI_HEAD_H
-from datums import DECK_POSTS
+from params import PI_STACK_X, PI_STACK_Y, CLIP_LIP_HEIGHT
+from datums import UPPER_POSTS
+from cad_locks import rail_key
 from panel_envelopes import volumes
 from release_step import MANIFEST, bounds, sha
 
@@ -85,16 +87,15 @@ def outside(rows,label,items,obstacle):
 def validate():
     m=json.loads(MANIFEST.read_text()); parts={}; hashes={}
     for p in m['parts']:
-        if p['id'] in ('body_shell','chassis','electronics_deck'):
+        if p['id'] in ('body_shell','chassis','electronics_deck',*CLIPS):
             path=ROOT/p['file']; hashes[p['id']]=sha(path)
             if hashes[p['id']]!=p['sha256']: raise ValueError('Stale STEP: '+str(path))
             parts[p['id']]=item(p['id'],xf(b.import_step(path),np.linalg.inv(p['bed_from_source'])))
     pose=stack_transforms();boards={k:components(k,t) for k,t in pose.items()}
-    hardware=[item(k,s) for k,s in mounting_hardware().items()]
+    hardware=[parts[k] for k in CLIPS]
     wires={k:[item(k+f'/{i}',s) for i,s in enumerate(ss)] for k,ss in lead_allocations().items()}
     leads=sum(wires.values(),[]); rows=[]
-    # Contact is intentional. Reject volumetric overlaps, including shanks
-    # through the deck and standoffs.
+    # Contact is intentional. Reject interpenetrating clips and deck.
     collisions = []
     for a,c in combinations(hardware+[parts['electronics_deck']],2):
         if np.all(np.minimum(a.bb[1],c.bb[1])-np.maximum(a.bb[0],c.bb[0]) > .001):
@@ -102,7 +103,7 @@ def validate():
             vol = sum(s.volume for s in common.solids()) if common else 0.
             if vol > 1e-5:
                 collisions.append([a.name,c.name,round(vol,6)])
-    rows.append(dict(check='stack parts / fasteners / deck',overlaps_mm3=collisions,ok=not collisions))
+    rows.append(dict(check='stack clips / deck',overlaps_mm3=collisions,ok=not collisions))
     # Servo kit P2 is intentionally electrically mated ONLY to the Pi's GPIO
     # through a stacking header omitted from the two purchased STEP assemblies.
     nearest(rows,'Pi population / servo HAT',boards['pi5'],boards['servo_hat'])
@@ -110,13 +111,13 @@ def validate():
     # Full published extents centred on the Pi STEP push-pin pair (local
     # 3.5,9.5 and 61.5,46.5). Even the 13.7 mm, which includes pin tails,
     # is reserved above the top PCB. Position remains a hardware fit gate.
-    cooler=item('Active Cooler allocation',box(-50.75,12.75,-71.25,-28.75,PI_SEAT+1.276,PI_SEAT+1.276+13.7).translate((PI_STACK_X,0,0)))
+    cooler=item('Active Cooler allocation',box(-50.75,12.75,-71.25,-28.75,PI_SEAT+1.276,PI_SEAT+1.276+13.7).translate((PI_STACK_X,PI_STACK_Y,0)))
     nearest(rows,'cooler / lower HAT', [cooler],boards['servo_hat'])
     nearest(rows,'cooler / upper HAT', [cooler],boards['ddsm_hat'])
     nearest(rows,'cooler / mounting hardware',[cooler],hardware)
     # Between the end of the Pi pins and the lower HAT receptacle; only the
     # occupied bridge between those mating parts is represented here.
-    gpio=item('lower 2×20 coupler',box(-44.56,6.75,-28.05,-22.95,PI_SEAT+9.85,SERVO_TOP-6.8).translate((PI_STACK_X,0,0)))
+    gpio=item('lower 2×20 coupler',box(-44.56,6.75,-28.05,-22.95,PI_SEAT+9.85,SERVO_TOP-6.8).translate((PI_STACK_X,PI_STACK_Y,0)))
     nearest(rows,'lower GPIO coupler / cooler',[gpio],[cooler])
     nearest(rows,'lower GPIO coupler / upper HAT',[gpio],boards['ddsm_hat'])
     nearest(rows,'lower GPIO coupler / mounting hardware',[gpio],hardware)
@@ -124,7 +125,7 @@ def validate():
     pcb={'pi5':'OBJ8569','servo_hat':'Board','ddsm_hat':'Board'}
     for k,items in boards.items():
         nearest(rows,'mount hardware / '+k+' population',hardware+[parts['electronics_deck']],[i for i in items if i.name!=k+'/'+pcb[k]])
-    nearest(rows,'leads / all mounting hardware',leads,hardware)
+    nearest(rows,'leads / all mounting hardware',leads,hardware+[parts['electronics_deck']])
     # Exclude only the intended plug's own receptacle, not its entire board.
     sockets={'servo H2 arm':'servo_hat/H2','servo XT60':'servo_hat/H1','servo Type_C1':'servo_hat/Type_C1',
              'DDSM XT60':'ddsm_hat/H1','DDSM ESP32 Type_C2':'ddsm_hat/Type_C2',
@@ -139,16 +140,14 @@ def validate():
             d=outside(rows,k,items,parts[name]);rows.append(dict(check=k+' / '+name,clearance_at_least_mm=round(d,4),ok=d>.01))
         for n,s in volumes().items():
             if n.startswith('S1 body'): nearest(rows,k+' / '+n,items,[item(n,s)])
-    # Include the outboard fasteners at their final DDSM wheel-deck axes; the
-    # deck/chassis STEP hashes still identify the actual revision being checked.
-    screws=[item('deck screw '+str((x,y)),cyl(2.85,1.8,at=(x,y,PI_SEAT-3))) for x,y in DECK_POSTS]
-    nearest(rows,'outboard deck heads / stack',screws,hardware+leads+sum(boards.values(),[]))
+    keys=[item('deck key '+str((x,y)),rail_key(x,y,PI_SEAT-6)) for x,y in UPPER_POSTS]
+    nearest(rows,'outboard deck keys / stack',keys,hardware+leads+sum(boards.values(),[]))
     for k in boards:
         pcb_item=next(i for i in boards[k] if i.name == k+'/'+pcb[k]);board=pcb_item.shape
         bot=float(pcb_item.bb[0,2]);thick=float(pcb_item.bb[1,2]-bot);rad=1.35 if k=='pi5' else 1.5
         # Contact between support faces and PCB is intended, penetration isn't.
         overlaps=[]
-        for i in hardware:
+        for i in hardware+[parts['electronics_deck']]:
             if np.all(i.bb[0]<pcb_item.bb[1]-.001) and np.all(i.bb[1]>pcb_item.bb[0]+.001):
                 common=i.shape.intersect(board)
                 overlaps.append(sum(s.volume for s in common.solids()) if common else 0.)
@@ -161,7 +160,7 @@ def validate():
             d=pin.distance_to(board)
             rows.append(dict(check=f'{k} Ø{rad*2:g} bore and Ø5 spacer land {at[:2]}',radial_gauge_gap_mm=round(d,4),
                              bearing_fraction=round(v,5),ok=d>.005 and v>.99))
-    # Negative control: flip face-up on the same four posts, keeping the
+    # Negative control: flip face-up on the same four seats, keeping the
     # underside on their ends. The wheel leads would then point into the roof.
     upright=pose['servo_hat'].copy();upright[2,3]=DDSM_FACE+1.6
     candidates={}
@@ -173,9 +172,9 @@ def validate():
     # Local section measurements (not the theoretical roof plane). Cast rays
     # into the actual shell STEP from limiting purchased-part/lead features.
     sections={}
-    for label,p,vec in [('top head, front left',(*PI_HOLES[1],DDSM_FACE+1.6+PI_HEAD_H),(0,0,1)),
-                         ('unmated DDSM GPIO socket',(-44.55+PI_STACK_X,-77.85,DDSM_FACE+6.8),(0,0,1)),
-                         ('right USB-A wire exit',(69+PI_STACK_X,-49,83),(1,0,0)),
+    for label,p,vec in [('clip, front left',(-51,PI_HOLES[1][1]+4,DDSM_FACE+1.6+CLIP_LIP_HEIGHT),(0,0,1)),
+                         ('unmated DDSM GPIO socket',(-44.55+PI_STACK_X,-77.85+PI_STACK_Y,DDSM_FACE+6.8),(0,0,1)),
+                         ('right USB-A wire exit',(69+PI_STACK_X,-49+PI_STACK_Y,83),(1,0,0)),
                          ('left wheel-lead exit',(-73,-48,DDSM_FACE-14),(-1,0,0))]:
         hits=parts['body_shell'].shape.find_intersection_points(b.Axis(p,vec))
         forward=[(a-b.Vector(p)).dot(b.Vector(vec)) for a,_ in hits]

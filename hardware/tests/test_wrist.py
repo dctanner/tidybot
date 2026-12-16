@@ -87,12 +87,27 @@ class Wrist(unittest.TestCase):
         follower = relative('Wrist_Roll_Follower_SO101', 'wrist_roll_follower_so101_v1', 'gripper_link', {})
         self.assertEqual(overlap(self.mount, follower), 0)
         self.assertLess(self.mount.distance_to(follower), .01)
-        for z in (10, 18.1):
-            shank = cyl(1.5, 8, 'x', (-2, -8.15, z))
-            head = cyl(2.85, 2, 'x', (-4, -8.15, z))
+        from cad_fixings import wrist_screws
+        from params import WRIST_ARM_Y
+        servo = relative('STS3215_03a','sts3215_03a_v1','gripper_link',{})
+        self.assertGreater(self.mount.distance_to(servo),.4)
+        # Ease in from the open end of the fixed flange with screws out.
+        for dy in (1,2,4,8,12,18,24,32):
+            moved=self.mount.translate((0,dy,0))
+            self.assertLess(overlap(moved,follower),1e-5)
+            self.assertGreater(moved.distance_to(servo),.4)
+        self.assertGreater(overlap(self.mount.translate((-.55,0,0)),follower),.5)
+        for z,screw,longest in zip((10,18.1),wrist_screws(),wrist_screws(6.2)):
+            self.assertGreater(longest.distance_to(follower),.08)
+            self.assertAlmostEqual(screw.bounding_box().max.X,3.)
+            head = cyl(2.85, 1.8, 'x', (-4.8, WRIST_ARM_Y, z))
             self.assertEqual(overlap(self.mount, head), 0)
-            self.assertEqual(overlap(self.mount, shank), 0)
-            self.assertEqual(overlap(follower, shank), 0)
+            pilot=cyl(1.39,4,'x',(-4,WRIST_ARM_Y,z))
+            self.assertEqual(overlap(self.mount,pilot),0)
+            self.assertGreater(overlap(self.mount,cyl(1.41,3,'x',(-3,WRIST_ARM_Y,z))),0)
+            self.assertAlmostEqual(overlap(self.mount,screw),2.26677,places=4)
+            self.assertEqual(overlap(follower,screw),0)
+            self.assertEqual(longest.translate((0,.5,0)).distance_to(follower),0)
             self.assertAlmostEqual(self.mount.distance_to(head), 0, places=4)
         for joint, name, stem, link in [
             ('gripper', 'Moving_Jaw_SO101', 'moving_jaw_so101_v1', 'moving_jaw_so101_v1_link'),
@@ -101,3 +116,18 @@ class Wrist(unittest.TestCase):
                 with self.subTest(joint=joint, radians=angle):
                     other = relative(name, stem, link, {joint: angle})
                     self.assertGreater(self.mount.distance_to(other), 1)
+                    for screw in wrist_screws():
+                        self.assertGreater(screw.distance_to(other),1)
+
+    def test_servo_tip_reserve(self):
+        """Keep the original >4 mm gate independent of the reported 7 mm physical depth."""
+        import numpy as np
+        import datums as d
+        from cad_fixings import wrist_screws
+        from cad_common import xf
+        from cad_shoulder import placed_vendor
+        servo = placed_vendor('STS3215_03a','sts3215_03a_v1','gripper_link',{'gripper_link':np.eye(4)})
+        servo = xf(servo,np.linalg.inv(d.WRIST_MOUNT_JOINT))
+        for length in (6.,6.2):
+            with self.subTest(length=length):
+                self.assertGreater(min(s.distance_to(servo) for s in wrist_screws(length)),4.)

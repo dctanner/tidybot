@@ -27,14 +27,14 @@ BAMBU_README = 'cad/bambu/README.md'
 GUIDE_INPUTS = ['cad/current-consumers.json', 'tools/textcad_paths.py', 'tools/guide_data.py', 'tools/guide_steps.py', 'tools/guide_export.py',
                 'tools/guide_validate.py', 'guide/app.js', 'guide/index.html', 'guide/app.css', 'guide/serve.py', 'guide/ddsm-mount.png', 'guide/wrist-mount.png',
                 'guide/push-fit.png', 'guide/wheel-mount.png', 'docs/img/pi5-hatch.jpg']
-HOLD = ('Prototype: nothing here has been printed, assembled or physically tested. Open: shoulder servo pocket fit, screw access and load; '
+HOLD = ('Prototype: bench samples only. Wrist saddle on hold: 3 mm screw reach fails the servo clearance check. Open: shoulder servo pocket fit, screw access and load; '
         'shell roof edges; front panel hook, hatch, rocker and insulated spade fit; a Gemini USB plug that clears the swinging front panel; '
         'GPIO engagement; DDSM USB-C plug overlaps rear switch allowance; USB plug fit at the Pi; pack removal and battery voltage limits; '
         'IMX335-B fit and calibration; wiring, power and thermal tests.')
 
 
 DRAWN = ('Purchased parts are illustrative; select a part to see how it is represented. '
-         'Pi/HAT fixings, countersunk hub screws and through bolts for wheels, rear caster and decks are drawn. The animation is illustrative, not a checked insertion path.')
+         'Board clips, hub screws, wheel bolts and rear caster screws are drawn. The animation is illustrative, not a checked insertion path.')
 
 
 def rel(p):
@@ -131,9 +131,11 @@ def print_record(p, receipt, bambu_for_part):
         if p['id'] == 'body_front_panel': note += ' Exterior face down.'
         elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
         elif p['id'] == 'body_shell': note += ' Roof down.'
-        elif p['id'] == 'chassis': note += ' Floor down, integral shoulder tower and eight deck stands pointing up.'
+        elif p['id'] == 'chassis': note += ' Floor down, shoulder tower, camera lip and four shelf keys up. Check the plain Ø3.4 holes and flat rear seats.'
+        elif p['id'] in GS.CLIPS: note += ' Broad side down. Four interchangeable clips. Keep both slots clear and inspect all four round bumps.'
+        elif p['id'] == 'battery_stop': note += ' Broad face down, two returns up.'
         elif p['id'] == 'caster_mount': note += ' Disc down, legs up.'
-        elif p['id'].startswith('wheel_mount_'): note += ' Recessed inboard face down, raised stops up. Check three countersinks, both locknut slots and hub flats.'
+        elif p['id'].startswith('wheel_mount_'): note += ' Recessed inboard face down, raised stops up. Check the countersinks, both locknut slots and flat foot seats.'
         elif p['id'] == 'battery_deck': note += ' Underside down. Keep the two inward-facing hinge pivots intact.'
         elif p['id'] == 'battery_hatch': note += ' Solid exterior down. The two upper bosses snap onto the battery_deck pivots before shell installation. Pull from below to swing up.'
         elif p['id'] == 'electronics_deck': note += ' Flat underside down, integral 3 mm Pi seats up.'
@@ -194,6 +196,31 @@ def build(write=True):
                 nodes[n]['k'] = [[round(j*.12, 2), meta[n]['explode'] if n in hw_meta else GS.explode(n)], [round(1.1+j*.12, 2), [0, 0, 0]]]
             if mode == 'add':
                 installed.add(n)
+        if i == 8:
+            from cad_gemini import camera_frame
+            t=camera_frame()
+            nodes['chassis'].pop('k')
+            # The housing approaches horizontally from the nose. Only
+            # after it rests on the shelf do the screws move in axially.
+            nodes['hw_gemini']['k']=[[0,[0,42,0]],[.62,[0,0,0]]]
+            rear=(-52*t[:3,2]).tolist()
+            nodes['hw_camera_screws']['k']=[[0,rear],[.68,rear],[1.32,[0,0,0]]]
+        if i == 14:
+            nodes['body_shell']['k']=[[0,[0,0,65]],[1.1,[0,0,0]]]
+            nodes['lead_usb_gemini'].pop('k')
+        if i == 15:
+            from cad_front_panel import HINGE,SWING_DEG
+            from datums import CAMT
+            # These are the mating references, not moving with the panel.
+            for n in ('body_shell','chassis','hw_gemini'):
+                nodes[n]=dict(s='focus')
+            a=np.deg2rad(SWING_DEG)
+            up,out=CAMT[:3,1],CAMT[:3,2]
+            unhook=-4*(up*np.cos(a)-out*np.sin(a))
+            start=unhook+36*(up*np.sin(a)+out*np.cos(a))
+            nodes['body_front_panel'].update(
+                k=[[0,start.tolist()],[.3,unhook.tolist()],[.5,[0,0,0]]],
+                hinge=dict(pivot=(CAMT@[0,*HINGE,1])[:3].tolist(),angle=SWING_DEG,close=[.5,1.1]))
         notes = [HOLD]
         if mode == 'instruction': notes.append('No 3D view for this step.')
         elif mode == 'reference': notes.append('The wrist camera mount is shown on its own, not placed on the arm. The camera, cable and screws are not modelled.')
@@ -238,6 +265,16 @@ def build(write=True):
     inputs[rel(HARDWARE)] = sha(HARDWARE)
     inputs[hardware['glb']] = hardware['glb_sha256']
     inputs.update(GD.source_hashes())
+    # Optional bench tools are not robot prints. Reject stale gauges if a
+    # source seat, clip or lock changes before publishing downloads.
+    gauges = json.loads((ROOT/'fit-check/manifest.json').read_text())
+    verify_hashes(gauges['inputs'])
+    verify_hashes(gauges['outputs'], ROOT/'fit-check')
+    if sha(ROOT/'fit-check/make_plate.py') != gauges['script_sha256']:
+        raise ValueError('Rebuild fit-check plate before exporting the guide')
+    for path in ('manifest.json','map.png','joints.png','nose.png','cradle.png','Gemini-only.stl','Retest.stl','Nose-only.stl','bench.html','TidyBot-fit.3mf', 'TidyBot-fit.stl',
+                 'PCB-only.stl','Hardware-only.stl','Servo-spares.stl','Mounts-only.stl'):
+        inputs['fit-check/'+path] = GD.sha('fit-check/'+path)
     inputs[rel(CATALOGUE)] = sha(CATALOGUE)
     for path in GUIDE_INPUTS: inputs[path] = GD.sha(path)
     for directory, receipt in [(ASSEMBLY, assembly), (PRINTS, prints)]:
@@ -248,6 +285,10 @@ def build(write=True):
     articles = [GD.article(path) for path in documents if path != 'BOM.md']
     if len({a['id'] for a in articles}) != len(articles):
         raise ValueError('Duplicate guide document route')
+    # Public viewers bind the public provenance records, not private model files.
+    # Engineering receipts retain the original input hashes.
+    inputs = {k:v for k,v in inputs.items() if not k.startswith('cad/vendor/')}
+    inputs.update({rel(p):sha(p) for p in (ROOT/'cad/sources').rglob('provenance.json')})
     doc = dict(schema_version=2, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=rel(ASSEMBLY/'assembly.glb'), sha256=sha(ASSEMBLY/'assembly.glb')),
                 hardware=dict(file=hardware['glb'], sha256=hardware['glb_sha256']), arm_pose=assembly['pose']),
@@ -259,9 +300,9 @@ def build(write=True):
                printer=dict(name='Bambu A1 mini', limit=[170, 170, 175], bed=180,
                             totals=dict(custom_definitions=sum(p['kind'] == 'custom' for p in catalogue['parts']), so101_definitions=sum(p['kind'] != 'custom' for p in catalogue['parts']))),
                printing=dict(fits=[], so101_note='Six unmodified official PLA+ arm STL files in their supplied orientation. The wrist camera holder is a separate custom PETG print.'),
-               tools='Hex drivers, 5.5 mm nut driver, calipers, pilot gauges, M2 tap and 1.6 mm drill, multimeter and protected power-test equipment.',
+               tools='Hex drivers including a long straight 2 mm hex for Gemini, calipers, pilot gauges, M2 tap and 1.6 mm drill, multimeter and protected power-test equipment.',
                carries=[f'{len(prints["parts"])-1} printed parts are placed in the model. The wrist camera mount is shown on its own.',
-                        f'{len(hw_meta)} purchased parts and leads are drawn for orientation, not fit checks. Gold nuts mark the wheel, rear caster and deck bolts.'],
+                        f'{len(hw_meta)} purchased parts and leads are drawn for orientation, not fit checks. Gold marks the wheel locknuts.'],
                unmodelled_hardware=catalogue['unmodelled_hardware'], open_items=[dict(id='HOLD', severity='hold', html=HOLD, action_html='See docs/STATUS.md and VALIDATION.md.')],
                release_approved=False)
     verify_hashes(inputs)

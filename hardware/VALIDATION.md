@@ -1,6 +1,6 @@
 # Validation
 
-**Nothing has been printed, assembled, powered or driven.** Everything checked so far was checked in software, on the exported CAD. Current results are in [docs/STATUS.md](docs/STATUS.md).
+**Prototype.** Initial fit feedback covers individual samples only. The assembly and powered operation remain unqualified. Current results and the wrist clearance hold are in [docs/STATUS.md](docs/STATUS.md).
 
 ## What the software checks cover
 
@@ -23,8 +23,8 @@ No check here is a continuous sweep, a load calculation, a tolerance study or a 
 Printing and fit:
 
 - Slice and print each part; see the suggested order in [PRINTING.md](PRINTING.md).
-- Front panel hook and keys; hinge engagement, catch recovery and lower-edge grip; pillar compression and deck-bolt nut engagement.
-- Servo horn pattern and wheel adapters; caster flange grip, disc flex and ball clearance; deck-post root strength, PETG pilot retention and deck rocking; wheel nut seating, runout and traction.
+- Front panel hook, camera sockets and floor tongues; hinge engagement, catch recovery and lower-edge grip; slide locks, stop retention and PCB clip creep.
+- Servo horn pattern and spare screw dimensions; caster flange grip, disc flex and ball clearance; deck-post root strength, PETG pilot retention and deck rocking; wrist hook clearance and repeatable aim; wheel locknut seating, bolt projection, runout and traction.
 - IMX335-B flush seating, rear components, lens screw heads and cable travel on the wrist mount; Gemini USB plug and cable route; Pi and HAT stack under the roof.
 
 Loads:

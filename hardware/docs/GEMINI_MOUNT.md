@@ -1,39 +1,25 @@
-# Gemini 335 mount
+# Gemini 335 · integral tower mount
 
-**Prototype.** Not printed or fit-tested.
+Two independent rounded ears grow from the tower sides. Each is 3 mm thick at its screw. A separate 20 mm wide lip on the tower centre projects up to 4 mm under the camera. Its front edge is 1.6 mm thick. **Keep holding the camera until both screws are secure.** The lip is not a stand.
 
-[View the bed-oriented Gemini arm in the CAD preview](preview.html#gemini_bracket_left).
+The two coplanar seats set the 10.3° downward aim. The camera face stays at Z64, nominally 0.8 mm behind the panel. The front panel carries no camera load.
 
-The Orbbec Gemini 335 is held behind the front panel's window by two separate printed arms, `gemini_bracket_left` and `gemini_bracket_right`. Each arm bolts to one of the camera's two rear M3 holes (45 mm apart) and to a boss on the front panel. The camera's face is parallel to the nose, 0.8 mm behind the panel, centred at Z 64 and pointing 10.3° down.
+## Fastener limits
 
-## Printing
-
-Print one of each, broad outside face down: 59 × 27 × 15 mm, PETG. The teardrop bores roof the horizontal screw passages. No supports are specified; inspect the bearing lands in the slicer.
-
-## Hardware
-
-- 2 × **M3 × 6 button heads, no washers** (from the five F-M3x6 screws), camera to arms.
-- 2 × M3 × 8 button-head screws (heads ≤ Ø5.7 × 1.8 mm) directly into the panel’s Ø2.5 mm PETG pilots. These longer screws are **not** for the camera.
-
-**Orbbec allows at most 3 mm of screw into the camera.** The screw bears on the arm’s flat back, 3.6 mm from the camera mating plane: a 6 mm under-head length gives 2.4 mm nominal entry. The dimensional screen is Ø5.4–5.7 × ≤1.8 mm heads, 6.0–6.2 mm under-head length and 3.55–3.65 mm measured grip, giving 2.35–2.65 mm entry. These are not guaranteed kit dimensions. Measure protrusion from **each assembled arm**, without the camera or a washer. Do not deepen the seats or use a longer screw.
+- Use two M3 × 0.5 button heads, nominally 6 mm **under the head**, on 45 mm centres. Head Ø5.4–5.7 mm, height ≤1.8 mm. Check suitable spare horn screws first. No washers, nuts or inserts.
+- Each Ø3.4 mm hole goes straight through **3.0 mm of plastic along the screw axis**. The screw head sits on the flat back of the wing and projects into the space beside the tower. Do not countersink or recess it.
+- **3.0 mm is the maximum permitted entry, not a minimum.** A measured 6.0 mm screw through a 3.0 mm wing gives exactly 3.0 mm. A 6.2 mm screw gives 3.2 mm and must not be used. A thin printed wing can also give excess projection. Select slightly shorter screws within the nominal size when needed. Account for measurement uncertainty.
 
 ## Assembly
 
-1. Work on the bench with the front panel off the shell. Dry-fit the button heads flat in the arms and check their protrusion.
-2. Loosely attach both arms to the camera, lens side away from the arms, USB-C socket to the robot's left.
-3. Offer the camera and arms up to the back of the front panel and loosely fit the two M3 × 8 screws into the panel's bosses. Both feet and both camera faces should seat without being pulled.
-4. Align, then snug the camera screws. The camera's 0.4 N·m limit is a ceiling, not a tested torque for these printed seats. Then tighten the two base screws.
-5. Check for rocking, cracks or whitening. Do not lift anything by the camera.
-6. Fit the panel to the shell ([FRONT_PANEL.md](FRONT_PANEL.md)).
+1. **Work on the unpowered bare chassis** before fitting the decks, wheels, arm, leads or shell. Inspect both holes, the two seating faces and the lip for strings, burrs and distortion. Confirm straight access with a long, slim 2 mm hex driver.
+2. **Measure without the camera.** Seat each button flat against the rear of its wing. Measure projection past the inclined face along the screw axis. Aim for 2.8–3.0 mm with the upper measurement bound no greater than 3.0 mm. If unsure, stop. Remove both screws and keep each paired with its hole.
+3. Bring the Gemini directly in from the front, glass forward, USB-C to the robot’s left. Hold its rear edge on the short centre lip against both ears. Both holes must line up without rocking, forcing or pulling the camera into position with a screw.
+4. Keep supporting the camera. Start both screws straight from behind, following the hole axes rather than the horizontal floor. Alternate sides until the heads sit flat. **0.4 N·m is the camera limit**, not a qualified tightening torque for the print. Stop on any binding, deformation or misalignment.
+5. Fit and strain-relieve the compact USB-C cable, keeping the path clear of the shell. Install the [front panel](FRONT_PANEL.md) last. To service the camera, disconnect all power and remove the panel, shell and obstructions to the driver path. Hold the camera, withdraw both screws and lift it off the lip. Never lift the robot by the camera.
 
-## Checks
+## What has been checked
 
-`tools/validate_gemini.py` checks the exported STEP files. All checks of the arms, screws, seats and driver access pass, including the shell being lowered in 1 mm steps and a compact right-angle USB plug (11 mm long). For the camera screws and chassis-mounted strap heads there are also continuous, conservative bounds over the full 65 mm vertical path. The nominal gap between a camera screw head and the chassis shoulder tower during lowering is 3.81 mm in the 1 mm lowering samples (ideal Ø5.7 × 1.8 mm cylindrical head envelope, not measured hardware). At the smaller screened head OD the trimmed flat seat supports about 80% of the annulus around the clearance hole.
+[Nominal STEP checks](../cad/generated/validation/gemini.json) cover lip contact, flat head seats, round shank holes, front approach, straight Ø5 × 100 mm driver and rear screw feed. Nominal minimum driver clearance is 1.26 mm. The 3 mm entry limit must still be checked physically on each wing. The checks cannot qualify actual seating, retention, vibration, driver handles or [camera calibration](CAMERA_CALIBRATION.md).
 
-**A full-size right-angle USB-C plug does not fit.** A plug with a 20 mm boot overlaps the left wheel liner and the shell: 14 of its 172 checks fail. No cable is selected. Choose a compact plug and check it against the left liner before buying.
-
-## Open
-
-- The USB cable and its route to the Pi.
-- Strength, vibration and torque of the printed seats.
-- Camera calibration; see [CAMERA_CALIBRATION.md](CAMERA_CALIBRATION.md).
+A compact 11 mm plug allocation is not a selected cable. The 20.3 mm boot still interferes with the shell or panel. Check the actual boot through the entire shell fitting path. See [open issues](STATUS.md).

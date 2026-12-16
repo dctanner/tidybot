@@ -8,18 +8,64 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 
 | Part | Exit | Fail | Warn |
 |---|---:|---:|---:|
-| `chassis` | 0 | 0 | 0 |
+| `chassis` | 0 | 0 | 2 |
 | `caster_mount` | 0 | 0 | 0 |
-| `battery_deck` | 0 | 0 | 0 |
-| `electronics_deck` | 0 | 0 | 0 |
-| `gemini_bracket_left` | 0 | 0 | 0 |
-| `gemini_bracket_right` | 0 | 0 | 0 |
+| `battery_deck` | 0 | 0 | 1 |
+| `electronics_deck` | 0 | 0 | 1 |
+| `battery_stop` | 0 | 0 | 0 |
+| `pcb_clip_rear_left` | 0 | 0 | 1 |
+| `pcb_clip_front_left` | 0 | 0 | 1 |
+| `pcb_clip_rear_right` | 0 | 0 | 1 |
+| `pcb_clip_front_right` | 0 | 0 | 1 |
 | `wheel_mount_left` | 0 | 0 | 0 |
 | `wheel_mount_right` | 0 | 0 | 0 |
-| `body_shell` | 1 | 4 | 19 |
+| `body_shell` | 1 | 4 | 23 |
 | `body_front_panel` | 0 | 0 | 0 |
 | `battery_hatch` | 0 | 0 | 0 |
 | `wrist_camera_mount` | 0 | 0 | 0 |
+
+## chassis
+
+| Rule | Severity | Value | Location | Finding |
+|---|---|---|---|---|
+| `concave_cosmetic` | warn | 0.07 | [93.97, 57.82, 1.5] | 0.1mm strip sitting in a concave junction over 0.2mm2, which is polish where a structural chamfer belongs |
+| `sliver` | warn | 0.208 | [93.97, 57.82, 1.5] | 2 faces under 1.0mm2, 0 accounted for |
+
+## battery_deck
+
+| Rule | Severity | Value | Location | Finding |
+|---|---|---|---|---|
+| `sliver` | warn | 0.096 | [36.39, 129.26, 2.9] | 4 faces under 1.0mm2, 0 accounted for |
+
+## electronics_deck
+
+| Rule | Severity | Value | Location | Finding |
+|---|---|---|---|---|
+| `sliver` | warn | 0.807 | [149.89, 102.8, 0.95] | 2 faces under 1.0mm2, 0 accounted for |
+
+## pcb_clip_rear_left
+
+| Rule | Severity | Value | Location | Finding |
+|---|---|---|---|---|
+| `sliver` | warn | 0.85 | [106.89, 81.03, 1.7] | 1 faces under 1.0mm2, 0 accounted for |
+
+## pcb_clip_front_left
+
+| Rule | Severity | Value | Location | Finding |
+|---|---|---|---|---|
+| `sliver` | warn | 0.85 | [106.89, 98.97, 1.7] | 1 faces under 1.0mm2, 0 accounted for |
+
+## pcb_clip_rear_right
+
+| Rule | Severity | Value | Location | Finding |
+|---|---|---|---|---|
+| `sliver` | warn | 0.85 | [106.89, 81.03, 1.7] | 1 faces under 1.0mm2, 0 accounted for |
+
+## pcb_clip_front_right
+
+| Rule | Severity | Value | Location | Finding |
+|---|---|---|---|---|
+| `sliver` | warn | 0.85 | [106.89, 98.97, 1.7] | 1 faces under 1.0mm2, 0 accounted for |
 
 ## body_shell
 
@@ -44,7 +90,11 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 | `bed_bevel` | warn | 128.06 | [88.75, 85.1, 1.2] | 10deg face meets the build plate over 128.1mm2, which is polish on the first layer |
 | `bed_bevel` | warn | 32.95 | [121.08, 87.72, 1.52] | 10deg face meets the build plate over 33.0mm2, which is polish on the first layer |
 | `concave_cosmetic` | warn | 1.12 | [90.0, 165.4, 2.8] | 1.1mm strip sitting in a concave junction over 143.2mm2, which is polish where a structural chamfer belongs |
-| `min_wall` | warn | 0.588 | [35.0, 18.4, 66.56] | 0.59mm section, under the 1.00mm this printer lays down reliably |
+| `concave_cosmetic` | warn | 1.6 | [126.0, 167.98, 20.48] | 1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs |
+| `concave_cosmetic` | warn | 1.6 | [102.0, 167.98, 20.48] | 1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs |
+| `concave_cosmetic` | warn | 1.6 | [78.0, 167.98, 20.48] | 1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs |
+| `concave_cosmetic` | warn | 1.6 | [54.0, 167.98, 20.48] | 1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs |
+| `min_wall` | warn | 0.564 | [145.94, 169.78, 13.73] | 0.56mm section, under the 1.00mm this printer lays down reliably |
 | `overhang` | warn | 123.8 | [7.63, 90.5, 6.74] | 124mm bridge over 1552.1mm2, past the 30mm this printer spans |
 | `overhang` | warn | 123.8 | [172.37, 90.5, 6.74] | 124mm bridge over 1552.1mm2, past the 30mm this printer spans |
-| `sliver` | warn | 0.0 | [46.0, 169.79, 13.01] | 3 faces under 1.0mm2, 0 accounted for |
+| `sliver` | warn | 0.0 | [134.0, 169.79, 13.13] | 3 faces under 1.0mm2, 0 accounted for |

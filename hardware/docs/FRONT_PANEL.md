@@ -1,42 +1,29 @@
-# Front panel
+# Front panel and shell closure
 
-**Prototype.** Not sliced, printed or fit-tested, and not independently reviewed.
+The shell seats on the chassis first. The flat front panel then ties the upper shell lip to the underside of the chassis. The [Gemini](GEMINI_MOUNT.md) stays on the tower. No loose clips, visible screws or camera brackets are needed.
 
-![Front panel closed](img/front-panel/closed.svg)
+![Closed nose](img/front-panel/closed.svg)
 
-`body_front_panel` is a flat chalk part that closes the nose of the shell. It carries the 96 × 29 mm camera window, the two front shell bosses and the two bosses for the Gemini arms. It has no visible fasteners. All four screw bosses are rectangular blocks clipped to the shell envelope. They take M3 × 8 screws directly in Ø2.5 mm PETG pilots. The roof-down main shell uses the same pilots in its ramped side bosses.
+## What takes the load
 
-## How it holds
+- **Top slot:** the full-width flared tongue fits behind the roof lip, backed by an 88 mm web. Four curved keys centred at X ±12 and ±36 resist lateral and vertical movement. The retaining faces are nominally in contact. The 0.25 mm visible seam is not internal latch play.
+- **Bottom clips:** two horizontal PETG tabs at X ±40 run underneath the floor. Each is 8 mm wide and 1.6 mm thick. The upward teeth catch in the two floor windows with 0.70 mm engagement. The ends extend past the teeth so they can be depressed from below. There are no pillars behind the panel.
+- **Reaction stops:** the shell’s two corner ramps land on the 3 mm floor, immediately ahead of two rigid stops at Y55, X ±61–68. The rear faces of the ramps bear against these stops. The tabs close the front against them instead of using the camera as a stop.
+- **Side retention:** the two side hooks remain independent. The floor tongues move 0.725 mm to clear the hooks. The front panel must be removed before lifting the shell.
 
-![Front panel swung 25° open](img/front-panel/swing.svg)
+## Fit and remove
 
-Dimensions below are in the panel's own frame: X across the nose, Y up the nose plane, Z outward. The exterior face is at Z 3.2 and the inner face at Z 0.8.
+![Panel swung out](img/front-panel/swing.svg)
 
-- **Width:** the whole flat nose, X ±60. The side seams sit where the flat meets the shell's corner radius.
-- **Top hook:** the top edge (Y 24.9) has a 1.0 mm square land at the exterior, then flares 0.92 mm upward over 1.1 mm of depth to a 0.3 mm blunt tip. The shell has a matching lip. The visible seam is 0.25 mm; the hidden flare faces are 0.15 mm apart. Pulling the panel straight out puts the flare against the lip.
-- **Bearing web:** the panel's inner face lies on a backed web in the shell (X ±44), which stops it sinking inward.
-- **Four arc keys** (X ±12 and ±36; 6 mm wide, 1.8 mm tall) are sectors of a ring centred on the top exterior edge. They slide into sockets in the web as the panel swings shut and then stop it moving up, down or sideways. Clearance is 0.2 mm.
-- **Closure:** nothing in the joint resists the opening swing. The two front chassis screws do that, through the bosses on the panel. The panel is therefore retained only when the shell is screwed to the chassis.
+1. With power disconnected, check the bare shell is down on both corner seats, the side hooks have returned and the camera is not touching it. Never pull a raised corner down with the panel.
+2. Hold the panel bottom about 25° out. Hook the upper tongue into its slot. Engage the four arc keys as you swing the bottom in, keeping the glass clear.
+3. Press the ends of the two tabs down slightly as the teeth approach the windows. Release them as the panel closes. Check both teeth are seated from underneath. Push alternately on the corners. Reject rattle, diagonal rocking, a bowed panel, white stress marks or any contact with the camera.
+4. For removal, support the panel, depress both tabs just clear of the floor and swing the bottom out. Unhook the tongue along the inclined plane. Only then release the shell side tongues toward the centreline and lift the shell. **Never lift the shell with the panel on:** the bottom window edge can strike the fixed camera.
 
-![Panel inside face, as printed](img/front-panel/panel_inside.svg)
+## Printing and validation
 
-## Printing
+![Panel from inside](img/front-panel/panel_inside.svg)
 
-- Panel: exterior face down, 120 × 70.6 × 16.3 mm. The tongue and keys grow upward from the plate; no supports intended. The exact-solid preflight and exported STEP print-check report no findings (A1 mini, PETG, all 13 rules). This is not a slicer or strength check.
-- Shell: the lip and web sockets print as overhangs of 45° or steeper. One checker warns about the 0.41 mm slot between the lip and the web. That slot is the hook clearance: if it fuses, the tongue will not enter. Print a test strip of the shell nose before the whole shell.
-- Keep elephant-foot compensation on, so the panel's 1.0 mm land does not thicken.
+Print `body_front_panel` exterior down and `body_shell` roof down. Inspect the first layers and all flare, key, rib, tooth and spring surfaces. Keep the snap joints free of strings. Test [the nose samples](../fit-check/README.md) first. The front assembly targets zero nominal free play at its seated faces, not a press fit. A rigid line-to-line fit by itself does not ensure preload: even a precise printer can leave burrs, seams, shrinkage or warp. Do not force a binding joint.
 
-## Fitting and removal
-
-See [ASSEMBLY.md](ASSEMBLY.md#front-panel-and-shell). The panel can only be opened with the shell off the chassis.
-
-## Checks
-
-`tools/validate_front_panel.py`, on the exported STEP files: 470 joint checks, 0 failures. They cover the swing sampled every 0.5° to 25°, the camera, arms and screws carried through the swing, unhooking and withdrawal, retention in six directions with a keyless control, boss interfaces and the depth camera's field of view.
-
-The same validator checks a full-size right-angle USB-C plug at the camera: 9 of its 14 checks fail. See [GEMINI_MOUNT.md](GEMINI_MOUNT.md).
-
-## Open
-
-- The swing and withdrawal are sampled positions, not continuous sweeps.
-- Hook play, key clearance and the seam are nominal. PETG tolerance, rattle, creep and tongue strength are untested.
+[Front-panel checks](../cad/generated/validation/front_panel.json) sample the 25° swing, released tabs, hooked and keyless negative controls, reaction stops, shell descent, camera clearance and field of view. These are rigid geometry and ideal travel gauges, not proof of extraction force, vibration resistance, fatigue life or an absence of rattle. The full-size USB plug remains unresolved; see [status](STATUS.md).
