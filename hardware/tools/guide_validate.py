@@ -73,7 +73,7 @@ def check(doc):
     text = GD.section('PRINTING.md', 'Print inventory')
     need(set(re.findall(r'^\| `([^`]+)` \|', text, re.M)) == ids, 'PRINTING inventory differs')
     expected = GD.parse_bom()
-    need(doc['bom']['total_usd_cents'] == expected['total_usd_cents'], 'estimated total differs from BOM')
+    need(doc['bom']['totals'] == expected['totals'], 'country estimates differ from BOM')
     articles = doc['articles']
     need({a['file'] for a in articles} == set(doc['documents']) - {'BOM.md'},
          'every guide document must be readable in the app; the BOM is the Buy view')
@@ -86,7 +86,7 @@ def check(doc):
     need(doc['bom']['hardware'] == expected['hardware'], 'hardware text/quantities differ from BOM')
     need(len(doc['bom']['purchased']) == len(expected['purchased']), 'purchased count differs from BOM')
     for row, source in zip(doc['bom']['purchased'], expected['purchased']):
-        need(all(row.get(k) == v for k, v in source.items() if k != 'text'), 'purchased content differs from BOM')
+        need(all(row.get(k) == v for k, v in source.items()), 'purchased content differs from BOM')
         need(bool(row['steps']) and bool(row['nodes']) != bool(row['not_installed']), 'purchased item is either drawn or says it is not')
         need(set(row['nodes']) <= set(hardware), 'purchased item points at unknown geometry')
     need(not doc['release_approved'], 'cannot imply release approval')

@@ -75,15 +75,18 @@ class PiHarness(unittest.TestCase):
                             ('XT60-M to F2', 1), ('XT60-F to F2', 1)]:
             row, = [r for r in rows if part in r['item']]
             self.assertEqual(row['qty'], count)
-            self.assertIn('href="https://', row['source_html'])
+            for offer in row['offers'].values():
+                self.assertIn('href="https://', offer['source_html'])
             if part in (W['F1']['holder'], W['F1']['candidate']):
                 self.assertIn('MINI', row['item'])
                 self.assertIn('G-05', row['steps'])
             if part == 'Feetech STS3215':
                 self.assertIn('lead_servo_arm', row['nodes'])
                 self.assertNotIn('SR-Cable', items)
-                for brand in ('Feetech', 'Waveshare'):
-                    self.assertIn('>' + brand, row['source_html'])
+                self.assertIn('>Feetech', row['offers']['UK']['source_html'])
+                for offer in row['offers'].values():
+                    self.assertIn('waveshare.com/st3215-servo.htm?sku=22414', offer['source_html'])
             if 'Driver HAT' in part:
-                self.assertIn('_(A)"', row['source_html'])
+                for offer in row['offers'].values():
+                    self.assertIn('_(A)"', offer['source_html'])
         self.assertIn('docs/OPERATION.md', guide['documents'])

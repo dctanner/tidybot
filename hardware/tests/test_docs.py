@@ -80,19 +80,23 @@ class Docs(unittest.TestCase):
         self.assertEqual(rows['F-M3-LOCK']['qty'],4)
         self.assertIn('DIN 985',rows['F-M3-LOCK']['item'])
         self.assertFalse({'F-M3x8','F-M3-NUT'} & rows.keys())
-        for code in ('F-M3x6','F-M3x12','F-M3-LOCK'):
-            self.assertIn('https://www.accu.co.uk/', rows[code]['source_html'])
+        for code in ('F-M3x6','F-M3x12','F-M3-LOCK','F-HUB'):
+            self.assertIn('https://www.accu.co.uk/', rows[code]['offers']['UK']['source_html'])
+            self.assertIn('https://accu-components.com/us/', rows[code]['offers']['US']['source_html'])
         self.assertIn('KA2.5 × 12',rows['F-HUB']['item'])
         self.assertIn('countersunk',rows['F-HUB']['item'])
-        self.assertIn('waveshare.com/wiki/UGV_Suspension',rows['F-HUB']['source_html'])
+        for offer in rows['F-HUB']['offers'].values():
+            self.assertIn('waveshare.com/wiki/UGV_Suspension',offer['source_html'])
+            self.assertIn('987990-SPK30-2-5-12-CS-BZP',offer['source_html'])
         self.assertFalse({'F-M25x10','F-HAT-POST','F-PI-POST','F-M3x50'} & rows.keys())
         self.assertFalse({'F-INS','F-TRAY','F-PI-DECK','F-HAT-TOP'} & rows.keys())
         self.assertNotIn('F-WRIST-SP',rows)
         self.assertEqual(rows['F-WRIST-M2']['qty'],4)
-        self.assertEqual(rows['F-WRIST-M2']['unit_usd_cents'],0)
+        self.assertEqual(rows['F-WRIST-M2']['offers']['US']['unit'],0)
         buy=[h for h in rows.values() if h['supply']=='buy']
         self.assertEqual((len(buy),sum(h['qty'] for h in buy)),(4,21))
-        self.assertEqual(sum(h['qty']*h['unit_usd_cents'] for h in buy),800)
+        self.assertEqual(sum(h['qty']*h['offers']['US']['unit'] for h in buy),800)
+        self.assertEqual(sum(h['qty']*h['offers']['UK']['unit'] for h in buy),619)
         self.assertEqual(rows['F-HUB']['qty'], 6)
         self.assertIn('self-tapping', rows['F-HUB']['item'])
 
@@ -112,7 +116,8 @@ class Docs(unittest.TestCase):
         hat_leads, = [p for p in bom['purchased'] if p['item'].startswith('Short USB-A')]
         self.assertEqual((hat_leads['supply'],hat_leads['qty']),('optional',0))
         with self.assertRaisesRegex(ValueError,'Duplicate hardware code'):
-            parse_bom('## Hardware\n| F-X | Bolt | 4 | $0.50 | Deck | — |\n## Included hardware\n| F-X | Bolt | 4 | $0.00 | Deck | — |')
+            parse_bom('## Hardware\n| F-X | Bolt | 4 | £0.39 | $0.50 | Deck | — | — | [shop](https://example.com) |\n'
+                      '## Included hardware\n| F-X | Bolt | 4 | £0.00 | $0.00 | Deck | — | — | — |')
 
     def test_bom_prices(self):
         from guide_data import parse_bom
@@ -120,16 +125,24 @@ class Docs(unittest.TestCase):
         published = json.loads((ROOT / 'guide/data/guide.json').read_text())['bom']
         for group in ('purchased', 'hardware'):
             for row, shown in zip(bom[group], published[group], strict=True):
-                self.assertEqual(row['unit_usd_cents'], shown['unit_usd_cents'])
-                self.assertEqual(row['allowance'], shown['allowance'])
-                self.assertEqual(row['unit_usd_cents'] == 0, row['supply'] == 'included')
-        total = sum(p['unit_usd_cents'] * p['qty'] for p in bom['purchased'] + bom['hardware']
-                    if p['supply'] == 'buy')
-        self.assertEqual(published['total_usd_cents'], total)
-        self.assertIn(f'Estimated total: ${total/100:,.2f} USD', (ROOT / 'BOM.md').read_text().splitlines()[0])
+                self.assertEqual(row['offers'], shown['offers'])
+                self.assertEqual(set(row['offers']), {'UK','US'})
+                for offer in row['offers'].values():
+                    self.assertEqual(offer['unit'] == 0, row['supply'] == 'included')
+                self.assertNotRegex(row['offers']['US']['source_html'], r'\.co\.uk/|uk\.elegoo|thepihut|countrycode=GB')
+                self.assertNotRegex(row['offers']['UK']['source_html'], r'digikey\.com/|ebay\.com/|countrycode=US')
+                if 'Waveshare' in row['item']:
+                    self.assertIn('href="https://www.waveshare.com/', row['offers']['US']['source_html'])
+        for market, symbol, currency in [('UK','£','GBP'), ('US','$','USD')]:
+            total = sum(p['offers'][market]['unit'] * p['qty'] for p in bom['purchased'] + bom['hardware']
+                        if p['supply'] == 'buy')
+            self.assertEqual(published['totals'][market], total)
+            self.assertIn(f'{symbol}{total/100:,.2f} {currency}', (ROOT / 'BOM.md').read_text().splitlines()[0])
         for invalid in ('', '$0.00', '-$1.00', '£4.50', '$1.005'):
             with self.assertRaises(ValueError):
-                parse_bom(f'## Purchased\n| Example | 1 | {invalid} | Test | — |')
+                parse_bom(f'## Purchased\n| Example | 1 | £2.00 | {invalid} | Test | — | — | [shop](https://example.com) |')
+        with self.assertRaisesRegex(ValueError, 'Missing .* purchase link'):
+            parse_bom('## Purchased\n| Example | 1 | £2.00 | $3.00 | Test | [UK](https://example.com) | — | — |')
 
     def test_bambu_profiles_cover_every_print_part(self):
         index = json.loads((ROOT / "cad/bambu/profiles.json").read_text())

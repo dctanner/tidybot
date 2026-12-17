@@ -67,14 +67,18 @@ def slug(s):
     return re.sub(r'[^a-z0-9]+', '-', plain(s).lower()).strip('-')[:48]
 
 
-def unit_price(value, supply):
-    match = re.fullmatch(r'(≈?)\$(\d+)\.(\d{2})', value)
+def offer(value, symbol, supply, shop, shared):
+    """Keep prices in whole pence/cents and attach only this country's links."""
+    match = re.fullmatch(r'(≈?)' + re.escape(symbol) + r'(\d+)\.(\d{2})', value)
     if not match:
-        raise ValueError('Expected a USD unit price, got: ' + value)
-    cents = int(match[2]) * 100 + int(match[3])
-    if (cents == 0) != (supply == 'included'):
-        raise ValueError('Only included items should cost $0.00')
-    return dict(unit_usd_cents=cents, allowance=bool(match[1]))
+        raise ValueError(f'Expected a {symbol} unit price, got: {value}')
+    unit = int(match[2]) * 100 + int(match[3])
+    if (unit == 0) != (supply == 'included'):
+        raise ValueError('Only included items should be free')
+    source = inline(' · '.join(s for s in (shop, shared) if s not in ('—', '-', '')))
+    if supply != 'included' and 'href="https://' not in source:
+        raise ValueError(f'Missing {symbol} purchase link: {shop}')
+    return dict(unit=unit, allowance=bool(match[1]), source_html=source)
 
 
 def parse_bom(text=None):
@@ -87,30 +91,34 @@ def parse_bom(text=None):
             notes.append(inline(ln.strip()))
         if not ln.startswith('|') or re.fullmatch(r'\s*\|[\s:|-]+\|\s*', ln): continue
         c = split_row(ln)
-        if section in ('Purchased','Included accessories','Optional purchases') and c[0] != 'Item':
-            item, qty, price, notes_text, source = c
-            q = re.match(r'(\d+)', qty)
-            supply = {'Purchased':'buy','Included accessories':'included','Optional purchases':'optional'}[section]
-            purchased.append(dict(id=slug(item), item=plain(item), item_html=inline(item),
-                                  qty=int(q[1]) if q else None, qty_text=qty, supply=supply,
-                                  notes_html=inline(notes_text), source_html='' if source in ('—', '-', '') else inline(source),
-                                  text=plain(' '.join(c)), **unit_price(price, supply)))
-        elif section in ('Hardware','Included hardware') and c[0] != 'Code':
-            code, item, qty, price, use, source = c
-            q = re.match(r'(\d+)', qty)
+        if c[0] in ('Item', 'Code'): continue
+        if section in ('Hardware', 'Included hardware'):
+            code = c.pop(0)
             supply = 'included' if section == 'Included hardware' else 'buy'
-            hardware.append(dict(code=code, item=plain(item), item_html=inline(item),
-                                 qty=int(q[1]) if q else None, qty_text=qty, supply=supply,
-                                 use_html=inline(use), source_html='' if source in ('—', '-', '') else inline(source),
-                                 **unit_price(price, supply)))
+        elif section in ('Purchased', 'Included accessories', 'Optional purchases'):
+            code = None
+            supply = {'Purchased':'buy','Included accessories':'included','Optional purchases':'optional'}[section]
+        else:
+            continue
+        item, qty, gbp, usd, use, uk, us, shared = c
+        q = re.match(r'(\d+)', qty)
+        row = dict(item=plain(item), item_html=inline(item), qty=int(q[1]) if q else None,
+                   qty_text=qty, supply=supply, offers={
+                       'UK': offer(gbp, '£', supply, uk, shared),
+                       'US': offer(usd, '$', supply, us, shared)})
+        if code is not None:
+            hardware.append(dict(row, code=code, use_html=inline(use)))
+        else:
+            purchased.append(dict(row, id=slug(item), notes_html=inline(use)))
     ids = [p['id'] for p in purchased]
     if len(set(ids)) != len(ids): raise ValueError('BOM item slugs are not unique')
     if len({h['code'] for h in hardware}) != len(hardware): raise ValueError('Duplicate hardware code')
     required = [p for p in purchased + hardware if p['supply'] == 'buy']
     if any(not p['qty'] for p in required):
         raise ValueError('Every required part needs a positive quantity')
-    total = sum(p['qty'] * p['unit_usd_cents'] for p in required)
-    return dict(purchased=purchased, hardware=hardware, notes=notes, total_usd_cents=total)
+    totals = {country: sum(p['qty'] * p['offers'][country]['unit'] for p in required)
+              for country in ('UK', 'US')}
+    return dict(purchased=purchased, hardware=hardware, notes=notes, totals=totals)
 
 
 

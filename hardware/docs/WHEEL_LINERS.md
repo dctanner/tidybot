@@ -6,11 +6,11 @@ Print one `wheel_mount_left` and one `wheel_mount_right` in graphite PETG. With 
 
 | Qty | Part | Source |
 |---|---|---|
-| 4 | M3 × 12 mm ISO 7380-1 button head, 2 mm hex (floor) | [SSB-M3-12-A2](https://www.accu.co.uk/socket-button-screws/8104-SSB-M3-12-A2) |
-| 4 | M3 DIN 985 nylon insert locknut, 5.5 mm across flats × 4 mm high | [HNN-M3-A2](https://www.accu.co.uk/hexagon-nylon-locking-nuts/7944-HNN-M3-A2) |
-| 6 | **KA2.5 × 12 mm** pointed, 90° countersunk self-tapping screws (three per hub) | [Waveshare Suspension B CAD reference](https://www.waveshare.com/wiki/UGV_Suspension_(B)) |
+| 4 | M3 × 12 mm ISO 7380-1 button head, 2 mm hex (floor) | [Accu SSB-M3-12-A2](../BOM.md#hardware) |
+| 4 | M3 DIN 985 nylon insert locknut, 5.5 mm across flats × 4 mm high | [Accu HNN-M3-A2](../BOM.md#hardware) |
+| 6 | **KA2.5 × 12 mm** pointed, 90° countersunk self-tapping screws (three per hub) | [F-HUB · check Accu head and point](../BOM.md#hardware) · [Waveshare Suspension B CAD reference](https://www.waveshare.com/wiki/UGV_Suspension_(B)) |
 
-[Waveshare](https://www.waveshare.com/wiki/DDSM210) requires self-tappers in smooth Ø2.3 × 6 mm pilots. Both its [profile chassis](https://files.waveshare.com/wiki/UGV-Suspension-(B)/Profile_Chassis_(B).zip) and [enclosed chassis](https://files.waveshare.com/wiki/UGV-Suspension-(B)/UGV_DDSM_03_(B).zip) STEP assemblies name the screws `KA2.5*12`. This is a CAD reference, not a motor torque specification. No exact Accu match was identified. Match the modeled head (Ø3.68 × 1.2 mm, 90°) and 3 mm point; a different head or point changes the fit. Do not drill or tap the motor or use machine screws.
+[Waveshare](https://www.waveshare.com/wiki/DDSM210) requires self-tappers in smooth Ø2.3 × 6 mm pilots. Both its [profile chassis](https://files.waveshare.com/wiki/UGV-Suspension-(B)/Profile_Chassis_(B).zip) and [enclosed chassis](https://files.waveshare.com/wiki/UGV-Suspension-(B)/UGV_DDSM_03_(B).zip) STEP assemblies name the screws `KA2.5*12`. This is a CAD reference, not a motor torque specification. The Accu SPK30 candidate has a larger Ø4.7 × 1.75 mm head; its 30° rating refers to the thread, not the countersink. Match the modeled head (Ø3.68 × 1.2 mm, 90°) and 3 mm point; a different head or point changes the fit. Do not drill or tap the motor or use machine screws.
 
 **Measure 12 mm including the countersunk head.** The Ø5.3 mm recess runs 4.8 mm from the inboard face, then tapers at 90° to a Ø2.9 mm bore. The modeled head top sits 5 mm below the surface of the 12 mm web. The tip projects 5 mm beyond the motor seat, leaving 1 mm before the blind bottom. Only 2 mm of straight shank enters the pilot; check actual thread purchase on a test fit. Never substitute a 16 mm screw.
 

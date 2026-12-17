@@ -120,24 +120,47 @@ def main():
             got = (pg.locator('#view-buy input[data-buy]').count(), pg.locator('#view-buy input[data-hw]').count())
             if got != want: fails.append(f'buy: expected {want[0]} purchased / {want[1]} hardware rows, found {got[0]} / {got[1]}')
             required = sum(r['supply']=='buy' for r in bom['purchased']+bom['hardware'])
-            prices, total = {}, 0
-            for part in bom['purchased'] + bom['hardware']:
-                cents = part['unit_usd_cents']
-                if part['supply'] == 'buy':
-                    cents *= part['qty']
-                    total += cents
-                prices[part.get('code') or part['id']] = ('≈' if part['allowance'] else '') + f'${cents/100:,.2f}'
-            shown = pg.locator('#view-buy .estimate').evaluate_all('''els => Object.fromEntries(els.map(el => {
-                const d = el.closest('tr,label').querySelector('input').dataset;
-                return [d.buy || d.hw || d.supplied, el.textContent];
-            }))''')
-            if shown != prices: fails.append('buy: missing or incorrect USD row estimates')
-            estimate = f'${total/100:,.2f}'
-            if pg.inner_text('#total') != estimate: fails.append('buy: incorrect required total')
+            if pg.input_value('#country') != 'UK': fails.append('buy: UK should be the default')
+            for market, symbol, store in [('UK','£','www.accu.co.uk'), ('US','$','accu-components.com/us')]:
+                pg.select_option('#country', market)
+                prices, total = {}, 0
+                for part in bom['purchased'] + bom['hardware']:
+                    offer = part['offers'][market]
+                    cents = offer['unit']
+                    if part['supply'] == 'buy':
+                        cents *= part['qty']
+                        total += cents
+                    prices[part.get('code') or part['id']] = ('≈' if offer['allowance'] else '') + f'{symbol}{cents/100:,.2f}'
+                shown = pg.locator('#view-buy .estimate').evaluate_all('''els => Object.fromEntries(els.map(el => {
+                    const d = el.closest('tr,label').querySelector('input').dataset;
+                    return [d.buy || d.hw || d.supplied, el.textContent];
+                }))''')
+                if shown != prices: fails.append(f'buy: missing or incorrect {market} row estimates')
+                estimate = f'{symbol}{total/100:,.2f}'
+                if pg.inner_text('#total') != estimate: fails.append(f'buy: incorrect {market} total')
+                if not pg.locator(f'#view-buy a[href*="{store}"][href*="987990-SPK30"]').count():
+                    fails.append(f'buy: wrong hub screw link for {market}')
             pg.fill('[data-price="F-M3x6"]', '2.25')
             pg.press('[data-price="F-M3x6"]', 'Tab')
             if pg.inner_text('#spent') != '$2.25' or pg.inner_text('#total') != estimate:
                 fails.append('buy: paid hardware cost not tracked separately')
+            pg.check('[data-hw="F-HUB"]')
+            pg.select_option('#country', 'UK')
+            if pg.inner_text('#spent') != '£0.00' or not pg.is_checked('[data-hw="F-HUB"]'):
+                fails.append('buy: countries should share ticks but not paid amounts')
+            pg.select_option('#horn-spares', '4')
+            if pg.inner_text('#total') != f"£{(bom['totals']['UK']-39*4)/100:,.2f}":
+                fails.append('buy: incorrect GBP spare credit')
+            pg.select_option('#horn-spares', '0')
+            nav('#/power')
+            pg.select_option('#country', 'US')
+            if 'Line (USD)' not in pg.text_content('#power-list') or not pg.locator('#power-list a[href*="digikey.com/"]').count():
+                fails.append('power: currency or stores did not switch')
+            nav('#/buy')
+            pg.reload(); pg.wait_for_function('window.__guide && __guide.ready')
+            if pg.input_value('#country') != 'US' or pg.inner_text('#spent') != '$2.25':
+                fails.append('buy: country or payment not restored')
+            pg.uncheck('[data-hw="F-HUB"]')
             pg.fill('[data-price="F-M3x6"]', '')
             pg.press('[data-price="F-M3x6"]', 'Tab')
             if pg.inner_text('#n-buy') != f'0/{required}': fails.append('buy: supplied or optional items affect progress')

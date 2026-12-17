@@ -173,7 +173,6 @@ def build(write=True):
         nodes = sorted(n for n, m in hw_meta.items() if m['bom'] == key)
         row.update(steps=[f'G-{i:02d}' for i in numbers], nodes=nodes,
                    not_installed='' if nodes else 'Purchased part, not drawn in 3D.')
-        row.pop('text')
     if {h['code'] for h in bom['hardware']} != set(GS.HARDWARE_USE): raise ValueError('Hardware schedule mapping stale')
     # A purchased part drawn in a step also gets its card in that step.
     for i, (_, _, _, focus, mode) in enumerate(GS.STEPS, 1):
@@ -289,7 +288,7 @@ def build(write=True):
     # Engineering receipts retain the original input hashes.
     inputs = {k:v for k,v in inputs.items() if not k.startswith('cad/vendor/')}
     inputs.update({rel(p):sha(p) for p in (ROOT/'cad/sources').rglob('provenance.json')})
-    doc = dict(schema_version=2, generated=dict(by='tools/guide_export.py', sources=inputs,
+    doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=rel(ASSEMBLY/'assembly.glb'), sha256=sha(ASSEMBLY/'assembly.glb')),
                 hardware=dict(file=hardware['glb'], sha256=hardware['glb_sha256']), arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,

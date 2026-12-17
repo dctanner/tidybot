@@ -30,14 +30,22 @@ const buyHardware = G.bom.hardware.filter(h => h.supply === 'buy');
 const optionalParts = G.bom.purchased.filter(p => p.supply === 'optional');
 const included = [...G.bom.hardware, ...G.bom.purchased].filter(p => p.supply === 'included');
 const priceable = [...buyParts, ...buyHardware, ...optionalParts];
-const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-const dollars = cents => usd.format(cents / 100);
-const subtotal = items => dollars(items.reduce((sum, p) => sum + p.qty * p.unit_usd_cents, 0));
+const formats = {
+  UK: new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }),
+  US: new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+};
+const currency = () => formats[P.country].resolvedOptions().currency;
+const money = minor => formats[P.country].format(minor / 100);
+const offer = p => p.offers[P.country];
+const source = p => offer(p).source_html;
+const bomByKey = new Map([...G.bom.purchased, ...G.bom.hardware].map(p => [p.code || p.id, p]));
+const stepSource = key => `<span data-shop="${esc(key)}">${source(bomByKey.get(key))}</span>`;
+const subtotal = items => money(items.reduce((sum, p) => sum + p.qty * offer(p).unit, 0));
 function estimate(p) {
-  const each = dollars(p.unit_usd_cents);
+  const {unit, allowance} = offer(p);
   const multiple = p.supply === 'buy' && p.qty > 1;
-  return `<span class="estimate">${p.allowance ? '≈' : ''}${multiple ? dollars(p.unit_usd_cents * p.qty) : each}</span>` +
-    (multiple ? `<small>${each} each</small>` : '');
+  return `<span class="estimate">${allowance ? '≈' : ''}${money(unit * (multiple ? p.qty : 1))}</span>` +
+    (multiple ? `<small>${money(unit)} each</small>` : '');
 }
 const stepIx = Object.fromEntries(STEPS.map((s, i) => [s.id, i]));
 const stageOf = Object.fromEntries(G.stages.map(s => [s.n, s]));
@@ -47,9 +55,31 @@ for (const s of STEPS) for (const [n, d] of Object.entries(s.scene.nodes)) if (d
 // ================================================================ progress (localStorage)
 const KEY = 'tidybot-guide-current-v3';
 const horn = buyHardware.find(h => h.code === 'F-M3x6');
-const blank = () => ({ printed: {}, bought: {}, hardware: {}, hornSpares: 0, steps: {}, prices: {}, currency: '$', last: '' });
+const blank = () => ({ printed: {}, bought: {}, hardware: {}, hornSpares: 0, steps: {}, last: '',
+  country: 'UK', payments: { UK: {prices: {}, symbol: '£'}, US: {prices: {}, symbol: '$'} } });
 let P = blank();
 try { P = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* keep blank */ }
+// Old builds had one editable symbol. Never silently relabel amounts already paid.
+if (P.prices) {
+  if (Object.keys(P.prices).length) {
+    P.country = ['$', 'USD', 'US$'].includes(P.currency) ? 'US' : 'UK';
+    P.payments[P.country] = {prices: P.prices, symbol: P.currency};
+  }
+  delete P.prices; delete P.currency;
+}
+if (P.country !== 'US') P.country = 'UK';
+const payments = () => P.payments[P.country];
+$('#country').value = P.country;
+$('#country').onchange = e => {
+  P.country = e.target.value;
+  save();
+  if (S.mode === 'step') {
+    // Keep the current sub-step, camera and playback position.
+    for (const el of document.querySelectorAll('#view-step [data-shop]')) {
+      el.innerHTML = source(bomByKey.get(el.dataset.shop));
+    }
+  } else if (S.mode !== 'print') route();
+};
 // Recheck only the affected assemblies. Keep paid amounts, measured spare
 // counts and progress on the unchanged bolted wheels.
 const mountRevision = 'close-roof';
@@ -80,7 +110,7 @@ if (['fixed-gemini','camera-cradle','slim-shoulder','tower-lip','motor-wrap','ca
 P.hornSpares = Number.isInteger(P.hornSpares) ? Math.min(horn.qty,Math.max(0,P.hornSpares)) : 0;
 const orderHardware = () => buyHardware.map(h => h === horn ?
   {...h, qty: h.qty - P.hornSpares, qty_text: String(h.qty - P.hornSpares)} : h).filter(h => h.qty);
-const orderEstimate = () => dollars(G.bom.total_usd_cents - P.hornSpares * horn.unit_usd_cents);
+const orderEstimate = () => money(G.bom.totals[P.country] - P.hornSpares * offer(horn).unit);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch { /* private mode */ } counts(); };
 const nDone = (o, ids) => ids.filter(i => o[i]).length;
 const partsDone = () => nDone(P.bought, buyParts.map(p => p.id));
@@ -261,7 +291,7 @@ function identify(id, fromList = false) {
   const bom = G.bom.purchased.find(b => b.nodes.includes(id));
   box.innerHTML = `<button class="x" aria-label="Close">×</button><b>${esc(m.label)}</b>
     <small>${kind}${m.kind === 'fastener' ? ` · ${esc(m.code)} × ${m.items}` : ''}${pr ? ' · ' + esc(pr.material) : ''}</small>
-    ${bom ? `<small>BOM: ${esc(bom.item)}</small><small>${bom.source_html}</small>` : ''}
+    ${bom ? `<small>BOM: ${esc(bom.item)}</small><small>${stepSource(bom.id)}</small>` : ''}
     ${m.approx ? `<small>${esc(m.approx)}</small>` : ''}
     <small>${at ? `Shown in <a href="#/step/${at}">${at}</a>` : ''}${pr ? ` · <a href="#/print/${id}">print settings</a>` : ''}${bom ? ` · <a href="#/buy">buy</a>` : ''}</small>`;
   box.hidden = false;
@@ -335,7 +365,7 @@ function renderHome() {
   $('#view-home').innerHTML = `
   <div class="cards">
     ${card('#/print', '1 · Print', pc, PRINTS.length, `${G.printer.totals.custom_definitions} custom + ${G.printer.totals.so101_definitions} SO-101 parts on a ${esc(G.printer.name)}`)}
-    ${card('#/buy', '2 · Buy', bc, bt, `${orderEstimate()} USD estimated · ${buyParts.length} items + ${orderHardware().length} hardware lines`)}
+    ${card('#/buy', '2 · Buy', bc, bt, `${orderEstimate()} ${currency()} estimated · ${buyParts.length} items + ${orderHardware().length} hardware lines`)}
     ${card('#/step', '3 · Assemble', sc, STEPS.length, `${G.stages.length} stages; each shown in 3D`)}
     <a class="card" href="#/step/${next.id}" style="background:var(--ink);color:#fff"><h3 style="color:#c9c9c9">${sc ? 'Continue' : 'Start'}</h3><h2>${next.id}: ${esc(next.title)}</h2><span style="opacity:.75">Stage ${next.stage}: ${esc(stageOf[next.stage].name)} →</span></a>
   </div>
@@ -364,7 +394,7 @@ function renderHome() {
   </div>
   <div class="card"><h3>Open issues</h3><div class="tablewrap"><table class="bom"><tr><th></th><th>Sev.</th><th>Item</th><th>What to do</th><th>Steps</th></tr>
     ${G.open_items.map(o => `<tr><td class="q">${o.id}</td><td>${esc(o.severity)}</td><td>${o.html}</td><td>${o.action_html}</td><td>${STEPS.filter(s => s.open_items.includes(o.id)).map(s => link(s.id)).join(' ')}</td></tr>`).join('')}</table></div></div>`;
-  $('#reset').onclick = () => { if (confirm('Clear all print, buy and assembly progress stored in this browser?')) { P = {...blank(),mountRevision}; save(); renderHome(); } };
+  $('#reset').onclick = () => { if (confirm('Clear all print, buy and assembly progress stored in this browser?')) { P = {...blank(), country: P.country, mountRevision}; save(); renderHome(); } };
 }
 
 // ---- print
@@ -441,13 +471,13 @@ function harnessOverview() {
       <div class="box warn"><b class="h">Unpowered fit check only</b>Confirm the pre-made holder takes a regular MINI blade. Do not use its supplied 15 A fuse. There is no automatic low-voltage cutoff. Read the <a href="#/power/wiring">wiring and protection requirements</a>.</div>
       <p>Ticks are shared with <a href="#/buy">Buy</a>. Expand a part to check its specification.</p>
       <div class="tablewrap"><table class="bom" id="power-list">
-        <tr><th>Have</th><th>Qty</th><th>Part &amp; specification</th><th>Line (USD)</th><th>Source</th></tr>
+        <tr><th>Have</th><th>Qty</th><th>Part &amp; specification</th><th>Line (${currency()})</th><th>Source</th></tr>
         ${parts.map(p => `<tr class="${P.bought[p.id] ? 'done' : ''}">
           <td><input type="checkbox" data-buy="${p.id}" ${P.bought[p.id] ? 'checked' : ''} aria-label="have ${esc(p.item)}"></td>
           <td>${esc(p.qty_text)}</td>
           <td><details><summary>${p.item_html}</summary><p>${p.notes_html}</p></details></td>
           <td class="cost">${estimate(p)}</td>
-          <td>${p.source_html}</td></tr>`).join('')}
+          <td>${source(p)}</td></tr>`).join('')}
       </table></div>
     </section>
     <section class="card reference">
@@ -481,17 +511,18 @@ function renderPower(topic) {
 // ---- buy
 let buyQ = '', buyHide = false;
 function renderBuy() {
-  const paid = priceable.map(p => P.prices[p.code || p.id]).filter(Number.isFinite);
+  const {prices, symbol} = payments();
+  const paid = priceable.map(p => prices[p.code || p.id]).filter(Number.isFinite);
   const spent = paid.reduce((sum, value) => sum + Math.round(value * 100), 0);
   const q = buyQ.toLowerCase();
-  const matches = p => !q || [p.code, p.item, p.notes_html, p.use_html].join(' ').toLowerCase().includes(q);
+  const matches = p => !q || [p.code, p.item, p.notes_html, p.use_html, source(p).replace(/<[^>]+>/g, '')].join(' ').toLowerCase().includes(q);
   const wanted = p => matches(p) && !(buyHide && P.bought[p.id]);
   const rows = buyParts.filter(wanted), extras = optionalParts.filter(wanted);
   const order = orderHardware();
   const hw = order.filter(h => matches(h) && !(buyHide && P.hardware[h.code]));
   const supplied = buyHide ? [] : included.filter(matches);
   const partsTable = (items, optional = false) => `<div class="tablewrap"><table class="bom">
-    <tr><th>Have</th><th>Item</th><th>Qty</th><th class="cost">${optional ? 'Each' : 'Line'} (USD)</th><th>Use / spec</th><th>Source</th><th>Steps</th><th>Paid / line</th></tr>
+    <tr><th>Have</th><th>Item</th><th>Qty</th><th class="cost">${optional ? 'Each' : 'Line'} (${currency()})</th><th>Use / spec</th><th>Source</th><th>Steps</th><th>Paid / line</th></tr>
     ${items.map(p => {
       const key = p.code || p.id, have = p.code ? P.hardware[key] : P.bought[key];
       const steps = p.steps || STEPS.filter(s => s.fasteners.some(f => f.code === key)).map(s => s.id);
@@ -500,25 +531,25 @@ function renderBuy() {
         <td>${p.code ? `<code>${p.code}</code><br>` : ''}${p.item_html}</td>
         <td class="q">${esc(p.qty_text)}</td><td class="cost">${estimate(p)}</td>
         <td>${p.use_html || p.notes_html}${p.not_installed ? `<br><span class="chip">${esc(p.not_installed)}</span>` : ''}</td>
-        <td class="s">${p.source_html || '—'}</td><td>${steps.map(link).join(' ')}</td>
-        <td><input class="price" type="number" min="0" step="0.01" data-price="${key}" value="${esc(P.prices[key] ?? '')}" aria-label="price paid for ${esc(p.item)}"></td>
+        <td class="s">${source(p)}</td><td>${steps.map(link).join(' ')}</td>
+        <td><input class="price" type="number" min="0" step="0.01" data-price="${key}" value="${esc(prices[key] ?? '')}" aria-label="price paid for ${esc(p.item)}"></td>
       </tr>`;
     }).join('')}
     </table></div>`;
   $('#view-buy').innerHTML = `
   <div class="cards">
-    <div class="card"><h3>Estimated total · USD</h3><div class="big" id="total">${orderEstimate()}</div>
+    <div class="card"><h3>Estimated total · ${currency()}</h3><div class="big" id="total">${orderEstimate()}</div>
       <p class="sub">All ${buyTotal()} required lines</p></div>
     <div class="card"><h3>Purchased items</h3><div class="big">${partsDone()} <span style="color:var(--mute);font-weight:400">/ ${buyParts.length}</span></div>
       <p class="sub">${subtotal(buyParts)} estimated</p></div>
     <div class="card"><h3>Hardware lines</h3><div class="big">${hardwareDone()} <span style="color:var(--mute);font-weight:400">/ ${order.length}</span></div>
       <p class="sub">${subtotal(order)} estimated</p></div>
-    <div class="card"><h3>Paid so far · your entries</h3><div class="big" id="spent">${esc(P.currency)}${(spent / 100).toFixed(2)}</div>
-      <label class="sub">${paid.length} of ${priceable.length} lines entered · Symbol <input id="cur" value="${esc(P.currency)}" size="2" maxlength="3"></label></div>
+    <div class="card"><h3>Paid so far · ${P.country === 'US' ? 'USA' : 'UK'} entries</h3><div class="big" id="spent">${esc(symbol)}${(spent / 100).toFixed(2)}</div>
+      <label class="sub">${paid.length} of ${priceable.length} lines entered · Symbol <input id="cur" value="${esc(symbol)}" size="2" maxlength="3"></label></div>
   </div>
   ${G.bom.notes.map(n => `<div class="box note">${n}</div>`).join('')}
   <div class="card" style="margin-top:12px">
-    <div class="tools"><input type="search" id="bq" placeholder="Filter items…" value="${esc(buyQ)}"><label><input type="checkbox" id="bh" ${buyHide ? 'checked' : ''}> hide what I already have</label></div>
+    <div class="tools"><input type="search" id="bq" placeholder="Filter items or stores…" value="${esc(buyQ)}"><label><input type="checkbox" id="bh" ${buyHide ? 'checked' : ''}> hide what I already have</label></div>
     <h3>Purchased (${rows.length})</h3>
     ${partsTable(rows)}
     <h3 style="margin-top:18px">Hardware (${hw.length})</h3>
@@ -541,7 +572,7 @@ function renderBuy() {
     delete P.hardware[horn.code];
     save(); renderBuy(); $('#horn-spares').focus();
   };
-  $('#cur').onchange = e => { P.currency = e.target.value; save(); renderBuy(); };
+  $('#cur').onchange = e => { payments().symbol = e.target.value; save(); renderBuy(); };
 }
 function updatePurchase(e) {
   const d = e.target.dataset;
@@ -554,7 +585,8 @@ function updatePurchase(e) {
   else if (d.hw) { P.hardware[d.hw] = e.target.checked; save(); renderBuy(); }
   else if (d.price) {
     if (!e.target.reportValidity()) return;
-    if (e.target.value === '') delete P.prices[d.price]; else P.prices[d.price] = e.target.valueAsNumber;
+    const {prices} = payments();
+    if (e.target.value === '') delete prices[d.price]; else prices[d.price] = e.target.valueAsNumber;
     save(); renderBuy();
   }
 }
@@ -583,7 +615,6 @@ function renderStep(id) {
   const byKind = k => hi.filter(n => PARTS[n].kind === k);
   const newWord = sc.preview || !hi.some(n => sc.nodes[n].s === 'new') ? 'Highlighted in the 3D view' : 'Illustrative assembly grouping — not a validated insertion path';
   const H = s.html;
-  const fastenerSource = code => G.bom.hardware.find(h => h.code === code)?.source_html || '';
   $('#step-info').innerHTML = `
     <p class="crumb">Stage ${s.stage}: ${esc(stageOf[s.stage].name)} · step ${i + 1} of ${STEPS.length}</p>
     <h2>${esc(s.title)}</h2>
@@ -605,8 +636,8 @@ function renderStep(id) {
     <div class="box ok"><b class="h">Check</b>${H.Check}</div>
     <h3>${newWord}</h3><div class="parts">${[...byKind('printed'), ...byKind('purchased'), ...byKind('fastener')].map(n => partBtn(n)).join('')}</div>
     <h3>Printed parts</h3><p>${H['Printed parts'] || 'none'}</p>
-    <h3>Purchased parts</h3>${s.purchased_cards.map(p => `<div class="box note"><b>${p.item_html}</b><p>${p.notes_html}</p>${p.source_html ? `<p>${p.source_html}</p>` : ''}<small>${esc(p.qty_text)} · ${p.nodes.length ? 'drawn in 3D' : 'not drawn'}</small></div>`).join('') || '<p>None referenced by this step.</p>'}
-    <h3>Fasteners (totals for the whole build)</h3>${s.fasteners.length ? `<table class="mini">${s.fasteners.map(f => `<tr><td><code>${f.code}</code></td><td><b>${f.qty ?? ''}${f.qty ? ' ×' : ''}</b></td><td>${esc(f.item)}${f.note ? `<br><span style="color:var(--mute)">${esc(f.note)}</span>` : ''}<br>${fastenerSource(f.code)}</td></tr>`).join('')}</table>` : `<p>${H.Fasteners || 'none'}</p>`}
+    <h3>Purchased parts</h3>${s.purchased_cards.map(p => `<div class="box note"><b>${p.item_html}</b><p>${p.notes_html}</p><p>${stepSource(p.id)}</p><small>${esc(p.qty_text)} · ${p.nodes.length ? 'drawn in 3D' : 'not drawn'}</small></div>`).join('') || '<p>None referenced by this step.</p>'}
+    <h3>Fasteners (totals for the whole build)</h3>${s.fasteners.length ? `<table class="mini">${s.fasteners.map(f => `<tr><td><code>${f.code}</code></td><td><b>${f.qty ?? ''}${f.qty ? ' ×' : ''}</b></td><td>${esc(f.item)}${f.note ? `<br><span style="color:var(--mute)">${esc(f.note)}</span>` : ''}<br>${stepSource(f.code)}</td></tr>`).join('')}</table>` : `<p>${H.Fasteners || 'none'}</p>`}
     ${s.fasteners.length && /own|supplied/.test(H.Fasteners) && !s.fasteners.some(f => f.qty) ? '' : ''}
     <h3>Tools</h3><p>${H.Tools || 'none'}</p>
     ${s.open_items.length ? `<h3>Open items that touch this step</h3>${s.open_items.map(o => { const it = G.open_items.find(x => x.id === o); return it ? `<details><summary><b>${o}</b> · ${esc(it.severity)}</summary><p>${it.html}</p><p><i>${it.action_html}</i></p></details>` : ''; }).join('')}` : ''}

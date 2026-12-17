@@ -13,9 +13,9 @@ The **top hinge pushes together once**. The flap stays attached when you lift it
 
 ## Buying the round rocker
 
-Specify **Bulgin / Arcolectric R13244AAAA**, a black non-illuminated DPST rocker. [RS UK](https://uk.rs-online.com/web/p/rocker-switches/5332986) and [DigiKey](https://www.digikey.com/en/products/detail/bulgin/R13244AAAA/9598467) list 6.3 mm (¼″) quick connects. The [Bulgin drawing](https://www.bulgin.com/products/pub/media/bulgin/data/A_Rocker%20R13.pdf) shows a Ø23.5 mm bezel and, for 2–3 mm panels, a Ø20.2 mm hole with a 2.2 mm wide × 0.9 mm deep key. It lists 10 A at 28 V DC for the double-contact family. Verify the actual DC load and inrush. White is a special-order enquiry, not a confirmed stock equivalent.
+Specify **Bulgin / Arcolectric R13244AAAA**, a black non-illuminated DPST rocker. [RS and DigiKey](../BOM.md#purchased) list 6.3 mm (¼″) quick connects. The [Bulgin drawing](https://www.bulgin.com/products/pub/media/bulgin/data/A_Rocker%20R13.pdf) shows a Ø23.5 mm bezel and, for 2–3 mm panels, a Ø20.2 mm hole with a 2.2 mm wide × 0.9 mm deep key. It lists 10 A at 28 V DC for the double-contact family. Verify the actual DC load and inrush. White is a special-order enquiry, not a confirmed stock equivalent.
 
-**Before buying:** confirm the tab dimensions with the supplier. The double-contact drawing gives 5.0 and 7.8 mm pitches, not an explicit blade cross-section. Both [input](https://www.ebay.co.uk/itm/227027243743) and [output](https://www.ebay.co.uk/itm/276887731167) leads are sold as F2 ¼″ (0.5 × 6.35 mm). Check accepted blade thickness, boot widths and current rating. Allow about 39.5 mm behind the inner wall including bends. Reject a mismatch rather than adapting or forcing it. The guide model shows nominal tabs, not proof of fit.
+**Before buying:** confirm the tab dimensions with the supplier. The double-contact drawing gives 5.0 and 7.8 mm pitches, not an explicit blade cross-section. Both [input and output leads](../BOM.md#purchased) are sold as F2 ¼″ (0.5 × 6.35 mm). Check accepted blade thickness, boot widths and current rating. Allow about 39.5 mm behind the inner wall including bends. Reject a mismatch rather than adapting or forcing it. The guide model shows nominal tabs, not proof of fit.
 
 ## Battery exchange
 
