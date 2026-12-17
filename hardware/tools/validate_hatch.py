@@ -48,7 +48,7 @@ def main():
         check(f'released catch matches gauge {side}',abs(vol(door,latch)-latch.volume)<1e-5)
         check(f'released ear matches gauge {side}',abs(vol(tray,ear)-ear.volume)<1e-5)
         rigid, base = rigid-latch, base-ear
-    face=H.face_profile(-55.1,55.1,H.FLOOR_Z0,H.DOOR_TOP,2.,H.DOOR_FACE,H.DOOR_IN)
+    face=H.face_profile(-55.1,55.1,H.SHELL_ZB,H.DOOR_TOP,2.,H.DOOR_FACE,H.DOOR_IN)
     check('unbroken face across entire hatch',abs(vol(door,face)-face.volume)<1e-5)
     released=rigid+H.catch(-1,H.DROP)+H.catch(1,H.DROP)
     # Require solid wall across the entire former inlet, not just its centre.

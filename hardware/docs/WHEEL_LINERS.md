@@ -24,7 +24,7 @@ Print **recessed inboard face down, two stops up**, as exported (25.25 × 40 × 
 |---|---|
 | Source | [Pinned 2025 STEP and drawing](../cad/sources/waveshare/ddsm210/provenance.json); confirm the delivered revision |
 | Tread | Ø74.5 × 20, X ±67.5, track 135 |
-| Axle | Y11, Z35.25; ground Z−2; unbroken shell rim Z22 |
+| Axle | Y11, Z35.25; ground Z−2; unbroken shell rim Z17.873 (19.87 above ground) |
 | Stationary face | X ±53; three holes on Ø18 circle, one at 12 o’clock |
 | Stops | Two 13 × 2 ribs projecting 2; nominal contact on both flats, 0.15 lead-in over the last 0.4 of each tip |
 | Rotor clearance | 1.35 to cover, 0.85 after modeled runout allowance |

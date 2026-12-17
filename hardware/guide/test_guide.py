@@ -46,7 +46,7 @@ def main():
             pg.goto(base); pg.wait_for_function('window.__guide && window.__guide.ready', timeout=60000)
             G = pg.evaluate('({steps: __guide.steps, prints: __guide.prints})')
             doc = pg.request.get(base + 'data/guide.json').json()
-            if len(G['prints']) != 21 or len(G['steps']) != 18: fails.append('wrong current inventory/step count')
+            if len(G['prints']) != 20 or len(G['steps']) != 18: fails.append('wrong current inventory/step count')
             # Geometry loaded by the actual browser must preserve native hierarchy,
             # units and the optional reference correction, not just nonempty pixels.
             bounds = pg.evaluate('__guide.geometryBounds()')

@@ -52,11 +52,17 @@ let P = blank();
 try { P = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* keep blank */ }
 // Recheck only the affected assemblies. Keep paid amounts, measured spare
 // counts and progress on the unchanged bolted wheels.
-const mountRevision = 'motor-wrap';
-if (['fixed-gemini','camera-cradle','slim-shoulder','tower-lip'].includes(P.mountRevision)) {
+const mountRevision = 'close-roof';
+if (['fixed-gemini','camera-cradle','slim-shoulder','tower-lip','motor-wrap','caster-cup'].includes(P.mountRevision)) {
+  if (P.mountRevision !== 'caster-cup') {
+    delete P.printed.chassis;
+    delete P.printed.caster_mount;
+    if (P.mountRevision !== 'motor-wrap') delete P.steps['G-08'];
+  }
+  delete P.printed.body_shell;
+  delete P.printed.battery_hatch;
+  for (const id of ['G-01','G-09','G-14','G-15']) delete P.steps[id];
   P.mountRevision = mountRevision;
-  delete P.printed.chassis;
-  for (const id of ['G-01','G-08']) delete P.steps[id];
 } else if (P.mountRevision !== mountRevision) {
   if (!['bolted-wheels','snug-slots'].includes(P.mountRevision)) {
     if (P.mountRevision !== 'horn-lock') delete P.hardware[horn.code];

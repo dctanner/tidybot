@@ -74,8 +74,6 @@ def rotation(name):
         return RYM90 if name.endswith("right") else RY90  # inboard face down, stops up
     if name == "body_shell":
         return np.linalg.inv(P2R())[:3, :3]
-    if name == "caster_mount":   # top face down
-        return np.diag([1, -1, -1])
     return np.eye(3)
 
 

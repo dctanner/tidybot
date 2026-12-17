@@ -56,37 +56,35 @@
   ],
   "inputs_sha256": {
     "tools/cad_common.py": "8c498f46bbbace1d85c2e611c650bcd7e2301ab5142b9fd9fc02062d4d27d7bc",
-    "tools/cad_custom.py": "d2addaebe4b306c07f37cad9b15f85e8abf7b1fa865f820f82ba6482e3e7ceb5",
+    "tools/cad_custom.py": "21dea30d3488520b8ac2e904f386e031ec20d66fc97e48b889810339c48acd6d",
     "tools/cad_ddsm_hat.py": "c8213a67cad8f75e4cd9816c4664d045a58b3a16b427a9b99a6fead14b9c309f",
     "tools/cad_fixings.py": "de56f76ec44e73e3ab9cba15bc8b078a2b05d475140474d98a1563d46c0b33e9",
-    "tools/cad_front_panel.py": "9473ea3b58e12f80ae8d6d91acc966816256096dc5b3823fc4fce241f5a53ce5",
+    "tools/cad_front_panel.py": "42eeed146ef0e6334b14fffde32a8d600da331ecd70beeb69c0373ae967bc23e",
     "tools/cad_gemini.py": "00ad5e3e6acd91cdb5b63cee2c8ff3444efb72a95445480a0d9fa4385acea47b",
     "tools/cad_hat_mount.py": "07ceb42fc3af406d82f0b14b4854c28fd8a12c6cb8d47d84b8184b9241202a61",
-    "tools/cad_hatch.py": "2757a3c2b6c47c55e4d503f23abf6fdbef2ea0bd6300b239503bb5349fa1baf9",
-    "tools/cad_locks.py": "50e0b30bb41565f693e373539ec0cb9c9dbe47b481af2981800fe11d3102da8d",
+    "tools/cad_hatch.py": "ae9be3a05cced9864bad8ea9f3dc01ece63910416fc6fc91677a2f15e500a90b",
+    "tools/cad_locks.py": "d3d51a14af4e310db1a5c5d3425386b41fb68a07f3ba59b036eeb706734bf695",
     "tools/cad_pi5.py": "3513de6dde4d90fd1584588edf1731786ff745e6b4d2a18efd5e3ddfa0be035e",
-    "tools/cad_shell.py": "69a07dfe5355173585d16810ec04a9543d978abad2fce31cb01dae6fdda1737a",
+    "tools/cad_shell.py": "1a749d4f48d3abb47e8907f25b56a1688236fb58502a50109550cc2cfaac5aaf",
     "tools/cad_shoulder.py": "026e0faec5a5fe71f57235e9afca1f2671472e1eae224b598c2385fa0f97b094",
     "tools/cad_tower_skin.py": "c8f66ebc153ca4d52c91bee02f97ed3421a46944f05f714c0299fb66a5b9628d",
     "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
     "tools/cad_wheels.py": "ca5abf2349b95cf832b6208b4b1bc82e3bbd47aaabd3b96223106c50af630d89",
     "tools/cad_wrist.py": "0590a8cad534edb2653afe96939fd516fa8ada7f42926aa99779ddf4db9b32c0",
-    "tools/datums.py": "dbac1d87fa16c733cd8c01441b168b579dee18b4c73ff614e9a8a559fbeb75eb",
-    "tools/params.py": "dafc6c9436bfbd49c5dff7930645926bc06e7be29ef260a3f64e06edd952e6d2",
-    "tools/release_step.py": "4b53c139fbd4e84ea032feb9c075894fc8d2d7db69ed905cce07e9189b2b8ccb",
+    "tools/datums.py": "13e89a4f1ad614b77b0546dbc62b4320b3d3b5296c1984463449cf8559455b4d",
+    "tools/params.py": "8e9f2fade3f0a698fa6125b508d9511adefc04c85bf5e32afbc83fa01d37dfc2",
+    "tools/release_step.py": "026e8351c0e3485a3488b0fb9cddade502b0686ac1624e383397a619a9ca62d2",
     "tools/textcad_frames.py": "aab38d0d2979459b99ff5afae26d370f02cfa055f016f7a58e2a6391ee5cfe57",
     "cad/vendor/so101/so101_new_calib.urdf": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
     "cad/vendor/so101/so101_new_calib_camera.urdf": "4bc858e08883abfd6d5febeb07d5c4b7f682a4cd34c0ec35f821c5feac166060",
     "cad/vendor/so101/assets/motor_holder_so101_base_v1.stl": "31242ae6fb59d8b15c66617b88ad8e9bded62d57c35d11c0c43a70d2f4caa95b",
-    "cad/generated/step-manifest.json": "2f0df548d2c26fb9f8a53364cef344bc9aaee8226f78e978f64db21956c85c99",
-    "cad/generated/current-model/frames.json": "c7f6aed420391b60e4feb505faa47b00782cf98807a90e9bf47070615f6c529e",
+    "cad/generated/step-manifest.json": "8a23cd055532bd4f478fe54e566d9e0dc692ebc043524dcb61e4b43033f46867",
+    "cad/generated/current-model/frames.json": "3ca30d66490ffdef7205e766557617de977cb28bcb4dc865486cfb73f788c9e1",
     "tools/textcad_catalog.py": "bcf03e06b44477f400b8c3a511b17736c3eae6df739d9ee2cf55a8afd1883507",
     "cad/wrist-camera-selection.json": "36d863b3006f87b561139ba3b3636034234e35b4ac7e469455786fc435fc5683",
     "cad/vendor/so101/step/provenance.json": "30091e9add4b7a22a9ed599f8f53d967c31f716b084ecb6536274f4c986279a5",
-    "cad/step/chassis.step": "a0f683d0bf3b03880adc5016fb4888910d7845ea22aa2b283619e97936e361b3",
-    "cad/generated/print-check/chassis.json": "450e4461ae2398cfc75ec32fa2b375c228311e4888179f5a7272d5d05dde9101",
-    "cad/step/caster_mount.step": "198f5f163c9707635d3d5b0c3d04a308378a1c178ccae690a69096a4b00d68cd",
-    "cad/generated/print-check/caster_mount.json": "e890a0de9445dabec463271b061bfd9df0c4b730850a94d5c66818e8c49f9296",
+    "cad/step/chassis.step": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506",
+    "cad/generated/print-check/chassis.json": "8849bf718c6497776b5ddc8cf2fcfb1ab957ea5de203f492700c8731aa9ed97f",
     "cad/step/battery_deck.step": "8bead79ac276e91d1573b188f75a7781beb458a8458f05afced575b156244884",
     "cad/generated/print-check/battery_deck.json": "7219a953459d9a4567fa2f080a02ccf2a13e36b248e04a531afd2f4252df2c7b",
     "cad/step/electronics_deck.step": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51",
@@ -105,12 +103,12 @@
     "cad/generated/print-check/wheel_mount_left.json": "38a74dac440c93209dab6136af5f66b3bbc3eb15ebf92216e9a33a0876980cf9",
     "cad/step/wheel_mount_right.step": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
     "cad/generated/print-check/wheel_mount_right.json": "9d6be72c648bc2eec4f14aba0a8281bc22cca897863dc07d1dc8a08f4a8f31c4",
-    "cad/step/body_shell.step": "a4c8d6cf51ddbfb83f7f9226247e30dad3a49e395a1249432a51691bef9db490",
-    "cad/generated/print-check/body_shell.json": "0139f696575b483ea6f3b467dd39557d8df23afd79ef51eb14a481a071779b38",
+    "cad/step/body_shell.step": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305",
+    "cad/generated/print-check/body_shell.json": "3dc8059233c14110b7abbc720b590e5cc030320dec154c42d2ee6d8a02871c27",
     "cad/step/body_front_panel.step": "15ad5a7165d457b48364767c927bb7565c808ae4689ca2f61de8b3b0df75041f",
     "cad/generated/print-check/body_front_panel.json": "82a5bba61d87f1512403b485b284cfa44f6c2a24b57e73d43275fc0c6c96bd24",
-    "cad/step/battery_hatch.step": "59c48fd87e182eeb3c33281a0788d4ba15be2f30dfd89a58da5e5e73568e7439",
-    "cad/generated/print-check/battery_hatch.json": "de0254f881a4cad8a8801586862f7d534354b8f348915d11dd5a61c964dd01c9",
+    "cad/step/battery_hatch.step": "76dc2eefae2b631e21034bfc7c02e010679116477f95e180e2c7080e64de264e",
+    "cad/generated/print-check/battery_hatch.json": "374064482af86d1b23db8e0c7d709af3928d1afdea844b84125af010529a4205",
     "cad/step/wrist_camera_mount.step": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
     "cad/generated/print-check/wrist_camera_mount.json": "6cf1375f9edbd841b1e56f601f5a1299ef22282355d172a9fddf408c6ca5734d",
     "cad/step/so101/Motor_holder_SO101_Wrist.step": "ad5e44640abb020042fe4976ace5a22f422fe079c3ecb740c37b766a4d784c42",
@@ -136,24 +134,24 @@
     "units": "mm",
     "inputs_sha256": {
       "tools/cad_common.py": "8c498f46bbbace1d85c2e611c650bcd7e2301ab5142b9fd9fc02062d4d27d7bc",
-      "tools/cad_custom.py": "d2addaebe4b306c07f37cad9b15f85e8abf7b1fa865f820f82ba6482e3e7ceb5",
+      "tools/cad_custom.py": "21dea30d3488520b8ac2e904f386e031ec20d66fc97e48b889810339c48acd6d",
       "tools/cad_ddsm_hat.py": "c8213a67cad8f75e4cd9816c4664d045a58b3a16b427a9b99a6fead14b9c309f",
       "tools/cad_fixings.py": "de56f76ec44e73e3ab9cba15bc8b078a2b05d475140474d98a1563d46c0b33e9",
-      "tools/cad_front_panel.py": "9473ea3b58e12f80ae8d6d91acc966816256096dc5b3823fc4fce241f5a53ce5",
+      "tools/cad_front_panel.py": "42eeed146ef0e6334b14fffde32a8d600da331ecd70beeb69c0373ae967bc23e",
       "tools/cad_gemini.py": "00ad5e3e6acd91cdb5b63cee2c8ff3444efb72a95445480a0d9fa4385acea47b",
       "tools/cad_hat_mount.py": "07ceb42fc3af406d82f0b14b4854c28fd8a12c6cb8d47d84b8184b9241202a61",
-      "tools/cad_hatch.py": "2757a3c2b6c47c55e4d503f23abf6fdbef2ea0bd6300b239503bb5349fa1baf9",
-      "tools/cad_locks.py": "50e0b30bb41565f693e373539ec0cb9c9dbe47b481af2981800fe11d3102da8d",
+      "tools/cad_hatch.py": "ae9be3a05cced9864bad8ea9f3dc01ece63910416fc6fc91677a2f15e500a90b",
+      "tools/cad_locks.py": "d3d51a14af4e310db1a5c5d3425386b41fb68a07f3ba59b036eeb706734bf695",
       "tools/cad_pi5.py": "3513de6dde4d90fd1584588edf1731786ff745e6b4d2a18efd5e3ddfa0be035e",
-      "tools/cad_shell.py": "69a07dfe5355173585d16810ec04a9543d978abad2fce31cb01dae6fdda1737a",
+      "tools/cad_shell.py": "1a749d4f48d3abb47e8907f25b56a1688236fb58502a50109550cc2cfaac5aaf",
       "tools/cad_shoulder.py": "026e0faec5a5fe71f57235e9afca1f2671472e1eae224b598c2385fa0f97b094",
       "tools/cad_tower_skin.py": "c8f66ebc153ca4d52c91bee02f97ed3421a46944f05f714c0299fb66a5b9628d",
       "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
       "tools/cad_wheels.py": "ca5abf2349b95cf832b6208b4b1bc82e3bbd47aaabd3b96223106c50af630d89",
       "tools/cad_wrist.py": "0590a8cad534edb2653afe96939fd516fa8ada7f42926aa99779ddf4db9b32c0",
-      "tools/datums.py": "dbac1d87fa16c733cd8c01441b168b579dee18b4c73ff614e9a8a559fbeb75eb",
-      "tools/params.py": "dafc6c9436bfbd49c5dff7930645926bc06e7be29ef260a3f64e06edd952e6d2",
-      "tools/release_step.py": "4b53c139fbd4e84ea032feb9c075894fc8d2d7db69ed905cce07e9189b2b8ccb",
+      "tools/datums.py": "13e89a4f1ad614b77b0546dbc62b4320b3d3b5296c1984463449cf8559455b4d",
+      "tools/params.py": "8e9f2fade3f0a698fa6125b508d9511adefc04c85bf5e32afbc83fa01d37dfc2",
+      "tools/release_step.py": "026e8351c0e3485a3488b0fb9cddade502b0686ac1624e383397a619a9ca62d2",
       "tools/textcad_frames.py": "aab38d0d2979459b99ff5afae26d370f02cfa055f016f7a58e2a6391ee5cfe57",
       "cad/vendor/so101/so101_new_calib.urdf": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
       "cad/vendor/so101/so101_new_calib_camera.urdf": "4bc858e08883abfd6d5febeb07d5c4b7f682a4cd34c0ec35f821c5feac166060",
@@ -161,35 +159,6 @@
     },
     "parts": {
       "chassis": {
-        "link": "robot",
-        "link_from_source": [
-          [
-            1.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ]
-        ]
-      },
-      "caster_mount": {
         "link": "robot",
         "link_from_source": [
           [
@@ -1244,11 +1213,11 @@
       "color": "chalk",
       "selected": {
         "file": "cad/step/chassis.step",
-        "sha256": "a0f683d0bf3b03880adc5016fb4888910d7845ea22aa2b283619e97936e361b3"
+        "sha256": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506"
       },
       "reference": {
         "file": "cad/step/chassis.step",
-        "sha256": "a0f683d0bf3b03880adc5016fb4888910d7845ea22aa2b283619e97936e361b3"
+        "sha256": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506"
       },
       "reference_frame": "bed",
       "source_frame": "robot",
@@ -1263,7 +1232,7 @@
           0.0,
           1.0,
           0.0,
-          -98.56592451018574
+          -98.56592451018605
         ],
         [
           0.0,
@@ -1289,7 +1258,7 @@
           0.0,
           1.0,
           0.0,
-          98.56592451018574
+          98.56592451018605
         ],
         [
           0.0,
@@ -1331,12 +1300,12 @@
           1.0
         ]
       ],
-      "volume_mm3": 99151.87609149536,
+      "volume_mm3": 106528.64396235163,
       "reference_bounds_mm": [
         [
           8.899999899999992,
-          17.419312568077,
-          -1.8693351421416305e-12
+          17.419312568073032,
+          -2.22105379634288e-12
         ],
         [
           171.10000010000002,
@@ -1347,127 +1316,8 @@
       "provenance": "cad/generated/step-manifest.json",
       "print_check": {
         "file": "cad/generated/print-check/chassis.json",
-        "sha256": "450e4461ae2398cfc75ec32fa2b375c228311e4888179f5a7272d5d05dde9101",
+        "sha256": "8849bf718c6497776b5ddc8cf2fcfb1ab957ea5de203f492700c8731aa9ed97f",
         "status": "warn",
-        "exit": 0,
-        "scope": "print-check report for this STEP file; all 13 rules"
-      },
-      "placement_status": "nominal_design",
-      "release_approved": false
-    },
-    {
-      "id": "caster_mount",
-      "qty": 1,
-      "kind": "custom",
-      "material": "PETG",
-      "color": "graphite",
-      "selected": {
-        "file": "cad/step/caster_mount.step",
-        "sha256": "198f5f163c9707635d3d5b0c3d04a308378a1c178ccae690a69096a4b00d68cd"
-      },
-      "reference": {
-        "file": "cad/step/caster_mount.step",
-        "sha256": "198f5f163c9707635d3d5b0c3d04a308378a1c178ccae690a69096a4b00d68cd"
-      },
-      "reference_frame": "bed",
-      "source_frame": "robot",
-      "source_from_reference": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          -90.0
-        ],
-        [
-          -0.0,
-          -1.0,
-          -0.0,
-          33.0
-        ],
-        [
-          -0.0,
-          -0.0,
-          -1.0,
-          31.8
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "bed_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          90.0
-        ],
-        [
-          0.0,
-          -1.0,
-          0.0,
-          33.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0,
-          31.8
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "link": "robot",
-      "link_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "volume_mm3": 6682.883034099251,
-      "reference_bounds_mm": [
-        [
-          62.978310879242,
-          67.4,
-          0.0
-        ],
-        [
-          117.02168912075771,
-          112.60000000000001,
-          14.5
-        ]
-      ],
-      "provenance": "cad/generated/step-manifest.json",
-      "print_check": {
-        "file": "cad/generated/print-check/caster_mount.json",
-        "sha256": "e890a0de9445dabec463271b061bfd9df0c4b730850a94d5c66818e8c49f9296",
-        "status": "pass",
         "exit": 0,
         "scope": "print-check report for this STEP file; all 13 rules"
       },
@@ -2553,11 +2403,11 @@
       "color": "chalk",
       "selected": {
         "file": "cad/step/body_shell.step",
-        "sha256": "a4c8d6cf51ddbfb83f7f9226247e30dad3a49e395a1249432a51691bef9db490"
+        "sha256": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305"
       },
       "reference": {
         "file": "cad/step/body_shell.step",
-        "sha256": "a4c8d6cf51ddbfb83f7f9226247e30dad3a49e395a1249432a51691bef9db490"
+        "sha256": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305"
       },
       "reference_frame": "bed",
       "source_frame": "robot",
@@ -2640,7 +2490,7 @@
           1.0
         ]
       ],
-      "volume_mm3": 165206.7095604942,
+      "volume_mm3": 172749.5896856971,
       "reference_bounds_mm": [
         [
           5.999999899997914,
@@ -2650,13 +2500,13 @@
         [
           174.0000001000021,
           172.18394164413,
-          108.23196480984674
+          112.29287377876113
         ]
       ],
       "provenance": "cad/generated/step-manifest.json",
       "print_check": {
         "file": "cad/generated/print-check/body_shell.json",
-        "sha256": "0139f696575b483ea6f3b467dd39557d8df23afd79ef51eb14a481a071779b38",
+        "sha256": "3dc8059233c14110b7abbc720b590e5cc030320dec154c42d2ee6d8a02871c27",
         "status": "fail",
         "exit": 1,
         "scope": "print-check report for this STEP file; all 13 rules"
@@ -2691,13 +2541,13 @@
           -0.0,
           -0.17857142857142858,
           -0.9839269509968508,
-          88.22142002896612
+          88.2214200289671
         ],
         [
           -0.0,
           -0.9839269509968508,
           0.17857142857142855,
-          140.13846155050666
+          140.1384615505065
         ],
         [
           0.0,
@@ -2723,7 +2573,7 @@
           0.0,
           -0.9839269509968508,
           0.17857142857142858,
-          61.77870754483695
+          61.77870754483795
         ],
         [
           0.0,
@@ -2791,11 +2641,11 @@
       "color": "graphite",
       "selected": {
         "file": "cad/step/battery_hatch.step",
-        "sha256": "59c48fd87e182eeb3c33281a0788d4ba15be2f30dfd89a58da5e5e73568e7439"
+        "sha256": "76dc2eefae2b631e21034bfc7c02e010679116477f95e180e2c7080e64de264e"
       },
       "reference": {
         "file": "cad/step/battery_hatch.step",
-        "sha256": "59c48fd87e182eeb3c33281a0788d4ba15be2f30dfd89a58da5e5e73568e7439"
+        "sha256": "76dc2eefae2b631e21034bfc7c02e010679116477f95e180e2c7080e64de264e"
       },
       "reference_frame": "bed",
       "source_frame": "robot",
@@ -2816,7 +2666,7 @@
           -0.0,
           -1.0,
           -0.0,
-          132.3
+          131.23637679870865
         ],
         [
           0.0,
@@ -2836,7 +2686,7 @@
           0.0,
           0.0,
           -1.0,
-          132.3
+          131.23637679870865
         ],
         [
           0.0,
@@ -2878,23 +2728,23 @@
           1.0
         ]
       ],
-      "volume_mm3": 12473.028373369127,
+      "volume_mm3": 13035.64250182514,
       "reference_bounds_mm": [
         [
           34.9,
-          67.699999999999,
-          -2.25375273998886e-15
+          66.636376798708,
+          -2.371838636748611e-15
         ],
         [
           145.1,
-          112.3,
+          113.36362320129,
           20.7
         ]
       ],
       "provenance": "cad/generated/step-manifest.json",
       "print_check": {
         "file": "cad/generated/print-check/battery_hatch.json",
-        "sha256": "de0254f881a4cad8a8801586862f7d534354b8f348915d11dd5a61c964dd01c9",
+        "sha256": "374064482af86d1b23db8e0c7d709af3928d1afdea844b84125af010529a4205",
         "status": "pass",
         "exit": 0,
         "scope": "print-check report for this STEP file; all 13 rules"

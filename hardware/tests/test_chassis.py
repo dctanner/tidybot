@@ -10,33 +10,33 @@ class Geometry(unittest.TestCase):
         custom = [p["id"] for p in manifest()["parts"] if p["source_frame"] == "robot"]
         cls.parts = robot_parts(*custom)
 
-    def test_no_face_looks_down_above_the_bed(self):
-        """Vertical caster walls except for the three deliberately ramped toes.
-        No flat ceilings in the merged chassis and shoulder tower."""
+    def test_only_rear_caster_seat_needs_bed_support(self):
+        """One deliberately supported flat ceiling and the short lattice crowns."""
         import build123d as b
         for p in manifest()["parts"]:
-            if p["id"] not in ("chassis", "caster_mount"):
+            if p["id"] != "chassis":
                 continue
-            limit = -.72 if p["id"] == "chassis" else -.21
             shape = b.import_step(ROOT / p["file"])
-            toes = crowns = 0
+            seats = crowns = 0
             for face in shape.faces():
                 c = face.center()
                 if c.Z < .05:
                     continue
                 nz = face.normal_at(c).Z
-                if p['id']=='caster_mount' and face.geom_type==b.GeomType.CONE:
-                    self.assertGreater(c.Z,11)
-                    self.assertAlmostEqual(nz,-2.30/(2.30**2+2.70**2)**.5,places=5)
-                    toes += 1
-                elif p['id']=='chassis' and nz <= limit:
-                    xyz = [v-row[3] for v,row in zip(c,p['bed_from_source'])]
+                if nz > -.72:
+                    continue
+                xyz = [v-row[3] for v,row in zip(c,p['bed_from_source'])]
+                if face.geom_type==b.GeomType.PLANE and nz<-.99999:
+                    for v,expected in zip(xyz,(0,-62,27)):
+                        self.assertAlmostEqual(v,expected,places=4)
+                    self.assertEqual(len(face.inner_wires()),3)
+                    self.assertAlmostEqual(face.area,3.14159265359*(17.6**2-3*1.4**2),places=3)
+                    seats += 1
+                else:
                     self.assertTrue(brace_crown(face,xyz),f"Unsupported face at {c}")
                     crowns += 1
-                else:
-                    self.assertGreater(nz,limit,f"{p['id']}: face at {c} faces down")
-            self.assertEqual(toes,3 if p['id']=='caster_mount' else 0)
-            self.assertEqual(crowns,27 if p['id']=='chassis' else 0)
+            self.assertEqual(seats,1)
+            self.assertEqual(crowns,27)
 
     def test_purchased_parts_clear_every_printed_part(self):
         from cad_custom import caster_envelopes
@@ -75,18 +75,22 @@ class Geometry(unittest.TestCase):
             for dy in range(6):
                 self.assertLess(collision(moving.translate((0,-dy,0)),fixed),1e-5)
 
-    def test_bayonet_and_spring(self):
-        import build123d as b
-        from cad_common import box
+    def test_integral_caster_socket(self):
+        from cad_common import cyl
+        from cad_custom import caster_envelopes
+        from cad_hatch import keeper
         from validate_liners import collision
-        mount=self.parts['caster_mount']; floor=self.parts['chassis']
-        axis=b.Axis((0,-62,0),(0,0,1))
-        self.assertLess(collision(mount.rotate(axis,-16),floor),1e-5)
-        self.assertGreater(collision(mount.translate((0,0,2)),floor),1)
-        self.assertGreater(collision(mount.rotate(axis,-6),floor),1)
-        relieved=floor-box(1.65,4.9,-41,-39,19,24)
-        for angle in range(17):
-            self.assertLess(collision(mount.rotate(axis,-angle),relieved),1e-5)
+        self.assertNotIn('caster_mount',self.parts)
+        floor=self.parts['chassis']
+        self.assertEqual(len(floor.solids()),1)
+        # A clear straight insertion from below and a continuous load path
+        # all around the pocket, including along the clipped rear edge.
+        self.assertLess(collision(floor,cyl(17.59,8,at=(0,-62,19))),1e-5)
+        ring=cyl(18.95,9,at=(0,-62,20))-cyl(17.61,9,at=(0,-62,20))
+        self.assertAlmostEqual(collision(floor,ring),ring.volume,places=3)
+        caster=caster_envelopes()['rear_caster']
+        self.assertGreater(collision(floor,caster.translate((0,0,.1))),80)
+        self.assertGreaterEqual(keeper().distance_to(floor),.499)
 
     def test_stop_indexes_outside_the_pack(self):
         from cad_hatch import STOP_ROWS
@@ -103,7 +107,7 @@ class Geometry(unittest.TestCase):
         from cad_custom import caster_envelopes
         from params import CASTER_MOUNT_Z, CASTER_H, ANTITIP_MOUNT_Z, ANTITIP_H, GROUND, FLOOR_Z0
         c = caster_envelopes()
-        self.assertAlmostEqual(c["rear_caster"].distance_to(self.parts["caster_mount"]), 0, places=5)
+        self.assertAlmostEqual(c["rear_caster"].distance_to(self.parts["chassis"]), 0, places=5)
         self.assertAlmostEqual(c["front_caster"].distance_to(self.parts["chassis"]), 0, places=5)
         self.assertAlmostEqual(CASTER_MOUNT_Z - CASTER_H, GROUND)
         self.assertEqual(ANTITIP_MOUNT_Z, FLOOR_Z0)

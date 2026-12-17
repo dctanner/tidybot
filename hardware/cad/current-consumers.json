@@ -1,6 +1,6 @@
 {
-  "links": "cad/generated/current-model/exports/motor-wrap-links",
-  "prints": "cad/generated/current-model/exports/motor-wrap-prints",
-  "assembly": "cad/generated/current-model/exports/motor-wrap-assembly",
-  "mechanism": "cad/generated/current-model/exports/motor-wrap-mechanism"
+  "links": "cad/generated/current-model/exports/close-roof-links",
+  "prints": "cad/generated/current-model/exports/close-roof-prints",
+  "assembly": "cad/generated/current-model/exports/close-roof-assembly",
+  "mechanism": "cad/generated/current-model/exports/close-roof-mechanism"
 }

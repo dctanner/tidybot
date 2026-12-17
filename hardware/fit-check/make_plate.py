@@ -101,7 +101,7 @@ def screw_card():
 def pilots():
     # Extract the original flange pilot circle and retain the full 4.8 mm
     # thickness. Two satellites let the same spool be tried at +/-0.10 mm.
-    s=robot('caster_mount') & cyl(10.8,4.8,at=(0,-62,27))
+    s=robot('chassis') & cyl(10.8,4.8,at=(0,-62,27))
     for sign,diam in ((-1,2.7),(1,2.9)):
         x=14*sign
         s+=box(min(x,sign*9),max(x,sign*9),-66,-58,27,31.8)
@@ -120,7 +120,8 @@ def coupons():
     raw={'board_frame':('electronics_deck',frame()),
          'slide_key':('chassis',key),
          'slide_lock':('electronics_deck',deck & box(51.5,65,-52.8,-27.7,63,67.1)),
-         'caster_pilots':('caster_mount',pilots()),
+         # Standalone coupon only: present the flange side upward.
+         'caster_pilots':('chassis',pilots().rotate(b.Axis.X,180)),
          # Forward right foot: keep the entire inboard nut entry and
          # load-bearing land. Pair with the corresponding 3 mm floor.
          'wheel_foot':('wheel_mount_right',robot('wheel_mount_right') & box(41,53,21,31,23,31.5)),

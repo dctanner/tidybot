@@ -4,13 +4,13 @@
   "units": "mm",
   "revision": "tidybot-v1-ddsm210",
   "step_sha256": {
-    "chassis": "a0f683d0bf3b03880adc5016fb4888910d7845ea22aa2b283619e97936e361b3",
+    "chassis": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506",
     "electronics_deck": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51",
     "pcb_clip_rear_left": "2907bf86b0ca413f3724c7aefe773b8ff7a594eb0c3b07c4cb973eb83a3a9bbd",
     "pcb_clip_front_left": "5e36584edb2b251041dfd6cdf6272d8aa256f2378cd6c8b3ad0091017b1c8eaa",
     "pcb_clip_rear_right": "e98135619c650fe0a6bb92be69c831b4381dc5a75a89db2573905be50e4cf2ea",
     "pcb_clip_front_right": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f",
-    "body_shell": "a4c8d6cf51ddbfb83f7f9226247e30dad3a49e395a1249432a51691bef9db490"
+    "body_shell": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305"
   },
   "vendor_step_sha256": {
     "pi5": "78164070c1cc7ab854382950d2e85926c6e35432f1e5a146b733397a7c6afb44",

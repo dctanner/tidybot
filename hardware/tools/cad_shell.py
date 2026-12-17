@@ -9,7 +9,7 @@ of the 2-D chamfer/circle; the rear-wall lean is applied after that offset.
 from functools import lru_cache
 import math
 import numpy as np
-from build123d import Edge, Wire, Plane, Solid
+from build123d import Edge, Wire, Plane, Solid, section
 import datums as ref
 from datums import P2R
 from params import *
@@ -97,22 +97,42 @@ def shell_bosses():
     return intersect(blocks,envelopes()[0]), [b[1] for b in sides]
 
 
+def shoulder_outline(g, z0, z1):
+    x0,x1,y0,y1 = ref.INSERT_PLAN
+    return rrect_prism(x0-g,x1+g,y0-g,y1+g,HOUSING_R+g,z0,z1)
+
+
+def shoulder_opening():
+    """Follow the tower directly, with one narrow slot for the -X leads."""
+    x = HOUSING_X[0]-POD_REVEAL
+    exit_slot = rrect_prism(x-WIRE_EXIT_W,x+4.,0.,17.75,2.2,90,140)
+    return shoulder_outline(POD_REVEAL,90,140) + exit_slot
+
+
+def skirt_lead_in(inner):
+    """Continue the inside of the nose vertically for the final few mm.
+
+    Otherwise the inward lean at the lower corners catches the front of
+    the chassis when the shell drops over it. The outside stays untouched.
+    """
+    z = FLOOR_TOP-1.
+    profile = section(inner, Plane(origin=(0,0,z))).faces()[0]
+    return Solid.extrude(profile,(0,0,SHELL_ZB-z-1)) & box(-90,90,40,90,15,24)
+
+
 def _unsplit_shell():
     """Construction solid before the panel split, and side catch positions."""
     outer, inner, _ = envelopes()
-    # Cut the whole skin on the V1 horizontal rim plane in the robot frame.
-    # Wheel faces remain covered above it, with no wheel arch or local drop.
-    shell = trim_above(outer - inner, SHELL_ZB)
+    shell = trim_above(outer-inner,SHELL_ZB)
     bosses, points = shell_bosses()
     shell = union([shell, bosses])
     w, h = WINDOW['w'], WINDOW['h']
     window = rrect_prism(-w/2, w/2, -h/2, h/2, h/2-0.01, -8, 16)
     shell = shell - xf(window, ref.CAMT)
-    px0, px1, py0, py1 = ref.INSERT_PLAN
-    shell = shell - rrect_prism(px0-POD_REVEAL, px1+POD_REVEAL,
-                               py0-POD_REVEAL, py1+POD_REVEAL,
-                               POD_R+POD_REVEAL, 60, 200)
-    # The upper-arm relief is cut in the shoulder insert only; the roof is not cut.
+    # Short vertical returns meet the fixed frame inside the shell. Crop
+    # them at the original skin: no raised rim, bevel or recess on top.
+    lip = shoulder_outline(POD_REVEAL+POD_RETURN,HOUSING_Z[1]-1.,125.) & outer
+    shell = (shell + lip) - shoulder_opening()
     from cad_hatch import shell_hardware
     shell = shell_hardware(shell,outer)  # bottom-open hatch and rocker
     # Exhaust through the vertical rear wall behind the electronics; the roof
@@ -131,6 +151,7 @@ def build_shell_parts():
     from cad_front_panel import split_front
     shell, _ = _unsplit_shell()
     parts = split_front(shell, envelopes()[0])
+    parts['body_shell'] -= skirt_lead_in(envelopes()[1])
     return parts
 
 

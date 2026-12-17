@@ -69,36 +69,62 @@
           "solids": 1,
           "extents_mm": [
             162.20000020000003,
-            145.16137486384298,
-            86.50000020000186
+            145.16137486384696,
+            86.5000002000022
           ]
         },
         "findings": [
           {
-            "rule": "concave_cosmetic",
+            "rule": "hole_ceiling",
             "severity": "warn",
-            "message": "0.1mm strip sitting in a concave junction over 0.2mm2, which is polish where a structural chamfer belongs",
-            "value": 0.07,
+            "message": "a 2.8mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 2.8,
             "where": [
-              93.97,
-              57.82,
-              1.5
+              83.94,
+              33.07,
+              7.0
             ],
-            "plain": "a 0.1mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
-            "label": "inside corner"
+            "plain": "the top of a 2.8mm hole starts in mid-air, with the pocket open underneath it",
+            "label": "hole on air"
           },
           {
-            "rule": "sliver",
+            "rule": "hole_ceiling",
             "severity": "warn",
-            "message": "2 faces under 1.0mm2, 0 accounted for",
-            "value": 0.208,
+            "message": "a 2.8mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 2.8,
             "where": [
-              93.97,
-              57.82,
-              1.5
+              96.06,
+              33.07,
+              7.0
             ],
-            "plain": "2 details too small to print cleanly, coming out as smears rather than shapes",
-            "label": "tiny detail"
+            "plain": "the top of a 2.8mm hole starts in mid-air, with the pocket open underneath it",
+            "label": "hole on air"
+          },
+          {
+            "rule": "hole_ceiling",
+            "severity": "warn",
+            "message": "a 2.8mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 2.8,
+            "where": [
+              90.0,
+              43.57,
+              7.0
+            ],
+            "plain": "the top of a 2.8mm hole starts in mid-air, with the pocket open underneath it",
+            "label": "hole on air"
+          },
+          {
+            "rule": "overhang",
+            "severity": "warn",
+            "message": "35mm bridge over 954.7mm2, past the 30mm this printer spans",
+            "value": 35.2,
+            "where": [
+              90.0,
+              36.57,
+              7.0
+            ],
+            "plain": "a 35mm gap to cross in mid-air; this printer holds a span up to 30mm",
+            "label": "steep slope"
           }
         ],
         "limitations": [
@@ -111,5 +137,5 @@
       }
     ]
   },
-  "step_sha256": "a0f683d0bf3b03880adc5016fb4888910d7845ea22aa2b283619e97936e361b3"
+  "step_sha256": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506"
 }

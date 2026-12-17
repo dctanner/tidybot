@@ -14,7 +14,7 @@ Inspired by [MOSS](https://github.com/metrox-eth/moss/) by [metrox-eth](https://
 |---|---|
 | Form | Warm chalk sloping body, 132 mm high at the rear and 102 mm at the nose, a level lower edge across both hub motors, a low dark camera window and a flush shoulder |
 | Size | Body 168 mm wide and 164 mm long; no wheel protrusion outside the 168 mm shell. Equipped mass and tipping margin unmeasured |
-| Printer | Bambu A1 mini, 180 mm bed. 21 prints: 15 custom PETG parts and 6 official SO-101 parts |
+| Printer | Bambu A1 mini, 180 mm bed. 20 prints: 14 custom PETG parts and 6 official SO-101 parts |
 | Arm | Official **SO-101 follower** ([TheRobotStudio](https://github.com/TheRobotStudio/SO-ARM100), Apache-2.0) mounted at its shoulder_lift joint in a flush roof insert. No base or pan servo: the wheels give heading. Shoulder limited to −29° to +46° |
 | Drive | 2 × [Waveshare **DDSM210** hub motors](docs/WHEEL_LINERS.md), Ø74.5 mm on 135 mm track, a rear ball caster and a front anti-tip caster |
 | Main camera | **Orbbec Gemini 335** behind the front panel, pointing 10° down |

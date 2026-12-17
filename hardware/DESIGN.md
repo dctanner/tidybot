@@ -12,12 +12,12 @@ Units are mm. Robot frame: +X right, +Y forward, +Z up. The nominal floor is at 
 
 The form is a single calm sloping body. The robot is sized around the shell so that it prints on a Bambu A1 mini.
 
-- **Print frame:** the shell is modelled with the roof as the bed plane. Roof length along the slope and width are both 168 mm, under the project's 170 mm limit. Bed extents are **168.0 × 164.4 × 108.2 mm**.
+- **Print frame:** the shell is modelled with the roof as the bed plane. Roof length along the slope and width are both 168 mm, under the project's 170 mm limit. Bed extents are **168.0 × 164.4 × 112.3 mm**.
 - **Shape in the robot frame:** the roof falls from Z 132 at the vertical rear face (Y −84) to Z 102 at the nose edge (Y +81.3), a slope of 10.3°. The nose face is perpendicular to the roof, so it leans back toward the floor.
 - **Roof edges:** every roof-to-wall edge is a 1.5 mm 45° chamfer at the bed, blending into a radius: R18 at the sides, R16 at the nose, R30 at the rear. The print checker flags these blends at exactly its 45° limit (4 findings); they were left as designed.
 - **Wall:** 2.4 mm.
 - **Openings in the main shell:**
-  - open undersides for tyre contact; each side wall ends on the same Z22 plane across its wheel
+  - open undersides for tyre contact; the sides, front panel and rear flap all end at Z17.873, covering the 20–23 mm floor edge
   - the shoulder-insert opening in the roof
   - the front-panel opening, the full width of the flat nose (X ±60)
   - four 5 × 26 mm exhaust slots high on the rear wall (Z 80–106); the roof has no vents
@@ -37,14 +37,14 @@ Detail and evidence: [docs/FRONT_PANEL.md](docs/FRONT_PANEL.md).
 
 ## Chassis with integral shoulder tower (printed floor-down, white/chalk PETG)
 
-Bed extents **162.2 × 145.2 × 86.5 mm**. The floor and shoulder tower form one white/chalk PETG print. Inspect the lattice windows and vaulted ceiling when slicing without supports.
+Bed extents **162.2 × 145.2 × 86.5 mm**. The floor and shoulder tower form one white/chalk PETG print. Use automatic build-plate supports under the rear caster recess. Inspect the lattice windows and vaulted ceiling.
 
 - **Floor:** a 3 mm plate at Z 20–23. It is clipped 0.5 mm inside the shell's inner surface and sits recessed under the shell's lower edge. A floor recess under each hub allows the tyre to project beneath the floor, while the floor beneath the integral shoulder tower is solid.
 - **On the floor:**
   - hollow shoulder tower with a radiused foot, independent of the wheel brackets
   - two removable hub mounts with open lead slots, each secured by two M3 × 12 through-bolts and two captive DIN 985 nylon-insert locknuts
   - four flared stands at X ±66.5, Y −68 and −36.8. The shelf carries the upper keys at X ±58.6 on the same rows.
-- **Caster mount:** three bayonet toes with a floor detent; three M3 × 6 screws engage the 4.8 mm PETG disc. Check tip clearance to the keeper.
+- **Rear caster:** a radiused socket is integral to the floor. The Ø35.2 mm opening locates the flange against a flat seat 7 mm above the floor underside. Three M3 × 6 screws engage Ø2.8 mm pilots through the 4.8 mm seat. Check tip clearance to the keeper.
 - **Decks:** independent 5 mm sliding joints with rigid heads and two spring fingers per deck. The upper deck traps an indexed battery stop. No fastener under the pouch. See `tools/cad_locks.py` and `tools/cad_hatch.py`.
 
 ### Rear controls
@@ -53,7 +53,7 @@ A bottom-open U in the rear wall admits the hinged battery flap. A round ON/OFF 
 
 ## Drive
 
-Two [DDSM210 hub motors](docs/WHEEL_LINERS.md) run inside the removable shell on a 135 mm track. Their Ø74.5 mm tyres sit at Y11, Z35.25, leaving the nominal ground at Z−2. The level side rim is 24 mm above ground. The lower tyre is exposed beneath it. The rear caster still contacts the ground; the front anti-tip rides 1.1 mm clear. Neither caster takes spacers. Check support reactions and tipping margin with the actual arm loaded.
+Two [DDSM210 hub motors](docs/WHEEL_LINERS.md) run inside the removable shell on a 135 mm track. Their Ø74.5 mm tyres sit at Y11, Z35.25, leaving the nominal ground at Z−2. The level side rim is 19.87 mm above ground. The lower tyre is exposed beneath it. The rear caster still contacts the ground; the front anti-tip rides 1.1 mm clear. Neither caster takes spacers. Check support reactions and tipping margin with the actual arm loaded.
 
 The [DDSM Driver HAT (A)](docs/DDSM_STACK.md) mounts above the servo HAT without changing the roof. Dedicated power/UART leads run to its DDSM210 ports; these hubs are not on the arm bus.
 
@@ -72,9 +72,9 @@ The official **SO-101 follower** is used unscaled and with unmodified links, fro
 **Integral open-frame shoulder tower (merged into the white/chalk PETG `chassis`).**
 
 - **Construction:** the lattice flows into a `41.7 × 31.4 mm` surround, ending below the servo connectors at Z106.5.
-- **Fit to the roof:** the larger roof opening clears the moving arm. There is open space either side of the motor. The shell does not locate or support the servo.
+- **Fit to the roof:** the straight 42.6 × 32.3 mm opening follows the case-width tower with 0.45 mm clearance per side, plus a 4.9 mm local relief for the −X leads. The roof is a single uninterrupted plane up to the cut edge. A 1.8 mm thick return on the inside extends down to Z105.5 around the tower. The shell does not locate or support the servo.
 - **Exposed parts:** only the `shoulder_lift` servo and the unmodified `Upper_arm_SO101` link stand proud.
-- **Clearance:** the upper arm clears the chassis tower by **8.25 mm** and the shell by **4.73 mm** over seven lift poses (`tools/validate_step.py`).
+- **Clearance:** the upper arm clears the chassis tower by **8.25 mm** but the shell by only **0.33 mm** over seven lift poses. That fails the >1 mm gate in `tools/validate_step.py`. Limiting forward motion does not move the circular cheeks away from the roof. Do not power the arm until clearance is resolved.
 - **Servo fixing:** the servo drops straight into the pocket and fastens directly with its four supplied M2 screws through `2.2 mm` thick integral clamp lands and `Ø4.6 mm` teardrop side access bores, fitted before the shell goes on.
 - **Printing:** the tower prints as part of `chassis` floor-down. See [print findings](docs/PRINT_CHECK_FINDINGS.md) and [SHOULDER_INSERT.md](docs/SHOULDER_INSERT.md).
 - **Load path:** the full servo seat bears on a vaulted core. Four corner columns and X-braced sides carry loads down to a 44 × 41 mm foot with a 4 mm root radius. The shell does not support the arm.

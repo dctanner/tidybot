@@ -8,8 +8,7 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 
 | Part | Exit | Fail | Warn |
 |---|---:|---:|---:|
-| `chassis` | 0 | 0 | 2 |
-| `caster_mount` | 0 | 0 | 0 |
+| `chassis` | 0 | 0 | 4 |
 | `battery_deck` | 0 | 0 | 1 |
 | `electronics_deck` | 0 | 0 | 1 |
 | `battery_stop` | 0 | 0 | 0 |
@@ -19,7 +18,7 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 | `pcb_clip_front_right` | 0 | 0 | 1 |
 | `wheel_mount_left` | 0 | 0 | 0 |
 | `wheel_mount_right` | 0 | 0 | 0 |
-| `body_shell` | 1 | 4 | 23 |
+| `body_shell` | 1 | 5 | 19 |
 | `body_front_panel` | 0 | 0 | 0 |
 | `battery_hatch` | 0 | 0 | 0 |
 | `wrist_camera_mount` | 0 | 0 | 0 |
@@ -28,8 +27,10 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 
 | Rule | Severity | Value | Location | Finding |
 |---|---|---|---|---|
-| `concave_cosmetic` | warn | 0.07 | [93.97, 57.82, 1.5] | 0.1mm strip sitting in a concave junction over 0.2mm2, which is polish where a structural chamfer belongs |
-| `sliver` | warn | 0.208 | [93.97, 57.82, 1.5] | 2 faces under 1.0mm2, 0 accounted for |
+| `hole_ceiling` | warn | 2.8 | [83.94, 33.07, 7.0] | a 2.8mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.8 | [96.06, 33.07, 7.0] | a 2.8mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.8 | [90.0, 43.57, 7.0] | a 2.8mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `overhang` | warn | 35.2 | [90.0, 36.57, 7.0] | 35mm bridge over 954.7mm2, past the 30mm this printer spans |
 
 ## battery_deck
 
@@ -71,30 +72,27 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 
 | Rule | Severity | Value | Location | Finding |
 |---|---|---|---|---|
+| `floating` | fail | 2.4 | [112.44, 89.99, 2.4] | a region's first layer sits on air, 2.4mm up with nothing below |
 | `overhang` | fail | 45.0 | [166.69, 15.69, 6.74] | 45deg unsupported over 375.1mm2, limit 45deg |
-| `overhang` | fail | 45.0 | [13.31, 15.69, 6.74] | 45deg unsupported over 375.1mm2, limit 45deg |
-| `overhang` | fail | 45.0 | [13.31, 165.31, 6.74] | 45deg unsupported over 375.9mm2, limit 45deg |
 | `overhang` | fail | 45.0 | [166.69, 165.31, 6.74] | 45deg unsupported over 375.9mm2, limit 45deg |
+| `overhang` | fail | 45.0 | [13.31, 165.31, 6.74] | 45deg unsupported over 375.9mm2, limit 45deg |
+| `overhang` | fail | 45.0 | [13.31, 15.69, 6.74] | 45deg unsupported over 375.1mm2, limit 45deg |
 | `bed_bevel` | warn | 246.23 | [90.0, 13.86, 0.75] | 39deg face meets the build plate over 246.2mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 45.52 | [163.74, 18.09, 0.75] | 39deg face meets the build plate over 45.5mm2, which is polish on the first layer |
 | `bed_bevel` | warn | 45.52 | [16.26, 18.09, 0.75] | 45deg face meets the build plate over 45.5mm2, which is polish on the first layer |
 | `bed_bevel` | warn | 262.97 | [12.02, 90.3, 0.75] | 45deg face meets the build plate over 263.0mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 262.97 | [167.98, 90.3, 0.75] | 45deg face meets the build plate over 263.0mm2, which is polish on the first layer |
 | `bed_bevel` | warn | 48.19 | [16.26, 162.51, 0.75] | 45deg face meets the build plate over 48.2mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 48.19 | [163.74, 162.51, 0.75] | 45deg face meets the build plate over 48.2mm2, which is polish on the first layer |
 | `bed_bevel` | warn | 269.47 | [90.0, 166.75, 0.75] | 45deg face meets the build plate over 269.5mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 32.95 | [121.08, 120.29, 0.88] | 4deg face meets the build plate over 33.0mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 128.06 | [88.75, 122.91, 1.2] | 10deg face meets the build plate over 128.1mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 32.95 | [56.42, 120.29, 0.88] | 10deg face meets the build plate over 33.0mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 32.95 | [56.42, 87.72, 1.52] | 4deg face meets the build plate over 33.0mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 128.06 | [88.75, 85.1, 1.2] | 10deg face meets the build plate over 128.1mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 32.95 | [121.08, 87.72, 1.52] | 10deg face meets the build plate over 33.0mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 48.19 | [163.74, 162.51, 0.75] | 45deg face meets the build plate over 48.2mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 262.97 | [167.98, 90.3, 0.75] | 45deg face meets the build plate over 263.0mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 8.43 | [115.11, 107.14, 1.12] | 4deg face meets the build plate over 8.4mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 8.43 | [115.11, 90.44, 1.28] | 10deg face meets the build plate over 8.4mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 45.52 | [163.74, 18.09, 0.75] | 39deg face meets the build plate over 45.5mm2, which is polish on the first layer |
 | `concave_cosmetic` | warn | 1.12 | [90.0, 165.4, 2.8] | 1.1mm strip sitting in a concave junction over 143.2mm2, which is polish where a structural chamfer belongs |
-| `concave_cosmetic` | warn | 1.6 | [126.0, 167.98, 20.48] | 1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs |
-| `concave_cosmetic` | warn | 1.6 | [102.0, 167.98, 20.48] | 1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs |
-| `concave_cosmetic` | warn | 1.6 | [78.0, 167.98, 20.48] | 1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs |
 | `concave_cosmetic` | warn | 1.6 | [54.0, 167.98, 20.48] | 1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs |
+| `concave_cosmetic` | warn | 1.6 | [78.0, 167.98, 20.48] | 1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs |
+| `concave_cosmetic` | warn | 1.6 | [102.0, 167.98, 20.48] | 1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs |
+| `concave_cosmetic` | warn | 1.6 | [126.0, 167.98, 20.48] | 1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs |
 | `min_wall` | warn | 0.564 | [145.94, 169.78, 13.73] | 0.56mm section, under the 1.00mm this printer lays down reliably |
-| `overhang` | warn | 123.8 | [7.63, 90.5, 6.74] | 124mm bridge over 1552.1mm2, past the 30mm this printer spans |
 | `overhang` | warn | 123.8 | [172.37, 90.5, 6.74] | 124mm bridge over 1552.1mm2, past the 30mm this printer spans |
+| `overhang` | warn | 123.8 | [7.63, 90.5, 6.74] | 124mm bridge over 1552.1mm2, past the 30mm this printer spans |
 | `sliver` | warn | 0.0 | [134.0, 169.79, 13.13] | 3 faces under 1.0mm2, 0 accounted for |

@@ -85,7 +85,7 @@
       ]
     },
     "stderr": "",
-    "sha256": "604574db5c115140f29ef9b103da054e43d2a5402820b652a71c3a4cd8800427"
+    "sha256": "97868546bde915c16c7c8c44512f466c5961395c358393e61f38f3f71f6ba2ae"
   },
   {
     "id": "pcb_clip_rear_left",
@@ -581,7 +581,7 @@
       ]
     },
     "stderr": "",
-    "sha256": "a6315e5fd76a4bb4237539efefaa3864676b987d9d270809cc4a83be240043a0"
+    "sha256": "9a43bc90aed67162ed59decf96d62328710e44d658a82e7b7a90672c29991241"
   },
   {
     "id": "slide_key",
@@ -669,7 +669,7 @@
       ]
     },
     "stderr": "",
-    "sha256": "7aa61503cdc8525112a0b913e1920e51034f1793cb2a49d320f1d78c343d90f1"
+    "sha256": "3085c1b0d70310cedc8f3c5be9b59d82852200e3fa717752b99ba31aecc961db"
   },
   {
     "id": "slide_lock",
@@ -771,7 +771,7 @@
       ]
     },
     "stderr": "",
-    "sha256": "d12c44dd3233cb8e3532bd0bb5f34db61d5e98c2d1b7cc8d095223424129a982"
+    "sha256": "6ede0ced8ce98ef99e0b23abeff9dd1a180f52f81450684cb0960cefb3ae2c8e"
   },
   {
     "id": "caster_pilots",
@@ -844,7 +844,7 @@
             "extents_mm": [
               36.0,
               21.599999999999994,
-              4.8
+              4.800000000000006
             ]
           },
           "findings": [],
@@ -859,7 +859,7 @@
       ]
     },
     "stderr": "",
-    "sha256": "3e35121016e7e7c00ee2f18ac7a8441e88dff805cbc1e9f2be6a9e2b8b40d308"
+    "sha256": "5e2940aa08feb93e9adc3af931d31dca72d09549164091089a1eaed423070e57"
   },
   {
     "id": "gemini_seat",
@@ -961,7 +961,7 @@
       ]
     },
     "stderr": "",
-    "sha256": "567f016321f6dd6bbb01867ac17ff704ba1b0575c1239b8516be96ce82b1c3f8"
+    "sha256": "66041fec926c1c9e9c9f4c93e0d7a8956c5d933c14f21999409d4069bef445b1"
   },
   {
     "id": "nose_panel",
@@ -1034,7 +1034,7 @@
             "extents_mm": [
               22.0,
               75.71401373806825,
-              23.041277223403107
+              23.041277223403114
             ]
           },
           "findings": [
@@ -1063,7 +1063,7 @@
       ]
     },
     "stderr": "",
-    "sha256": "c5aaa2c59dc25ace17b770cade51fc31935b3fe4012c5707c01d805f5679b3af"
+    "sha256": "5ce353d8d3c55159b75a0f1392ffd35120687f2f8111e2313f284c204c489ae6"
   },
   {
     "id": "nose_slot",
@@ -1230,7 +1230,7 @@
       ]
     },
     "stderr": "",
-    "sha256": "2206e423f3128444f10ef48f242e4009c631bc6875e1d4be937d1d977f44bc40"
+    "sha256": "79cf278a50dd63f41a929dc8efbe6df6fd26869ecb5b3db7d1d83b7c8778753b"
   },
   {
     "id": "nose_floor",
@@ -1318,7 +1318,7 @@
       ]
     },
     "stderr": "",
-    "sha256": "d025bd49f51e4b0df6fce8b1776bcb7e4be42a8c59b1a7cdabb840f0b00d3a6e"
+    "sha256": "9c9cab983a52d24bc37c82d27a7b1f39fb87bd927e15cd40da745686d3d23a52"
   },
   {
     "id": "wheel_foot",
@@ -1406,7 +1406,7 @@
       ]
     },
     "stderr": "",
-    "sha256": "e6ce77dce59749c84a2db88f5fc8c54065fdc9dc654949a3d2148ac45678468b"
+    "sha256": "9b1bce739e6d3808bdd867ce559a7831bd1f7faf8ffd1bd9c6d97be124c3eadf"
   },
   {
     "id": "wheel_floor",
@@ -1494,7 +1494,7 @@
       ]
     },
     "stderr": "",
-    "sha256": "f98fb77659c2dd22b6752220f4a0caf695a42a05d252a62b391020cb145fd9e7"
+    "sha256": "bbe744a5bb9af9a90870234dc2f0858e336e2ee37972f36d73cecbe852cde834"
   },
   {
     "id": "shell_hook",
@@ -1609,7 +1609,7 @@
       ]
     },
     "stderr": "",
-    "sha256": "c683b35808c7273f441ee44d7367e8d17eb7f1dd2de0070b20e2d71b1c8fd1a5"
+    "sha256": "7c472a3f1e8b322356e17593f0270f81f482dcf9cd34a8e40f5044432d46b844"
   },
   {
     "id": "floor_catch",
@@ -1681,7 +1681,7 @@
             "solids": 1,
             "extents_mm": [
               13.400000200000008,
-              27.000000200002006,
+              27.000000200001978,
               3.0000001999999846
             ]
           },
@@ -1697,7 +1697,7 @@
       ]
     },
     "stderr": "",
-    "sha256": "4e204ff53ec4fc31f88c450e17ed0552a8a671a8e407b9da92e5ee6429ce42f9"
+    "sha256": "d8f920f7f8a3f251d1d9dc6af4f8c32b6756f5e18e9194ce50500479b4a7305b"
   },
   {
     "id": "wrist_saddle",
@@ -1785,6 +1785,6 @@
       ]
     },
     "stderr": "",
-    "sha256": "dcddcd148d97478785eff67d4427804801b2853df7d8fc47eab8f4c826d68e56"
+    "sha256": "4c0aa488efd7a18d106a051178db8127df42579c8c81bb6dfb147f7afd9e8653"
   }
 ]

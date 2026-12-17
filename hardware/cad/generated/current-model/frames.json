@@ -2,24 +2,24 @@
   "units": "mm",
   "inputs_sha256": {
     "tools/cad_common.py": "8c498f46bbbace1d85c2e611c650bcd7e2301ab5142b9fd9fc02062d4d27d7bc",
-    "tools/cad_custom.py": "d2addaebe4b306c07f37cad9b15f85e8abf7b1fa865f820f82ba6482e3e7ceb5",
+    "tools/cad_custom.py": "21dea30d3488520b8ac2e904f386e031ec20d66fc97e48b889810339c48acd6d",
     "tools/cad_ddsm_hat.py": "c8213a67cad8f75e4cd9816c4664d045a58b3a16b427a9b99a6fead14b9c309f",
     "tools/cad_fixings.py": "de56f76ec44e73e3ab9cba15bc8b078a2b05d475140474d98a1563d46c0b33e9",
-    "tools/cad_front_panel.py": "9473ea3b58e12f80ae8d6d91acc966816256096dc5b3823fc4fce241f5a53ce5",
+    "tools/cad_front_panel.py": "42eeed146ef0e6334b14fffde32a8d600da331ecd70beeb69c0373ae967bc23e",
     "tools/cad_gemini.py": "00ad5e3e6acd91cdb5b63cee2c8ff3444efb72a95445480a0d9fa4385acea47b",
     "tools/cad_hat_mount.py": "07ceb42fc3af406d82f0b14b4854c28fd8a12c6cb8d47d84b8184b9241202a61",
-    "tools/cad_hatch.py": "2757a3c2b6c47c55e4d503f23abf6fdbef2ea0bd6300b239503bb5349fa1baf9",
-    "tools/cad_locks.py": "50e0b30bb41565f693e373539ec0cb9c9dbe47b481af2981800fe11d3102da8d",
+    "tools/cad_hatch.py": "ae9be3a05cced9864bad8ea9f3dc01ece63910416fc6fc91677a2f15e500a90b",
+    "tools/cad_locks.py": "d3d51a14af4e310db1a5c5d3425386b41fb68a07f3ba59b036eeb706734bf695",
     "tools/cad_pi5.py": "3513de6dde4d90fd1584588edf1731786ff745e6b4d2a18efd5e3ddfa0be035e",
-    "tools/cad_shell.py": "69a07dfe5355173585d16810ec04a9543d978abad2fce31cb01dae6fdda1737a",
+    "tools/cad_shell.py": "1a749d4f48d3abb47e8907f25b56a1688236fb58502a50109550cc2cfaac5aaf",
     "tools/cad_shoulder.py": "026e0faec5a5fe71f57235e9afca1f2671472e1eae224b598c2385fa0f97b094",
     "tools/cad_tower_skin.py": "c8f66ebc153ca4d52c91bee02f97ed3421a46944f05f714c0299fb66a5b9628d",
     "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
     "tools/cad_wheels.py": "ca5abf2349b95cf832b6208b4b1bc82e3bbd47aaabd3b96223106c50af630d89",
     "tools/cad_wrist.py": "0590a8cad534edb2653afe96939fd516fa8ada7f42926aa99779ddf4db9b32c0",
-    "tools/datums.py": "dbac1d87fa16c733cd8c01441b168b579dee18b4c73ff614e9a8a559fbeb75eb",
-    "tools/params.py": "dafc6c9436bfbd49c5dff7930645926bc06e7be29ef260a3f64e06edd952e6d2",
-    "tools/release_step.py": "4b53c139fbd4e84ea032feb9c075894fc8d2d7db69ed905cce07e9189b2b8ccb",
+    "tools/datums.py": "13e89a4f1ad614b77b0546dbc62b4320b3d3b5296c1984463449cf8559455b4d",
+    "tools/params.py": "8e9f2fade3f0a698fa6125b508d9511adefc04c85bf5e32afbc83fa01d37dfc2",
+    "tools/release_step.py": "026e8351c0e3485a3488b0fb9cddade502b0686ac1624e383397a619a9ca62d2",
     "tools/textcad_frames.py": "aab38d0d2979459b99ff5afae26d370f02cfa055f016f7a58e2a6391ee5cfe57",
     "cad/vendor/so101/so101_new_calib.urdf": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
     "cad/vendor/so101/so101_new_calib_camera.urdf": "4bc858e08883abfd6d5febeb07d5c4b7f682a4cd34c0ec35f821c5feac166060",
@@ -27,35 +27,6 @@
   },
   "parts": {
     "chassis": {
-      "link": "robot",
-      "link_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    "caster_mount": {
       "link": "robot",
       "link_from_source": [
         [

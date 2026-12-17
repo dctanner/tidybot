@@ -2,7 +2,7 @@
 
 A local web app for building TidyBot: every print with a 3D preview and download, the shopping list, and the assembly steps with a 3D view. Prototype build guide.
 
-21 print definitions: 15 custom PETG parts including the IMX335-B holder, and 6 official SO-101 arm parts.
+20 print definitions: 14 custom PETG parts including the IMX335-B holder, and 6 official SO-101 arm parts.
 
 ## Run from `hardware/`
 
@@ -17,7 +17,7 @@ The server listens on loopback by default; `--port` changes the port and `--host
 | View | Content |
 |---|---|
 | Overview | Counts, progress, in-app documents, open issues |
-| Print | All 21 files with material, colour, orientation and download. Custom parts download as STEP, with a derived STL; official parts download as their original STL. |
+| Print | All 20 files with material, colour, orientation and download. Custom parts download as STEP, with a derived STL; official parts download as their original STL. |
 | Buy | One order row per item from `BOM.md`. Included kit contents are pre-checked, read-only and searchable. They disappear under “hide what I already have” and do not count toward buying progress or cost. Optional replacements are separate and do not affect required progress. Assembly steps still show whole-build quantities, including supplied hardware. |
 | Power & operation | The harness shopping list shares its items and checkboxes with Buy. Open the wiring diagram, bench and battery procedures, print checks and build documents here, or go straight to the 3D harness step. |
 | Assemble | 18 steps (G-01 to G-18), each quoting a section of the project documents, with the printed and purchased parts and the leads involved shown in 3D. Bench steps (dry-fit, power harness, power tests, servo setup) show the parts where they will sit in the robot, without the printed body. The power harness, chassis, deck and electronics steps are split into sub-steps, one per document bullet or harness-table row: each highlights the relevant parts. The power harness shows endpoints, not complete routing. See [operation](../docs/OPERATION.md) for bench supply substitution. |

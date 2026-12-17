@@ -10,11 +10,6 @@
             "petg": "cad/bambu/process/tidybot_chassis_petg.json",
             "pla": "cad/bambu/process/tidybot_chassis_pla.json"
         },
-        "caster_mount": {
-            "default": "petg",
-            "petg": "cad/bambu/process/tidybot_structural_petg.json",
-            "pla": "cad/bambu/process/tidybot_structural_pla.json"
-        },
         "battery_deck": {
             "default": "petg",
             "petg": "cad/bambu/process/tidybot_structural_petg.json",

@@ -24,7 +24,7 @@ Printing and fit:
 
 - Slice and print each part; see the suggested order in [PRINTING.md](PRINTING.md).
 - Front panel hook, camera sockets and floor tongues; hinge engagement, catch recovery and lower-edge grip; slide locks, stop retention and PCB clip creep.
-- Servo horn pattern and spare screw dimensions; caster flange grip, disc flex and ball clearance; deck-post root strength, PETG pilot retention and deck rocking; wrist hook clearance and repeatable aim; wheel locknut seating, bolt projection, runout and traction.
+- Servo horn pattern and spare screw dimensions; caster flange grip, socket stiffness and ball clearance; deck-post root strength, PETG pilot retention and deck rocking; wrist hook clearance and repeatable aim; wheel locknut seating, bolt projection, runout and traction.
 - IMX335-B flush seating, rear components, lens screw heads and cable travel on the wrist mount; Gemini USB plug and cable route; Pi and HAT stack under the roof.
 
 Loads:

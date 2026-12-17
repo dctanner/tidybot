@@ -14,11 +14,6 @@
       "passed": true
     },
     {
-      "check": "static main/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "static main/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -100,11 +95,6 @@
     },
     {
       "check": "static panel/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static panel/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -215,32 +205,32 @@
     },
     {
       "check": "negative hooked tongue: 0.6mm straight outward pull",
-      "overlap_mm3": 53.793972362868374,
+      "overlap_mm3": 53.79397236292728,
       "passed": true
     },
     {
       "check": "negative web: 0.3mm inward push",
-      "overlap_mm3": 240.56345690490718,
+      "overlap_mm3": 240.56345690409648,
       "passed": true
     },
     {
       "check": "negative lip/keys: 0.6mm upward slide",
-      "overlap_mm3": 159.71626071139127,
+      "overlap_mm3": 159.7162607114102,
       "passed": true
     },
     {
       "check": "negative keys: 0.6mm downward slide",
-      "overlap_mm3": 25.919999999843064,
+      "overlap_mm3": 25.91999999982562,
       "passed": true
     },
     {
       "check": "negative keys/sides: 0.6mm sideways -1",
-      "overlap_mm3": 65.38176431708546,
+      "overlap_mm3": 68.27368673384473,
       "passed": true
     },
     {
       "check": "negative keys/sides: 0.6mm sideways 1",
-      "overlap_mm3": 65.38176438821151,
+      "overlap_mm3": 68.27368673473234,
       "passed": true
     },
     {
@@ -250,7 +240,7 @@
     },
     {
       "check": "key 0 belongs to panel",
-      "missing_mm3": -3.339550858072471e-13,
+      "missing_mm3": -5.329070518200751e-13,
       "passed": true
     },
     {
@@ -270,7 +260,7 @@
     },
     {
       "check": "key 1 belongs to panel",
-      "missing_mm3": -3.304023721284466e-13,
+      "missing_mm3": -5.329070518200751e-13,
       "passed": true
     },
     {
@@ -290,7 +280,7 @@
     },
     {
       "check": "key 2 belongs to panel",
-      "missing_mm3": -3.304023721284466e-13,
+      "missing_mm3": -5.329070518200751e-13,
       "passed": true
     },
     {
@@ -310,7 +300,7 @@
     },
     {
       "check": "key 3 belongs to panel",
-      "missing_mm3": -3.339550858072471e-13,
+      "missing_mm3": -5.329070518200751e-13,
       "passed": true
     },
     {
@@ -580,7 +570,7 @@
     },
     {
       "check": "both tabs on panel",
-      "missing_mm3": 2.652313924045302e-10,
+      "missing_mm3": 2.667093212949112e-10,
       "passed": true
     },
     {
@@ -2475,12 +2465,12 @@
     },
     {
       "check": "negative between-sample obstruction is detected by swing samples",
-      "overlap_mm3": 19.200000000014356,
+      "overlap_mm3": 19.200000000014207,
       "passed": true
     },
     {
       "check": "negative floor catches lifted hook -76.0",
-      "overlap_mm3": 3.574843750002729,
+      "overlap_mm3": 3.574843750002693,
       "passed": true
     },
     {
@@ -2495,27 +2485,27 @@
     },
     {
       "check": "negative front tab blocks opening -1",
-      "overlap_mm3": 2.0778758527780394,
+      "overlap_mm3": 2.0778758527791283,
       "passed": true
     },
     {
       "check": "negative front tab blocks lateral shift -1",
-      "overlap_mm3": 0.22011111111090503,
+      "overlap_mm3": 0.2201111111108941,
       "passed": true
     },
     {
       "check": "negative front stop takes rearward pull -1",
-      "overlap_mm3": 2.8349999999754076,
+      "overlap_mm3": 2.8349999999664255,
       "passed": true
     },
     {
       "check": "negative front landing takes downforce -1",
-      "overlap_mm3": 4.199999999900465,
+      "overlap_mm3": 4.199999999900464,
       "passed": true
     },
     {
       "check": "negative floor catches lifted hook 76.0",
-      "overlap_mm3": 3.574843750002872,
+      "overlap_mm3": 3.574843750002858,
       "passed": true
     },
     {
@@ -2530,22 +2520,22 @@
     },
     {
       "check": "negative front tab blocks opening 1",
-      "overlap_mm3": 2.07787585277804,
+      "overlap_mm3": 2.0778758527791292,
       "passed": true
     },
     {
       "check": "negative front tab blocks lateral shift 1",
-      "overlap_mm3": 0.22011111111103907,
+      "overlap_mm3": 0.22011111111103546,
       "passed": true
     },
     {
       "check": "negative front stop takes rearward pull 1",
-      "overlap_mm3": 2.8349999999754774,
+      "overlap_mm3": 2.834999999966495,
       "passed": true
     },
     {
       "check": "negative front landing takes downforce 1",
-      "overlap_mm3": 4.199999999902425,
+      "overlap_mm3": 4.199999999902424,
       "passed": true
     },
     {
@@ -2625,16 +2615,11 @@
     },
     {
       "check": "negative opening swing with chassis on",
-      "overlap_mm3": 4.15575170558575,
+      "overlap_mm3": 4.15575170559329,
       "passed": true
     },
     {
       "check": "depth FOV -25.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2700,11 +2685,6 @@
     },
     {
       "check": "depth FOV 25.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2821,17 +2801,17 @@
     },
     {
       "check": "usb plug seated direction1/panel",
-      "overlap_mm3": 188.95250033411833,
+      "overlap_mm3": 188.95250033411875,
       "passed": false
     },
     {
       "check": "usb plug swing 5.0deg direction1/panel",
-      "overlap_mm3": 189.69113696686512,
+      "overlap_mm3": 189.69113696686375,
       "passed": false
     },
     {
       "check": "usb plug swing 10.0deg direction1/panel",
-      "overlap_mm3": 46.95793124012786,
+      "overlap_mm3": 46.957931240049184,
       "passed": false
     },
     {
@@ -2853,8 +2833,7 @@
   "usb_plug_failures": 4,
   "design_revision": "tidybot-v1-ddsm210",
   "step_sha256": {
-    "chassis": "a0f683d0bf3b03880adc5016fb4888910d7845ea22aa2b283619e97936e361b3",
-    "caster_mount": "198f5f163c9707635d3d5b0c3d04a308378a1c178ccae690a69096a4b00d68cd",
+    "chassis": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506",
     "battery_deck": "8bead79ac276e91d1573b188f75a7781beb458a8458f05afced575b156244884",
     "electronics_deck": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51",
     "battery_stop": "56f7cd660d84db7de576e7d522d82bfb734fdff4e4a48e6262d96b0bec789db9",
@@ -2864,9 +2843,9 @@
     "pcb_clip_front_right": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f",
     "wheel_mount_left": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
     "wheel_mount_right": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
-    "body_shell": "a4c8d6cf51ddbfb83f7f9226247e30dad3a49e395a1249432a51691bef9db490",
+    "body_shell": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305",
     "body_front_panel": "15ad5a7165d457b48364767c927bb7565c808ae4689ca2f61de8b3b0df75041f",
-    "battery_hatch": "59c48fd87e182eeb3c33281a0788d4ba15be2f30dfd89a58da5e5e73568e7439",
+    "battery_hatch": "76dc2eefae2b631e21034bfc7c02e010679116477f95e180e2c7080e64de264e",
     "wrist_camera_mount": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
     "Motor_holder_SO101_Wrist": "ad5e44640abb020042fe4976ace5a22f422fe079c3ecb740c37b766a4d784c42",
     "Upper_arm_SO101": "452636a3ac855f8e72d00a9649fcda9ac5d42a7290adb9af27668a16d9727a58",
@@ -2880,7 +2859,7 @@
   "swing_sample_deg": 0.5,
   "seam_mm": 0.25,
   "half_width_mm": 60.0,
-  "panel_lower_edge_robot_z_mm": 17.872753597418736,
+  "panel_lower_edge_robot_z_mm": 17.872753597418566,
   "limitations": [
     "Swing, unhook and withdrawal are sampled positions; the camera remains fixed.",
     "Nominal zero-play keys and flare. PETG tolerance, elephant foot on the tongue, creep and rattle are untested.",

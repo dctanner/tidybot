@@ -2,11 +2,11 @@
 
 **Prototype.** The complete assembly is unqualified. Four roof overhang findings and slicer floating-fill messages remain open. Inspect each layer in graphical preview. See [status](docs/STATUS.md).
 
-Printer: Bambu A1 mini (180 mm bed). Every part fits a 170 × 170 × 175 mm envelope. There are 21 prints: 15 custom parts in PETG and 6 official SO-101 parts in PLA+.
+Printer: Bambu A1 mini (180 mm bed). Every part fits a 170 × 170 × 175 mm envelope. There are 20 prints: 14 custom parts in PETG and 6 official SO-101 parts in PLA+.
 
 ## Custom parts
 
-Use the chassis, shell, front panel, both wheel mounts and caster mount as a matched set. Use Ø2.8 mm pilots only where M3 screws form threads in PETG. Leave Ø3.4 mm through-holes, camera mounts on the bought devices and the SO-101 parts unmodified.
+Use the chassis, shell, front panel, and both wheel mounts as a matched set. Use Ø2.8 mm pilots only where M3 screws form threads in PETG. Leave Ø3.4 mm through-holes, camera mounts on the bought devices and the SO-101 parts unmodified.
 
 Print from `cad/step/*.step`. Each file is one part, already centred on the bed in its print orientation. Do not import them together: they overlap. Bambu Studio opens STEP directly. STL copies are in `cad/generated/current-model/exports/`, in the `prints` folder named by `cad/current-consumers.json`.
 
@@ -19,16 +19,15 @@ Start with the optional [fit-check plate](fit-check/README.md) in structural PET
 1. Check both clip pairs on the open frame. Test M3 × 6 in the vertical and horizontal pilot coupons. Dry-fit the wheel locknut, bolt and wrist saddle samples, then the actual parts. Test both wheel ribs on the stationary flats with the lead exiting below.
 2. Check both camera screws bear flat against the wing and project no more than 3 mm past the inclined face. Repeat on the real chassis. Test the panel strip, roof slot and floor window together.
 3. A 30 mm-tall test cut of the `chassis` shoulder pocket (in Bambu Studio), to dry-fit the `shoulder_lift` servo and its four M2 screws before committing to the full chassis print.
-4. Dry-fit `chassis`, `caster_mount`, `battery_deck`, `battery_stop`, `battery_hatch` and `electronics_deck` with an inert pack. Check the hinge, deck locks, catches and pack withdrawal before any powered build.
+4. Dry-fit `chassis`, `battery_deck`, `battery_stop`, `battery_hatch` and `electronics_deck` with an inert pack. Check the hinge, deck locks, catches and pack withdrawal before any powered build.
 5. `body_shell`, the longest print, with only 6 mm of bed margin.
 6. Everything else, and the official parts.
 
 Notes per part:
 
-- **`body_shell`:** roof down. The roof-edge blends start at exactly 45°, which the checker flags (4 findings); print outer walls slowly over the first 20 mm. The first layer is large, so watch for warping. See [front panel](docs/FRONT_PANEL.md) for the hook slot.
+- **`body_shell`:** roof down, centred. Check the inside lip, cable relief and 0.45 mm reveal in the slicer. The upper arm has only 0.33 mm nominal clearance to the roof; inspect by hand before use and resolve the [motion hold](docs/SHOULDER_INSERT.md). The original roof-edge blends also sit at the 45° limit; print outer walls slowly over the first 20 mm. The first layer is large, so watch for warping. See [front panel](docs/FRONT_PANEL.md) for the hook slot.
 - **`body_front_panel`:** exterior face down, no supports. Keep elephant-foot compensation on.
-- **`chassis`:** floor down, 162.2 × 145.2 × 86.5 mm. Inspect the tower lattice, cable notch, camera lip, two ears, round bores, flat rear seats, front windows, corner stops, side tongues, bayonet detent and deck keys. The [Gemini wings](docs/GEMINI_MOUNT.md) print with the tower.
-- **`caster_mount`:** disc down, legs up. Inspect the three sloping toes, flat bearing pads and Ø2.8 mm pilots in the 4.8 mm disc.
+- **`chassis`:** floor down, 162.2 × 145.2 × 86.5 mm. Enable **Normal (auto)** supports, build plate only, under the Ø35.2 mm rear caster recess. Check the preview for support beneath the whole flat seat, 7 mm above the bed. No supports are modeled in the STEP or STL. Remove supports from below; clear the three Ø2.8 mm pilots without enlarging them. Inspect the tower lattice, cable notch, [Gemini ears and lip](docs/GEMINI_MOUNT.md), corner stops, side tongues and deck keys.
 - **`battery_deck`:** underside flat, pillars and hinge ears up. Check inward-facing pivots, catch pockets, slide slots, side fingers and pillar tops. Deburr all pouch and tape contact edges.
 - **`battery_stop`:** broad face down, flag returns up. Check it seats freely in all three pairs of grooves, without burrs.
 - **`battery_hatch`:** solid exterior face down, upper hinge bosses and lower catches up. Print with the matching `battery_deck`. Check the Ø3.9 mm bores and ramped catches for burrs. [Snap the hinge together](docs/REAR_CONTROLS.md) before installing the shell. Check swing and retention with an inert pack.
@@ -54,7 +53,6 @@ The checker used for the custom parts cannot read STL files, so these six parts 
 | `chassis` | 1 | PETG | chalk | `cad/step/chassis.step` |
 | `wheel_mount_left` | 1 | PETG | graphite | `cad/step/wheel_mount_left.step` |
 | `wheel_mount_right` | 1 | PETG | graphite | `cad/step/wheel_mount_right.step` |
-| `caster_mount` | 1 | PETG | graphite | `cad/step/caster_mount.step` |
 | `battery_hatch` | 1 | PETG | graphite | `cad/step/battery_hatch.step` |
 | `battery_deck` | 1 | PETG | graphite | `cad/step/battery_deck.step` |
 | `electronics_deck` | 1 | PETG | graphite | `cad/step/electronics_deck.step` |

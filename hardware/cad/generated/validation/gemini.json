@@ -403,12 +403,12 @@
     },
     {
       "check": "negative shelf stops downward motion",
-      "overlap_mm3": 3.662193397119214,
+      "overlap_mm3": 3.662193397113116,
       "passed": true
     },
     {
       "check": "negative seating face stops rearward motion",
-      "overlap_mm3": 15.676098628767773,
+      "overlap_mm3": 15.676098628678634,
       "passed": true
     },
     {
@@ -442,17 +442,17 @@
     },
     {
       "check": "M3 at X-22.5 camera bearing face",
-      "fraction": 1.0,
+      "fraction": 1.0000000000000002,
       "passed": true
     },
     {
       "check": "M3 at X-22.5 R2.7 flat bearing coverage",
-      "fraction": 1.0000000000000009,
+      "fraction": 1.0000000000000007,
       "passed": true
     },
     {
       "check": "M3 at X-22.5 R2.85 flat bearing coverage",
-      "fraction": 1.0000000000000004,
+      "fraction": 1.0000000000000002,
       "passed": true
     },
     {
@@ -466,7 +466,7 @@
     },
     {
       "check": "negative M3 at X-22.5 oversize shank",
-      "overlap_mm3": 0.32138492846584654,
+      "overlap_mm3": 0.321384928465843,
       "passed": true
     },
     {
@@ -476,7 +476,7 @@
     },
     {
       "check": "M3 at X-22.5 flat head seat without recess",
-      "edge_margin_mm": 2.0937467988418255,
+      "edge_margin_mm": 2.093746798841783,
       "passed": true
     },
     {
@@ -531,22 +531,22 @@
     },
     {
       "check": "negative M3 at X-22.5 cannot pull head through seat",
-      "overlap_mm3": 16.43838356030882,
+      "overlap_mm3": 16.438383560313763,
       "passed": true
     },
     {
       "check": "negative M3 at X-22.5 lower stop",
-      "overlap_mm3": 2.1583579935815305,
+      "overlap_mm3": 2.158357993581175,
       "passed": true
     },
     {
       "check": "negative M3 at X-22.5 closed upper rim",
-      "overlap_mm3": 2.158357993576226,
+      "overlap_mm3": 2.1583579935766015,
       "passed": true
     },
     {
       "check": "negative M3 at X-22.5 side stop",
-      "overlap_mm3": 2.1583579935780675,
+      "overlap_mm3": 2.158357993577363,
       "passed": true
     },
     {
@@ -1252,7 +1252,7 @@
     {
       "check": "M3 at X-22.5 straight tool access",
       "passed": true,
-      "clearance_mm": 1.4978504307701392
+      "clearance_mm": 1.4978504307701357
     },
     {
       "check": "M3 at X22.5 camera bearing face",
@@ -1266,7 +1266,7 @@
     },
     {
       "check": "M3 at X22.5 R2.85 flat bearing coverage",
-      "fraction": 1.0,
+      "fraction": 0.9999999999999999,
       "passed": true
     },
     {
@@ -1280,7 +1280,7 @@
     },
     {
       "check": "negative M3 at X22.5 oversize shank",
-      "overlap_mm3": 0.32138492846584654,
+      "overlap_mm3": 0.32138492846583944,
       "passed": true
     },
     {
@@ -1290,7 +1290,7 @@
     },
     {
       "check": "M3 at X22.5 flat head seat without recess",
-      "edge_margin_mm": 2.0937467988418255,
+      "edge_margin_mm": 2.093746798841783,
       "passed": true
     },
     {
@@ -1345,22 +1345,22 @@
     },
     {
       "check": "negative M3 at X22.5 cannot pull head through seat",
-      "overlap_mm3": 16.438383560308814,
+      "overlap_mm3": 16.438383560313756,
       "passed": true
     },
     {
       "check": "negative M3 at X22.5 lower stop",
-      "overlap_mm3": 2.15835799358164,
+      "overlap_mm3": 2.158357993581309,
       "passed": true
     },
     {
       "check": "negative M3 at X22.5 closed upper rim",
-      "overlap_mm3": 2.1583579935762236,
+      "overlap_mm3": 2.158357993576624,
       "passed": true
     },
     {
       "check": "negative M3 at X22.5 side stop",
-      "overlap_mm3": 2.1583579935781256,
+      "overlap_mm3": 2.1583579935780306,
       "passed": true
     },
     {
@@ -2066,15 +2066,10 @@
     {
       "check": "M3 at X22.5 straight tool access",
       "passed": true,
-      "clearance_mm": 1.2613612970484855
+      "clearance_mm": 1.2613612970484809
     },
     {
       "check": "static camera/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static camera/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2474,11 +2469,6 @@
       "passed": true
     },
     {
-      "check": "static M3 at X-22.5/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "static M3 at X-22.5/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -2874,11 +2864,6 @@
       "passed": true
     },
     {
-      "check": "static M3 at X22.5/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "static M3 at X22.5/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -3270,16 +3255,11 @@
     },
     {
       "check": "negative panel must be removed before lifting shell",
-      "overlap_mm3": 723.5737616634407,
+      "overlap_mm3": 723.5737616627125,
       "passed": true
     },
     {
       "check": "compact USB 16/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -3695,11 +3675,6 @@
     },
     {
       "check": "usb_plug 16 direction-1/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -4124,11 +4099,6 @@
       "passed": true
     },
     {
-      "check": "usb_plug 16 direction1/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "usb_plug 16 direction1/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -4180,7 +4150,7 @@
     },
     {
       "check": "usb_plug 16 direction1/body_front_panel",
-      "overlap_mm3": 188.95250033411833,
+      "overlap_mm3": 188.95250033411875,
       "passed": false
     },
     {
@@ -4405,7 +4375,7 @@
     },
     {
       "check": "usb_plug 16 direction1 descent 38",
-      "overlap_mm3": 348.4968559778956,
+      "overlap_mm3": 348.49685597789556,
       "passed": false
     },
     {
@@ -4415,58 +4385,58 @@
     },
     {
       "check": "usb_plug 16 direction1 descent 40",
-      "overlap_mm3": 335.7082687711148,
+      "overlap_mm3": 338.69853947284315,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 41",
-      "overlap_mm3": 286.8600562050651,
+      "overlap_mm3": 301.42223648067625,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 42",
-      "overlap_mm3": 232.05591155936773,
+      "overlap_mm3": 257.30612015738797,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 43",
-      "overlap_mm3": 177.92828629495668,
+      "overlap_mm3": 212.97923194242537,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 44",
-      "overlap_mm3": 124.55617636790556,
+      "overlap_mm3": 167.91980424692775,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 45",
-      "overlap_mm3": 71.93958177821412,
+      "overlap_mm3": 115.46690226567887,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 46",
-      "overlap_mm3": 22.35919279270475,
+      "overlap_mm3": 65.88651327500878,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 47",
-      "overlap_mm3": 0.6502841555784517,
+      "overlap_mm3": 36.52625915743652,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 48",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 24.650087150394608,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 49",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 14.311490567335222,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 50",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 4.860185252680132,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 51",
@@ -4545,11 +4515,6 @@
     },
     {
       "check": "compact USB 18/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -4965,11 +4930,6 @@
     },
     {
       "check": "usb_plug 18 direction-1/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -5394,11 +5354,6 @@
       "passed": true
     },
     {
-      "check": "usb_plug 18 direction1/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "usb_plug 18 direction1/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -5450,7 +5405,7 @@
     },
     {
       "check": "usb_plug 18 direction1/body_front_panel",
-      "overlap_mm3": 188.95250033411847,
+      "overlap_mm3": 188.95250033411855,
       "passed": false
     },
     {
@@ -5685,58 +5640,58 @@
     },
     {
       "check": "usb_plug 18 direction1 descent 40",
-      "overlap_mm3": 335.708268771115,
+      "overlap_mm3": 338.6985394728435,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 41",
-      "overlap_mm3": 286.86005620506506,
+      "overlap_mm3": 301.42223648067625,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 42",
-      "overlap_mm3": 232.05591155936773,
+      "overlap_mm3": 257.3061201573878,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 43",
-      "overlap_mm3": 177.92828629495676,
+      "overlap_mm3": 212.97923194242566,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 44",
-      "overlap_mm3": 124.55617636790575,
+      "overlap_mm3": 167.9198042469276,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 45",
-      "overlap_mm3": 71.93958177821465,
+      "overlap_mm3": 115.46690226567922,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 46",
-      "overlap_mm3": 22.359192792705056,
+      "overlap_mm3": 65.88651327500907,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 47",
-      "overlap_mm3": 0.6502841555784891,
+      "overlap_mm3": 36.526259157436556,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 48",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 24.650087150394633,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 49",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 14.31149056733521,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 50",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 4.860185252680138,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 51",
@@ -5814,26 +5769,25 @@
       "passed": true
     }
   ],
-  "failed": 139,
+  "failed": 145,
   "head_clearances": [
     {
       "x_mm": -22.5,
-      "driver_min_mm": 1.4978504307701392,
-      "head_edge_margin_mm": 2.0937467988418255
+      "driver_min_mm": 1.4978504307701357,
+      "head_edge_margin_mm": 2.093746798841783
     },
     {
       "x_mm": 22.5,
-      "driver_min_mm": 1.2613612970484855,
-      "head_edge_margin_mm": 2.0937467988418255
+      "driver_min_mm": 1.2613612970484809,
+      "head_edge_margin_mm": 2.093746798841783
     }
   ],
   "passed_wall_and_hardware": true,
-  "usb_plug_checks": 340,
-  "usb_plug_failures": 139,
+  "usb_plug_checks": 336,
+  "usb_plug_failures": 145,
   "design_revision": "tidybot-v1-ddsm210",
   "step_sha256": {
-    "chassis": "a0f683d0bf3b03880adc5016fb4888910d7845ea22aa2b283619e97936e361b3",
-    "caster_mount": "198f5f163c9707635d3d5b0c3d04a308378a1c178ccae690a69096a4b00d68cd",
+    "chassis": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506",
     "battery_deck": "8bead79ac276e91d1573b188f75a7781beb458a8458f05afced575b156244884",
     "electronics_deck": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51",
     "battery_stop": "56f7cd660d84db7de576e7d522d82bfb734fdff4e4a48e6262d96b0bec789db9",
@@ -5843,9 +5797,9 @@
     "pcb_clip_front_right": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f",
     "wheel_mount_left": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
     "wheel_mount_right": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
-    "body_shell": "a4c8d6cf51ddbfb83f7f9226247e30dad3a49e395a1249432a51691bef9db490",
+    "body_shell": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305",
     "body_front_panel": "15ad5a7165d457b48364767c927bb7565c808ae4689ca2f61de8b3b0df75041f",
-    "battery_hatch": "59c48fd87e182eeb3c33281a0788d4ba15be2f30dfd89a58da5e5e73568e7439",
+    "battery_hatch": "76dc2eefae2b631e21034bfc7c02e010679116477f95e180e2c7080e64de264e",
     "wrist_camera_mount": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
     "Motor_holder_SO101_Wrist": "ad5e44640abb020042fe4976ace5a22f422fe079c3ecb740c37b766a4d784c42",
     "Upper_arm_SO101": "452636a3ac855f8e72d00a9649fcda9ac5d42a7290adb9af27668a16d9727a58",

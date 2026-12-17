@@ -1,8 +1,7 @@
-"""Integral rail keys, floor snaps and caster bayonet. Robot coordinates, mm."""
+"""Integral rail keys and floor snaps. Robot coordinates, mm."""
 import build123d as b
-from cad_common import box, cyl, hull_points, union
-from params import FLOOR_TOP, CASTER_Y, CASTER_PLATE_T, CASTER_MOUNT_Z
-from datums import CASTER_LEG_R, SIDE_BOSS_Y
+from cad_common import box, hull_points, union
+from datums import SIDE_BOSS_Y
 
 
 # All keyholes admit a raised head at the forward end. Drop the tray 5 mm
@@ -126,50 +125,3 @@ def panel_tab(sign, drop=0.):
                        for y,z in [(45,19.8),(46.4,20+FRONT_THROW),
                                    (49,20+FRONT_THROW),(49,19.8)]])
     return beam+tooth
-
-
-# The three stems descend into circular-arc tracks. A tangential toe
-# underlaps the floor after a short turn. A floor spring catches one stem.
-BAYONET = 16.
-ANGLES = (90., 200., 340.)
-
-
-def radial(s, a):
-    return s.rotate(b.Axis.Z,a).translate((0,CASTER_Y,0))
-
-
-def sector(r0,r1,a0,a1,z0,z1):
-    arc = b.Solid.make_cylinder(r1,z1-z0,angle=a1-a0) - cyl(r0,z1-z0+2,at=(0,0,-1))
-    return arc.rotate(b.Axis.Z,a0).translate((0,0,z0))
-
-
-def caster_windows(floor):
-    r = CASTER_LEG_R
-    for a in ANGLES:
-        track = sector(r-1.85,r+1.85,-BAYONET-5.5,4.5,19,24)
-        track += sector(r-2.2,r+4.25,-BAYONET-5.5,-BAYONET+5.5,19,24)
-        floor -= radial(track,a)
-    # Tangential spring: open end beside the entry, root past the stop.
-    slit = sector(r-4.35,r-3.75,-23,25,19,24) + sector(r-4.35,r-1.75,-24,-20,19,24)
-    floor -= radial(slit,90)
-    # Edge radial to the locked stem. Maximum radial intrusion 0.35 mm.
-    tooth = hull_points([(u,v,h) for u,v in [(r-2.9,-3.1),(r-1.54,-1.25),
-                        (r-1.50,0),(r-2.9,0)] for h in (20,23)]).rotate(b.Axis.Z,-4.5)
-    return floor + radial(tooth,90)
-
-
-def bayonet_mount():
-    z0 = CASTER_MOUNT_Z
-    z1 = z0 + CASTER_PLATE_T
-    r = CASTER_LEG_R
-    # Disc down on bed, ribs spanning between disc and legs. Full landing
-    # pads support the chassis independent of the axial clearance at the toe.
-    disc = cyl(17.6,z1-z0,at=(0,CASTER_Y,z0))
-    for a in ANGLES:
-        rib = box(13,r+3.5,-4,4,z0,z1)
-        pad = box(r-3.7,r+3.5,-4,4,FLOOR_TOP,z1)
-        stem = sector(r-1.85,r+1.85,-4.5,4.5,17.3,23.5)
-        foot = sector(r-1.85,r+3.8,-4.5,4.5,17.3,20)
-        foot &= cyl(r+4.15,2.70,at=(0,0,17.3),r2=r+1.85)
-        disc += radial(union([rib,pad,stem,foot]),a)
-    return disc

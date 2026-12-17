@@ -32,7 +32,9 @@ class Geometry(unittest.TestCase):
                                 (22.1,28,False),(23.,24,True),(23.5,24,False),
                                 (27.,24,False)]:
                 self.assertEqual(self.chassis.is_inside((sign*x,14,z)),solid)
-        self.assertLess(self.chassis.volume,100000)
+        # The rear caster socket is part of the same print, but not the tower.
+        tower=self.chassis & box(-36,36,-15,52,FLOOR_TOP,130)
+        self.assertLess(tower.volume,42500)
 
     def test_servo_frame_ends_at_case(self):
         for x in (-7,7):

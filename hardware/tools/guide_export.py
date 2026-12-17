@@ -130,11 +130,10 @@ def print_record(p, receipt, bambu_for_part):
         note = 'STEP file in print orientation. The preview is a mesh made from it.'
         if p['id'] == 'body_front_panel': note += ' Exterior face down.'
         elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
-        elif p['id'] == 'body_shell': note += ' Roof down.'
+        elif p['id'] == 'body_shell': note += ' Roof down. Check the shoulder opening and cable relief before assembly.'
         elif p['id'] == 'chassis': note += ' Floor down, shoulder tower, camera lip and four shelf keys up. Check the plain Ø3.4 holes and flat rear seats.'
         elif p['id'] in GS.CLIPS: note += ' Broad side down. Four interchangeable clips. Keep both slots clear and inspect all four round bumps.'
         elif p['id'] == 'battery_stop': note += ' Broad face down, two returns up.'
-        elif p['id'] == 'caster_mount': note += ' Disc down, legs up.'
         elif p['id'].startswith('wheel_mount_'): note += ' Recessed inboard face down, raised stops up. Check the countersinks, both locknut slots and flat foot seats.'
         elif p['id'] == 'battery_deck': note += ' Underside down. Keep the two inward-facing hinge pivots intact.'
         elif p['id'] == 'battery_hatch': note += ' Solid exterior down. The two upper bosses snap onto the battery_deck pivots before shell installation. Pull from below to swing up.'
@@ -148,7 +147,8 @@ def print_record(p, receipt, bambu_for_part):
                 format='STL' if official else 'STEP', extents=mesh.extents.tolist(), volume=round(p['volume_mm3']/1000, 3),
                 volume_note='Solid CAD volume, not sliced plastic.', note=note, status=status,
                 print_check=check, provenance=p['provenance'], orientation_html=GD.inline(note),
-                supports='Check the layers and supports in the slicer.', settings=[],
+                supports=('Use automatic build-plate supports under the rear caster seat. Remove them before fitting the caster.'
+                          if p['id']=='chassis' else 'Check the layers and supports in the slicer.'), settings=[],
                 bambu=bambu_for_part,
                 print_step='G-03' if p['id'] == GS.OPTIONAL else 'G-02' if official else 'G-01', used_in=[])
 

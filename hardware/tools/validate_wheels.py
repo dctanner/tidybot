@@ -117,11 +117,11 @@ def wheel_checks(parts):
             if sign*x>0:
                 empty(f'{side} shelf key approach {x},{y}/wheel',cyl(4.,45,at=(x,y,33)),rotor)
     for n,s in caster_envelopes().items():
-        for target in ('chassis','caster_mount'):empty(n+'/'+target,s,parts[target])
+        empty(n+'/chassis',s,parts['chassis'])
     for x,y in CASTER_PTS:
-        empty(f'caster flange pilot {x}',cyl(1.39,5,at=(x,y,CASTER_MOUNT_Z)),parts['caster_mount'])
+        empty(f'caster flange pilot {x}',cyl(1.39,5,at=(x,y,CASTER_MOUNT_Z)),parts['chassis'])
         full(f'caster thread stock {x}',cyl(3,4.7,at=(x,y,CASTER_MOUNT_Z))-
-             cyl(1.41,4.7,at=(x,y,CASTER_MOUNT_Z)),parts['caster_mount'])
+             cyl(1.41,4.7,at=(x,y,CASTER_MOUNT_Z)),parts['chassis'])
     # The purchased caster envelope is solid at the flange. Check its actual
     # grip separately on receipt, not against that placeholder.
     obstacles = {**parts,'open hatch':door_open(parts['battery_hatch']),'pack strap':keeper(),
@@ -133,7 +133,7 @@ def wheel_checks(parts):
         tip = bounds(bolt)[1,2]-CASTER_MOUNT_Z
         value(f'caster {i} PETG engagement',float(tip),4 <= tip <= 4.5)
         for k,s in obstacles.items():
-            if k != 'caster_mount':
+            if k != 'chassis':  # thread-forming overlap checked by the pilot and stock probes
                 empty(f'caster {i} screw/{k}',bolt,s)
     for i,(bolt,nut) in enumerate(wheel_joints()):
         tip=bounds(bolt)[1,2]-bounds(nut)[1,2]

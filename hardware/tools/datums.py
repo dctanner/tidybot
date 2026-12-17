@@ -112,8 +112,8 @@ T_ZERO = U.fk({}, base=BASE)
 LIFT = T_ZERO['upper_arm_link'][:3, 3]           # shoulder_lift axis point
 HOLDER_BOUNDS = _link_mesh_bounds('shoulder_link', T_ZERO['shoulder_link'], 'motor_holder_so101_base_v1')
 
-# Integral shoulder tower roof collar plan (x0, x1, y0, y1).
-INSERT_PLAN = (*INSERT_X, *INSERT_Y)
+# Integral shoulder motor surround, not the larger swept-arm recess.
+INSERT_PLAN = (*HOUSING_X, *HOUSING_Y)
 
 
 # --------------------------------------------------------------------- frames
@@ -155,7 +155,5 @@ CASTER_PTS = [(CASTER_HOLE_R * math.cos(math.radians(90 + 120 * k)), CASTER_Y + 
 RAIL_ROWS = (-68.,-36.8)  # keep the forward key entry aft of the tyre sweep
 DECK_POSTS = [(x,y) for x in (-66.5,66.5) for y in RAIL_ROWS]
 UPPER_POSTS = [(x,y) for x in (-58.6,58.6) for y in RAIL_ROWS]
-CASTER_LEG_R = 23.8                              # bayonet track centre radius
-CASTER_LEGS = [(CASTER_LEG_R * math.cos(math.radians(a)), CASTER_Y + CASTER_LEG_R * math.sin(math.radians(a))) for a in (90, 200, 340)]
 ANTITIP_HOLES = [(-7.75, ANTITIP_Y), (7.75, ANTITIP_Y)]
 DECK_SLOTS = [(-48, -8), (20, 46)]

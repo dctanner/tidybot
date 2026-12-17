@@ -2,8 +2,7 @@
   "wheel": "Waveshare DDSM210, February 2025 model",
   "design_revision": "tidybot-v1-ddsm210",
   "step_sha256": {
-    "chassis": "a0f683d0bf3b03880adc5016fb4888910d7845ea22aa2b283619e97936e361b3",
-    "caster_mount": "198f5f163c9707635d3d5b0c3d04a308378a1c178ccae690a69096a4b00d68cd",
+    "chassis": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506",
     "battery_deck": "8bead79ac276e91d1573b188f75a7781beb458a8458f05afced575b156244884",
     "electronics_deck": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51",
     "battery_stop": "56f7cd660d84db7de576e7d522d82bfb734fdff4e4a48e6262d96b0bec789db9",
@@ -13,9 +12,9 @@
     "pcb_clip_front_right": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f",
     "wheel_mount_left": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
     "wheel_mount_right": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
-    "body_shell": "a4c8d6cf51ddbfb83f7f9226247e30dad3a49e395a1249432a51691bef9db490",
+    "body_shell": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305",
     "body_front_panel": "15ad5a7165d457b48364767c927bb7565c808ae4689ca2f61de8b3b0df75041f",
-    "battery_hatch": "59c48fd87e182eeb3c33281a0788d4ba15be2f30dfd89a58da5e5e73568e7439",
+    "battery_hatch": "76dc2eefae2b631e21034bfc7c02e010679116477f95e180e2c7080e64de264e",
     "wrist_camera_mount": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
     "Motor_holder_SO101_Wrist": "ad5e44640abb020042fe4976ace5a22f422fe079c3ecb740c37b766a4d784c42",
     "Upper_arm_SO101": "452636a3ac855f8e72d00a9649fcda9ac5d42a7290adb9af27668a16d9727a58",
@@ -28,11 +27,6 @@
   "checks": [
     {
       "check": "left: rotor reserve/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "left: rotor reserve/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -157,11 +151,6 @@
       "passed": true
     },
     {
-      "check": "left: fixed hub + dressed cable/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "left: fixed hub + dressed cable/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -278,11 +267,6 @@
     },
     {
       "check": "left: mount/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "left: mount/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -712,11 +696,6 @@
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 11.00,44.25/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "installed KA2.5 left 11.00,44.25/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -863,11 +842,6 @@
     },
     {
       "check": "installed KA2.5 left 3.21,30.75/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 left 3.21,30.75/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1022,11 +996,6 @@
       "passed": true
     },
     {
-      "check": "installed KA2.5 left 18.79,30.75/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "installed KA2.5 left 18.79,30.75/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -1148,11 +1117,6 @@
     },
     {
       "check": "floor driver left -4.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "floor driver left -4.0/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1292,11 +1256,6 @@
       "passed": true
     },
     {
-      "check": "floor driver left 26.0/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "floor driver left 26.0/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -1403,11 +1362,6 @@
     },
     {
       "check": "right: rotor reserve/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "right: rotor reserve/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1532,11 +1486,6 @@
       "passed": true
     },
     {
-      "check": "right: fixed hub + dressed cable/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "right: fixed hub + dressed cable/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -1653,11 +1602,6 @@
     },
     {
       "check": "right: mount/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "right: mount/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2087,11 +2031,6 @@
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 11.00,44.25/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "installed KA2.5 right 11.00,44.25/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -2238,11 +2177,6 @@
     },
     {
       "check": "installed KA2.5 right 3.21,30.75/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "installed KA2.5 right 3.21,30.75/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2397,11 +2331,6 @@
       "passed": true
     },
     {
-      "check": "installed KA2.5 right 18.79,30.75/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "installed KA2.5 right 18.79,30.75/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -2523,11 +2452,6 @@
     },
     {
       "check": "floor driver right -4.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "floor driver right -4.0/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2667,11 +2591,6 @@
       "passed": true
     },
     {
-      "check": "floor driver right 26.0/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "floor driver right 26.0/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -2782,17 +2701,7 @@
       "passed": true
     },
     {
-      "check": "rear_caster/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "front_caster/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "front_caster/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2829,11 +2738,6 @@
     {
       "check": "caster 0 PETG engagement",
       "value": 4.399999999999999,
-      "passed": true
-    },
-    {
-      "check": "caster 0 screw/chassis",
-      "overlap_mm3": 0.0,
       "passed": true
     },
     {
@@ -2937,11 +2841,6 @@
       "passed": true
     },
     {
-      "check": "caster 1 screw/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "caster 1 screw/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -3039,11 +2938,6 @@
     {
       "check": "caster 2 PETG engagement",
       "value": 4.399999999999999,
-      "passed": true
-    },
-    {
-      "check": "caster 2 screw/chassis",
-      "overlap_mm3": 0.0,
       "passed": true
     },
     {
@@ -3153,16 +3047,6 @@
     },
     {
       "check": "wheel 0 nut/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "wheel 0 bolt/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "wheel 0 nut/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -3372,16 +3256,6 @@
       "passed": true
     },
     {
-      "check": "wheel 1 bolt/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "wheel 1 nut/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "wheel 1 bolt/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -3587,16 +3461,6 @@
       "passed": true
     },
     {
-      "check": "wheel 2 bolt/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "wheel 2 nut/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "wheel 2 bolt/battery_deck",
       "overlap_mm3": 0.0,
       "passed": true
@@ -3798,16 +3662,6 @@
     },
     {
       "check": "wheel 3 nut/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "wheel 3 bolt/caster_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "wheel 3 nut/caster_mount",
       "overlap_mm3": 0.0,
       "passed": true
     },

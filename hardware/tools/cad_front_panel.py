@@ -21,7 +21,7 @@ FRONT_ID = 'body_front_panel'
 HALF_WIDTH = 60.    # exact end of the flat nose (SHELL_W/2-PLAN_R)
 TOP = 24.9          # flared tongue and lip stay inside the flat nose (camera Y<26.39)
 GAP = .25
-BOTTOM = -46.3  # integral tab roots reach the first layer
+BOTTOM = ref.PANEL_BOTTOM
 INNER = .8
 OUTER = 3.2
 LAND = 1.0          # square exterior land on both tongue and main-shell lip
@@ -111,7 +111,9 @@ def _swing_relief():
 
 def split_front(one_piece, outer_envelope):
     original = local(one_piece)
-    panel = intersect(original, _cutter())
+    # The skirt is horizontal in robot space. Keep the panel's existing
+    # square edge normal to its own print face, not a second thin wedge.
+    panel = intersect(original, _cutter()) & box(-61,61,BOTTOM,50,-80,20)
     # Back the tabs with the flat face, not a pair of massive screw bosses.
     panel += box(-HALF_WIDTH, HALF_WIDTH, BOTTOM, -40.5, INNER, OUTER)
     # Camera window: a true 96.02 x 29 mm capsule.

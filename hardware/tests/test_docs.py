@@ -24,7 +24,7 @@ class Docs(unittest.TestCase):
         parts = manifest()["parts"]
         custom = {p["id"]: p["file"] for p in parts if p["material"] == "petg"}
         official = {p["id"]: f"cad/print/so101/{p['id']}.stl" for p in parts if p["material"] != "petg"}
-        self.assertEqual((len(custom), len(official)), (15, 6))
+        self.assertEqual((len(custom), len(official)), (14, 6))
         self.assertIn("wrist_camera_mount", custom)
         self.assertEqual(rows, {**custom, **official})
         for file in rows.values():
@@ -49,7 +49,7 @@ class Docs(unittest.TestCase):
 
     def test_guide_matches_its_sources(self):
         guide = json.loads((ROOT / "guide/data/guide.json").read_text())
-        self.assertEqual((len(guide["prints"]), len(guide["steps"])), (21, 18))
+        self.assertEqual((len(guide["prints"]), len(guide["steps"])), (20, 18))
         self.assertFalse(any(p['id'].startswith('ddsm_') for p in guide['prints']))
         for i in (4,11):
             step = guide['steps'][i-1]
@@ -156,6 +156,10 @@ class Docs(unittest.TestCase):
                 seen_files.add(rel)
                 cfg = json.loads((ROOT / rel).read_text())
                 self.assertEqual(cfg["type"], "process")
+                if pid == 'chassis':
+                    self.assertEqual(cfg['enable_support'], '1')
+                    self.assertEqual(cfg['support_type'], 'normal(auto)')
+                    self.assertEqual(cfg['support_on_build_plate_only'], '1')
                 self.assertEqual(cfg["from"], "User")
                 self.assertEqual(cfg["inherits"], "0.20mm Standard @BBL A1M")
                 self.assertIn(index["printer"], cfg["compatible_printers"])

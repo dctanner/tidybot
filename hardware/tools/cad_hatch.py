@@ -136,7 +136,7 @@ def face_profile(x0, x1, z0, z1, r, y0, y1):
 
 
 def build_door():
-    s = face_profile(-55.1, 55.1, FLOOR_Z0, DOOR_TOP, 2., DOOR_FACE, DOOR_IN)
+    s = face_profile(-55.1, 55.1, SHELL_ZB, DOOR_TOP, 2., DOOR_FACE, DOOR_IN)
     for sign in (-1,1):
         s = s+journal(sign)+catch(sign)
     return s

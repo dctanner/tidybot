@@ -42,7 +42,7 @@ class Evidence(unittest.TestCase):
         self.assertFalse(any(p['id'].startswith('gemini_bracket') for p in manifest()['parts']))
         record=json.loads((ROOT/'cad/generated/print-check/chassis.json').read_text())
         self.assertEqual(record['returncode'],0)
-        # No warning in the wall region, even if the caster detent has one.
+        # Rear caster support warnings must stay out of the camera region.
         for finding in record['report']['results'][0]['findings']:
             self.assertLess(finding['where'][1],120)
         panel = json.loads((ROOT / "cad/generated/print-check/body_front_panel.json").read_text())

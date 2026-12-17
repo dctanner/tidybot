@@ -10,7 +10,7 @@ The shoulder frame, two [Gemini ears](GEMINI_MOUNT.md) and the separate centre l
 
 - A 4 mm radius joins the 44 × 41 mm foot to the floor. Four corner columns carry the motor seat. Crossed webs surround seven openings per side, six at the rear and three below the camera. The front and rear walls around the servo have two smaller diamond openings each.
 - The exterior curves continuously from Z31 to the motor surround. Inside, the hollow core rises from the floor at Z23 to a pitched ceiling at Z88. The servo floor is unbroken at Z91.45.
-- The 41.7 × 31.4 mm surround ends at Z106.5, below the connectors. It follows the case rather than the roof opening. There is open space under the arm on both sides. The [stock SO-101](../research/so101-assets.md) motor holder informed the approximately 3 mm walls and diamond openings. No stock arm part is modified.
+- The 41.7 × 31.4 mm surround ends at Z106.5, below the connectors. The unchanged roof plane is at Z114.21 at the pivot centre. Inside the straight roof opening a short lip follows the surround with 0.45 mm nominal clearance per side. The tower is below the roof, not coplanar with it. A single cutout at −X clears the leads. The [stock SO-101](../research/so101-assets.md) motor holder informed the approximately 3 mm walls and diamond openings. No stock arm part is modified.
 - The `32.10 × 25.10 mm` pocket leaves `0.15 mm` nominal clearance per side at the STS3215 flanges and case walls. The central rib and cover have dedicated reliefs. Four `2.2 mm` clamp lands retain the original screw engagement. The access bores are Ø4.6 mm teardrops.
 
 ![Rear tower view](img/shoulder-insert/underside.png)
@@ -25,7 +25,7 @@ The model reserves 2.2 and 3.2 mm diameters. Measure the actual leads; the notch
 
 ## Printing and assembly
 
-Print `chassis` floor down (162.2 × 145.2 × 86.5 mm) with the A1 mini PETG chassis profile. Inspect the 27 short rounded window crowns, cross-braces, internal roof, camera ears and servo lands. The [STEP findings](PRINT_CHECK_FINDINGS.md) include two warnings at the caster detent, not in the shoulder. A successful slice does not qualify load capacity or fatigue life.
+Print `chassis` floor down (162.2 × 145.2 × 86.5 mm) with the A1 mini PETG chassis profile. Inspect the 27 short rounded window crowns, cross-braces, internal roof, camera ears and servo lands. Use Bambu Studio automatic supports under the rear caster recess. The [STEP warnings](PRINT_CHECK_FINDINGS.md) are at that recess, not in the shoulder. A successful slice does not qualify load capacity or fatigue life.
 
 ![Chassis, shoulder servo and upper arm](img/shoulder-insert/assembly.png)
 
@@ -35,4 +35,4 @@ Print `chassis` floor down (162.2 × 145.2 × 86.5 mm) with the A1 mini PETG cha
 
 ## Evidence and limits
 
-The seven [upper-arm poses](../cad/generated/validation/step.json) give nominal minimum clearances of 8.25 mm to the chassis and 4.73 mm to the shell. Source tests check the servo drop-in path, pocket fit at ±0.14 and ±0.16 mm offsets, clamp lands, driver paths, notch and shell descent. These checks do not establish cable retention, assembly tolerance, layer adhesion, payload, vibration life or creep resistance.
+The seven [upper-arm poses](../cad/generated/validation/step.json) give nominal minimum clearances of 8.25 mm to the chassis and only **0.33 mm to the shell**. The latter fails the >1 mm minimum. Check the unpowered joint for rubbing and resolve this clearance before powered use. Source tests check the servo drop-in path, pocket fit at ±0.14 and ±0.16 mm offsets, clamp lands, driver paths, notch and shell descent. These checks do not establish cable retention, assembly tolerance, layer adhesion, payload, vibration life or creep resistance.

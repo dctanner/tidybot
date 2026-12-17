@@ -1,21 +1,21 @@
 {
  "by": "tools/guide_hardware.py",
  "glb": "cad/generated/hardware/hardware.glb",
- "glb_sha256": "2fedd0d5d2a01a39666b9863d4023cb4a3f3e80396e8bbedd75f4bfc7814e801",
+ "glb_sha256": "1c098427c68159532ecb988ddaa7e502f083b9e8e05b0b1e6f97335ac351135a",
  "inputs_sha256": {
-  "tools/guide_hardware.py": "11ce11e9213e0c28ae004d6c67934f9193629763157fd76b402cba7b349f1553",
-  "tools/params.py": "dafc6c9436bfbd49c5dff7930645926bc06e7be29ef260a3f64e06edd952e6d2",
-  "tools/datums.py": "dbac1d87fa16c733cd8c01441b168b579dee18b4c73ff614e9a8a559fbeb75eb",
+  "tools/guide_hardware.py": "40008404e1b29d570395a946f814d5241f80dc2bddc8400cbf4255e8f703615a",
+  "tools/params.py": "8e9f2fade3f0a698fa6125b508d9511adefc04c85bf5e32afbc83fa01d37dfc2",
+  "tools/datums.py": "13e89a4f1ad614b77b0546dbc62b4320b3d3b5296c1984463449cf8559455b4d",
   "tools/cad_pi5.py": "3513de6dde4d90fd1584588edf1731786ff745e6b4d2a18efd5e3ddfa0be035e",
   "tools/cad_hat_mount.py": "07ceb42fc3af406d82f0b14b4854c28fd8a12c6cb8d47d84b8184b9241202a61",
-  "tools/cad_hatch.py": "2757a3c2b6c47c55e4d503f23abf6fdbef2ea0bd6300b239503bb5349fa1baf9",
+  "tools/cad_hatch.py": "ae9be3a05cced9864bad8ea9f3dc01ece63910416fc6fc91677a2f15e500a90b",
   "tools/panel_envelopes.py": "bc22c08c50029f42fe5e8b9d10645de675157a8baa561175ce3e8e9b59ad6695",
-  "tools/cad_custom.py": "d2addaebe4b306c07f37cad9b15f85e8abf7b1fa865f820f82ba6482e3e7ceb5",
+  "tools/cad_custom.py": "21dea30d3488520b8ac2e904f386e031ec20d66fc97e48b889810339c48acd6d",
   "tools/cad_wheels.py": "ca5abf2349b95cf832b6208b4b1bc82e3bbd47aaabd3b96223106c50af630d89",
   "tools/cad_fixings.py": "de56f76ec44e73e3ab9cba15bc8b078a2b05d475140474d98a1563d46c0b33e9",
   "tools/cad_ddsm_hat.py": "c8213a67cad8f75e4cd9816c4664d045a58b3a16b427a9b99a6fead14b9c309f",
-  "cad/current-consumers.json": "e3a04f5e15e4ba82424c37f8c1123c14fd19f92d5bf2ef039218c6adcaf908a7",
-  "cad/generated/current-model/catalogue.json": "164d4336bfafef1914e8795763de7fd36023fe9d7a57b4f85f1d51aa91098049"
+  "cad/current-consumers.json": "e95c0deca27b294987feb09b5361cd09f0d0ed5af3bc046320efc8f541cb470e",
+  "cad/generated/current-model/catalogue.json": "33ffc8bac0a579d9ed33a71aa41d9b22df118a7aa7073af63acb730a6d15d5f6"
  },
  "note": "Purchased parts use simple shapes sized from reference bounds or datasheet dimensions. Positions come from params.py, datums.py, cad_pi5.py, the rear-control envelopes and the harness table in docs/ELECTRONICS.md. Leads are tubes along the harness routes. None of this is a fit check: the Pi/HAT stack height is a display value (the kit is unmeasured), and lead paths are drawn to show the route, not a measured length.",
  "parts": {
@@ -991,20 +991,20 @@
    "approx": "Lead drawn along its route in the harness table (docs/ELECTRONICS.md); real leads need slack.",
    "bb": [
     [
-     -37.1839,
+     -35.7234,
      -31.6,
      43.4
     ],
     [
      71.6,
      16.9,
-     121.0763
+     124.4345
     ]
    ],
    "c": [
-    17.208,
+    17.9383,
     -7.35,
-    82.2381
+    83.9172
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""

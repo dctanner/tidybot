@@ -73,36 +73,62 @@
               "solids": 1,
               "extents_mm": [
                 162.20000020000003,
-                145.16137486384298,
-                86.50000020000186
+                145.16137486384696,
+                86.5000002000022
               ]
             },
             "findings": [
               {
-                "rule": "concave_cosmetic",
+                "rule": "hole_ceiling",
                 "severity": "warn",
-                "message": "0.1mm strip sitting in a concave junction over 0.2mm2, which is polish where a structural chamfer belongs",
-                "value": 0.07,
+                "message": "a 2.8mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+                "value": 2.8,
                 "where": [
-                  93.97,
-                  57.82,
-                  1.5
+                  83.94,
+                  33.07,
+                  7.0
                 ],
-                "plain": "a 0.1mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
-                "label": "inside corner"
+                "plain": "the top of a 2.8mm hole starts in mid-air, with the pocket open underneath it",
+                "label": "hole on air"
               },
               {
-                "rule": "sliver",
+                "rule": "hole_ceiling",
                 "severity": "warn",
-                "message": "2 faces under 1.0mm2, 0 accounted for",
-                "value": 0.208,
+                "message": "a 2.8mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+                "value": 2.8,
                 "where": [
-                  93.97,
-                  57.82,
-                  1.5
+                  96.06,
+                  33.07,
+                  7.0
                 ],
-                "plain": "2 details too small to print cleanly, coming out as smears rather than shapes",
-                "label": "tiny detail"
+                "plain": "the top of a 2.8mm hole starts in mid-air, with the pocket open underneath it",
+                "label": "hole on air"
+              },
+              {
+                "rule": "hole_ceiling",
+                "severity": "warn",
+                "message": "a 2.8mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+                "value": 2.8,
+                "where": [
+                  90.0,
+                  43.57,
+                  7.0
+                ],
+                "plain": "the top of a 2.8mm hole starts in mid-air, with the pocket open underneath it",
+                "label": "hole on air"
+              },
+              {
+                "rule": "overhang",
+                "severity": "warn",
+                "message": "35mm bridge over 954.7mm2, past the 30mm this printer spans",
+                "value": 35.2,
+                "where": [
+                  90.0,
+                  36.57,
+                  7.0
+                ],
+                "plain": "a 35mm gap to cross in mid-air; this printer holds a span up to 30mm",
+                "label": "steep slope"
               }
             ],
             "limitations": [
@@ -115,95 +141,7 @@
           }
         ]
       },
-      "step_sha256": "a0f683d0bf3b03880adc5016fb4888910d7845ea22aa2b283619e97936e361b3"
-    },
-    {
-      "id": "caster_mount",
-      "command": [
-        "print-check",
-        "check",
-        "cad/step/caster_mount.step",
-        "--printer",
-        "bambu_a1_mini",
-        "--material",
-        "petg",
-        "--up",
-        "0",
-        "0",
-        "1",
-        "--format",
-        "json"
-      ],
-      "returncode": 0,
-      "stderr": "",
-      "report": {
-        "schema_version": 1,
-        "tool_version": "0.1.0",
-        "exit_code": 0,
-        "results": [
-          {
-            "path": "cad/step/caster_mount.step",
-            "mode": "solid",
-            "status": "pass",
-            "rules_run": [
-              "solids",
-              "sliver",
-              "build_volume",
-              "overhang",
-              "floating",
-              "hole_ceiling",
-              "stability",
-              "warp_risk",
-              "pin",
-              "projection_ratio",
-              "bed_bevel",
-              "concave_cosmetic",
-              "min_wall"
-            ],
-            "context": {
-              "bed": [
-                180.0,
-                180.0,
-                180.0
-              ],
-              "up": [
-                0.0,
-                0.0,
-                1.0
-              ],
-              "overhang_limit": 45.0,
-              "bridge_limit": 30.0,
-              "overhang_reach": 1.0,
-              "forward": null,
-              "projection_limit": 2.5,
-              "cosmetic_chamfer": 1.0,
-              "min_wall": 1.0,
-              "sliver_area": 1.0,
-              "warp_area": 20000.0,
-              "warp_radius": 8.0,
-              "material": "petg",
-              "accepted": {}
-            },
-            "stats": {
-              "solids": 1,
-              "extents_mm": [
-                54.04337824151571,
-                45.2,
-                14.5
-              ]
-            },
-            "findings": [],
-            "limitations": [
-              "Heuristic findings, not proof of printability or mechanical safety.",
-              "Curved faces and wall thickness are sampled; local defects can be missed.",
-              "build_volume may find another orientation while other rules use the requested up axis.",
-              "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
-              "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
-            ]
-          }
-        ]
-      },
-      "step_sha256": "198f5f163c9707635d3d5b0c3d04a308378a1c178ccae690a69096a4b00d68cd"
+      "step_sha256": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506"
     },
     {
       "id": "battery_deck",
@@ -1153,11 +1091,24 @@
               "extents_mm": [
                 168.0000002000042,
                 164.36788328825983,
-                108.23196480984676
+                112.29287377876115
               ]
             },
             "findings": [
               {
+                "rule": "floating",
+                "severity": "fail",
+                "message": "a region's first layer sits on air, 2.4mm up with nothing below",
+                "value": 2.4,
+                "where": [
+                  112.44,
+                  89.99,
+                  2.4
+                ],
+                "plain": "a region's first layer sits on air, 2.4mm up with nothing below",
+                "label": "starts on air"
+              },
+              {
                 "rule": "overhang",
                 "severity": "fail",
                 "message": "45deg unsupported over 375.1mm2, limit 45deg",
@@ -1173,11 +1124,11 @@
               {
                 "rule": "overhang",
                 "severity": "fail",
-                "message": "45deg unsupported over 375.1mm2, limit 45deg",
+                "message": "45deg unsupported over 375.9mm2, limit 45deg",
                 "value": 45.0,
                 "where": [
-                  13.31,
-                  15.69,
+                  166.69,
+                  165.31,
                   6.74
                 ],
                 "plain": "an underside leaning 45 degrees out. Past 45 it droops as it prints",
@@ -1199,11 +1150,11 @@
               {
                 "rule": "overhang",
                 "severity": "fail",
-                "message": "45deg unsupported over 375.9mm2, limit 45deg",
+                "message": "45deg unsupported over 375.1mm2, limit 45deg",
                 "value": 45.0,
                 "where": [
-                  166.69,
-                  165.31,
+                  13.31,
+                  15.69,
                   6.74
                 ],
                 "plain": "an underside leaning 45 degrees out. Past 45 it droops as it prints",
@@ -1220,19 +1171,6 @@
                   0.75
                 ],
                 "plain": "a chamfer along 246mm2 of the bottom edge, where it costs the first layer its grip on the plate",
-                "label": "poor bed grip"
-              },
-              {
-                "rule": "bed_bevel",
-                "severity": "warn",
-                "message": "39deg face meets the build plate over 45.5mm2, which is polish on the first layer",
-                "value": 45.52,
-                "where": [
-                  163.74,
-                  18.09,
-                  0.75
-                ],
-                "plain": "a chamfer along 46mm2 of the bottom edge, where it costs the first layer its grip on the plate",
                 "label": "poor bed grip"
               },
               {
@@ -1264,36 +1202,10 @@
               {
                 "rule": "bed_bevel",
                 "severity": "warn",
-                "message": "45deg face meets the build plate over 263.0mm2, which is polish on the first layer",
-                "value": 262.97,
-                "where": [
-                  167.98,
-                  90.3,
-                  0.75
-                ],
-                "plain": "a chamfer along 263mm2 of the bottom edge, where it costs the first layer its grip on the plate",
-                "label": "poor bed grip"
-              },
-              {
-                "rule": "bed_bevel",
-                "severity": "warn",
                 "message": "45deg face meets the build plate over 48.2mm2, which is polish on the first layer",
                 "value": 48.19,
                 "where": [
                   16.26,
-                  162.51,
-                  0.75
-                ],
-                "plain": "a chamfer along 48mm2 of the bottom edge, where it costs the first layer its grip on the plate",
-                "label": "poor bed grip"
-              },
-              {
-                "rule": "bed_bevel",
-                "severity": "warn",
-                "message": "45deg face meets the build plate over 48.2mm2, which is polish on the first layer",
-                "value": 48.19,
-                "where": [
-                  163.74,
                   162.51,
                   0.75
                 ],
@@ -1316,79 +1228,66 @@
               {
                 "rule": "bed_bevel",
                 "severity": "warn",
-                "message": "4deg face meets the build plate over 33.0mm2, which is polish on the first layer",
-                "value": 32.95,
+                "message": "45deg face meets the build plate over 48.2mm2, which is polish on the first layer",
+                "value": 48.19,
                 "where": [
-                  121.08,
-                  120.29,
-                  0.88
+                  163.74,
+                  162.51,
+                  0.75
                 ],
-                "plain": "a chamfer along 33mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+                "plain": "a chamfer along 48mm2 of the bottom edge, where it costs the first layer its grip on the plate",
                 "label": "poor bed grip"
               },
               {
                 "rule": "bed_bevel",
                 "severity": "warn",
-                "message": "10deg face meets the build plate over 128.1mm2, which is polish on the first layer",
-                "value": 128.06,
+                "message": "45deg face meets the build plate over 263.0mm2, which is polish on the first layer",
+                "value": 262.97,
                 "where": [
-                  88.75,
-                  122.91,
-                  1.2
+                  167.98,
+                  90.3,
+                  0.75
                 ],
-                "plain": "a chamfer along 128mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+                "plain": "a chamfer along 263mm2 of the bottom edge, where it costs the first layer its grip on the plate",
                 "label": "poor bed grip"
               },
               {
                 "rule": "bed_bevel",
                 "severity": "warn",
-                "message": "10deg face meets the build plate over 33.0mm2, which is polish on the first layer",
-                "value": 32.95,
+                "message": "4deg face meets the build plate over 8.4mm2, which is polish on the first layer",
+                "value": 8.43,
                 "where": [
-                  56.42,
-                  120.29,
-                  0.88
+                  115.11,
+                  107.14,
+                  1.12
                 ],
-                "plain": "a chamfer along 33mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+                "plain": "a chamfer along 8mm2 of the bottom edge, where it costs the first layer its grip on the plate",
                 "label": "poor bed grip"
               },
               {
                 "rule": "bed_bevel",
                 "severity": "warn",
-                "message": "4deg face meets the build plate over 33.0mm2, which is polish on the first layer",
-                "value": 32.95,
+                "message": "10deg face meets the build plate over 8.4mm2, which is polish on the first layer",
+                "value": 8.43,
                 "where": [
-                  56.42,
-                  87.72,
-                  1.52
+                  115.11,
+                  90.44,
+                  1.28
                 ],
-                "plain": "a chamfer along 33mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+                "plain": "a chamfer along 8mm2 of the bottom edge, where it costs the first layer its grip on the plate",
                 "label": "poor bed grip"
               },
               {
                 "rule": "bed_bevel",
                 "severity": "warn",
-                "message": "10deg face meets the build plate over 128.1mm2, which is polish on the first layer",
-                "value": 128.06,
+                "message": "39deg face meets the build plate over 45.5mm2, which is polish on the first layer",
+                "value": 45.52,
                 "where": [
-                  88.75,
-                  85.1,
-                  1.2
+                  163.74,
+                  18.09,
+                  0.75
                 ],
-                "plain": "a chamfer along 128mm2 of the bottom edge, where it costs the first layer its grip on the plate",
-                "label": "poor bed grip"
-              },
-              {
-                "rule": "bed_bevel",
-                "severity": "warn",
-                "message": "10deg face meets the build plate over 33.0mm2, which is polish on the first layer",
-                "value": 32.95,
-                "where": [
-                  121.08,
-                  87.72,
-                  1.52
-                ],
-                "plain": "a chamfer along 33mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+                "plain": "a chamfer along 46mm2 of the bottom edge, where it costs the first layer its grip on the plate",
                 "label": "poor bed grip"
               },
               {
@@ -1410,20 +1309,7 @@
                 "message": "1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs",
                 "value": 1.6,
                 "where": [
-                  126.0,
-                  167.98,
-                  20.48
-                ],
-                "plain": "a 1.6mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
-                "label": "inside corner"
-              },
-              {
-                "rule": "concave_cosmetic",
-                "severity": "warn",
-                "message": "1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs",
-                "value": 1.6,
-                "where": [
-                  102.0,
+                  54.0,
                   167.98,
                   20.48
                 ],
@@ -1449,7 +1335,20 @@
                 "message": "1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs",
                 "value": 1.6,
                 "where": [
-                  54.0,
+                  102.0,
+                  167.98,
+                  20.48
+                ],
+                "plain": "a 1.6mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+                "label": "inside corner"
+              },
+              {
+                "rule": "concave_cosmetic",
+                "severity": "warn",
+                "message": "1.6mm strip sitting in a concave junction over 13.1mm2, which is polish where a structural chamfer belongs",
+                "value": 1.6,
+                "where": [
+                  126.0,
                   167.98,
                   20.48
                 ],
@@ -1475,7 +1374,7 @@
                 "message": "124mm bridge over 1552.1mm2, past the 30mm this printer spans",
                 "value": 123.8,
                 "where": [
-                  7.63,
+                  172.37,
                   90.5,
                   6.74
                 ],
@@ -1488,7 +1387,7 @@
                 "message": "124mm bridge over 1552.1mm2, past the 30mm this printer spans",
                 "value": 123.8,
                 "where": [
-                  172.37,
+                  7.63,
                   90.5,
                   6.74
                 ],
@@ -1519,7 +1418,7 @@
           }
         ]
       },
-      "step_sha256": "a4c8d6cf51ddbfb83f7f9226247e30dad3a49e395a1249432a51691bef9db490"
+      "step_sha256": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305"
     },
     {
       "id": "body_front_panel",
@@ -1680,7 +1579,7 @@
               "solids": 1,
               "extents_mm": [
                 110.19999999999999,
-                44.600000000001,
+                46.727246402582,
                 20.700000000000003
               ]
             },
@@ -1695,7 +1594,7 @@
           }
         ]
       },
-      "step_sha256": "59c48fd87e182eeb3c33281a0788d4ba15be2f30dfd89a58da5e5e73568e7439"
+      "step_sha256": "76dc2eefae2b631e21034bfc7c02e010679116477f95e180e2c7080e64de264e"
     },
     {
       "id": "wrist_camera_mount",

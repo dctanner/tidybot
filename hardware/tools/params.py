@@ -33,7 +33,6 @@ ROOF_FRONT = ROOF_REAR - ROOF_DROP
 SHELL_T = 2.4
 PLAN_R = 24.0
 EDGE = dict(side=(1.5, 18.0), front=(1.5, 16.0), rear=(1.5, 30.0))  # (45-deg chamfer at bed, blend radius)
-SHELL_ZB = 22.0                # shell lower edge; floor plate Z20-23 sits recessed inside it
 
 def roof_z(y):
     return ROOF_REAR - (y - SHELL_Y0) * math.tan(THETA)
@@ -65,10 +64,6 @@ CASTER_H = 29.0
 LIFT_Y = 14.0                  # shoulder_lift axis Y
 LIFT_RANGE = (-0.50, 0.80)     # rad (URDF +-1.745): forward-only; floor picks need -0.5..0.8 (see DESIGN.md)
 HOLDER_SINK = 0.0              # vertical placement datum for the shoulder_lift servo
-INSERT_X = (-33.0, 35.5)       # roof cutout clears the moving arm, not just the motor
-INSERT_Y = (-4.0, 32.0)
-POD_R = 8.0                    # roof opening corner radius before allowance
-POD_REVEAL = 0.6               # additional margin around the arm envelope
 POST_HW = 22.0                 # spread the corner load paths at the floor
 STEM_Y = (-6.5, 34.5)          # rear edge leaves clearance to the two leads
 STEM_WALL = 2.0                # lower skins and diagonal bracing
@@ -85,6 +80,9 @@ HOUSING_Z = (91.3, 106.5)      # stop below the connector pair, not at the roof
 HOUSING_X = (-20.4, 21.3)      # 3 mm beyond the cover and rib reliefs
 HOUSING_Y = (-1.7, 29.7)       # 3.15 mm outside the fitted case
 HOUSING_R = 3.2
+POD_REVEAL = .45               # clearance per side, not a bearing surface
+POD_RETURN = 1.8               # shell-only locating lip under the roof
+WIRE_EXIT_W = 4.9             # local widening at the -X connector only
 # Z, X limits, Y limits and radius of the spline control sections. End
 # profiles repeat at different heights for tangency to the vertical faces.
 TOWER_SKIN = (
@@ -107,6 +105,8 @@ CABLE_NOTCH_DEPTH = 4.0        # open at the top; no internal chase
 CAM = dict(w=90.0, h=25.0, d=30.0)
 CAM_CZ = 64.0                  # face centre height; optical axis tilted 10.3 deg down (parallel to nose normal)
 CAM_GAP = 0.8                  # face glass behind shell inner surface
+PANEL_BOTTOM = -46.3           # panel local Y, including the integral tab roots
+SHELL_ZB = CAM_CZ + PANEL_BOTTOM*math.cos(THETA) - (CAM_GAP+SHELL_T)*math.sin(THETA)
 WINDOW = dict(w=96.0, h=29.0)
 GEMINI_GRIP = 3.0              # measured perpendicular to camera back, not along Y
 GEMINI_SHELF = 4.0             # short locating lip beneath the camera
@@ -126,6 +126,9 @@ PI_STACK_X = -3.  # common lateral trim for rear control clearance
 CASTER_HOLE_R = 7.0            # 3x M3 on a 14 mm circle (DATASHEET: Pololu 2692 dimension drawing, 3.2 mm holes; 12.2 mm hole-to-hole)
 CASTER_MOUNT_Z = GROUND + CASTER_H   # rear caster mount face: the ball touches the ground with no spacers
 CASTER_PLATE_T = 4.8           # 4.4 mm nominal PETG thread; keeper underside Z32.3
+CASTER_RECESS_R = 17.6         # 0.3 mm radial clearance to the flange
+CASTER_WALL = 2.2              # clipped at the rear to respect the shell
+CASTER_ROOT_R = 2.5            # continuous transition into the floor
 # front anti-tip: Pololu #955 3/4-inch metal-ball caster under the nose, screwed straight to the floor underside with
 # its own #2-56 screws and nuts: no recess, no spacers. Housing 22.9 dia x 20.9 tall, 2x M2 at 15.5 mm (DATASHEET).
 ANTITIP_Y = 50.0

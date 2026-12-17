@@ -18,7 +18,7 @@ CLIPS = ['pcb_clip_'+edge+'_'+side for edge in ('rear','front') for side in ('le
 HAT_TOP = CLIPS + ['hw_ddsm_hat']
 PI = PI_BASE + HAT_TOP
 CONTROLS = ['hw_button']
-BATTERY = ['caster_mount','battery_deck','battery_stop','battery_hatch','hw_pack','hw_keeper']
+BATTERY = ['battery_deck','battery_stop','battery_hatch','hw_pack','hw_keeper']
 BAY = ['hw_fuse','hw_xt60_pack']
 POWER_LEADS = ['lead_pack','lead_pack_pos','hw_xt60_hat','hw_xt60_ddsm']
 SERVO_LEADS = ['lead_servo_arm', 'lead_ddsm']
@@ -58,7 +58,7 @@ SUBSTEPS = {
     ('**Power switch:**',CONTROLS,325),  # show all four tabs from inside
     ('**XT60 Y:**',BOARDS+['hw_xt60_hat','hw_xt60_ddsm']),
     ('**Arm and wheels:**',BOARDS+SERVO_LEADS)],
- 9:[('Fit the two DDSM210 hubs',['chassis']+MOUNTS+WHEELS),('Lock the caster mount',['chassis','caster_mount','hw_caster_rear','hw_caster_front','hw_bolts_caster']),('Fit the fixed battery shelf',BATTERY,200)],
+ 9:[('Fit the two DDSM210 hubs',['chassis']+MOUNTS+WHEELS),('Fit the rear caster',['chassis','hw_caster_rear','hw_caster_front','hw_bolts_caster']),('Fit the fixed battery shelf',BATTERY,200)],
  10:[('**Check the keys:**',MOUNTS), ('**Load the locknuts:**',MOUNTS+['hw_bolts_wheel']),
      ('**Seat each hub:**',MOUNTS+HUBS+HUB_SCREWS), ('**Route the lead:**',MOUNTS+HUBS),
      ('**Bolt to the floor:**',['chassis']+MOUNTS+WHEELS), ('**Check before power:**',MOUNTS+WHEELS)],
