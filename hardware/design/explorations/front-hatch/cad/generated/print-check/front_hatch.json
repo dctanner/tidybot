@@ -1,0 +1,141 @@
+{
+  "id": "front_hatch",
+  "command": [
+    "print-check",
+    "check",
+    "cad/step/front_hatch.step",
+    "--printer",
+    "bambu_a1_mini",
+    "--material",
+    "petg",
+    "--up",
+    "0",
+    "0",
+    "1",
+    "--format",
+    "json"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "report": {
+    "schema_version": 1,
+    "tool_version": "0.1.0",
+    "exit_code": 0,
+    "results": [
+      {
+        "path": "cad/step/front_hatch.step",
+        "mode": "solid",
+        "status": "warn",
+        "rules_run": [
+          "solids",
+          "sliver",
+          "build_volume",
+          "overhang",
+          "floating",
+          "hole_ceiling",
+          "stability",
+          "warp_risk",
+          "pin",
+          "projection_ratio",
+          "bed_bevel",
+          "concave_cosmetic",
+          "min_wall"
+        ],
+        "context": {
+          "bed": [
+            180.0,
+            180.0,
+            180.0
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "overhang_limit": 45.0,
+          "bridge_limit": 30.0,
+          "overhang_reach": 1.0,
+          "forward": null,
+          "projection_limit": 2.5,
+          "cosmetic_chamfer": 1.0,
+          "min_wall": 1.0,
+          "sliver_area": 1.0,
+          "warp_area": 20000.0,
+          "warp_radius": 8.0,
+          "material": "petg",
+          "accepted": {}
+        },
+        "stats": {
+          "solids": 1,
+          "extents_mm": [
+            118.00000019999999,
+            72.95000009716901,
+            11.950000100000006
+          ]
+        },
+        "findings": [
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.0mm strip sitting in a concave junction over 0.1mm2, which is polish where a structural chamfer belongs",
+            "value": 0.04,
+            "where": [
+              40.5,
+              69.88,
+              1.08
+            ],
+            "plain": "a 0.0mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.2mm strip sitting in a concave junction over 1.2mm2, which is polish where a structural chamfer belongs",
+            "value": 0.21,
+            "where": [
+              55.0,
+              124.48,
+              2.25
+            ],
+            "plain": "a 0.2mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.2mm strip sitting in a concave junction over 1.2mm2, which is polish where a structural chamfer belongs",
+            "value": 0.21,
+            "where": [
+              125.0,
+              124.48,
+              2.25
+            ],
+            "plain": "a 0.2mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "sliver",
+            "severity": "warn",
+            "message": "16 faces under 1.0mm2, 0 accounted for",
+            "value": 0.086,
+            "where": [
+              40.5,
+              69.88,
+              1.08
+            ],
+            "plain": "16 details too small to print cleanly, coming out as smears rather than shapes",
+            "label": "tiny detail"
+          }
+        ],
+        "limitations": [
+          "Heuristic findings, not proof of printability or mechanical safety.",
+          "Curved faces and wall thickness are sampled; local defects can be missed.",
+          "build_volume may find another orientation while other rules use the requested up axis.",
+          "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+          "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+        ]
+      }
+    ]
+  },
+  "step_sha256": "29bb9c1643238f9c371945644d3067c5b68872911b948325f1ac76282bbc93e0"
+}

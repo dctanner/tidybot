@@ -1,0 +1,2877 @@
+{
+  "physical_release": false,
+  "manifest_sha256": "e303d4bbd721bf3956382e0b74b5ee219d56a550f20fa25775432d1eac5dfd75",
+  "pitch_deg": 10.28656061147494,
+  "lift_axis_mm": [
+    -19.440459241723573,
+    0.9196511557794125,
+    130.1986481879242
+  ],
+  "samples_deg": [
+    0,
+    99.0
+  ],
+  "limitations": [
+    "Nominal solids and selected envelopes. No complete harness, cooling, material or payload rating.",
+    "Opening uses an idealised 8.5 degree leaf rotation, not an elastic model. Upper arm must be parked clear.",
+    "Arm checks sample only the upper link; not a robot motion plan. Check floor reach and rear stability separately.",
+    "Wheel cable dress, power inlet fit, fastener purchase, insulation, camera optics and USB boot choice remain open."
+  ],
+  "failures": [],
+  "checks": [
+    {
+      "check": "body_shell / front_hatch",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / offset_0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / offset_1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / offset_2",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / offset_3",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / left_mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / left_tyre",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / right_mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / right_tyre",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / lift",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / rocker",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front_hatch / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front_hatch / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front_hatch / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front_hatch / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front_hatch / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / offset_0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / offset_1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / offset_2",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / offset_3",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / left_mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / left_tyre",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / right_mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / right_tyre",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / lift",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / rocker",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera_bridge / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera_bridge / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera_bridge / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "upper rim flush with roof plane",
+      "ok": true,
+      "offset_mm": 0.0
+    },
+    {
+      "check": "solid floor at removed #955 bore -1",
+      "ok": true
+    },
+    {
+      "check": "solid floor at removed #955 bore 1",
+      "ok": true
+    },
+    {
+      "check": "arm -0.500 / body_shell",
+      "ok": true,
+      "gap_mm": 5.25
+    },
+    {
+      "check": "arm -0.500 / chassis",
+      "ok": true,
+      "gap_mm": 5.25
+    },
+    {
+      "check": "arm -0.500 / camera_bridge",
+      "ok": true,
+      "gap_mm": 57.0544
+    },
+    {
+      "check": "arm -0.500 / Gemini",
+      "ok": true,
+      "gap_mm": 54.3947
+    },
+    {
+      "check": "arm -0.283 / body_shell",
+      "ok": true,
+      "gap_mm": 5.25
+    },
+    {
+      "check": "arm -0.283 / chassis",
+      "ok": true,
+      "gap_mm": 5.25
+    },
+    {
+      "check": "arm -0.283 / camera_bridge",
+      "ok": true,
+      "gap_mm": 57.0544
+    },
+    {
+      "check": "arm -0.283 / Gemini",
+      "ok": true,
+      "gap_mm": 54.3947
+    },
+    {
+      "check": "arm -0.067 / body_shell",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm -0.067 / chassis",
+      "ok": true,
+      "gap_mm": 5.25
+    },
+    {
+      "check": "arm -0.067 / camera_bridge",
+      "ok": true,
+      "gap_mm": 57.0544
+    },
+    {
+      "check": "arm -0.067 / Gemini",
+      "ok": true,
+      "gap_mm": 54.3947
+    },
+    {
+      "check": "arm 0.150 / body_shell",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.150 / chassis",
+      "ok": true,
+      "gap_mm": 5.25
+    },
+    {
+      "check": "arm 0.150 / camera_bridge",
+      "ok": true,
+      "gap_mm": 57.0544
+    },
+    {
+      "check": "arm 0.150 / Gemini",
+      "ok": true,
+      "gap_mm": 54.3946
+    },
+    {
+      "check": "arm 0.367 / body_shell",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.367 / chassis",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.367 / camera_bridge",
+      "ok": true,
+      "gap_mm": 57.0544
+    },
+    {
+      "check": "arm 0.367 / Gemini",
+      "ok": true,
+      "gap_mm": 54.3946
+    },
+    {
+      "check": "arm 0.583 / body_shell",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.583 / chassis",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.583 / camera_bridge",
+      "ok": true,
+      "gap_mm": 57.0544
+    },
+    {
+      "check": "arm 0.583 / Gemini",
+      "ok": true,
+      "gap_mm": 54.2962
+    },
+    {
+      "check": "arm 0.800 / body_shell",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.800 / chassis",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.800 / camera_bridge",
+      "ok": true,
+      "gap_mm": 56.1089
+    },
+    {
+      "check": "arm 0.800 / Gemini",
+      "ok": true,
+      "gap_mm": 51.9695
+    },
+    {
+      "check": "roof installation +0 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +2 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +4 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +6 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +8 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +10 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +12 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +14 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +16 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +18 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +20 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +22 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +24 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +26 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +28 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +30 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +32 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +34 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +36 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +38 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof installation +40 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 0 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 0 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 0 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 0 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 0 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 0 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 0 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 1 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 1 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 1 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 1 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 1 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 1 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch rigid face 1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "clip rotated down 1 / floor -1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "clip rotated down 1 / floor 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 2 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 2 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 2 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 2 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 2 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 2 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 2 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch rigid face 2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "clip rotated down 2 / floor -1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "clip rotated down 2 / floor 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 3 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 3 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 3 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 3 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 3 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 3 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 3 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch rigid face 3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "clip rotated down 3 / floor -1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "clip rotated down 3 / floor 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 4 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 4 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 4 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 4 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 4 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 4 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 4 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch rigid face 4 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "clip rotated down 4 / floor -1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "clip rotated down 4 / floor 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 5 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 5 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 5 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 5 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 5 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 5 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 5 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch rigid face 5 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "clip rotated down 5 / floor -1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "clip rotated down 5 / floor 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 6 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 6 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 6 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 6 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 6 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 6 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 6 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch rigid face 6 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "clip rotated down 6 / floor -1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "clip rotated down 6 / floor 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 7 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 7 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 7 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 7 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 7 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 7 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 7 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 7 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 8 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 8 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 8 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 8 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 8 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 8 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 8 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 8 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 9 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 9 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 9 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 9 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 9 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 9 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 9 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 9 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 12 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 12 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 12 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 12 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 12 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 12 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 12 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 12 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 15 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 15 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 15 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 15 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 15 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 15 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 15 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 15 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 18 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 18 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 18 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 18 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 18 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 18 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 18 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 18 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 21 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 21 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 21 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 21 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 21 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 21 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 21 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 21 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 24 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 24 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 24 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 24 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 24 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 24 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 24 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 24 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 27 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 27 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 27 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 27 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 27 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 27 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 27 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 27 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 30 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 30 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 30 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 30 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 30 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 30 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 30 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 30 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 33 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 33 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 33 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 33 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 33 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 33 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 33 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 33 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 36 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 36 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 36 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 36 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 36 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 36 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 36 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 36 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 39 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 39 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 39 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 39 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 39 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 39 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 39 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 39 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 42 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 42 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 42 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 42 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 42 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 42 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 42 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 42 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 45 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 45 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 45 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 45 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 45 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 45 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 45 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 45 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 48 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 48 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 48 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 48 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 48 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 48 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 48 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 48 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 51 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 51 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 51 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 51 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 51 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 51 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 51 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 51 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 54 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 54 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 54 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 54 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 54 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 54 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 54 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 54 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 57 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 57 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 57 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 57 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 57 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 57 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 57 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 57 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 60 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 60 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 60 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 60 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 60 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 60 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 60 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 60 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 63 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 63 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 63 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 63 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 63 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 63 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 63 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 63 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 66 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 66 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 66 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 66 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 66 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 66 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 66 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 66 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 69 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 69 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 69 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 69 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 69 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 69 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 69 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 69 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 72 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 72 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 72 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 72 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 72 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 72 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 72 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 72 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 75 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 75 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 75 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 75 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 75 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 75 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 75 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 75 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 78 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 78 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 78 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 78 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 78 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 78 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 78 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 78 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 81 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 81 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 81 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 81 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 81 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 81 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 81 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 81 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 84 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 84 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 84 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 84 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 84 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 84 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 84 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 84 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 87 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 87 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 87 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 87 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 87 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 87 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 87 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 87 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 90 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 90 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 90 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 90 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 90 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 90 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 90 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 90 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 93 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 93 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 93 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 93 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 93 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 93 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 93 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 93 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 96 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 96 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 96 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 96 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 96 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 96 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 96 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 96 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 99 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 99 / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 99 / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 99 / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 99 / pack",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 99 / left_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 99 / right_pin",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hatch 99 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "negative: latched teeth resist pull",
+      "ok": true
+    },
+    {
+      "check": "straight pack withdrawal / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "straight pack withdrawal / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "straight pack withdrawal / camera_bridge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "straight pack withdrawal / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "straight pack withdrawal / pack_slide",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "straight pack withdrawal / raised hatch",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "negative: closed hatch traps pack",
+      "ok": true
+    },
+    {
+      "check": "servo_hat envelope clear of body_shell",
+      "ok": true
+    },
+    {
+      "check": "servo_hat/Board / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C26 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/J1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/TVS2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/LED3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/LED2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/LED1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C4 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C5 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C6 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C7 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C8 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C9 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C10 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C11 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C12 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C13 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C14 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C15 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C16 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C17 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C18 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C19 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C20 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C21 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C22 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C23 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C24 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C25 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C27 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C28 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C29 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C30 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C31 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C32 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/C33 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/D1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/D2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/D3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/D4 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/D6 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/D7 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/D10 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/D11 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/D12 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/DC1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/F1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/F2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/H1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/H2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/H3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/L4 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/M1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/M2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/P1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/P2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/PWR1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/PWR2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/PWR3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/PWR4 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/Q1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/Q2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/Q3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/Q4 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R4 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R5 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R6 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R7 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R8 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R9 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R10 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R11 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R12 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R13 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R14 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R15 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R16 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R17 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R18 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R19 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R20 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R21 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R22 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R23 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R24 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R25 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R26 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R27 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R28 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R29 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R30 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R31 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R32 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R33 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/S1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/S2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/SW1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/TVS1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/Type_C1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/Type_C2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/U1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/U2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/U3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/U4 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/U5 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/U6 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/U7 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/VT1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/VT2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/U8 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/R34 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat envelope clear of body_shell",
+      "ok": true
+    },
+    {
+      "check": "ddsm_hat envelope clear of chassis",
+      "ok": true
+    },
+    {
+      "check": "ddsm_hat/P10 / offset_0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/P9 / offset_0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/P2 / offset_1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/P2 / offset_3",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/H1 / offset_2",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5 envelope clear of body_shell",
+      "ok": true
+    },
+    {
+      "check": "pi5 envelope clear of chassis",
+      "ok": true
+    },
+    {
+      "check": "side-exit plug allowance Y40 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "side-exit plug allowance Y40 / right_tyre",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "side-exit plug allowance Y40 / right_mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "side-exit plug allowance Y59 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "side-exit plug allowance Y59 / right_tyre",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "side-exit plug allowance Y59 / right_mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell closed tessellation",
+      "ok": true
+    },
+    {
+      "check": "front_hatch closed tessellation",
+      "ok": true
+    },
+    {
+      "check": "hinge_pin closed tessellation",
+      "ok": true
+    },
+    {
+      "check": "chassis closed tessellation",
+      "ok": true
+    },
+    {
+      "check": "camera_bridge closed tessellation",
+      "ok": true
+    },
+    {
+      "check": "pack_slide closed tessellation",
+      "ok": true
+    },
+    {
+      "check": "stack_saddle closed tessellation",
+      "ok": true
+    }
+  ]
+}

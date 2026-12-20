@@ -1,0 +1,316 @@
+{
+  "design_revision": "tidybot-r1 / front-service study",
+  "units": "mm",
+  "up": [
+    0,
+    0,
+    1
+  ],
+  "printer": "bambu_a1_mini",
+  "scope": "Changed parts only; unqualified branch study, not a release.",
+  "parts": [
+    {
+      "id": "body_shell",
+      "file": "cad/step/body_shell.step",
+      "sha256": "342d7064e79bfcf2f2d9451d6ed1a4bac8c090ee4ac430a8b7e268fe546ecc85",
+      "material": "petg",
+      "qty": 1,
+      "bed_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          89.99999999999999
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          17.92946205736318
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          86.00000010000352
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        168.00000020000462,
+        108.341076085267,
+        170.00000020000004
+      ],
+      "volume_mm3": 176664.8389006315
+    },
+    {
+      "id": "front_hatch",
+      "file": "cad/step/front_hatch.step",
+      "sha256": "29bb9c1643238f9c371945644d3067c5b68872911b948325f1ac76282bbc93e0",
+      "material": "petg",
+      "qty": 1,
+      "bed_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          144.3750000485893
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          83.2500001
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        118.00000019999999,
+        72.95000009716901,
+        11.950000100000006
+      ],
+      "volume_mm3": 13699.901726518656
+    },
+    {
+      "id": "hinge_pin",
+      "file": "cad/step/hinge_pin.step",
+      "sha256": "f65b812291b0f45bf8641d7aa8d6d34b778a2a19ddf863a6c0ede4de4affcc38",
+      "material": "petg",
+      "qty": 2,
+      "bed_from_source": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          176.1
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          169.35
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -48.949999999999996
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        5.039999999999992,
+        5.039999999999992,
+        16.500000000000327
+      ],
+      "volume_mm3": 139.59656432210414
+    },
+    {
+      "id": "chassis",
+      "file": "cad/step/chassis.step",
+      "sha256": "4402471e7302bc02af5b29c973d47fd768bd7d5fac81ae4ea381612bb5323d87",
+      "material": "petg",
+      "qty": 1,
+      "bed_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          89.99999995169016
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -19.99999989999999
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        162.2,
+        162.20000009662,
+        96.02952563721207
+      ],
+      "volume_mm3": 117577.86020144007
+    },
+    {
+      "id": "camera_bridge",
+      "file": "cad/step/camera_bridge.step",
+      "sha256": "b60d704c89ffa6966d4809a6d5550e2a752d3d652ddae49e0ed69681027cab9d",
+      "material": "petg",
+      "qty": 1,
+      "bed_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          38.5
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          -46.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        118.0,
+        57.0,
+        22.0
+      ],
+      "volume_mm3": 14204.315058877142
+    },
+    {
+      "id": "pack_slide",
+      "file": "cad/step/pack_slide.step",
+      "sha256": "1e4b86e86c092253e72a97b3d4db60486c8d4fcabe052b1f86133bb7cb84108b",
+      "material": "petg",
+      "qty": 1,
+      "bed_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          42.75
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          34.7
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        100.80000000000001,
+        50.500000000000995,
+        11.7
+      ],
+      "volume_mm3": 18134.620545036916
+    },
+    {
+      "id": "stack_saddle",
+      "file": "cad/step/stack_saddle.step",
+      "sha256": "a7e39bc281b979eef4ecc171437dabfa893aef047d5dea7d52672e424bb720cf",
+      "material": "petg",
+      "qty": 4,
+      "bed_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          93.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        14.5,
+        7.500000000039989,
+        9.4
+      ],
+      "volume_mm3": 357.4750475459068
+    }
+  ],
+  "generator_sources_sha256": {
+    "design/explorations/front-hatch/tools/cad_core.py": "b132a108910e2b1e91207713916232d1919a9e5453a89584afb128c05ec16b88",
+    "design/explorations/front-hatch/tools/cad_enclosure.py": "9b5b8c6d27480933ead6a00987d5b18269bd1966cbdf8fe91da644bee6c77820",
+    "design/explorations/front-hatch/tools/check_step.py": "e3d4a0cbf3a70dd1ed8fb077995de524e64a8f733d43c5867f6c418e5091a056",
+    "design/explorations/front-hatch/tools/release_step.py": "0f95cf48bac3c6fbb36226a9c20a226d4b997bb78b945818c37b2426a775c01c",
+    "design/explorations/front-hatch/tools/service_params.py": "f2072d1c9f55fe2bc2e1de241e0b33f22cc00df6ae36c9529e11176bd00c17b2",
+    "design/explorations/front-hatch/tools/validate_service.py": "ad242bacfb0b69c6568c75f6db79510ca37a3f9805759e6314335fba42641053",
+    "tools/cad_common.py": "8c498f46bbbace1d85c2e611c650bcd7e2301ab5142b9fd9fc02062d4d27d7bc",
+    "tools/cad_custom.py": "9771bf74140e13d5d8eff76d906fa4d3d2ea6700a0add6505f953cb567bc45f7",
+    "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",
+    "tools/cad_fixings.py": "fdd792cf6228671355201728055b6a16dbc18328370c7609ed98a8875fa93a99",
+    "tools/cad_front_panel.py": "118a41132258cbf1828a651efbb968199ebb6f9a8cba9e3d2f5b525bbedd51c7",
+    "tools/cad_gemini.py": "087650c53ccec55147265f33131916143fe4420afe225bb492f0d08822fe5e3e",
+    "tools/cad_hat_mount.py": "cfd0093e952079c95a7a5ac6ffe78a063a6497d415b76e94b42c8266fb9036c1",
+    "tools/cad_hatch.py": "50f607738090b9720725679865a885700191a1caf54dc1f40a124b0492306a9d",
+    "tools/cad_locks.py": "499cf499a6285a13a1ae10b196672e3afc78e8c82a09ae364e4d42eede8f6022",
+    "tools/cad_pi5.py": "1ff5e858872275d0fcbfefc571af7757978e434bc9ac18fbb1da888a4a6a9109",
+    "tools/cad_shell.py": "fd823d6b2dae245cee67b7953d72cdb6a63d9f7ea3d94e0b6fa379d8715fbef3",
+    "tools/cad_shoulder.py": "a4dd045892aa956118598a2100125e36767068dd6384ec8ae827bc57d9f33c42",
+    "tools/cad_stack.py": "27168072f5d0795b757196f32492bb0156cd17cfef2f8c432ddc34bb3b7930df",
+    "tools/cad_tower_skin.py": "c8f66ebc153ca4d52c91bee02f97ed3421a46944f05f714c0299fb66a5b9628d",
+    "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
+    "tools/cad_wheel_braces.py": "a3379287f381ce1dffc684d280f521a401b2a56c3834b1cb44e6a431b0482c97",
+    "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
+    "tools/cad_wrist.py": "0590a8cad534edb2653afe96939fd516fa8ada7f42926aa99779ddf4db9b32c0",
+    "tools/check_step.py": "49ccd671c087b8341fd95f49bcf606f911962967a075a849330a232dfeb40a9c",
+    "tools/datums.py": "9d7a31b12c57154b414f3f13365a4f320b9a6b35151c53bc4f5ae5861ec89dfc",
+    "tools/params.py": "0a5c979b3dbb2c696b6b60500cae7ec4ebc03e1f768c598a5f3ea5e0522d41ef",
+    "tools/release_step.py": "83c98a4a64205ee67eb598722a7538a5af20f50bb8e52c30234240cf8b41da24"
+  }
+}

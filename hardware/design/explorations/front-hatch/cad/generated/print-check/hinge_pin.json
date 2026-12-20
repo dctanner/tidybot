@@ -1,0 +1,115 @@
+{
+  "id": "hinge_pin",
+  "command": [
+    "print-check",
+    "check",
+    "cad/step/hinge_pin.step",
+    "--printer",
+    "bambu_a1_mini",
+    "--material",
+    "petg",
+    "--up",
+    "0",
+    "0",
+    "1",
+    "--format",
+    "json"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "report": {
+    "schema_version": 1,
+    "tool_version": "0.1.0",
+    "exit_code": 0,
+    "results": [
+      {
+        "path": "cad/step/hinge_pin.step",
+        "mode": "solid",
+        "status": "warn",
+        "rules_run": [
+          "solids",
+          "sliver",
+          "build_volume",
+          "overhang",
+          "floating",
+          "hole_ceiling",
+          "stability",
+          "warp_risk",
+          "pin",
+          "projection_ratio",
+          "bed_bevel",
+          "concave_cosmetic",
+          "min_wall"
+        ],
+        "context": {
+          "bed": [
+            180.0,
+            180.0,
+            180.0
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "overhang_limit": 45.0,
+          "bridge_limit": 30.0,
+          "overhang_reach": 1.0,
+          "forward": null,
+          "projection_limit": 2.5,
+          "cosmetic_chamfer": 1.0,
+          "min_wall": 1.0,
+          "sliver_area": 1.0,
+          "warp_area": 20000.0,
+          "warp_radius": 8.0,
+          "material": "petg",
+          "accepted": {}
+        },
+        "stats": {
+          "solids": 1,
+          "extents_mm": [
+            5.039999999999992,
+            5.039999999999992,
+            16.500000000000327
+          ]
+        },
+        "findings": [
+          {
+            "rule": "min_wall",
+            "severity": "warn",
+            "message": "0.75mm section, under the 1.00mm this printer lays down reliably",
+            "value": 0.75,
+            "where": [
+              89.17,
+              91.43,
+              10.63
+            ],
+            "plain": "0.75mm section, under the 1.00mm this printer lays down reliably",
+            "label": "thin wall"
+          },
+          {
+            "rule": "pin",
+            "severity": "warn",
+            "message": "a 3.3mm pin standing 14mm, perimeter-only, weakest at its base weld. Thicken it past 5mm, or model the hole and press in a metal pin",
+            "value": 3.3,
+            "where": [
+              90.0,
+              90.0,
+              15.15
+            ],
+            "plain": "a printed peg only 3.3mm across. It prints as a thin tube and snaps off at the base",
+            "label": "skinny pin"
+          }
+        ],
+        "limitations": [
+          "Heuristic findings, not proof of printability or mechanical safety.",
+          "Curved faces and wall thickness are sampled; local defects can be missed.",
+          "build_volume may find another orientation while other rules use the requested up axis.",
+          "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+          "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+        ]
+      }
+    ]
+  },
+  "step_sha256": "f65b812291b0f45bf8641d7aa8d6d34b778a2a19ddf863a6c0ede4de4affcc38"
+}
