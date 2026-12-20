@@ -7,7 +7,7 @@ SOURCES = ['docs/ASSEMBLY.md', 'BOM.md', 'PRINTING.md', 'docs/WRIST_CAMERA.md',
            'docs/FRONT_PANEL.md', 'docs/REAR_CONTROLS.md', 'docs/SHOULDER_INSERT.md', 'docs/STATUS.md', 'POWER.md',
            'docs/ELECTRONICS.md', 'docs/DDSM_STACK.md', 'docs/OPERATION.md',
            'docs/CAMERA_CALIBRATION.md', 'docs/CAD_WORKFLOW.md', 'docs/PRINT_CHECK_FINDINGS.md',
-           'fit-check/README.md']
+           'design/review/Review.md']
 
 def sha(rel):
     return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
@@ -16,7 +16,6 @@ def source_hashes():
     return {s: sha(s) for s in SOURCES}
 
 def article_id(path):
-    if path == 'fit-check/README.md': return 'fit-check'
     return 'wiring' if path == 'POWER.md' else slug(Path(path).stem)
 
 def inline(s):
@@ -69,6 +68,8 @@ def slug(s):
 
 def offer(value, symbol, supply, shop, shared):
     """Keep prices in whole pence/cents and attach only this country's links."""
+    if value == 'TBD' and supply == 'buy' and shop == '—' and shared:
+        return dict(unit=None, allowance=False, source_html=inline(shared))
     match = re.fullmatch(r'(≈?)' + re.escape(symbol) + r'(\d+)\.(\d{2})', value)
     if not match:
         raise ValueError(f'Expected a {symbol} unit price, got: {value}')
@@ -116,7 +117,8 @@ def parse_bom(text=None):
     required = [p for p in purchased + hardware if p['supply'] == 'buy']
     if any(not p['qty'] for p in required):
         raise ValueError('Every required part needs a positive quantity')
-    totals = {country: sum(p['qty'] * p['offers'][country]['unit'] for p in required)
+    totals = {country: sum(p['qty'] * p['offers'][country]['unit'] for p in required
+                           if p['offers'][country]['unit'] is not None)
               for country in ('UK', 'US')}
     return dict(purchased=purchased, hardware=hardware, notes=notes, totals=totals)
 

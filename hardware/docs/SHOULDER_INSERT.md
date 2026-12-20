@@ -1,38 +1,18 @@
 # Integral shoulder frame
 
-**Prototype.** The builder confirmed a snug fit for the servo pocket. The open frame has not been physically load-tested. The shell does not carry arm loads.
+The shoulder tower is part of the chassis. Wheel steering replaces shoulder pan. The lift axis is at Y4, Z139.2 mm; forward is −Y. The tower carries the lift servo and an attachment point for the [camera holder](GEMINI_MOUNT.md). The shell is not an arm support.
 
-![Chassis with integral shoulder frame](img/shoulder-insert/top.png)
+## Servo fit hold
 
-## Structure
+The pocket floor is at Z103.90, rim at Z121.95. The nominal opening is 31.6 × 24.6 mm, 18.05 mm deep. **Nominal interference is 0.1 mm per wall.** Measure the received servo and printed pocket first. Do not force the case, pull it down with screws or assume the fit is acceptable. Confirm rib and cover reliefs, cable exit, seating, retention and driver access before proceeding.
 
-The shoulder frame, two [Gemini ears](GEMINI_MOUNT.md) and the separate centre lip print as part of the white/chalk PETG `chassis`. The SO-101 base, `shoulder_pan` servo, pan cradle and separate motor holder are omitted. The drive wheels provide heading.
+## Assembly
 
-- A 4 mm radius joins the 44 × 41 mm foot to the floor. Four corner columns carry the motor seat. Crossed webs surround seven openings per side, six at the rear and three below the camera. The front and rear walls around the servo have two smaller diamond openings each.
-- The exterior curves continuously from Z31 to the motor surround. Inside, the hollow core rises from the floor at Z23 to a pitched ceiling at Z88. The servo floor is unbroken at Z91.45.
-- The 41.7 × 31.4 mm surround ends at Z106.5, below the connectors. The unchanged roof plane is at Z114.21 at the pivot centre. Inside the straight roof opening a short lip follows the surround with 0.45 mm nominal clearance per side. The tower is below the roof, not coplanar with it. A single cutout at −X clears the leads. The [stock SO-101](../research/so101-assets.md) motor holder informed the approximately 3 mm walls and diamond openings. No stock arm part is modified.
-- The `32.10 × 25.10 mm` pocket leaves `0.15 mm` nominal clearance per side at the STS3215 flanges and case walls. The central rib and cover have dedicated reliefs. Four `2.2 mm` clamp lands retain the original screw engagement. The access bores are Ø4.6 mm teardrops.
+1. Immobilise the base and disconnect all power. Inspect the lattice, servo floor, four teardrop access bores and tower tie pilot. Remove support and stringing without thinning the lands.
+2. Trial-fit the lift servo with the horn aligned to the intended arm plane. If the fit is clear, check all four supplied M2 screws for reach and access. Stop if the servo rocks, binds or strains a lead.
+3. Dress the servo and optional camera leads beside the tower, using the open relief. Keep service slack out of the horn, roof edge, brace faces and wheels. Check the [stack](DDSM_STACK.md) and holder tie without using the PCB to pull parts into alignment.
+4. Fit the shell before the upper arm. Follow the [assembly plan](ASSEMBLY.md) for motor IDs, calibration and limits. Support the arm whenever torque is disabled. Remove the upper arm before lifting the shell.
 
-![Rear tower view](img/shoulder-insert/underside.png)
+## Limits
 
-![Section through the hollow core and servo seat](img/shoulder-insert/section.png)
-
-## External leads
-
-Lay the servo and wrist-camera leads side by side in the straight `6.2 mm` wide, `4 mm` deep notch on the `−X` edge before lowering the shell. Route them down the outside of the tower, inside the shell. Do not thread them through the lattice. There is no enclosed cable chute, side riser or printed keeper.
-
-The model reserves 2.2 and 3.2 mm diameters. Measure the actual leads; the notch is a locator, not a clamp or strain relief. Check connector access, bend radius and moving slack. Stop if a lead can be pulled, pinched or rubbed against the arm, lattice, roof or wheel.
-
-## Printing and assembly
-
-Print `chassis` floor down (162.2 × 145.2 × 86.5 mm) with the A1 mini PETG chassis profile. Inspect the 27 short rounded window crowns, cross-braces, internal roof, camera ears and servo lands. Use Bambu Studio automatic supports under the rear caster recess. The [STEP warnings](PRINT_CHECK_FINDINGS.md) are at that recess, not in the shoulder. A successful slice does not qualify load capacity or fatigue life.
-
-![Chassis, shoulder servo and upper arm](img/shoulder-insert/assembly.png)
-
-1. Mount the Gemini on the bare chassis before installing the decks, wheels or servo. Support the camera until both screws are secure.
-2. Lower the shoulder servo into the pocket. Fit the four supplied M2 screws through the side access bores. Do not use the screws to pull a binding case into position.
-3. Connect the servo lead and lay both leads in the notch. Fit the shell, then the upper arm to the horn and idler. Check clearance over the full motion range with power disconnected. Remove the upper arm before lifting the shell for service.
-
-## Evidence and limits
-
-The seven [upper-arm poses](../cad/generated/validation/step.json) give nominal minimum clearances of 8.25 mm to the chassis and only **0.33 mm to the shell**. The latter fails the >1 mm minimum. Check the unpowered joint for rubbing and resolve this clearance before powered use. Source tests check the servo drop-in path, pocket fit at ±0.14 and ±0.16 mm offsets, clamp lands, driver paths, notch and shell descent. These checks do not establish cable retention, assembly tolerance, layer adhesion, payload, vibration life or creep resistance.
+Verify roof clearance at all intended poses, screw retention under vibration, wheel camber, flex and loaded stability before operating. The nominal servo and simplified display geometry are not evidence of fit or load capacity.

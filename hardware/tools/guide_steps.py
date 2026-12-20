@@ -13,40 +13,41 @@ FRONT = ['body_front_panel']
 ASSEMBLY = 'docs/ASSEMBLY.md'
 WRIST_DOC = 'docs/WRIST_CAMERA.md'
 # Purchased parts and leads drawn by tools/guide_hardware.py (ids in cad/generated/hardware/hardware.json)
-PI_BASE = ['hw_pi5', 'hw_cooler', 'hw_hat']
-CLIPS = ['pcb_clip_'+edge+'_'+side for edge in ('rear','front') for side in ('left','right')]
-HAT_TOP = CLIPS + ['hw_ddsm_hat']
-PI = PI_BASE + HAT_TOP
+PI_BASE = ['hw_pi5','hw_cooler','hw_pi_screw','hw_brass_lower']
+HATS = ['hw_hat','hw_brass_upper','hw_ddsm_hat']
+HOLDER = ['hw_washer','gemini_holder','hw_stack_screw','hw_tower_screw']
+CAMERA = ['hw_gemini','hw_camera_screws']
+PI = PI_BASE + HATS
 CONTROLS = ['hw_button']
-BATTERY = ['battery_deck','battery_stop','battery_hatch','hw_pack','hw_keeper']
+BATTERY = ['hw_pack','hw_keeper']
 BAY = ['hw_fuse','hw_xt60_pack']
 POWER_LEADS = ['lead_pack','lead_pack_pos','hw_xt60_hat','hw_xt60_ddsm']
 SERVO_LEADS = ['lead_servo_arm', 'lead_ddsm']
-USB = ['hw_usb_plugs', 'lead_usb_hat', 'lead_usb_wrist']
+USB = ['hw_usb_plugs', 'lead_usb_hat']
 BOARDS = ['hw_hat', 'hw_ddsm_hat']
 HARNESS = ['hw_pack'] + BAY + CONTROLS + POWER_LEADS + BOARDS
 ARM_SERVOS = ['hw_arm_servo_' + j for j in ('shoulder', 'upper_arm', 'lower_arm', 'wrist', 'gripper')]
-CHASSIS = (['hw_caster_rear', 'hw_caster_front', 'hw_bolts_caster'] + MOUNTS + WHEELS
-           + CONTROLS + BATTERY + BAY)
+CASTERS = ['hw_caster_support','hw_caster_seats','hw_bolts_caster','hw_caster_antitip']
+OPEN = ['chassis'] + PI + HOLDER + CAMERA + CASTERS + MOUNTS + WHEELS + BATTERY + BAY + POWER_LEADS + SERVO_LEADS + USB + ARM + ARM_SERVOS
 # title, source, exact heading, parts shown, display mode. 'add' accumulates parts into the robot; 'bench' animates parts
 # in their robot positions without the printed body; 'preview' highlights; 'final' shows everything placed.
 STEPS = [
     ('Print the custom parts', 'PRINTING.md', 'Custom parts', [], 'custom'),
     ('Print the official SO-101 arm parts', 'PRINTING.md', 'Official SO-101 parts', ARM, 'preview'),
     ('Print the compact wrist camera mount', WRIST_DOC, 'Printing the mount', [OPTIONAL], 'reference'),
-    ('Check the parts and dry-fit, unpowered', ASSEMBLY, '1. Check the parts and dry-fit, unpowered', ['electronics_deck'] + PI + CONTROLS, 'bench'),
+    ('Check the parts and dry-fit, unpowered', ASSEMBLY, '1. Check the parts and dry-fit, unpowered', ['chassis'] + PI + HOLDER + CONTROLS, 'bench'),
     ('Build the solder-free XT60 harness, power disconnected', ASSEMBLY, '2. Build the power harness, all sources disconnected', HARNESS + SERVO_LEADS, 'bench'),
     ('Qualify power before connecting anything', ASSEMBLY, '3. Qualify power before connecting anything', HARNESS, 'preview'),
     ('Software, USB identities and single-servo setup', ASSEMBLY, '4. Software, USB identities and single-servo setup', PI + ['hw_usb_plugs', 'lead_usb_hat', 'hw_wheel_right'], 'preview'),
-    ('Fit the Gemini to the tower', 'docs/GEMINI_MOUNT.md', 'Assembly', ['chassis','hw_gemini','hw_camera_screws'], 'add'),
-    ('Chassis, hub motors and casters', ASSEMBLY, 'Chassis, drive and wheels', CHASSIS, 'add'),
-    ('Keyed wheel mounts and pigtails', 'docs/WHEEL_LINERS.md', 'Assembly', MOUNTS + WHEELS, 'preview'),
-    ('Deck and shoulder', ASSEMBLY, 'Deck and shoulder', ['electronics_deck'] + PI, 'add'),
-    ('Round ON/OFF rocker and push-fit hatch hinge', 'docs/REAR_CONTROLS.md', 'Assembly', ['body_shell','electronics_deck'] + CONTROLS + BATTERY, 'preview'),
-    ('Fit the electronics and route the leads', 'docs/ELECTRONICS.md', 'Harness', POWER_LEADS + SERVO_LEADS + USB, 'add'),
-    ('Locate the shell on the chassis', ASSEMBLY, 'Fit the shell', ['body_shell','lead_usb_gemini'], 'add'),
-    ('Hook the panel and latch underneath', ASSEMBLY, 'Front panel and shell', FRONT + ['body_shell','chassis','hw_gemini'], 'add'),
-    ('Official arm', ASSEMBLY, 'Arm', ARM + ARM_SERVOS, 'add'),
+    ('Mount the Pi before the caster', ASSEMBLY, 'Pi and chassis', ['chassis'] + PI_BASE, 'add'),
+    ('Grounded caster and raised anti-tip', ASSEMBLY, 'Caster seats', CASTERS, 'add'),
+    ('Keyed wheel mounts and pigtails', 'docs/WHEEL_LINERS.md', 'Assembly', MOUNTS + WHEELS, 'add'),
+    ('Shoulder, HATs and Gemini holder', ASSEMBLY, 'Shoulder and stack', ARM_SERVOS[:1] + HATS + HOLDER + CAMERA, 'add'),
+    ('Rear battery access and rocker', 'docs/REAR_CONTROLS.md', 'Assembly', ['body_shell','body_front_panel','chassis'] + CONTROLS + BATTERY + BAY, 'preview'),
+    ('Check wiring and pack clearance', 'docs/ELECTRONICS.md', 'Harness', BATTERY + BAY + POWER_LEADS + SERVO_LEADS + USB, 'add'),
+    ('Lower the shell with the rocker fitted', ASSEMBLY, 'Fit the shell', ['body_shell'] + CONTROLS, 'add'),
+    ('Hook and latch the rear battery cover', ASSEMBLY, 'Rear cover', FRONT + ['body_shell','chassis','hw_pack'], 'add'),
+    ('Official arm', ASSEMBLY, 'Arm', ARM + ARM_SERVOS[1:], 'add'),
     ('Fit the Waveshare IMX335-B to the wrist mount', WRIST_DOC, 'Fitting the camera', [OPTIONAL], 'reference'),
     ('Tests before closing or operating', ASSEMBLY, '6. Tests before closing or operating', [], 'final'),
 ]
@@ -54,48 +55,46 @@ STEPS = [
 # document section, and shows only the listed parts, with the step's printed parts ghosted. An optional third
 # value is the camera azimuth (200 from behind, 320 from the front left; default the step's).
 SUBSTEPS = {
- 5:[('**Input and fuse:**',['hw_pack','lead_pack','hw_xt60_pack','lead_pack_pos','hw_fuse'],200),
-    ('**Power switch:**',CONTROLS,325),  # show all four tabs from inside
+ 5:[('**Input and fuse:**',['hw_pack','lead_pack','hw_xt60_pack','lead_pack_pos','hw_fuse'],30),
+    ('**Power switch:**',CONTROLS,215),
     ('**XT60 Y:**',BOARDS+['hw_xt60_hat','hw_xt60_ddsm']),
     ('**Arm and wheels:**',BOARDS+SERVO_LEADS)],
- 9:[('Fit the two DDSM210 hubs',['chassis']+MOUNTS+WHEELS),('Fit the rear caster',['chassis','hw_caster_rear','hw_caster_front','hw_bolts_caster']),('Fit the fixed battery shelf',BATTERY,200)],
+ 8:[('**Bottom screws:**',['chassis']+PI_BASE),('**Access check:**',['chassis','hw_pi_screw','hw_caster_support'])],
+ 9:[('**Large caster:**',['chassis']+CASTERS[:3]),('**Metal seats:**',CASTERS[:3]),('**Anti-tip:**',['chassis',CASTERS[-1]],30)],
  10:[('**Check the keys:**',MOUNTS), ('**Load the locknuts:**',MOUNTS+['hw_bolts_wheel']),
      ('**Seat each hub:**',MOUNTS+HUBS+HUB_SCREWS), ('**Route the lead:**',MOUNTS+HUBS),
      ('**Bolt to the floor:**',['chassis']+MOUNTS+WHEELS), ('**Check before power:**',MOUNTS+WHEELS)],
- 11:[('Drop the shoulder_lift servo',['chassis']),('Fit the electronics deck',['electronics_deck']+PI_BASE),
-     ('Fit the inverted DDSM',['electronics_deck','hw_pi5','hw_hat','hw_ddsm_hat'],320),
-     ('Slide the four clips',['electronics_deck']+PI,320)],
- 12:[('Wrap a **20 mm soft keeper**',['battery_deck','hw_keeper','hw_pack']),
-     ('Fit the push-fit hinge',['battery_deck','battery_hatch'],225),
-     ('Seat the shelf',['battery_deck','battery_stop','electronics_deck']),
-     ('Snap the **round ON/OFF rocker**',['body_shell','hw_button']),
-     ('Lift the flap',['battery_deck','battery_hatch','body_shell','hw_pack'],215)],
- 13:[('Pack and coupling',['hw_pack','lead_pack','lead_pack_pos']+BAY,200),('Pi and HAT stack',PI),('HAT XT60',BOARDS+['hw_xt60_hat','hw_xt60_ddsm']),('Rear controls',CONTROLS,200),('Pi USB plugs',['hw_pi5','hw_usb_plugs']),('Servo leads',BOARDS+SERVO_LEADS)],
+ 11:[('**Shoulder:**',['chassis',ARM_SERVOS[0]]),('**Board stack:**',PI),
+     ('**Holder:**',PI+HOLDER+['chassis']),('**Camera:**',HOLDER+CAMERA,35)],
+ 12:[('**Rocker:**',['body_shell','hw_button']),('**Pack gauge:**',['chassis']+BATTERY+HUBS),
+     ('**Plug access:**',BATTERY+['hw_xt60_pack','lead_pack'])],
+ 13:[('Pack and coupling',['hw_pack','lead_pack','lead_pack_pos']+BAY,30),('Pi and HAT stack',PI),('HAT XT60',BOARDS+['hw_xt60_hat','hw_xt60_ddsm']),('Rear controls',CONTROLS,30),('Pi USB plugs',['hw_pi5','hw_usb_plugs']),('Servo leads',BOARDS+SERVO_LEADS)],
+ 18:[('**Shell off:**',OPEN,235),('**Battery side:**',OPEN,45)],
 }
-REAR_VIEW = {12}          # step numbers viewed from behind
+REAR_VIEW = {12,14,15}   # +Y service end
 ARM_NOTE = 16
 
 # Unique substring of a BOM item -> the guide steps that use it.
 BOM_USE = [
-    ('Raspberry Pi 5', [4, 7, 11, 18]), ('Active Cooler', [4, 11]), ('microSD', [7]),
-    ('Waveshare IMX335', [17, 18]), ('IMX335-B supplied', [8, 13, 17]), ('Orbbec Gemini', [8, 14, 15, 18]),
-    ('Right-angle USB-C', [13, 14, 15, 18]), ('Short USB-A', [4, 7, 13]), ('Externally powered', [18]),
+    ('Raspberry Pi 5', [4, 7, 8, 11, 18]), ('Active Cooler', [4, 8]), ('microSD', [7]),
+    ('Waveshare IMX335', [17, 18]), ('IMX335-B supplied', [11, 13, 17]), ('Orbbec Gemini', [11, 14, 18]),
+    ('Right-angle USB-C', [11, 13, 14, 18]), ('Short USB-A', [4, 7, 13]), ('Externally powered', [18]),
     ('Feetech STS3215', [5, 7, 11, 13, 16]), ('Waveshare DDSM210', [7, 9, 10, 13]),
-    ('Waveshare Bus Servo Driver', [4, 5, 7, 11]), ('3S drone LiPo', [5, 6, 9]),
-    ('External 3S LiPo balance charger', [5,9]), ('MINI blade fuse', [5, 6, 13]), ('MINI inline fuse holder', [5, 6, 13]),
+    ('Waveshare Bus Servo Driver', [4, 5, 7, 11]), ('3S drone LiPo', [5, 6, 12]),
+    ('External 3S LiPo balance charger', [5,12]), ('MINI blade fuse', [5, 6, 13]), ('MINI inline fuse holder', [5, 6, 13]),
     ('XT60-M to F2', [5, 6, 12, 13]), ('XT60-F to F2', [5, 6, 12, 13]),
     ('XT60 parallel Y', [4, 5, 6, 13]),
-    ('Regulated 12 V DC supply', [5, 6, 18]), ('Round DPST rocker', [4, 5, 6, 9, 12, 13]),
+    ('Regulated 12 V DC supply', [5, 6, 18]), ('Round DPST rocker', [4, 5, 6, 12, 13]),
     ('Waveshare DDSM Driver', [4, 5, 7, 11, 13]), ('Caster #2692', [9]), ('Caster #955', [9]),
-    ('20 mm soft keeper tape', [5, 9, 12, 13]), ('PETG chalk', [1, 2, 3]),
+    ('20 mm soft keeper tape', [5, 12, 13]), ('PETG chalk', [1, 2, 3]),
 ]
 # In wiring order. The power view uses the same rows and progress as Buy.
 POWER_ITEMS = ('3S drone LiPo', 'Regulated 12 V DC supply', 'MINI inline fuse holder',
                'MINI blade fuse', 'XT60-M to F2', 'Round DPST rocker', 'XT60-F to F2', 'XT60 parallel Y')
 HARDWARE_USE = {
-    'F-HUB': [9, 10],
-    'F-M3x12': [9, 10], 'F-M3-LOCK': [9, 10],
-    'F-M3x6': [8, 9, 17],
+    'F-HUB': [10], 'F-M3x12': [10], 'F-M3-LOCK': [10],
+    'F-M3x6': [11, 17], 'F-K30': [9,11], 'F-SEAT': [9],
+    'F-M25x6': [4,8,11], 'F-PI-POST': [4,8], 'F-HAT-POST': [4,11], 'F-SHIM': [4,11],
     'F-PI-HAT': [4, 11], 'F-WRIST-M2': [17], 'F-955': [9], 'F-SERVO': [7, 11, 16],
 }
 
@@ -103,8 +102,6 @@ HARDWARE_USE = {
 def explode(name):
     """Illustrative separation only; never a collision-checked insertion path. Purchased parts carry their own."""
     if name in ARM: return [0, 0, 90]
-    if name == 'battery_hatch': return [0, -45, 0]
-    if name in CLIPS: return [0, -22 if 'rear' in name else 22, 0]
     if name.startswith('wheel_'): return [-45 if 'left' in name else 45, 0, 0]
     if name in FRONT: return [0, 55, -12]
     return [0, 0, 45]

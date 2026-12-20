@@ -52,16 +52,19 @@ class PiHarness(unittest.TestCase):
     def test_guide_inventory_and_sources(self):
         guide = json.loads((ROOT / 'guide/data/guide.json').read_text())
         nodes = set(guide['steps'][-1]['scene']['nodes'])
-        self.assertTrue({'hw_pi5', 'hw_hat', 'hw_ddsm_hat', 'hw_pack', 'battery_deck',
-                         'battery_hatch', 'battery_deck', 'hw_button', 'hw_fuse',
+        self.assertTrue({'hw_pi5', 'hw_hat', 'hw_ddsm_hat', 'hw_pack', 'hw_keeper',
+                         'body_front_panel', 'gemini_holder', 'hw_button', 'hw_fuse',
                          'hw_xt60_hat', 'hw_xt60_ddsm', 'hw_wheel_left', 'hw_wheel_right'} <= nodes)
         self.assertEqual(sum(n.startswith('hw_arm_servo_') for n in nodes), 5)
         self.assertNotIn('hw_hinge_pin', guide['parts'])
         self.assertFalse(any('stainless rod' in row['item'].lower() for row in guide['bom']['purchased']))
-        self.assertEqual(guide['parts']['battery_hatch']['explode'], [0,-45,0])
-        hinge_views = [s['hinge'] for s in guide['steps'][11]['substeps'] if 'hinge' in s]
-        self.assertEqual([v['angle'] for v in hinge_views],[-25.,-94.])
-        self.assertEqual(hinge_views[0]['pivot'],hinge_views[1]['pivot'])
+        self.assertFalse({'battery_hatch','battery_deck','battery_stop','electronics_deck'} & nodes)
+        self.assertEqual(guide['parts']['body_front_panel']['explode'], [0,55,-12])
+        hinge = guide['steps'][14]['scene']['nodes']['body_front_panel']['hinge']
+        self.assertEqual(hinge['angle'],25.)
+        self.assertAlmostEqual(hinge['pivot'][1],84.)
+        for view in guide['steps'][-1]['substeps']:
+            self.assertEqual(set(view['nodes']), nodes-{'body_shell','body_front_panel','hw_button'})
         self.assertFalse({'hw_jack', 'hw_bms', 'hw_pad', 'hw_pack_foam', 'lead_balance',
                           'lead_bms_bneg', 'lead_bms_pneg'} & nodes)
         rows = guide['bom']['purchased']

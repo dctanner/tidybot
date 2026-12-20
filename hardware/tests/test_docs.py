@@ -24,7 +24,7 @@ class Docs(unittest.TestCase):
         parts = manifest()["parts"]
         custom = {p["id"]: p["file"] for p in parts if p["material"] == "petg"}
         official = {p["id"]: f"cad/print/so101/{p['id']}.stl" for p in parts if p["material"] != "petg"}
-        self.assertEqual((len(custom), len(official)), (14, 6))
+        self.assertEqual((len(custom), len(official)), (7, 6))
         self.assertIn("wrist_camera_mount", custom)
         self.assertEqual(rows, {**custom, **official})
         for file in rows.values():
@@ -49,13 +49,18 @@ class Docs(unittest.TestCase):
 
     def test_guide_matches_its_sources(self):
         guide = json.loads((ROOT / "guide/data/guide.json").read_text())
-        self.assertEqual((len(guide["prints"]), len(guide["steps"])), (20, 18))
+        self.assertEqual((len(guide["prints"]), len(guide["steps"])), (13, 18))
         self.assertFalse(any(p['id'].startswith('ddsm_') for p in guide['prints']))
         for i in (4,11):
             step = guide['steps'][i-1]
             self.assertIn('F-PI-HAT',{f['code'] for f in step['fasteners']})
-            self.assertTrue({'hw_pi5','hw_hat','hw_ddsm_hat'} <= set(step['purchased']))
-            self.assertEqual(sum(n.startswith('pcb_clip_') for n in step['printed']),4)
+            self.assertTrue({'hw_pi5','hw_hat','hw_ddsm_hat','hw_brass_lower','hw_brass_upper','hw_stack_screw','hw_washer'} <= set(step['scene']['nodes']))
+            self.assertIn('gemini_holder',step['printed'])
+        self.assertIn('hw_pi_screw',guide['steps'][7]['purchased'])
+        self.assertNotIn('hw_caster_support',guide['steps'][7]['scene']['nodes'])
+        self.assertIn('hw_caster_support',guide['steps'][8]['purchased'])
+        self.assertAlmostEqual(guide['parts']['hw_wheel_left']['c'][1],34.)
+        self.assertAlmostEqual(guide['parts']['hw_pack']['bb'][0][2],23.)
         self.assertFalse(guide["release_approved"])
         for file, digest in guide["generated"]["sources"].items():
             self.assertEqual(sha(ROOT / file), digest, f"guide.json is stale for {file}: regenerate the guide")
@@ -76,7 +81,7 @@ class Docs(unittest.TestCase):
         rows = {h['code']: h for h in parse_bom()['hardware']}
         buttons = {code: row['qty'] for code, row in rows.items()
                    if row['item'].startswith('M3 × ') and 'button head' in row['item']}
-        self.assertEqual(buttons, {'F-M3x6': 3+2+2, 'F-M3x12': 4})
+        self.assertEqual(buttons, {'F-M3x6': 2+2, 'F-M3x12': 4})
         self.assertEqual(rows['F-M3-LOCK']['qty'],4)
         self.assertIn('DIN 985',rows['F-M3-LOCK']['item'])
         self.assertFalse({'F-M3x8','F-M3-NUT'} & rows.keys())
@@ -88,15 +93,18 @@ class Docs(unittest.TestCase):
         for offer in rows['F-HUB']['offers'].values():
             self.assertIn('waveshare.com/wiki/UGV_Suspension',offer['source_html'])
             self.assertIn('987990-SPK30-2-5-12-CS-BZP',offer['source_html'])
-        self.assertFalse({'F-M25x10','F-HAT-POST','F-PI-POST','F-M3x50'} & rows.keys())
+        self.assertFalse({'F-M25x10','F-M3x50'} & rows.keys())
+        pending = {'F-PI-POST':4,'F-HAT-POST':4,'F-M25x6':8,'F-SHIM':4,'F-K30':4,'F-SEAT':3}
+        for market in ('UK','US'):
+            self.assertEqual({k:v['qty'] for k,v in rows.items() if v['offers'][market]['unit'] is None},pending)
         self.assertFalse({'F-INS','F-TRAY','F-PI-DECK','F-HAT-TOP'} & rows.keys())
         self.assertNotIn('F-WRIST-SP',rows)
         self.assertEqual(rows['F-WRIST-M2']['qty'],4)
         self.assertEqual(rows['F-WRIST-M2']['offers']['US']['unit'],0)
         buy=[h for h in rows.values() if h['supply']=='buy']
-        self.assertEqual((len(buy),sum(h['qty'] for h in buy)),(4,21))
-        self.assertEqual(sum(h['qty']*h['offers']['US']['unit'] for h in buy),800)
-        self.assertEqual(sum(h['qty']*h['offers']['UK']['unit'] for h in buy),619)
+        self.assertEqual((len(buy),sum(h['qty'] for h in buy)),(10,45))
+        self.assertEqual(sum(h['qty']*h['offers']['US']['unit'] for h in buy if h['code'] not in pending),650)
+        self.assertEqual(sum(h['qty']*h['offers']['UK']['unit'] for h in buy if h['code'] not in pending),502)
         self.assertEqual(rows['F-HUB']['qty'], 6)
         self.assertIn('self-tapping', rows['F-HUB']['item'])
 
@@ -107,7 +115,8 @@ class Docs(unittest.TestCase):
         self.assertEqual({r['code'] for r in bom['hardware'] if r['supply']=='included'},
                          {'F-PI-HAT','F-955','F-SERVO','F-WRIST-M2'})
         self.assertEqual(HARDWARE_USE['F-WRIST-M2'],[17])
-        self.assertEqual(HARDWARE_USE['F-M3x6'], [8,9,17])
+        self.assertEqual(HARDWARE_USE['F-M3x6'], [11,17])
+        self.assertEqual(HARDWARE_USE['F-K30'], [9,11])
         self.assertIn(11,HARDWARE_USE['F-SERVO'])
         self.assertEqual({code for code,steps in HARDWARE_USE.items() if 10 in steps},
                          {'F-HUB','F-M3x12','F-M3-LOCK'})
@@ -135,7 +144,7 @@ class Docs(unittest.TestCase):
                     self.assertIn('href="https://www.waveshare.com/', row['offers']['US']['source_html'])
         for market, symbol, currency in [('UK','£','GBP'), ('US','$','USD')]:
             total = sum(p['offers'][market]['unit'] * p['qty'] for p in bom['purchased'] + bom['hardware']
-                        if p['supply'] == 'buy')
+                        if p['supply'] == 'buy' and p['offers'][market]['unit'] is not None)
             self.assertEqual(published['totals'][market], total)
             self.assertIn(f'{symbol}{total/100:,.2f} {currency}', (ROOT / 'BOM.md').read_text().splitlines()[0])
         for invalid in ('', '$0.00', '-$1.00', '£4.50', '$1.005'):

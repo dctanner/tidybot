@@ -1,25 +1,14 @@
-# Gemini 335 · integral tower mount
+# Gemini 335 · one-piece holder
 
-Two independent rounded ears grow from the tower sides. Each is 3 mm thick at its screw. A separate 20 mm wide lip on the tower centre projects up to 4 mm under the camera. Its front edge is 1.6 mm thick. **Keep holding the camera until both screws are secure.** The lip is not a stand.
-
-The two coplanar seats set the 10.3° downward aim. The camera face stays at Z64, nominally 0.8 mm behind the panel. The front panel carries no camera load.
-
-## Fastener limits
-
-- Use two M3 × 0.5 button heads, nominally 6 mm **under the head**, on 45 mm centres. Head Ø5.4–5.7 mm, height ≤1.8 mm. Check suitable spare horn screws first. No washers, nuts or inserts.
-- Each Ø3.4 mm hole goes straight through **3.0 mm of plastic along the screw axis**. The screw head sits on the flat back of the wing and projects into the space beside the tower. Do not countersink or recess it.
-- **3.0 mm is the maximum permitted entry, not a minimum.** A measured 6.0 mm screw through a 3.0 mm wing gives exactly 3.0 mm. A 6.2 mm screw gives 3.2 mm and must not be used. A thin printed wing can also give excess projection. Select slightly shorter screws within the nominal size when needed. Account for measurement uncertainty.
+`gemini_holder.step` spans the electronics stack. Its two L-shaped supports are joined at PCB level by a 4 × 3.5 mm rib. Each 12 × 8 mm pad bears under the camera; the supports are 45 mm apart. The 33 mm centre opening stays clear. The nominal camera face centre is (0, −78, 104.2) mm, tilted 12° down.
 
 ## Assembly
 
-1. **Work on the unpowered bare chassis** before fitting the decks, wheels, arm, leads or shell. Inspect both holes, the two seating faces and the lip for strings, burrs and distortion. Confirm straight access with a long, slim 2 mm hex driver.
-2. **Measure without the camera.** Seat each button flat against the rear of its wing. Measure projection past the inclined face along the screw axis. Aim for 2.8–3.0 mm with the upper measurement bound no greater than 3.0 mm. If unsure, stop. Remove both screws and keep each paired with its hole.
-3. Bring the Gemini directly in from the front, glass forward, USB-C to the robot’s left. Hold its rear edge on the short centre lip against both ears. Both holes must line up without rocking, forcing or pulling the camera into position with a screw.
-4. Keep supporting the camera. Start both screws straight from behind, following the hole axes rather than the horizontal floor. Alternate sides until the heads sit flat. **0.4 N·m is the camera limit**, not a qualified tightening torque for the print. Stop on any binding, deformation or misalignment.
-5. Fit and strain-relieve the compact USB-C cable, keeping the path clear of the shell. Install the [front panel](FRONT_PANEL.md) last. To service the camera, disconnect all power and remove the panel, shell and obstructions to the driver path. Hold the camera, withdraw both screws and lift it off the lip. Never lift the robot by the camera.
+1. With power disconnected, finish the [board stack](DDSM_STACK.md). Confirm four insulating shims, 0.2 mm thick. Start the four M2.5 × 6 buttons through the holder and upper board. The holder must sit flat on the shims and tower, not on board components.
+2. Start one K30 countersunk plastic thread-former, 3 × 8 mm including head, through the Ø3.4 mm clearance hole into the Ø2.5 mm tower pilot. Confirm the head sits flush and the assembly does not bow. Measure the actual head, tip, pilot and grip first. Test a matching coupon. This is not an M3 machine screw.
+3. **Before installing the camera**, seat both M3 × 6 buttons through the inclined uprights. Measure tip projection perpendicular to the camera back: **3 mm maximum**. Nominal grip is exactly 3 mm. Reject thin seats and long screws; even a 6.2 mm screw in a 3 mm seat exceeds the limit.
+4. Remove both screws, support the camera on the two pads and start the screws straight from behind. Use the short arm of a 2 mm hex key; the tower obstructs a long straight driver. Fit the camera last because it blocks holder screw access. Follow the camera maker's torque limit.
 
-## What has been checked
+## Cable hold
 
-[Nominal STEP checks](../cad/generated/validation/gemini.json) cover lip contact, flat head seats, round shank holes, front approach, straight Ø5 × 100 mm driver and rear screw feed. Nominal minimum driver clearance is 1.26 mm. The 3 mm entry limit must still be checked physically on each wing. The checks cannot qualify actual seating, retention, vibration, driver handles or [camera calibration](CAMERA_CALIBRATION.md).
-
-A compact 11 mm plug allocation is not a selected cable. The 20.3 mm boot still interferes with the shell or panel. Check the actual boot through the entire shell fitting path. See [open issues](STATUS.md).
+Turn the USB elbow inward. Check the glass, plug, lead bend and strain relief through shell descent. The [digital screen](../cad/generated/validation/gemini.json) found 132 failures in 180 plug cases. No specific cable is qualified. Verify lens clearance, visibility and [calibration](CAMERA_CALIBRATION.md) with the real assembly.

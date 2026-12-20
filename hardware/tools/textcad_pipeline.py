@@ -42,7 +42,8 @@ def refresh(tag):
                 # Include the wrist camera mount at its nominal, unverified joint.
                 args += ['--allow-unverified-reference']
             if kind == 'assembly':
-                args += ['--assembly', '--pose', '{"shoulder_lift":0,"elbow_flex":1.457,"wrist_flex":-1.2,"wrist_roll":0,"gripper":0.2}']
+                # Match the open-arm chassis review view. Display only, not a control target.
+                args += ['--assembly', '--pose', '{"shoulder_lift":0.08,"elbow_flex":0.45,"wrist_flex":0.455,"wrist_roll":0,"gripper":0.34}']
             code = run(recorder + [tag+'-'+kind] + wrapper + args, (0, 1))
             verify_export(ROOT / paths[kind])  # exit 1 requires complete verifiable output
             status |= code

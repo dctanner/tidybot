@@ -16,26 +16,32 @@ class Current(unittest.TestCase):
 
 @unittest.skipUnless(HAS_CAD, "needs .venv-cad")
 class Leads(unittest.TestCase):
-    def test_harness_clears_the_pack_and_fixed_shelf(self):
+    def test_harness_clears_the_pack_and_stack(self):
         import build123d as b
         from cad_common import box
-        from cad_hatch import pack
+        from cad_hatch import pack, input_connector
         from guide_hardware import LEADS
         from validate_liners import collision
-        fixtures = robot_parts('chassis', 'battery_deck', 'electronics_deck')
+        fixtures = robot_parts('chassis', 'gemini_holder', 'wheel_mount_left', 'wheel_mount_right')
         fixtures['pack'] = pack()
         from guide_hardware import FUSE_BOUNDS
         fuse = box(*FUSE_BOUNDS)
         for name, shape in {**fixtures, **robot_parts('body_shell')}.items():
             self.assertGreater(fuse.distance_to(shape), .09, name)
-        unplug=box(-27,15,-150,-63.4,37.5,54.)
+        unplug=input_connector(withdrawal=True)
+        fixtures['fuse'] = fuse
         for name,shape in fixtures.items():self.assertLess(collision(unplug,shape),1e-5,name)
         for lid, _, _, colour, r, pts in LEADS:
             for i, (a, c) in enumerate(zip(pts, pts[1:])):
                 centre = b.Edge.make_line(a, c)
                 for name, shape in fixtures.items():
                     # Only the short terminating segment is exempt for its own device.
-                    if i==0 and name=='pack' and lid=='lead_pack':continue
+                    if (i==0 and name=='pack' and lid=='lead_pack') or (
+                            i==len(pts)-2 and name=='fuse' and lid=='lead_pack_pos'):
+                        # Terminate on the connector surface, not inside the device.
+                        self.assertAlmostEqual(centre.distance_to(shape),0)
+                        self.assertFalse(shape.is_inside(b.Vector(*((np.array(a)+c)/2))))
+                        continue
                     radius = 2*r if colour in ('pair', 'signal_pair') else r
                     self.assertGreaterEqual(centre.distance_to(shape), radius, f'{lid}[{i}] / {name}')
 

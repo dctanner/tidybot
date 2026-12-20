@@ -1,0 +1,57 @@
+from pathlib import Path
+import json, sys
+HERE = Path(__file__).resolve().parent
+ROOT = next((p for p in HERE.parents
+             if (p / 'tools/textcad_catalog.py').is_file()
+             and (p / 'requirements-texttocad.lock').is_file()), None)
+if ROOT is None:
+    raise ValueError('Native model document must live inside its repository checkout')
+sys.path.insert(0, str(ROOT / 'tools'))
+from cad import model
+from textcad_catalog import read_catalogue, verify_hashes
+from textcad_native import part_shape, assembly_shape
+
+def configured_part(name):
+    request = json.loads((HERE / 'request.json').read_text())
+    verify_hashes(request['inputs_sha256'])
+    catalogue = read_catalogue()
+    part = next(p for p in catalogue['parts'] if p['id'] == name)
+    return part_shape(part, catalogue, request['frame'], request['pose'],
+                      allow_unverified_reference=request['allow_unverified_reference'])
+
+@model
+def part_chassis():
+    return configured_part('chassis')
+
+@model
+def part_gemini_holder():
+    return configured_part('gemini_holder')
+
+@model
+def part_wheel_mount_left():
+    return configured_part('wheel_mount_left')
+
+@model
+def part_wheel_mount_right():
+    return configured_part('wheel_mount_right')
+
+@model
+def part_body_shell():
+    return configured_part('body_shell')
+
+@model
+def part_body_front_panel():
+    return configured_part('body_front_panel')
+
+@model
+def part_wrist_camera_mount():
+    return configured_part('wrist_camera_mount')
+
+if __name__ == '__main__':
+    model.export(part_chassis(), HERE / 'chassis.stl', tolerance=0.02, angle=5)
+    model.export(part_gemini_holder(), HERE / 'gemini_holder.stl', tolerance=0.02, angle=5)
+    model.export(part_wheel_mount_left(), HERE / 'wheel_mount_left.stl', tolerance=0.02, angle=5)
+    model.export(part_wheel_mount_right(), HERE / 'wheel_mount_right.stl', tolerance=0.02, angle=5)
+    model.export(part_body_shell(), HERE / 'body_shell.stl', tolerance=0.02, angle=5)
+    model.export(part_body_front_panel(), HERE / 'body_front_panel.stl', tolerance=0.02, angle=5)
+    model.export(part_wrist_camera_mount(), HERE / 'wrist_camera_mount.stl', tolerance=0.02, angle=5)

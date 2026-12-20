@@ -83,11 +83,8 @@ def download_allowlist(root=ROOT):
     if hardware['file'] != 'cad/generated/hardware/hardware.glb':
         raise ValueError('Unexpected purchased-part layer')
     allow[hardware['file']] = hardware['sha256']
-    allow['docs/img/pi5-hatch.jpg'] = doc['generated']['sources']['docs/img/pi5-hatch.jpg']
-    for filename in ('README.md','map.png','joints.png','nose.png','cradle.png','Gemini-only.stl','Retest.stl','Nose-only.stl','bench.html','TidyBot-fit.3mf','TidyBot-fit.stl',
-                     'PCB-only.stl','Hardware-only.stl','Servo-spares.stl','Mounts-only.stl'):
-        path='fit-check/'+filename
-        allow[path]=doc['generated']['sources'][path]
+    image = 'design/review/Chassis-review.png'
+    allow[image] = doc['generated']['sources'][image]
     # Only source documents actually bound to this guide, not private markdown.
     allow.update({p: h for p, h in doc['generated']['sources'].items() if p.endswith('.md') and
                   (p.startswith('docs/') or p in {'BOM.md', 'POWER.md', 'PRINTING.md', 'cad/bambu/README.md',
@@ -108,7 +105,7 @@ mimetypes.add_type('text/javascript', '.js')
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     downloads = {}
-    static_files = {'index.html', 'app.js', 'app.css', 'ddsm-mount.png', 'wrist-mount.png', 'push-fit.png', 'wheel-mount.png', 'data/guide.json'} | {
+    static_files = {'index.html', 'app.js', 'app.css', 'wrist-mount.png', 'wheel-mount.png', 'data/guide.json'} | {
         str(p.relative_to(APP)) for p in (APP/'vendor').glob('*.js')}
 
     def translate_path(self, url):

@@ -2,24 +2,27 @@
   "units": "mm",
   "inputs_sha256": {
     "tools/cad_common.py": "8c498f46bbbace1d85c2e611c650bcd7e2301ab5142b9fd9fc02062d4d27d7bc",
-    "tools/cad_custom.py": "21dea30d3488520b8ac2e904f386e031ec20d66fc97e48b889810339c48acd6d",
-    "tools/cad_ddsm_hat.py": "c8213a67cad8f75e4cd9816c4664d045a58b3a16b427a9b99a6fead14b9c309f",
-    "tools/cad_fixings.py": "de56f76ec44e73e3ab9cba15bc8b078a2b05d475140474d98a1563d46c0b33e9",
-    "tools/cad_front_panel.py": "42eeed146ef0e6334b14fffde32a8d600da331ecd70beeb69c0373ae967bc23e",
-    "tools/cad_gemini.py": "00ad5e3e6acd91cdb5b63cee2c8ff3444efb72a95445480a0d9fa4385acea47b",
-    "tools/cad_hat_mount.py": "07ceb42fc3af406d82f0b14b4854c28fd8a12c6cb8d47d84b8184b9241202a61",
-    "tools/cad_hatch.py": "ae9be3a05cced9864bad8ea9f3dc01ece63910416fc6fc91677a2f15e500a90b",
-    "tools/cad_locks.py": "d3d51a14af4e310db1a5c5d3425386b41fb68a07f3ba59b036eeb706734bf695",
-    "tools/cad_pi5.py": "3513de6dde4d90fd1584588edf1731786ff745e6b4d2a18efd5e3ddfa0be035e",
-    "tools/cad_shell.py": "1a749d4f48d3abb47e8907f25b56a1688236fb58502a50109550cc2cfaac5aaf",
-    "tools/cad_shoulder.py": "026e0faec5a5fe71f57235e9afca1f2671472e1eae224b598c2385fa0f97b094",
+    "tools/cad_custom.py": "9771bf74140e13d5d8eff76d906fa4d3d2ea6700a0add6505f953cb567bc45f7",
+    "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",
+    "tools/cad_fixings.py": "fdd792cf6228671355201728055b6a16dbc18328370c7609ed98a8875fa93a99",
+    "tools/cad_front_panel.py": "118a41132258cbf1828a651efbb968199ebb6f9a8cba9e3d2f5b525bbedd51c7",
+    "tools/cad_gemini.py": "7773fe29ee122efd9b137ce6d08d14a8fd4315bdaeeb6dca6af622fb8ffec0c8",
+    "tools/cad_hat_mount.py": "cfd0093e952079c95a7a5ac6ffe78a063a6497d415b76e94b42c8266fb9036c1",
+    "tools/cad_hatch.py": "50f607738090b9720725679865a885700191a1caf54dc1f40a124b0492306a9d",
+    "tools/cad_locks.py": "499cf499a6285a13a1ae10b196672e3afc78e8c82a09ae364e4d42eede8f6022",
+    "tools/cad_pi5.py": "1ff5e858872275d0fcbfefc571af7757978e434bc9ac18fbb1da888a4a6a9109",
+    "tools/cad_shell.py": "4ed3ddb137efadd788bac1d2ce97ab5cb3f5ba242e2149a6e1ea9a79a83e5c9d",
+    "tools/cad_shoulder.py": "a4dd045892aa956118598a2100125e36767068dd6384ec8ae827bc57d9f33c42",
+    "tools/cad_stack.py": "27168072f5d0795b757196f32492bb0156cd17cfef2f8c432ddc34bb3b7930df",
     "tools/cad_tower_skin.py": "c8f66ebc153ca4d52c91bee02f97ed3421a46944f05f714c0299fb66a5b9628d",
     "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
-    "tools/cad_wheels.py": "ca5abf2349b95cf832b6208b4b1bc82e3bbd47aaabd3b96223106c50af630d89",
+    "tools/cad_wheel_braces.py": "a3379287f381ce1dffc684d280f521a401b2a56c3834b1cb44e6a431b0482c97",
+    "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
     "tools/cad_wrist.py": "0590a8cad534edb2653afe96939fd516fa8ada7f42926aa99779ddf4db9b32c0",
-    "tools/datums.py": "13e89a4f1ad614b77b0546dbc62b4320b3d3b5296c1984463449cf8559455b4d",
-    "tools/params.py": "8e9f2fade3f0a698fa6125b508d9511adefc04c85bf5e32afbc83fa01d37dfc2",
-    "tools/release_step.py": "026e8351c0e3485a3488b0fb9cddade502b0686ac1624e383397a619a9ca62d2",
+    "tools/datums.py": "6d62c09196cc744e037bd4bec419dfedc21b3e1fb5e83b43336866575ed83507",
+    "tools/params.py": "a88bee12056a33c3d94651915744a6d4cd1dfd1d8eeb5e245e0135e4d83605b7",
+    "tools/panel_envelopes.py": "e56b4ecb8f2c3a3d864393931c02c66dfb80b6d1046dd4b90ad4027a9a377506",
+    "tools/release_step.py": "83c98a4a64205ee67eb598722a7538a5af20f50bb8e52c30234240cf8b41da24",
     "tools/textcad_frames.py": "aab38d0d2979459b99ff5afae26d370f02cfa055f016f7a58e2a6391ee5cfe57",
     "cad/vendor/so101/so101_new_calib.urdf": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
     "cad/vendor/so101/so101_new_calib_camera.urdf": "4bc858e08883abfd6d5febeb07d5c4b7f682a4cd34c0ec35f821c5feac166060",
@@ -55,181 +58,7 @@
         ]
       ]
     },
-    "battery_deck": {
-      "link": "robot",
-      "link_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    "electronics_deck": {
-      "link": "robot",
-      "link_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    "battery_stop": {
-      "link": "robot",
-      "link_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    "pcb_clip_rear_left": {
-      "link": "robot",
-      "link_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    "pcb_clip_front_left": {
-      "link": "robot",
-      "link_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    "pcb_clip_rear_right": {
-      "link": "robot",
-      "link_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    "pcb_clip_front_right": {
+    "gemini_holder": {
       "link": "robot",
       "link_from_source": [
         [
@@ -346,35 +175,6 @@
       ]
     },
     "body_front_panel": {
-      "link": "robot",
-      "link_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    "battery_hatch": {
       "link": "robot",
       "link_from_source": [
         [
@@ -610,21 +410,21 @@
   "robot_from_arm_base": [
     [
       0.0,
+      1.0,
+      0.0,
+      -1.1625871077223255
+    ],
+    [
       -1.0,
       0.0,
-      1.1625871077223255
-    ],
-    [
-      1.0,
       0.0,
-      0.0,
-      -55.234548502058146
+      73.23454850205815
     ],
     [
       0.0,
       0.0,
       1.0,
-      10.148084490376306
+      22.600002029609612
     ],
     [
       0.0,
@@ -645,7 +445,7 @@
         0.0,
         1.0,
         0.0,
-        11.0
+        34.0
       ],
       [
         0.0,
@@ -671,7 +471,7 @@
         0.0,
         1.0,
         0.0,
-        11.0
+        34.0
       ],
       [
         0.0,
@@ -1005,7 +805,7 @@
           0.0,
           1.0,
           0.0,
-          11.0
+          34.0
         ],
         [
           0.0,
@@ -1042,7 +842,7 @@
           0.0,
           1.0,
           0.0,
-          11.0
+          34.0
         ],
         [
           0.0,

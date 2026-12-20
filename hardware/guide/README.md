@@ -2,7 +2,7 @@
 
 A local web app for building TidyBot: every print with a 3D preview and download, the shopping list, and the assembly steps with a 3D view. Prototype build guide.
 
-20 print definitions: 14 custom PETG parts including the IMX335-B holder, and 6 official SO-101 arm parts.
+13 print definitions: 7 custom PETG parts including the one-piece Gemini holder and optional IMX335-B mount, and 6 official SO-101 arm parts. Open **G-18 → Shell off** (`#/step/G-18/shell-off`) or **Battery side** (`#/step/G-18/battery-side`) for a cutaway.
 
 ## Run from `hardware/`
 
@@ -17,19 +17,18 @@ The server listens on loopback by default; `--port` changes the port and `--host
 | View | Content |
 |---|---|
 | Overview | Counts, progress, in-app documents, open issues |
-| Print | All 20 files with material, colour, orientation and download. Custom parts download as STEP, with a derived STL; official parts download as their original STL. |
+| Print | All 13 files with material, colour, orientation and download. Custom parts download as STEP, with a derived STL; official parts download as their original STL. |
 | Buy | One order row per item from `BOM.md`. Included kit contents are pre-checked, read-only and searchable. They disappear under “hide what I already have” and do not count toward buying progress or cost. Optional replacements are separate and do not affect required progress. Assembly steps still show whole-build quantities, including supplied hardware. |
 | Power & operation | The harness shopping list shares its items and checkboxes with Buy. Open the wiring diagram, bench and battery procedures, print checks and build documents here, or go straight to the 3D harness step. |
-| Assemble | 18 steps (G-01 to G-18), each quoting a section of the project documents, with the printed and purchased parts and the leads involved shown in 3D. Bench steps (dry-fit, power harness, power tests, servo setup) show the parts where they will sit in the robot, without the printed body. The power harness, chassis, deck and electronics steps are split into sub-steps, one per document bullet or harness-table row: each highlights the relevant parts. The power harness shows endpoints, not complete routing. See [operation](../docs/OPERATION.md) for bench supply substitution. |
+| Assemble | 18 steps (G-01 to G-18) with sourced instructions and 3D models. Mount the Pi before the large caster; install the upper boards, holder and camera in that order. The harness shows endpoints, not complete routing. See [operation](../docs/OPERATION.md) for bench supply substitution. |
 
 Links such as `#/step/G-14`, `#/print/body_front_panel`, `#/buy`, `#/power`, `#/power/wiring` and `#/power/operation` open a view directly. Keys: arrows move between steps, [ and ] between sub-steps, R replay, Space pause, E explode, G ghost, V reset view, D mark done. Progress is stored in your browser only.
 
 ## Limits
 
-- Purchased components use illustrative shapes. Gold marks the wheel locknuts. The four printed PCB clips and adjustable stop are separate prints. Select a part to see what it represents.
-- On Buy, count only checked, surplus servo horn screws. The order and estimate subtract these from seven; assembly still shows full installation counts. The optional fit-check downloads include a wheel foot, floor sample and wrist saddle.
-- The clips set two 20 mm gaps. The upper USB-C plug envelope overlaps the switch allowance; confirm real clearance and GPIO engagement.
-- Leads are tubes along the routes in the harness table of [docs/ELECTRONICS.md](../docs/ELECTRONICS.md). Real leads need slack, and their lengths are estimates.
+- Purchased components use illustrative shapes. The two 20 mm brass tiers, four shims and countersunk anchors need physical verification.
+- Six hardware lines are unpriced. The subtotal excludes them and credits up to four checked surplus M3 × 6 buttons. Installation counts remain unchanged. No fit plates are offered until the gauges match the current design.
+- The [harness](../docs/ELECTRONICS.md) needs physical routing, slack and strain relief checks.
 - The wrist camera mount is shown on its own, not placed on the arm.
 - Step animations are illustrative. They are not checked insertion paths.
 - Fastener quantities shown on a step are totals for the whole build.

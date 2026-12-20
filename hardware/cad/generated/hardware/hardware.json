@@ -1,144 +1,26 @@
 {
  "by": "tools/guide_hardware.py",
  "glb": "cad/generated/hardware/hardware.glb",
- "glb_sha256": "1c098427c68159532ecb988ddaa7e502f083b9e8e05b0b1e6f97335ac351135a",
+ "glb_sha256": "8e57ee6ee01746bac7d7dbaea04279707629dc8d49e02230329c0733d3297871",
  "inputs_sha256": {
-  "tools/guide_hardware.py": "40008404e1b29d570395a946f814d5241f80dc2bddc8400cbf4255e8f703615a",
-  "tools/params.py": "8e9f2fade3f0a698fa6125b508d9511adefc04c85bf5e32afbc83fa01d37dfc2",
-  "tools/datums.py": "13e89a4f1ad614b77b0546dbc62b4320b3d3b5296c1984463449cf8559455b4d",
-  "tools/cad_pi5.py": "3513de6dde4d90fd1584588edf1731786ff745e6b4d2a18efd5e3ddfa0be035e",
-  "tools/cad_hat_mount.py": "07ceb42fc3af406d82f0b14b4854c28fd8a12c6cb8d47d84b8184b9241202a61",
-  "tools/cad_hatch.py": "ae9be3a05cced9864bad8ea9f3dc01ece63910416fc6fc91677a2f15e500a90b",
-  "tools/panel_envelopes.py": "bc22c08c50029f42fe5e8b9d10645de675157a8baa561175ce3e8e9b59ad6695",
-  "tools/cad_custom.py": "21dea30d3488520b8ac2e904f386e031ec20d66fc97e48b889810339c48acd6d",
-  "tools/cad_wheels.py": "ca5abf2349b95cf832b6208b4b1bc82e3bbd47aaabd3b96223106c50af630d89",
-  "tools/cad_fixings.py": "de56f76ec44e73e3ab9cba15bc8b078a2b05d475140474d98a1563d46c0b33e9",
-  "tools/cad_ddsm_hat.py": "c8213a67cad8f75e4cd9816c4664d045a58b3a16b427a9b99a6fead14b9c309f",
-  "cad/current-consumers.json": "e95c0deca27b294987feb09b5361cd09f0d0ed5af3bc046320efc8f541cb470e",
-  "cad/generated/current-model/catalogue.json": "33ffc8bac0a579d9ed33a71aa41d9b22df118a7aa7073af63acb730a6d15d5f6"
+  "tools/guide_hardware.py": "98651059dc7155bce3a4710a50708615812d6aff79fb2e44e52b2145a03d01fc",
+  "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",
+  "tools/cad_fixings.py": "fdd792cf6228671355201728055b6a16dbc18328370c7609ed98a8875fa93a99",
+  "tools/cad_hat_mount.py": "cfd0093e952079c95a7a5ac6ffe78a063a6497d415b76e94b42c8266fb9036c1",
+  "tools/cad_gemini.py": "7773fe29ee122efd9b137ce6d08d14a8fd4315bdaeeb6dca6af622fb8ffec0c8",
+  "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
+  "tools/cad_custom.py": "9771bf74140e13d5d8eff76d906fa4d3d2ea6700a0add6505f953cb567bc45f7",
+  "tools/cad_hatch.py": "50f607738090b9720725679865a885700191a1caf54dc1f40a124b0492306a9d",
+  "tools/cad_pi5.py": "1ff5e858872275d0fcbfefc571af7757978e434bc9ac18fbb1da888a4a6a9109",
+  "tools/params.py": "a88bee12056a33c3d94651915744a6d4cd1dfd1d8eeb5e245e0135e4d83605b7",
+  "tools/datums.py": "6d62c09196cc744e037bd4bec419dfedc21b3e1fb5e83b43336866575ed83507",
+  "tools/panel_envelopes.py": "e56b4ecb8f2c3a3d864393931c02c66dfb80b6d1046dd4b90ad4027a9a377506",
+  "cad/current-consumers.json": "6bef821872974c5fc70ddf111191a1b45f4121cdbdeb75a2395b69cf23e06f84",
+  "cad/generated/current-model/catalogue.json": "b702326cee516fa57e76dada6b3ee159b3cff377423e8b8071950a6abaa59181",
+  "cad/generated/current-model/exports/level-r1-assembly/receipt.json": "3fec3cb46d3293b5a263f17a0e80c8fc7ab2c9723fb571ca3c2b29f009a49792"
  },
- "note": "Purchased parts use simple shapes sized from reference bounds or datasheet dimensions. Positions come from params.py, datums.py, cad_pi5.py, the rear-control envelopes and the harness table in docs/ELECTRONICS.md. Leads are tubes along the harness routes. None of this is a fit check: the Pi/HAT stack height is a display value (the kit is unmeasured), and lead paths are drawn to show the route, not a measured length.",
+ "note": "Build the public guide's purchased-part layer. Coordinates: robot mm, nose \u2212Y.\n\nIllustrative envelopes and connector endpoints only. No routed harness, qualified\nassembly paths or vendor component triangulations are distributed.",
  "parts": {
-  "hw_ddsm_hat": {
-   "label": "DDSM Driver HAT (A), components down",
-   "bom": "Waveshare DDSM Driver",
-   "group": "pi",
-   "explode": [
-    0,
-    0,
-    40
-   ],
-   "approx": "PCB outline only. Four printed combs set two 20 mm gaps. Confirm actual GPIO engagement.",
-   "bb": [
-    [
-     -54.5,
-     -77.4,
-     112.876
-    ],
-    [
-     30.5,
-     -20.4,
-     114.476
-    ]
-   ],
-   "c": [
-    -12.0,
-    -48.9,
-    113.676
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "lead_usb_hat": {
-   "label": "USB ends, both HATs",
-   "bom": "Short USB-A",
-   "group": "usb",
-   "explode": [
-    0,
-    0,
-    25
-   ],
-   "approx": "The upper USB-C boot overlaps the rear switch allowance. Check the actual plug and insulated terminals, unpowered.",
-   "bb": [
-    [
-     10.65,
-     -76.0,
-     91.576
-    ],
-    [
-     43.0,
-     -29.4,
-     114.176
-    ]
-   ],
-   "c": [
-    26.825,
-    -52.7,
-    102.876
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "lead_ddsm": {
-   "label": "Wheel ports P3/P4",
-   "bom": "Waveshare DDSM210",
-   "group": "leads",
-   "explode": [
-    0,
-    0,
-    25
-   ],
-   "approx": "Boot and first bends only; dress extensions clear of tyres.",
-   "bb": [
-    [
-     -73.0,
-     -54.4,
-     96.876
-    ],
-    [
-     -43.17,
-     -38.85,
-     108.376
-    ]
-   ],
-   "c": [
-    -58.085,
-    -46.625,
-    102.626
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "hw_xt60_ddsm": {
-   "label": "Y output 2 \u2192 DDSM HAT XT60",
-   "bom": "XT60 parallel Y",
-   "group": "leads",
-   "explode": [
-    0,
-    0,
-    25
-   ],
-   "approx": "Protected branch; mated end only.",
-   "bb": [
-    [
-     31.1,
-     -37.95,
-     104.726
-    ],
-    [
-     63.0,
-     -22.05,
-     112.826
-    ]
-   ],
-   "c": [
-    47.05,
-    -30.0,
-    108.776
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
   "hw_pi5": {
    "label": "Raspberry Pi 5",
    "bom": "Raspberry Pi 5",
@@ -148,53 +30,23 @@
     0,
     40
    ],
-   "approx": "PCB outline only. Four printed combs set two 20 mm gaps. Confirm actual GPIO engagement.",
+   "approx": "Board outline only. Check header seating, electrical isolation and both 20 mm gaps.",
    "bb": [
     [
      -54.5,
      -76.4,
-     70.0
+     36.5
     ],
     [
      30.5,
      -20.4,
-     71.276
+     37.776
     ]
    ],
    "c": [
     -12.0,
     -48.4,
-    70.638
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "hw_cooler": {
-   "label": "Active Cooler",
-   "bom": "Active Cooler",
-   "group": "pi",
-   "explode": [
-    0,
-    0,
-    40
-   ],
-   "approx": "Simple shape: Raspberry Pi publishes no 3D model of the Active Cooler. Four printed combs set two 20 mm gaps. Confirm actual GPIO engagement.",
-   "bb": [
-    [
-     -34.5,
-     -68.4,
-     71.4
-    ],
-    [
-     11.5,
-     -26.4,
-     84.6
-    ]
-   ],
-   "c": [
-    -11.5,
-    -47.4,
-    78.0
+    37.138
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
@@ -208,209 +60,659 @@
     0,
     40
    ],
-   "approx": "PCB outline only. Four printed combs set two 20 mm gaps. Confirm actual GPIO engagement.",
+   "approx": "Board outline only. Check header seating, electrical isolation and both 20 mm gaps.",
    "bb": [
     [
      -54.5,
      -76.4,
-     91.276
+     57.776
     ],
     [
      10.5,
      -19.4,
-     92.876
+     59.376
     ]
    ],
    "c": [
     -22.0,
     -47.9,
-    92.076
+    58.576
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
-  "hw_pack": {
-   "label": "Removable factory 3S pack",
-   "bom": "3S drone LiPo",
-   "group": "battery",
+  "hw_ddsm_hat": {
+   "label": "DDSM HAT (A), components down",
+   "bom": "Waveshare DDSM Driver",
+   "group": "pi",
    "explode": [
     0,
-    -72,
-    0
+    0,
+    40
    ],
-   "approx": "100 \u00d7 46 \u00d7 21 mm nominal; casing and leads vary.",
+   "approx": "Board outline only. Check header seating, electrical isolation and both 20 mm gaps.",
    "bb": [
     [
-     -50.0,
-     -62.0,
-     36.0
+     -54.5,
+     -77.4,
+     79.376
     ],
     [
-     50.0,
-     -16.0,
-     57.0
+     30.5,
+     -20.4,
+     80.976
     ]
    ],
    "c": [
-    0.0,
-    -39.0,
-    46.5
+    -12.0,
+    -48.9,
+    80.176
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
-  "hw_keeper": {
-   "label": "20 mm soft keeper",
-   "bom": "20 mm soft keeper tape",
-   "group": "bay",
+  "hw_cooler": {
+   "label": "Active Cooler",
+   "bom": "Active Cooler",
+   "group": "pi",
    "explode": [
-    -40,
     0,
-    0
+    0,
+    40
    ],
-   "approx": "Loose loop around the shelf, not a cell clamp.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -54.7,
+     -34.5,
+     -68.4,
+     37.9
+    ],
+    [
+     11.5,
+     -26.4,
+     51.0
+    ]
+   ],
+   "c": [
+    -11.5,
+    -47.4,
+    44.45
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_pi_screw": {
+   "label": "Pi screws from below",
+   "bom": "F-M25x6",
+   "group": "pi",
+   "explode": [
+    0,
+    0,
+    -30
+   ],
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -53.4,
+     -75.3,
+     33.3
+    ],
+    [
+     9.4,
+     -21.5,
+     40.9
+    ]
+   ],
+   "c": [
+    -22.0,
+    -48.4,
+    37.1
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_brass_lower": {
+   "label": "Female\u2013female posts",
+   "bom": "F-PI-POST",
+   "group": "pi",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -53.3094,
+     -74.9,
+     37.776
+    ],
+    [
+     9.3094,
+     -21.9,
+     57.776
+    ]
+   ],
+   "c": [
+    -22.0,
+    -48.4,
+    47.776
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_brass_upper": {
+   "label": "Male\u2013female posts",
+   "bom": "F-HAT-POST",
+   "group": "pi",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -53.3094,
+     -74.9,
+     54.376
+    ],
+    [
+     9.3094,
+     -21.9,
+     79.376
+    ]
+   ],
+   "c": [
+    -22.0,
+    -48.4,
+    66.876
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_washer": {
+   "label": "0.2 mm insulating shims",
+   "bom": "F-SHIM",
+   "group": "pi",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -53.5,
+     -75.4,
+     80.976
+    ],
+    [
+     9.5,
+     -21.4,
+     81.176
+    ]
+   ],
+   "c": [
+    -22.0,
+    -48.4,
+    81.076
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_stack_screw": {
+   "label": "Upper M2.5 screws",
+   "bom": "F-M25x6",
+   "group": "pi",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -53.4,
+     -75.3,
+     76.376
+    ],
+    [
+     9.4,
+     -21.5,
+     83.976
+    ]
+   ],
+   "c": [
+    -22.0,
+    -48.4,
+    80.176
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_tower_screw": {
+   "label": "Tower tie \u00b7 K30 \u00d7 8",
+   "bom": "F-K30",
+   "group": "pi",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     4.25,
+     -17.85,
+     76.676
+    ],
+    [
+     9.75,
+     -12.35,
+     84.676
+    ]
+   ],
+   "c": [
+    7.0,
+    -15.1,
+    80.676
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "lead_usb_hat": {
+   "label": "HAT USB ends",
+   "bom": "Short USB-A",
+   "group": "leads",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
+   "bb": [
+    [
+     10.65,
+     -76.0,
+     58.076
+    ],
+    [
+     43.0,
+     -29.4,
+     80.676
+    ]
+   ],
+   "c": [
+    26.825,
+    -52.7,
+    69.376
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "lead_ddsm": {
+   "label": "Wheel ports P3/P4",
+   "bom": "Waveshare DDSM210",
+   "group": "leads",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
+   "bb": [
+    [
+     -65.0,
      -62.4,
-     32.3
+     63.376
     ],
     [
-     54.7,
-     -42.4,
-     58.4
+     -43.17,
+     -32.4,
+     74.876
     ]
    ],
    "c": [
-    0.0,
-    -52.4,
-    45.35
+    -54.085,
+    -47.4,
+    69.126
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
-  "hw_fuse": {
-   "label": "F1 MINI inline holder (7.5 A candidate)",
-   "bom": "MINI inline fuse holder",
-   "group": "bay",
-   "explode": [
-    -40,
-    0,
-    0
-   ],
-   "approx": "Location marker only. Check the covered 0FHM0001ZXJ, fuse access and lead bends. Order the lead with XT60 ends fitted.",
-   "bb": [
-    [
-     -69.0,
-     -63.5,
-     39.0
-    ],
-    [
-     -61.0,
-     -41.5,
-     53.0
-    ]
-   ],
-   "c": [
-    -65.0,
-    -52.5,
-    46.0
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "hw_xt60_pack": {
-   "label": "Single XT60 input: pack OR bench supply",
-   "bom": "MINI inline fuse holder",
-   "group": "bay",
-   "explode": [
-    -40,
-    0,
-    0
-   ],
-   "approx": "Illustrative purchased part only. Not a fit gauge.",
-   "bb": [
-    [
-     -24.0,
-     -81.95,
-     41.95
-    ],
-    [
-     15.7,
-     -66.05,
-     50.05
-    ]
-   ],
-   "c": [
-    -4.15,
-    -74.0,
-    46.0
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "hw_xt60_hat": {
-   "label": "Y output 1 \u2192 servo HAT XT60",
+  "hw_xt60_ddsm": {
+   "label": "Y branch to DDSM",
    "bom": "XT60 parallel Y",
    "group": "leads",
    "explode": [
     0,
     0,
-    25
+    40
    ],
-   "approx": "Short lower XT60 with side-exit wire allowance; a straight boot does not substitute.",
+   "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
+   "bb": [
+    [
+     31.1,
+     -37.95,
+     71.226
+    ],
+    [
+     63.0,
+     -22.05,
+     79.326
+    ]
+   ],
+   "c": [
+    47.05,
+    -30.0,
+    75.276
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_xt60_hat": {
+   "label": "Y branch to servo HAT",
+   "bom": "XT60 parallel Y",
+   "group": "leads",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
    "bb": [
     [
      10.5,
      -68.7,
-     92.926
+     59.426
     ],
     [
      28.0,
      -34.4,
-     102.226
+     68.726
     ]
    ],
    "c": [
     19.25,
     -51.55,
-    97.576
+    64.076
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "lead_servo_arm": {
+   "label": "H2 \u2192 arm",
+   "bom": "Feetech STS3215",
+   "group": "leads",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
+   "bb": [
+    [
+     -72.0,
+     -62.9,
+     65.276
+    ],
+    [
+     -43.0,
+     -56.3,
+     75.376
+    ]
+   ],
+   "c": [
+    -57.5,
+    -59.6,
+    70.326
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_usb_plugs": {
+   "label": "Pi USB-A plugs",
+   "bom": "Short USB-A",
+   "group": "leads",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
+   "bb": [
+    [
+     33.5,
+     -54.4,
+     37.8
+    ],
+    [
+     66.0,
+     -22.4,
+     52.8
+    ]
+   ],
+   "c": [
+    49.75,
+    -38.4,
+    45.3
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_pack": {
+   "label": "Inert 100 \u00d7 21 \u00d7 46 mm pack gauge",
+   "bom": "3S drone LiPo",
+   "group": "battery",
+   "explode": [
+    0,
+    65,
+    0
+   ],
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -50.0,
+     55.0,
+     23.0
+    ],
+    [
+     50.0,
+     76.0,
+     69.0
+    ]
+   ],
+   "c": [
+    0.0,
+    65.5,
+    46.0
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_keeper": {
+   "label": "Soft retrieval ribbon",
+   "bom": "20 mm soft keeper tape",
+   "group": "battery",
+   "explode": [
+    0,
+    65,
+    0
+   ],
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -10.0,
+     54.3,
+     28.0
+    ],
+    [
+     10.0,
+     76.7,
+     69.7
+    ]
+   ],
+   "c": [
+    0.0,
+    65.5,
+    48.85
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_xt60_pack": {
+   "label": "Main XT60 above capped balance plug",
+   "bom": "MINI inline fuse holder",
+   "group": "bay",
+   "explode": [
+    0,
+    65,
+    0
+   ],
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -20.5,
+     31.0,
+     38.0
+    ],
+    [
+     20.5,
+     47.0,
+     60.5
+    ]
+   ],
+   "c": [
+    0.0,
+    39.0,
+    49.25
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_fuse": {
+   "label": "F1 \u00b7 MINI holder (provisional location)",
+   "bom": "MINI inline fuse holder",
+   "group": "bay",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -49.0,
+     30.0,
+     80.0
+    ],
+    [
+     -41.0,
+     52.0,
+     94.0
+    ]
+   ],
+   "c": [
+    -45.0,
+    41.0,
+    87.0
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "lead_pack": {
+   "label": "Pack lead to XT60",
+   "bom": "3S drone LiPo",
+   "group": "leads",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "approx": "Illustrative path only. Check slack and withdrawal with an inert gauge.",
+   "bb": [
+    [
+     -27.2,
+     37.8,
+     53.6
+    ],
+    [
+     -20.5,
+     55.0,
+     58.4
+    ]
+   ],
+   "c": [
+    -23.85,
+    46.4,
+    56.0
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "lead_pack_pos": {
+   "label": "Input to F1 (positive)",
+   "bom": "MINI inline fuse holder",
+   "group": "leads",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "approx": "Illustrative path only. Check slack and withdrawal with an inert gauge.",
+   "bb": [
+    [
+     -41.0,
+     37.75,
+     54.75
+    ],
+    [
+     26.25,
+     40.25,
+     88.25
+    ]
+   ],
+   "c": [
+    -7.375,
+    39.0,
+    71.5
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
   "hw_button": {
-   "label": "S1 \u00b7 round DPST ON/OFF rocker",
+   "label": "S1 \u00b7 DPST rocker",
    "bom": "Round DPST rocker",
    "group": "controls",
    "explode": [
     0,
-    -40,
+    65,
     0
    ],
-   "approx": "Bulgin R13244AAAA envelope. Four direct spades, one pole per polarity. Confirm blade dimensions, boots and bends.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     33.25,
-     -89.6604,
-     88.25
+     37.25,
+     59.7,
+     94.25
     ],
     [
-     56.75,
-     -59.7,
-     111.75
+     60.75,
+     89.6604,
+     117.75
     ]
    ],
    "c": [
-    45.0,
-    -74.6802,
-    100.0
+    49.0,
+    74.6802,
+    106.0
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
   "hw_wheel_left": {
-   "label": "DDSM210 hub motor, left",
+   "label": "DDSM210 \u00b7 left",
    "bom": "Waveshare DDSM210",
    "group": "wheels",
    "explode": [
@@ -418,29 +720,59 @@
     0,
     0
    ],
-   "approx": "Illustrative purchased part only. Not a fit gauge.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
      -78.0,
-     -26.25,
+     -3.25,
      -2.0
     ],
     [
-     -46.0,
-     48.25,
+     -53.0,
+     71.25,
      72.5
     ]
    ],
    "c": [
-    -62.0,
-    11.0,
+    -65.5,
+    34.0,
     35.25
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
+  "hw_hub_screws_left": {
+   "label": "Hub \u00b7 three KA2.5 \u00d7 12 \u00b7 left",
+   "bom": "F-HUB",
+   "group": "wheels",
+   "explode": [
+    27,
+    0,
+    0
+   ],
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -58.0,
+     24.3666,
+     28.9108
+    ],
+    [
+     -46.0,
+     43.6334,
+     46.0892
+    ]
+   ],
+   "c": [
+    -52.0,
+    34.0,
+    37.5
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
   "hw_wheel_right": {
-   "label": "DDSM210 hub motor, right",
+   "label": "DDSM210 \u00b7 right",
    "bom": "Waveshare DDSM210",
    "group": "wheels",
    "explode": [
@@ -448,29 +780,89 @@
     0,
     0
    ],
-   "approx": "Illustrative purchased part only. Not a fit gauge.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     46.0,
-     -26.25,
+     53.0,
+     -3.25,
      -2.0
     ],
     [
      78.0,
-     48.25,
+     71.25,
      72.5
     ]
    ],
    "c": [
-    62.0,
-    11.0,
+    65.5,
+    34.0,
     35.25
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
-  "hw_caster_rear": {
-   "label": "Rear ball caster #2692",
+  "hw_hub_screws_right": {
+   "label": "Hub \u00b7 three KA2.5 \u00d7 12 \u00b7 right",
+   "bom": "F-HUB",
+   "group": "wheels",
+   "explode": [
+    -27,
+    0,
+    0
+   ],
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     46.0,
+     24.3666,
+     28.9108
+    ],
+    [
+     58.0,
+     43.6334,
+     46.0892
+    ]
+   ],
+   "c": [
+    52.0,
+    34.0,
+    37.5
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_bolts_wheel": {
+   "label": "Wheel feet \u00b7 M3 \u00d7 12 and DIN 985 locknuts",
+   "bom": "F-M3x12",
+   "group": "wheels",
+   "explode": [
+    0,
+    0,
+    -30
+   ],
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -49.1754,
+     16.15,
+     18.2
+    ],
+    [
+     49.1754,
+     51.85,
+     32.0
+    ]
+   ],
+   "c": [
+    0.0,
+    34.0,
+    25.1
+   ],
+   "provenance": "tools/guide_hardware.py",
+   "product": ""
+  },
+  "hw_caster_support": {
+   "label": "Caster #2692 \u00b7 support",
    "bom": "Caster #2692",
    "group": "casters",
    "explode": [
@@ -478,29 +870,29 @@
     0,
     -30
    ],
-   "approx": "Illustrative purchased part only. Not a fit gauge.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -16.9979,
-     -78.9979,
-     -2.0919
+     -17.0,
+     -79.0,
+     -2.0
     ],
     [
-     16.9979,
-     -45.0021,
+     17.0,
+     -45.0,
      27.0
     ]
    ],
    "c": [
     0.0,
     -62.0,
-    12.454
+    12.5
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
-  "hw_caster_front": {
-   "label": "Front anti-tip caster #955",
+  "hw_caster_antitip": {
+   "label": "Caster #955 \u00b7 antitip",
    "bom": "Caster #955",
    "group": "casters",
    "explode": [
@@ -508,143 +900,83 @@
     0,
     -30
    ],
-   "approx": "Illustrative purchased part only. Not a fit gauge.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -11.3931,
-     38.6069,
-     -0.9123
+     -11.45,
+     36.55,
+     -0.9
     ],
     [
-     11.3931,
-     61.3931,
+     11.45,
+     59.45,
      20.0
     ]
    ],
    "c": [
     0.0,
-    50.0,
-    9.5439
+    48.0,
+    9.55
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
   "hw_bolts_caster": {
-   "label": "Rear caster: three M3 \u00d7 6 screws",
-   "bom": "F-M3x6",
+   "label": "#2692 \u00b7 three K30 \u00d7 8",
+   "bom": "F-K30",
    "group": "casters",
    "explode": [
     0,
     0,
     -30
    ],
-   "approx": "Form threads in the PETG carrier; check flange grip.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -8.9122,
-     -68.35,
-     23.6
+     -8.8122,
+     -68.25,
+     23.4
     ],
     [
-     8.9122,
-     -52.15,
+     8.8122,
+     -52.25,
      31.4
     ]
    ],
    "c": [
-    -0.0,
+    0.0,
     -60.25,
-    27.5
+    27.4
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
-  "hw_bolts_wheel": {
-   "label": "Wheel feet: four M3 \u00d7 12 bolts and four locknuts",
-   "bom": "F-M3x12",
+  "hw_caster_seats": {
+   "label": "#2692 \u00b7 trial metal cone seats",
+   "bom": "F-SEAT",
    "group": "casters",
    "explode": [
     0,
     0,
     -30
    ],
-   "approx": "DIN 985 M3 locknuts (gold), nylon up. Nominal envelopes without threads.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -49.1754,
-     -6.85,
-     18.2
+     -9.0622,
+     -68.5,
+     23.4
     ],
     [
-     49.1754,
-     28.85,
-     32.0
+     9.0622,
+     -52.0,
+     25.4
     ]
    ],
    "c": [
     0.0,
-    11.0,
-    25.1
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "hw_hub_screws_left": {
-   "label": "Left hub: 3 KA2.5 \u00d7 12 self-tappers",
-   "bom": "F-HUB",
-   "group": "wheels",
-   "explode": [
-    27.0,
-    0.0,
-    0.0
-   ],
-   "approx": "Waveshare Suspension B screw envelope without threads or drive. Check 5 mm projection including point.",
-   "bb": [
-    [
-     -58.0,
-     1.3666,
-     28.9108
-    ],
-    [
-     -46.0,
-     20.6334,
-     46.0892
-    ]
-   ],
-   "c": [
-    -52.0,
-    11.0,
-    37.5
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "hw_hub_screws_right": {
-   "label": "Right hub: 3 KA2.5 \u00d7 12 self-tappers",
-   "bom": "F-HUB",
-   "group": "wheels",
-   "explode": [
-    -27.0,
-    0.0,
-    0.0
-   ],
-   "approx": "Waveshare Suspension B screw envelope without threads or drive. Check 5 mm projection including point.",
-   "bb": [
-    [
-     46.0,
-     1.3666,
-     28.9108
-    ],
-    [
-     58.0,
-     20.6334,
-     46.0892
-    ]
-   ],
-   "c": [
-    52.0,
-    11.0,
-    37.5
+    -60.25,
+    24.4
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
@@ -655,386 +987,206 @@
    "group": "camera",
    "explode": [
     0,
-    50,
+    -50,
     0
    ],
-   "approx": "Rounded housing envelope on the tower wall, not on the panel.",
+   "approx": "Housing envelope with illustrative optics. Check actual USB elbow and lens clearance.",
    "bb": [
     [
      -45.0,
-     39.4009,
-     51.7009
+     -80.5989,
+     91.9732
     ],
     [
      45.0,
-     73.383,
-     81.6562
+     -46.0567,
+     122.6642
     ]
    ],
    "c": [
     0.0,
-    56.392,
-    66.6786
+    -63.3278,
+    107.3187
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
   "hw_camera_screws": {
-   "label": "Gemini: two M3 \u00d7 6 buttons",
+   "label": "Gemini \u00b7 two M3 \u00d7 6",
    "bom": "F-M3x6",
    "group": "camera",
    "explode": [
     0,
-    50,
+    40,
     0
    ],
-   "approx": "Hold the camera on the 4 mm lip. Insert straight from behind through plain holes. Maximum entry 3 mm.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
      -25.35,
-     36.4013,
-     67.0887
+     -51.9019,
+     108.2734
     ],
     [
      25.35,
-     44.8527,
-     73.0185
+     -43.3679,
+     114.223
     ]
    ],
    "c": [
     0.0,
-    40.627,
-    70.0536
+    -47.6349,
+    111.2482
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
   "hw_arm_servo_shoulder": {
-   "label": "12 V STS3215 / ST3215, shoulder_lift (ID 1)",
+   "label": "STS3215 \u00b7 ID 1 \u00b7 shoulder",
    "bom": "Feetech STS3215",
    "group": "arm",
    "explode": [
     0,
     0,
-    90
+    40
    ],
-   "approx": "Illustrative purchased part only. Not a fit gauge.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -18.6597,
-     1.5998,
-     91.548
+     -20.9405,
+     -8.4002,
+     103.9999
     ],
     [
-     20.9404,
-     26.4001,
-     136.9482
+     18.6598,
+     16.4003,
+     149.4001
     ]
    ],
    "c": [
-    1.1404,
-    13.9999,
-    114.2481
+    -1.1404,
+    4.0,
+    126.7
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
   "hw_arm_servo_upper_arm": {
-   "label": "12 V STS3215 / ST3215, elbow_flex (ID 2)",
+   "label": "STS3215 \u00b7 ID 2 \u00b7 upper_arm",
    "bom": "Feetech STS3215",
    "group": "arm",
    "explode": [
     0,
     0,
-    90
+    40
    ],
-   "approx": "Illustrative purchased part only. Not a fit gauge.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -18.6594,
-     6.7993,
-     226.9179
+     -20.9408,
+     -44.0643,
+     235.997
     ],
     [
-     20.9406,
-     52.1996,
-     251.7184
+     18.6596,
+     3.1725,
+     264.3457
     ]
    ],
    "c": [
-    1.1406,
-    29.4995,
-    239.3181
+    -1.1406,
+    -20.4459,
+    250.1714
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
   "hw_arm_servo_lower_arm": {
-   "label": "12 V STS3215 / ST3215, wrist_flex (ID 3)",
+   "label": "STS3215 \u00b7 ID 3 \u00b7 lower_arm",
    "bom": "Feetech STS3215",
    "group": "arm",
    "explode": [
     0,
     0,
-    90
+    40
    ],
-   "approx": "Illustrative purchased part only. Not a fit gauge.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -18.6599,
-     46.3819,
-     94.6797
+     -20.9399,
+     -166.9967,
+     169.6073
     ],
     [
-     20.9401,
-     75.6212,
-     142.0467
+     18.6605,
+     -115.2879,
+     213.9564
     ]
    ],
    "c": [
-    1.1401,
-    61.0016,
-    118.3632
+    -1.1397,
+    -141.1423,
+    191.7818
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
   "hw_arm_servo_wrist": {
-   "label": "12 V STS3215 / ST3215, wrist_roll (ID 4)",
+   "label": "STS3215 \u00b7 ID 4 \u00b7 wrist",
    "bom": "Feetech STS3215",
    "group": "arm",
    "explode": [
     0,
     0,
-    90
+    40
    ],
-   "approx": "Illustrative purchased part only. Not a fit gauge.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -33.8603,
-     82.5425,
-     79.1183
+     -11.5396,
+     -196.8695,
+     126.4444
     ],
     [
-     11.5399,
-     124.119,
-     111.0899
+     33.8609,
+     -154.3104,
+     173.153
     ]
    ],
    "c": [
-    -11.1602,
-    103.3307,
-    95.1041
+    11.1606,
+    -175.59,
+    149.7987
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
   },
   "hw_arm_servo_gripper": {
-   "label": "12 V STS3215 / ST3215, gripper (ID 5)",
+   "label": "STS3215 \u00b7 ID 5 \u00b7 gripper",
    "bom": "Feetech STS3215",
    "group": "arm",
    "explode": [
     0,
     0,
-    90
+    40
    ],
-   "approx": "Illustrative purchased part only. Not a fit gauge.",
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -18.0383,
-     128.6733,
-     66.5309
+     -22.0954,
+     -231.6245,
+     95.9164
     ],
     [
-     20.9646,
-     163.3368,
-     116.8418
+     19.6668,
+     -178.5224,
+     142.7174
     ]
    ],
    "c": [
-    1.4631,
-    146.0051,
-    91.6863
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "lead_pack": {
-   "label": "Factory pack lead to removable coupling",
-   "bom": "3S drone LiPo",
-   "group": "power_leads",
-   "explode": [
-    0,
-    0,
-    25
-   ],
-   "approx": "Lead drawn along its route in the harness table (docs/ELECTRONICS.md); real leads need slack.",
-   "bb": [
-    [
-     -35.3642,
-     -76.3409,
-     44.8
-    ],
-    [
-     -23.961,
-     -61.6822,
-     47.2
-    ]
-   ],
-   "c": [
-    -29.6626,
-    -69.0115,
-    46.0
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "lead_pack_pos": {
-   "label": "Shared XT60 input to F1; remaining harness not routed",
-   "bom": "MINI inline fuse holder",
-   "group": "power_leads",
-   "explode": [
-    0,
-    0,
-    25
-   ],
-   "approx": "Lead drawn along its route in the harness table (docs/ELECTRONICS.md); real leads need slack.",
-   "bb": [
-    [
-     -63.8406,
-     -75.25,
-     44.75
-    ],
-    [
-     24.25,
-     -53.1594,
-     49.25
-    ]
-   ],
-   "c": [
-    -19.7953,
-    -64.2047,
-    47.0
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "lead_servo_arm": {
-   "label": "Included servo lead: HAT H2 \u2192 shoulder_lift servo",
-   "bom": "Feetech STS3215",
-   "group": "servo_leads",
-   "explode": [
-    0,
-    0,
-    25
-   ],
-   "approx": "Lead drawn along its route in the harness table (docs/ELECTRONICS.md); real leads need slack.",
-   "bb": [
-    [
-     -65.1,
-     -63.0511,
-     56.9
-    ],
-    [
-     -19.0,
-     13.25,
-     113.6012
-    ]
-   ],
-   "c": [
-    -42.05,
-    -24.9006,
-    85.2506
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "lead_usb_gemini": {
-   "label": "Gemini USB cable",
-   "bom": "Right-angle USB-C",
-   "group": "usb",
-   "explode": [
-    0,
-    0,
-    25
-   ],
-   "approx": "Lead drawn along its route in the harness table (docs/ELECTRONICS.md); real leads need slack.",
-   "bb": [
-    [
-     -57.0,
-     -51.7,
-     65.2
-    ],
-    [
-     72.0,
-     55.4,
-     94.0
-    ]
-   ],
-   "c": [
-    7.5,
-    1.85,
-    79.6
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "lead_usb_wrist": {
-   "label": "IMX335-B cable (from the shoulder)",
-   "bom": "IMX335-B supplied",
-   "group": "usb",
-   "explode": [
-    0,
-    0,
-    25
-   ],
-   "approx": "Lead drawn along its route in the harness table (docs/ELECTRONICS.md); real leads need slack.",
-   "bb": [
-    [
-     -35.7234,
-     -31.6,
-     43.4
-    ],
-    [
-     71.6,
-     16.9,
-     124.4345
-    ]
-   ],
-   "c": [
-    17.9383,
-    -7.35,
-    83.9172
-   ],
-   "provenance": "tools/guide_hardware.py",
-   "product": ""
-  },
-  "hw_usb_plugs": {
-   "label": "USB-A plugs at the Pi",
-   "bom": "Short USB-A",
-   "group": "usb",
-   "explode": [
-    0,
-    0,
-    25
-   ],
-   "approx": "Plug bodies drawn 21.5 mm long; measure yours (docs/ELECTRONICS.md).",
-   "bb": [
-    [
-     33.5,
-     -54.4,
-     71.3
-    ],
-    [
-     66.0,
-     -22.4,
-     86.3
-    ]
-   ],
-   "c": [
-    49.75,
-    -38.4,
-    78.8
+    -1.2143,
+    -205.0735,
+    119.3169
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""

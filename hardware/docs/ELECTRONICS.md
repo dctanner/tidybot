@@ -30,13 +30,13 @@ The [power source index](../research/pi5-power/sources.json) records the origina
 
 ## Mechanical
 
-The 3 mm Pi deck sits at Z64, above the separate fixed battery rail. The Pi sits on four integral seats with locating pins. Use the lower HAT's supplied GPIO stacking header and four printed clips. Leave the inverted upper HAT's GPIO socket empty. `validate_pi5.py` checks deck mounting and runs the populated [two-HAT clearance screen](DDSM_STACK.md). Both tiers have 20 mm clear gaps. The builder checked board fit, not electrical engagement. The modelled upper USB-C plug overlaps the rear switch allowance; check the real plug and insulated terminals with all power removed. Recheck actual cabling, terminal insertion, switch retention and temperatures before use.
+The Pi rests on four hollow chassis posts at Z36.5. Fit the underside screws before the large caster. Two [brass standoff tiers](DDSM_STACK.md) provide 20 mm clear gaps. Only the lower HAT mates with the Pi header. Mount the inverted upper HAT under four insulating shims and the one-piece camera holder. Verify cable reach, rocker terminals, electrical isolation and temperatures before use.
 
 ## Harness
 
 | Interface | Connection and service |
 |---|---|
-| Pack and coupling | Single XT60 at the rear opening → inline positive fuse F1 → rocker S1. Use a battery or a regulated 12 V adapter, never both. The capped balance lead leaves with the pack. One loose 20 mm keeper; no wiring through the door. |
+| Pack and coupling | Single XT60 ahead of the pack → inline positive fuse F1 → rocker S1. Use a battery or a regulated 12 V adapter, never both. Leave slack to lift the coupling over the pack before pulling the retrieval ribbon. No wiring through the cover. The model shows an inert gauge. |
 | Pi and HAT stack | Lower servo HAT regulator → GPIO 5 V to the Pi. Upper GPIO is electrically isolated. Do not parallel the regulators. |
 | HAT XT60 | Switched XT60-F → 1M/2F parallel Y → one protected branch to each HAT. Check polarity and that the lower side-exit plug projects no more than 17.5 mm. Do not cascade hub current through servo headers. |
 | Rear controls | DPST S1 switches both conductors together. Connect the two positive spades to one isolated contact pair and both negatives to the other. Keep boots and strain relief clear of the Pi, hatch and USB plugs. |

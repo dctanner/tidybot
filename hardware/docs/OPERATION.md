@@ -6,16 +6,16 @@ There is one power connection behind the rear hatch. Use either the battery or a
 
 ## Switch to bench power
 
-1. Park, support the arm, secure the wheels, stop motion and shut down the Pi. Set the rocker to **O (OFF)**. Reach under the [rear hatch](REAR_CONTROLS.md) and pull the bottom edge out, then lift and hold the flap open. Unplug the battery by its XT60 housings and remove it.
+1. Park, support the arm, secure the wheels, stop motion and shut down the Pi. Set the rocker to **O (OFF)**. Hold both tabs down, tilt out and unhook the [rear cover](REAR_CONTROLS.md). Lift the XT60 above the pack and disconnect by the housings. Clear the capped balance plug and withdraw the pack by its ribbon.
 2. With the bench output disabled, fit a **power-supply-to-XT60 adapter** with the same socket contacts as the battery. For a supply with compatible 4 mm posts, use the [banana-to-XT60-F lead](../BOM.md#optional-purchases). Set regulated **12 V DC** and a current limit within the tested limits of the lead, protection and load. Confirm polarity and voltage with a meter before mating; disable the output again.
-3. Plug the adapter into the robot’s **same XT60 instead of the battery**, upstream of the MINI fuse. Strain-relieve the lead and secure the flap open so it cannot pinch the cable. Keep the robot stationary. Do not connect to a Y branch, another HAT input or Pi USB-C.
+3. Plug the adapter into the robot’s **same XT60 instead of the battery**, upstream of the MINI fuse. Strain-relieve the lead and leave the cover off. Keep the robot stationary. Do not connect to a Y branch, another HAT input or Pi USB-C.
 4. Enable the supply with the rocker OFF, then select **I (ON)**. Keep torque disabled until the power path, braking energy and motion controls have been qualified. If power fails, switch OFF and disable the supply. Power can return immediately if the rocker is left ON.
 
 ## Return to battery power
 
 **The fuse does not prevent LiPo over-discharge.** The harness has no low-voltage cutoff. Confirm the pack’s own protection and loaded voltage limits before use. Do not run an unprotected pack.
 
-Support the arm, shut down the Pi and switch OFF. Disable the supply and disconnect its XT60 before unplugging the supply-end leads. Remove the adapter. Fit the intact, checked 3S pack under its keeper, connect its main XT60, stow the capped balance plug and lower the flap without trapping wires. Press both lower corners until the catches seat. Never swap live sources.
+Support the arm, shut down the Pi and switch OFF. Disable the supply and disconnect its XT60 before unplugging the supply-end leads. Remove the adapter. Only after retention and power qualification, fit the intact, checked 3S pack with its ribbon on the floor. Stow the capped balance plug, connect and place the main XT60 above it, hook the cover and close both catches without trapping wires. Never swap live sources.
 
 ## Charging
 

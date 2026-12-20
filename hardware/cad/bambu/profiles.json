@@ -10,37 +10,7 @@
             "petg": "cad/bambu/process/tidybot_chassis_petg.json",
             "pla": "cad/bambu/process/tidybot_chassis_pla.json"
         },
-        "battery_deck": {
-            "default": "petg",
-            "petg": "cad/bambu/process/tidybot_structural_petg.json",
-            "pla": "cad/bambu/process/tidybot_structural_pla.json"
-        },
-        "electronics_deck": {
-            "default": "petg",
-            "petg": "cad/bambu/process/tidybot_structural_petg.json",
-            "pla": "cad/bambu/process/tidybot_structural_pla.json"
-        },
-        "battery_stop": {
-            "default": "petg",
-            "petg": "cad/bambu/process/tidybot_structural_petg.json",
-            "pla": "cad/bambu/process/tidybot_structural_pla.json"
-        },
-        "pcb_clip_rear_left": {
-            "default": "petg",
-            "petg": "cad/bambu/process/tidybot_structural_petg.json",
-            "pla": "cad/bambu/process/tidybot_structural_pla.json"
-        },
-        "pcb_clip_front_left": {
-            "default": "petg",
-            "petg": "cad/bambu/process/tidybot_structural_petg.json",
-            "pla": "cad/bambu/process/tidybot_structural_pla.json"
-        },
-        "pcb_clip_rear_right": {
-            "default": "petg",
-            "petg": "cad/bambu/process/tidybot_structural_petg.json",
-            "pla": "cad/bambu/process/tidybot_structural_pla.json"
-        },
-        "pcb_clip_front_right": {
+        "gemini_holder": {
             "default": "petg",
             "petg": "cad/bambu/process/tidybot_structural_petg.json",
             "pla": "cad/bambu/process/tidybot_structural_pla.json"
@@ -64,11 +34,6 @@
             "default": "petg",
             "petg": "cad/bambu/process/tidybot_shell_petg.json",
             "pla": "cad/bambu/process/tidybot_shell_pla.json"
-        },
-        "battery_hatch": {
-            "default": "petg",
-            "petg": "cad/bambu/process/tidybot_structural_petg.json",
-            "pla": "cad/bambu/process/tidybot_structural_pla.json"
         },
         "Motor_holder_SO101_Wrist": {
             "default": "pla",

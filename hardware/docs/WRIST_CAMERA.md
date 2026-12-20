@@ -12,7 +12,7 @@ The PCB sits flush against the flat frame. A **23 × 9.5 mm through-slot** clear
 
 ## Printing the mount
 
-Print one [wrist_camera_mount.step](../cad/step/wrist_camera_mount.step) as exported, flat side down. Use non-conductive PETG. The 66.40 × 51.81 × 26 mm part uses the structural profile: 0.4 mm nozzle, 0.2 mm layers, four walls, 25% gyroid, no supports. Inspect the slot bridge, sloped pocket wall, pilots and small hooked return. Try the [saddle coupon](../fit-check/README.md) first.
+Print one [wrist_camera_mount.step](../cad/step/wrist_camera_mount.step) as exported, flat side down. Use non-conductive PETG. The 66.40 × 51.81 × 26 mm part uses the structural profile: 0.4 mm nozzle, 0.2 mm layers, four walls, 25% gyroid, no supports. Inspect the slot bridge, sloped pocket wall, pilots and small hooked return. Check the loose saddle on the bench only.
 
 With the PCB **off the mount**, check the pilot spacing against the board. Drill the four guides perpendicular to the mounting face to Ø1.6 mm through the 7 mm thick frame, then tap M2 × 0.4 through. Clear all chips and burrs. Do not drill the PCB.
 

@@ -189,7 +189,7 @@ def build_catalogue(root=ROOT, frames_path=FRAMES):
     if ({p['id'] for p in parts} != expected_ids or len(parts) != len(expected_ids)
             or not set(STOCK) <= expected_ids or set(frames['parts']) != expected_ids):
         raise ValueError('Print inventory, frames and official arm selection must agree')
-    return dict(schema_version=2, units='mm', robot_axes='X right, Y forward, Z up',
+    return dict(schema_version=2, units='mm', robot_axes='-Y camera end, +Y battery end, +Z up',
                 view_from_robot=VIEW_FROM_ROBOT.tolist(), metres_from_mm=METRES_FROM_MM.tolist(),
                 inputs_sha256=hashes, frames=frames, parts=parts,
                 unmodelled_hardware=[

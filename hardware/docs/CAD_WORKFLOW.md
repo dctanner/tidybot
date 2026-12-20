@@ -10,7 +10,7 @@ Read the [print-check skill](../.pi/skills/print-check/SKILL.md) before changing
 |---|---|
 | Dimensions | `tools/params.py` |
 | Arm placement, kinematics, fixed interface positions | `tools/datums.py` |
-| Part geometry | `tools/cad_*.py`: `cad_shell` (shell), `cad_front_panel`, `cad_hatch` (rear door, indexed battery stop, shelf and keyed rocker opening), `cad_locks` (rail keys and floor snaps), `cad_custom` (chassis with integral shoulder tower and caster socket, electronics deck, tower-braced camera wall and caster envelopes), `cad_shoulder` (shoulder tower), `cad_wheels` (DDSM210 and removable mount), `cad_gemini`, `cad_pi5`, `cad_hat_mount` and `cad_ddsm_hat` (stack, printed clips and plug allowances) |
+| Part geometry | `tools/cad_*.py`: `cad_shell` (level shell), `cad_front_panel` (rear cover), `cad_hatch` (floor pack, connectors and cradle), `cad_locks` (floor snaps), `cad_custom` (chassis and caster seats), `cad_shoulder` (tower), `cad_wheels` and `cad_wheel_braces` (removable mounts and bearing walls), `cad_stack` (hollow posts and camera holder), `cad_gemini`, `cad_pi5`, `cad_hat_mount` and `cad_ddsm_hat` (camera, boards, hardware and cable allowances) |
 | Exported print files | `cad/step/*.step` (custom), `cad/step/so101/*.step` (CAD copies of the official arm parts, for assembly checks only) |
 | Manifest | `cad/generated/step-manifest.json`: every STEP file, its hash, bed placement and source hashes |
 | Official print files | `cad/print/so101/*.stl`, unmodified |
@@ -55,7 +55,6 @@ Run from `hardware/` with `export PYTHONPATH="$PWD/tools"`.
 5. Refresh the preview sheet, guide and CAD exports (`NEW-TAG` must be a new name):
    ```sh
    .venv-cad/bin/python tools/render_preview.py
-   .venv-cad/bin/python tools/render_clip_section.py
    .venv-cad/bin/python tools/textcad.py frames
    .venv-cad/bin/python tools/textcad.py catalogue
    .venv-cad/bin/python tools/textcad_pipeline.py generate --refresh NEW-TAG

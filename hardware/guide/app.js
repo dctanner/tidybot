@@ -40,9 +40,11 @@ const offer = p => p.offers[P.country];
 const source = p => offer(p).source_html;
 const bomByKey = new Map([...G.bom.purchased, ...G.bom.hardware].map(p => [p.code || p.id, p]));
 const stepSource = key => `<span data-shop="${esc(key)}">${source(bomByKey.get(key))}</span>`;
-const subtotal = items => money(items.reduce((sum, p) => sum + p.qty * offer(p).unit, 0));
+const subtotal = items => money(items.reduce((sum, p) => sum + p.qty * (offer(p).unit ?? 0), 0));
+const unpriced = () => buyHardware.filter(p => offer(p).unit === null).length;
 function estimate(p) {
   const {unit, allowance} = offer(p);
+  if (unit === null) return '<span class="estimate">TBD</span>';
   const multiple = p.supply === 'buy' && p.qty > 1;
   return `<span class="estimate">${allowance ? '≈' : ''}${money(unit * (multiple ? p.qty : 1))}</span>` +
     (multiple ? `<small>${money(unit)} each</small>` : '');
@@ -82,30 +84,20 @@ $('#country').onchange = e => {
 };
 // Recheck only the affected assemblies. Keep paid amounts, measured spare
 // counts and progress on the unchanged bolted wheels.
-const mountRevision = 'close-roof';
-if (['fixed-gemini','camera-cradle','slim-shoulder','tower-lip','motor-wrap','caster-cup'].includes(P.mountRevision)) {
-  if (P.mountRevision !== 'caster-cup') {
-    delete P.printed.chassis;
-    delete P.printed.caster_mount;
-    if (P.mountRevision !== 'motor-wrap') delete P.steps['G-08'];
-  }
-  delete P.printed.body_shell;
-  delete P.printed.battery_hatch;
-  for (const id of ['G-01','G-09','G-14','G-15']) delete P.steps[id];
-  P.mountRevision = mountRevision;
-} else if (P.mountRevision !== mountRevision) {
-  if (!['bolted-wheels','snug-slots'].includes(P.mountRevision)) {
+const mountRevision = 'level-chassis';
+if (P.mountRevision !== mountRevision) {
+  const sameWrist = ['snug-slots','fixed-gemini','camera-cradle','slim-shoulder','tower-lip','motor-wrap','caster-cup','close-roof'].includes(P.mountRevision);
+  if (!sameWrist && P.mountRevision !== 'bolted-wheels') {
     if (P.mountRevision !== 'horn-lock') delete P.hardware[horn.code];
     for (const id of ['wheel_mount_left','wheel_mount_right']) delete P.printed[id];
     delete P.steps['G-10'];
   }
-  const sameWrist = P.mountRevision === 'snug-slots';
   P.mountRevision = mountRevision;
-  for (const p of PRINTS) {
-    if (p.id.startsWith('pcb_clip_') || ['chassis','battery_deck','electronics_deck','caster_mount','battery_hatch','body_shell','body_front_panel'].includes(p.id)) delete P.printed[p.id];
+  for (const id of Object.keys(P.printed)) {
+    if (!PRINTS.some(p => p.id === id) || ['chassis','gemini_holder','body_shell','body_front_panel'].includes(id)) delete P.printed[id];
   }
   if (!sameWrist) { delete P.printed.wrist_camera_mount; delete P.steps['G-03']; delete P.steps['G-17']; }
-  for (const id of ['G-01','G-04','G-08','G-09','G-11','G-12','G-14','G-15']) delete P.steps[id];
+  for (const id of ['G-01','G-04','G-08','G-09','G-10','G-11','G-12','G-13','G-14','G-15','G-16','G-18']) delete P.steps[id];
 }
 P.hornSpares = Number.isInteger(P.hornSpares) ? Math.min(horn.qty,Math.max(0,P.hornSpares)) : 0;
 const orderHardware = () => buyHardware.map(h => h === horn ?
@@ -141,7 +133,7 @@ ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground)
 const camera = new THREE.PerspectiveCamera(26, 1, .01, 30);
 const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = .12;
 
-// robot frame (mm, Z up, Y forward) -> three (m, Y up, -Z forward); same mapping as tools/mesh.py write_glb
+// Robot frame (mm, Z up, camera toward −Y) -> Three (m, Y up, camera end at +Z).
 const r2t = (v, out = new THREE.Vector3()) => out.set(v[0] / 1000, v[2] / 1000, -v[1] / 1000);
 const R2T = new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1).multiply(new THREE.Matrix4().makeScale(.001, .001, .001));
 
@@ -202,7 +194,7 @@ function paint() {
     m.color.copy(n.base); m.emissive.setRGB(0, 0, 0);
     // purchased parts keep their vendor colours and glow instead of being tinted
     const own = n.meta.kind === 'purchased';
-    if (hi) { if (!own) m.color.lerp(ACC, .5); m.emissive.copy(ACC).multiplyScalar(own ? .16 : .22); }
+    if (hi && S.step.scene.mode !== 'final') { if (!own) m.color.lerp(ACC, .5); m.emissive.copy(ACC).multiplyScalar(own ? .16 : .22); }
     if (sel) { if (!own) m.color.lerp(SEL, .55); m.emissive.copy(SEL).multiplyScalar(own ? .35 : .45); }
     const g = ghost && !sel;
     m.transparent = g; m.opacity = g ? .13 : 1; m.depthWrite = !g; n.mesh.renderOrder = g ? 2 : 0; n.mesh.castShadow = !g;
@@ -219,7 +211,7 @@ function place() {
     if (d.o) _a.add(r2t(d.o, _b));
     if (S.explode > 0) _a.addScaledVector(r2t(n.meta.explode, _b), S.explode);
     n.mesh.position.copy(_a);
-    if (id === 'battery_hatch' || id === 'body_front_panel') {
+    if (id === 'body_front_panel') {
       const close = d.hinge?.close;
       const amount = close ? 1 - ease(THREE.MathUtils.clamp((S.t-close[0])/(close[1]-close[0]),0,1)) : 1;
       n.mesh.rotation.x = THREE.MathUtils.degToRad((d.hinge?.angle ?? 0)*amount);
@@ -267,7 +259,8 @@ function stepView() {
   const az = S.sub >= 0 && S.step.substeps[S.sub].az != null ? S.step.substeps[S.sub].az : c.az;
   const sph = box.getBoundingSphere(new THREE.Sphere());
   // 'hi' frames the highlighted parts over their whole insertion path (never cropped, so zoom is not applied); 'all' frames everything shown
-  if (c.frame === 'hi' || S.sub >= 0) setView(az, c.el, sph.center, Math.max(sph.radius, S.sub >= 0 ? .025 : .05) * 1.45, 1);
+  if (S.step.scene.mode === 'final') setView(az, c.el, sph.center, sph.radius * 1.05);
+  else if (c.frame === 'hi' || S.sub >= 0) setView(az, c.el, sph.center, Math.max(sph.radius, S.sub >= 0 ? .025 : .05) * 1.45, 1);
   else setView(az, c.el, sph.center, sph.radius, c.zoom);
 }
 function seek(t) { S.t = Math.max(0, Math.min(S.dur, t)); $('#scrub').value = S.dur ? S.t / S.dur : 1; place(); }
@@ -365,11 +358,11 @@ function renderHome() {
   $('#view-home').innerHTML = `
   <div class="cards">
     ${card('#/print', '1 · Print', pc, PRINTS.length, `${G.printer.totals.custom_definitions} custom + ${G.printer.totals.so101_definitions} SO-101 parts on a ${esc(G.printer.name)}`)}
-    ${card('#/buy', '2 · Buy', bc, bt, `${orderEstimate()} ${currency()} estimated · ${buyParts.length} items + ${orderHardware().length} hardware lines`)}
+    ${card('#/buy', '2 · Buy', bc, bt, `${orderEstimate()} ${currency()} subtotal · ${unpriced()} lines unpriced`)}
     ${card('#/step', '3 · Assemble', sc, STEPS.length, `${G.stages.length} stages; each shown in 3D`)}
     <a class="card" href="#/step/${next.id}" style="background:var(--ink);color:#fff"><h3 style="color:#c9c9c9">${sc ? 'Continue' : 'Start'}</h3><h2>${next.id}: ${esc(next.title)}</h2><span style="opacity:.75">Stage ${next.stage}: ${esc(stageOf[next.stage].name)} →</span></a>
   </div>
-  <div class="box warn" style="margin-bottom:14px"><b class="h">Read first</b>Unbuilt DDSM210 prototype. ${G.prints.length} prints: ${G.printer.totals.custom_definitions} custom PETG (including the IMX335-B holder) + ${G.printer.totals.so101_definitions} official SO-101 arm parts (PLA+). Print the small fit-test pieces first (see step G-01). Purchased parts are illustrative, not fit gauges. Selected mounting bolts and nuts are shown. Ticking a step does not close its physical checks.</div>
+  <div class="box warn" style="margin-bottom:14px"><b class="h">Level chassis · unbuilt prototype</b>${G.prints.length} prints: ${G.printer.totals.custom_definitions} custom PETG (including the IMX335-B holder) + ${G.printer.totals.so101_definitions} official SO-101 arm parts (PLA+). Fit the Pi before the large caster. Purchased parts are illustrative, not fit gauges. <a href="#/step/G-18">See the assembled robot with or without its shell</a> · <a href="#/power/review">Check the hardware and open issues</a>.</div>
   <div class="card home-power">
     <h2><a href="#/power">Power &amp; operation →</a></h2>
     <p><a href="#/power">Harness parts</a> · <a href="#/power/wiring">Wiring diagram</a> · <a href="#/power/operation">Battery and bench power</a> · <a href="#/power/print-check-findings">Print checks</a></p>
@@ -429,22 +422,7 @@ function renderPrint(id) {
     <h3>Used in</h3><p>${p.used_in.map(link).join(' · ') || '—'}</p>
     <a class="dl" href="/${p.file}" download>Download ${esc(p.format)}${p.so101 ? ' — official file' : ''}</a>
     ${!p.so101 ? `<a class="dl" href="/${p.preview}" download>Download derived STL</a>` : ''}
-    <details class="box" id="fit-samples">
-      <summary>Optional fit tests · 0.3–19.5 g PETG</summary>
-      <p>Choose one layout. Print at 100% with supports off. <a href="#/power/fit-check">Read the test instructions</a>.</p>
-      <p>Test each Gemini screw through the flat wing and remeasure on the actual chassis. Maximum camera entry: 3 mm. Test wrist projection off the arm only.</p>
-      <a class="dl" href="/fit-check/Gemini-only.stl" download>Gemini wing · 0.3 g STL</a>
-      <a class="dl" href="/fit-check/Nose-only.stl" download>Nose joint set · 5.9 g STL</a>
-      <a class="dl" href="/fit-check/Retest.stl" download>Nose + locks · 8.5 g STL</a>
-      <a href="/fit-check/bench.html" target="_blank" rel="noopener">Bench checklist</a>
-      <a href="/fit-check/map.png" target="_blank" rel="noopener"><img src="/fit-check/map.png" style="width:100%" alt="Numbered fit-check plate"></a>
-      <a class="dl" href="/fit-check/TidyBot-fit.3mf" download>Full plate · 3MF</a>
-      <a class="dl" href="/fit-check/TidyBot-fit.stl" download>Full plate · STL</a>
-      <a class="dl" href="/fit-check/PCB-only.stl" download>PCB frame & clips · STL</a>
-      <a class="dl" href="/fit-check/Hardware-only.stl" download>Hardware · STL</a>
-      <a class="dl" href="/fit-check/Servo-spares.stl" download>Servo screw checks · STL</a>
-      <a class="dl" href="/fit-check/Mounts-only.stl" download>Bolted wheel foot & wrist saddle · STL</a>
-    </details>
+    <p><a href="#/power/review">Level chassis: measuring the fasteners and checking the fit</a></p>
     ${p.bambu ? `<h3>Bambu Studio A1 mini settings (JSON)</h3>
       ${p.bambu.petg ? `<p style="margin:6px 0"><a class="dl" href="/${p.bambu.petg.process.file}" download>PETG process: ${esc(p.bambu.petg.process.name)}</a> <a class="dl" href="/${p.bambu.petg.filament.file}" download>PETG filament JSON</a></p>` : ''}
       ${p.bambu.pla ? `<p style="margin:6px 0"><a class="dl" href="/${p.bambu.pla.process.file}" download>PLA process: ${esc(p.bambu.pla.process.name)}</a> <a class="dl" href="/${p.bambu.pla.filament.file}" download>PLA filament JSON</a></p>` : ''}
@@ -485,7 +463,7 @@ function harnessOverview() {
       ${harness.do.join('')}
       <a class="dl" href="#/step/${harness.id}">Open ${harness.id} in 3D →</a>
     </section>
-    <img src="/docs/img/pi5-hatch.jpg" alt="TidyBot CAD showing the wheels, stacked HATs and rear battery access">
+    <img src="/design/review/Chassis-review.png" alt="Level chassis, wheel braces and electronics stack">
   </div>`;
 }
 function renderPower(topic) {
@@ -538,12 +516,12 @@ function renderBuy() {
     </table></div>`;
   $('#view-buy').innerHTML = `
   <div class="cards">
-    <div class="card"><h3>Estimated total · ${currency()}</h3><div class="big" id="total">${orderEstimate()}</div>
-      <p class="sub">All ${buyTotal()} required lines</p></div>
+    <div class="card"><h3>Priced subtotal · ${currency()}</h3><div class="big" id="total">${orderEstimate()}</div>
+      <p class="sub">Excludes ${unpriced()} unpriced hardware lines</p></div>
     <div class="card"><h3>Purchased items</h3><div class="big">${partsDone()} <span style="color:var(--mute);font-weight:400">/ ${buyParts.length}</span></div>
       <p class="sub">${subtotal(buyParts)} estimated</p></div>
     <div class="card"><h3>Hardware lines</h3><div class="big">${hardwareDone()} <span style="color:var(--mute);font-weight:400">/ ${order.length}</span></div>
-      <p class="sub">${subtotal(order)} estimated</p></div>
+      <p class="sub">${subtotal(order)} plus unpriced items</p></div>
     <div class="card"><h3>Paid so far · ${P.country === 'US' ? 'USA' : 'UK'} entries</h3><div class="big" id="spent">${esc(symbol)}${(spent / 100).toFixed(2)}</div>
       <label class="sub">${paid.length} of ${priceable.length} lines entered · Symbol <input id="cur" value="${esc(symbol)}" size="2" maxlength="3"></label></div>
   </div>
@@ -556,8 +534,8 @@ function renderBuy() {
     <label>Verified spare M3 × 6 horn screws
       <select id="horn-spares">${Array.from({length:horn.qty+1},(_,n)=>`<option ${n===P.hornSpares?'selected':''}>${n}</option>`).join('')}</select>
     </label>
-    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 3 rear caster, 2 wrist saddle, 2 Gemini. The drive wheels always require four M3 × 12 bolts, four DIN 985 locknuts and six pointed hub screws.</p>
-    <p>Reserve the arm set first. <a href="#/power/fit-check">Check surplus screws</a> before counting them. Two must pass the Gemini projection check. <a href="/fit-check/Servo-spares.stl" download>Download the screw gauges</a>.</p>
+    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 2 wrist saddle (on hold), 2 Gemini. The large caster and tower require separate K30 thread-formers, not M3 screws.</p>
+    <p>Reserve the arm set first. <a href="#/power/gemini-mount">Measure camera screw projection</a> before counting spares.</p>
     ${partsTable(hw)}
     ${supplied.length ? `<details id="included-parts" open class="box ok"><summary>Included in kits (${supplied.length}) · already checked, no separate order</summary>
       ${supplied.map(p => `<label style="display:block;margin-top:8px"><input type="checkbox" data-supplied="${esc(p.code || p.id)}" checked disabled>
@@ -608,7 +586,7 @@ function renderStep(id) {
   P.last = s.id; save();
   const instructional = sc.mode === 'instruction';
   $('#c').hidden = instructional; $('#instruction-only').hidden = !instructional;
-  $('#bar-step').hidden = instructional; $('#legend').hidden = instructional;
+  $('#bar-step').hidden = instructional; $('#legend').hidden = instructional || sc.mode === 'final';
   renderStepList(s.id);
   $('#stage-title').textContent = `${s.id} · ${s.title}`;
   const hi = Object.entries(sc.nodes).filter(([, d]) => isHi(d)).map(([n]) => n);
@@ -620,14 +598,10 @@ function renderStep(id) {
     <h2>${esc(s.title)}</h2>
     <div class="navrow"><button id="s-prev" ${i ? '' : 'disabled'} title="Previous step (←)">← Prev</button><button id="s-done" class="primary ${P.steps[s.id] ? 'done' : ''}" title="Toggle done (D)">${P.steps[s.id] ? '✓ Reviewed' : 'Mark reviewed'}</button><span class="sp"></span><button id="s-next" ${i < STEPS.length - 1 ? '' : 'disabled'} title="Next step (→)">Next →</button></div>
     ${sc.notes.map(n => `<div class="box note">${esc(n)}</div>`).join('')}
-    ${s.id === 'G-08' ? `<a href="/fit-check/cradle.png" target="_blank" rel="noopener"><img src="/fit-check/cradle.png" style="width:100%" alt="Gemini lip and plain through-hole cross section">Enlarge the camera section</a><p><a href="/fit-check/Gemini-only.stl" download>Download the Gemini screw gauge</a></p>` : ''}
-    ${['G-14','G-15'].includes(s.id) ? `<a href="/fit-check/nose.png" target="_blank" rel="noopener"><img src="/fit-check/nose.png" style="width:100%" alt="Camera cradle and front panel hook, corner seat and tab">Enlarge the front joint sections</a>` : ''}
-    ${['G-10','G-17'].includes(s.id) ? `<a href="/fit-check/joints.png" target="_blank" rel="noopener"><img src="/fit-check/joints.png" style="width:100%" alt="Through-bolted wheel foot with locknut and wrist saddle with M3 × 6 screw">Enlarge the joint sections</a>` : ''}
     ${['G-03', 'G-17'].includes(s.id) ? `<a href="/wrist-mount.png" target="_blank" rel="noopener"><img src="/wrist-mount.png" style="width:100%" alt="Flat IMX335-B frame with component pocket and rear slot">Enlarge the wrist mounting diagram</a>` : ''}
-    ${['G-04', 'G-11'].includes(s.id) ? `<a href="/ddsm-mount.png" target="_blank" rel="noopener"><img src="/ddsm-mount.png" style="width:100%" alt="Side view of Pi and HATs on printed clips">Enlarge the HAT mounting diagram</a>` : ''}
+    ${['G-04','G-08','G-09','G-11','G-12'].includes(s.id) ? `<a href="#/power/review">Chassis dimensions, hardware and fit checks →</a>` : ''}
     ${s.id === 'G-10' ? `<div class="box warn"><b>Use KA2.5 × 12 countersunk self-tappers, measured including the head.</b> Check that each seated tip projects 5 mm before fitting the hub. Use M3 × 12 bolts and DIN 985 locknuts for the floor. Check the nylon collar faces up.</div>
       <a href="/wheel-mount.png" target="_blank" rel="noopener"><img src="/wheel-mount.png" style="width:100%" alt="Two printed stops flank the stationary hub flats without touching the rotor">Enlarge the wheel mounting diagram</a>` : ''}
-    ${s.id === 'G-12' ? `<a href="/push-fit.png" target="_blank" rel="noopener"><img src="/push-fit.png" style="width:100%" alt="Snap the upper hinge bosses onto the shelf pivots. Lift the flap from below for battery access.">Enlarge the push-fit hinge diagram</a>` : ''}
     ${s.substeps.length ? `<h3>Sub-steps <span style="font-weight:400;color:var(--mute)">· shown one at a time in 3D · keys [ and ]</span></h3>
       <div class="navrow subnav"><button id="u-prev" title="Previous sub-step ([)">← Sub-step</button><button id="u-all" title="Whole step">Whole step</button><button id="u-next" title="Next sub-step (])">Sub-step →</button></div>
       <ol class="subs">${s.substeps.map((u, k) => `<li data-sub="${k}"><button class="subt" data-sub="${k}">${esc(u.title)}</button><div class="subd">${u.html}</div></li>`).join('')}</ol>` : ''}
@@ -661,13 +635,12 @@ function selectSub(k) {
   if (k >= 0) {
     const u = s.substeps[k], nodes = {};
     // context: the step's printed parts, ghosted; other purchased parts and leads are hidden
-    for (const n of Object.keys(s.scene.nodes)) if (PARTS[n].kind !== 'purchased') nodes[n] = { s: 'ghost' };
+    if (!u.hide_context) for (const n of Object.keys(s.scene.nodes)) if (PARTS[n].kind !== 'purchased') nodes[n] = { s: 'ghost' };
     for (const n of u.nodes) nodes[n] = { s: 'focus' };
-    if (u.hinge) nodes.battery_hatch.hinge = u.hinge;
     S.subNodes = nodes; S.playing = false; S.t = S.dur; S.explode = S.explodeTo = 0;
     $('#subcap').innerHTML = `<b>${s.id.slice(2)}.${k + 1} · ${esc(u.title)}</b><span>${u.html}</span>`;
   }
-  $('#subcap').hidden = k < 0; $('#legend').hidden = k >= 0;
+  $('#subcap').hidden = k < 0; $('#legend').hidden = k >= 0 || s.scene.mode === 'final';
   for (const li of document.querySelectorAll('#step-info .subs li')) li.classList.toggle('on', +li.dataset.sub === k);
   document.querySelector('#step-info .subs li.on')?.scrollIntoView({ block: 'nearest' });
   paint(); place(); stepView(); syncBar();
@@ -692,11 +665,16 @@ for (const b of document.querySelectorAll('[data-pv]')) b.onclick = () => printV
 // ================================================================ routing + keys
 function go(h) { if (location.hash === h) route(); else location.hash = h; }
 function route() {
-  const [, a, b] = location.hash.replace(/^#/, '').split('/');
+  const [, a, b, view] = location.hash.replace(/^#/, '').split('/');
   if (a === 'print') { show('print'); renderPrint(b ? decodeURIComponent(b) : curPrint || PRINTS[0].id); printView('iso'); }
   else if (a === 'buy') { show('buy'); renderBuy(); }
   else if (a === 'power') { show('power'); renderPower(b); }
-  else if (a === 'step') { show('step'); renderStep(b && b in stepIx ? b : (P.last in stepIx ? P.last : STEPS[0].id)); }
+  else if (a === 'step') {
+    show('step');
+    renderStep(b && b in stepIx ? b : (P.last in stepIx ? P.last : STEPS[0].id));
+    if (b === 'G-18' && view === 'shell-off') selectSub(0);
+    if (b === 'G-18' && view === 'battery-side') selectSub(1);
+  }
   else { show('home'); renderHome(); }
   if (a !== 'step' && a !== 'print') scrollTo(0, 0);
 }
