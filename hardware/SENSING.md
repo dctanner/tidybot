@@ -4,10 +4,10 @@
 
 ## Main camera: Orbbec Gemini 335
 
-- **Mounting:** behind the 96 × 29 mm window in the front panel, on two printed arms. The face is parallel to the nose, so the optical axis points **10.3° down**, centred at Z 64, 0.8 mm behind the panel. See [docs/GEMINI_MOUNT.md](docs/GEMINI_MOUNT.md).
+- **Mounting:** behind the 99 × 32 mm window in the shell, on two level pads above the DDSM HAT. Nominal pitch **0°**, face centre (0, −79.5, 99.7) mm. Check the 1.024 mm gap over P2. See [docs/GEMINI_MOUNT.md](docs/GEMINI_MOUNT.md).
 - **Specs** ([datasheet](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini%20330%20series%20Datasheet-V1.8.pdf)): 90 × 25 × 30 mm, 97 g; depth field of view 90° × 65°, 50 mm baseline; minimum depth 0.10–0.26 m depending on resolution; IMU; average power under 3 W.
-- **Pick zone:** the floor directly in front of the nose is closer than the minimum depth. Floor picks start at Y 80 mm, and the wrist camera covers the final approach.
-- **Connection:** Pi USB-A 3 port → Gemini. Orbbec asks for a port that can supply 5 V at 1.5 A, which with the other USB loads exceeds the Pi's 1.6 A total; see [POWER.md](POWER.md). A full-size right-angle USB-C plug does not clear the left wheel liner, so a compact plug is needed.
+- **Pick zone:** level aim limits near-floor coverage. Using the housing centre 101.7 mm above ground and 65° vertical field gives a first floor ray about 160 mm ahead of the glass. This is not a depth guarantee. Measure real optics, occlusion and minimum range before planning a pick.
+- **Connection:** Pi USB-A 3 port → Gemini. Orbbec asks for a port that can supply 5 V at 1.5 A, which with the other USB loads exceeds the Pi's 1.6 A total; see [POWER.md](POWER.md). Route the elbow inward. The outward USB envelope fouls the shell.
 - **If the link only comes up at USB 2:** depth 640 × 400 at up to 30 fps and colour MJPEG 1280 × 720 at up to 15 fps are available. Combined bandwidth and CPU load with the wrist camera need testing.
 - **Screws:** 2 × M3 × 6 button heads into the camera, no washers, entry at most 3 mm.
 - **SDK:** OrbbecSDK v2 has Linux ARM64 builds. Verify the OS, SDK, firmware and capture modes together.
@@ -31,7 +31,7 @@
 ## Compute: Raspberry Pi 5
 
 - **Board:** Raspberry Pi 5, RAM size not chosen. It captures the cameras, talks to the host and drives the servos. Heavy inference runs on an external GPU computer.
-- **Mounting:** on the 120 × 60 × 3 mm electronics deck, with the HAT on its supplied stacking header. The stack height is not known, so its fit under the roof is unverified.
+- **Mounting:** Pi on four hollow chassis posts, servo HAT on its supplied stacking header and inverted DDSM HAT above it. Check both [20 mm standoff tiers](docs/DDSM_STACK.md) and isolation under the camera holder.
 - **Power:** the HAT's regulator through the GPIO header. No separate regulator and no USB-C supply.
 - **Servo interface:** Pi USB-A → the HAT's direct USB port (Type_C1/U1, SW1 set to USB). The servos take power and DATA from the HAT's headers, as on the stock SO-101. Do not use RS485 or the HAT's ESP32 mode.
 - **Arm bus:** 1 Mbaud; arm IDs 1–5 in position mode. The DDSM210 drive has a separate controller. Identify each serial device by a stable path, not `/dev/ttyUSB0` by assumption.

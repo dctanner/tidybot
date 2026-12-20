@@ -4,11 +4,11 @@
 
 ## Configuration
 
-The camera faces −Y. The 168 × 168 mm shell has a flat roof at Z128 and a removable rear cover. The battery sits on the chassis behind the shoulder, between the wheels. The Pi, servo HAT and inverted DDSM HAT are under the one-piece Gemini holder. See the [assembly order](ASSEMBLY.md) and [chassis review](../design/review/Review.md).
+The level camera faces −Y. The 168 × 168 mm shell has a flat roof at Z122.5, 0.55 mm above the shoulder rim. The inner roof clears the camera top by 7.9 mm vertically. The battery sits on the floor between the wheels. The Pi, servo HAT and inverted DDSM HAT are under the one-piece Gemini holder. See the [assembly order](ASSEMBLY.md) and [chassis review](../design/review/Review.md).
 
 ## Digital checks and holds
 
-- [Print checks](PRINT_CHECK_FINDINGS.md): seven PETG STEP parts checked, 27 warnings on the chassis and 14 on the shell. No physical print results. Inspect supports, bridging, thin walls, floating fill, screw lands and latches in the slicer. Official arm STLs are unsupported by the checker.
+- [Print checks](PRINT_CHECK_FINDINGS.md): seven PETG STEP parts checked, 27 warnings on the chassis and 18 on the shell. No physical print results. Inspect supports, bridging, thin walls, screw lands and latches in the slicer. Official arm STLs are unsupported by the checker.
 - [Camera](GEMINI_MOUNT.md): the mounting geometry is nominal, but 132 of 180 USB plug cases failed the [clearance screen](../cad/generated/validation/gemini.json). The inward elbow is a candidate, not a confirmed cable. Measure both screw projections before installation.
 - [Board stack](DDSM_STACK.md): nominal geometry does not verify real header engagement, isolation, standoff tolerances or temperatures inside the unvented shell. Fit the Pi before #2692. Check all four anchor pilots and caster seat dimensions before ordering hardware.
 - [Shoulder](SHOULDER_INSERT.md): nominal 0.1 mm interference per wall. Do not force the servo. Support the arm with torque off. Verify screw access, lead clearance, retention and full travel before powered movement. Static CAD poses do not establish collision-free motion.

@@ -5,8 +5,8 @@
   "revision": "tidybot-v1-ddsm210",
   "step_sha256": {
     "chassis": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
-    "gemini_holder": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191",
-    "body_shell": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64"
+    "gemini_holder": "d77b3e4fd4ad690ace7d4034d936e442449cc76a048e6073ccc254d6bd767ff5",
+    "body_shell": "bacb586af0691add03a247678915569e881c18f98266c6f11d5cdb44191a06cf"
   },
   "vendor_step_sha256": {
     "pi5": "78164070c1cc7ab854382950d2e85926c6e35432f1e5a146b733397a7c6afb44",
@@ -100,8 +100,8 @@
     }
   },
   "local_vertical_or_side_shell_gap_mm": {
-    "tower screw": 40.924,
-    "unmated DDSM GPIO socket": 39.424,
+    "tower screw": 35.424,
+    "unmated DDSM GPIO socket": 33.924,
     "right USB-A wire exit": 14.0972,
     "left wheel-lead exit": 16.6
   },
@@ -1050,6 +1050,20 @@
       "ok": true
     },
     {
+      "check": "Gemini / populated P2 header",
+      "clearance_at_least_mm": 1.024,
+      "ok": true
+    },
+    {
+      "check": "level Gemini insertion / populated stack and leads",
+      "clearance_at_least_mm": 1.024,
+      "limiting_pair": [
+        "housing sweep",
+        "ddsm_hat/P2"
+      ],
+      "ok": true
+    },
+    {
       "check": "pi5 / body_shell",
       "clearance_at_least_mm": 3.5696,
       "ok": true
@@ -1066,7 +1080,7 @@
     },
     {
       "check": "pi5 / Gemini",
-      "clearance_at_least_mm": 37.9772,
+      "clearance_at_least_mm": 33.204,
       "ok": true
     },
     {
@@ -1115,7 +1129,7 @@
     },
     {
       "check": "servo_hat / Gemini",
-      "clearance_at_least_mm": 18.246,
+      "clearance_at_least_mm": 13.4728,
       "ok": true
     },
     {
@@ -1164,7 +1178,7 @@
     },
     {
       "check": "ddsm_hat / Gemini",
-      "clearance_at_least_mm": 5.7972,
+      "clearance_at_least_mm": 1.024,
       "ok": true
     },
     {
@@ -1203,7 +1217,7 @@
     },
     {
       "check": "mount hardware / Gemini",
-      "clearance_at_least_mm": 7.2972,
+      "clearance_at_least_mm": 2.524,
       "ok": true
     },
     {
@@ -1252,7 +1266,7 @@
     },
     {
       "check": "plugs and first bends / Gemini",
-      "clearance_at_least_mm": 11.2972,
+      "clearance_at_least_mm": 6.524,
       "ok": true
     },
     {
@@ -1301,7 +1315,7 @@
     },
     {
       "check": "cooler / Gemini",
-      "clearance_at_least_mm": 40.9035,
+      "clearance_at_least_mm": 35.724,
       "ok": true
     },
     {

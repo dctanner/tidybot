@@ -63,7 +63,7 @@ Work unpowered. Forward is −Y, toward the camera. Use [matching hardware](../B
 - **Shoulder:** Check the [servo pocket](SHOULDER_INSERT.md) and lead exit before fitting the upper boards. There is nominal interference; do not force the case. Verify screw access, retention and free movement with the arm supported.
 - **Board stack:** Seat the servo HAT face up on the supplied 2×20 coupler. Secure it with four 20 mm male–female brass posts, 5 mm studs down. Check lead access, then place the DDSM HAT components down, GPIO unmated. Verify [both gaps](DDSM_STACK.md).
 - **Holder:** Put four 0.2 mm insulating shims on the upper board. Start four M2.5 × 6 buttons through the one-piece holder, shims and PCB into the brass posts. Start the countersunk K30 3 × 8 at the tower. Check the head sits flush and the feet bear evenly without bowing the boards.
-- **Camera:** The camera blocks the holder screws. Fit it last on the two pads with two M3 × 6 screws from behind. Measure [projection](GEMINI_MOUNT.md) first: **3 mm maximum**. Face the USB elbow inward. Check the [rear controls](REAR_CONTROLS.md) and [harness](ELECTRONICS.md) before closing.
+- **Camera:** Fit it last because it blocks the holder screws. Slide it straight in from the front on both level pads. Check that the P2 pin tips clear the housing (1.024 mm nominal) and the camera sits level without loading the header. Use two M3 × 6 screws from behind. Measure [projection](GEMINI_MOUNT.md) first: **3 mm maximum**. Face the USB elbow inward. Check the [rear controls](REAR_CONTROLS.md) and [harness](ELECTRONICS.md) before closing.
 
 ### Fit the shell
 

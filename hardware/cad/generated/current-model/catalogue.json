@@ -60,12 +60,12 @@
     "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",
     "tools/cad_fixings.py": "fdd792cf6228671355201728055b6a16dbc18328370c7609ed98a8875fa93a99",
     "tools/cad_front_panel.py": "118a41132258cbf1828a651efbb968199ebb6f9a8cba9e3d2f5b525bbedd51c7",
-    "tools/cad_gemini.py": "7773fe29ee122efd9b137ce6d08d14a8fd4315bdaeeb6dca6af622fb8ffec0c8",
+    "tools/cad_gemini.py": "087650c53ccec55147265f33131916143fe4420afe225bb492f0d08822fe5e3e",
     "tools/cad_hat_mount.py": "cfd0093e952079c95a7a5ac6ffe78a063a6497d415b76e94b42c8266fb9036c1",
     "tools/cad_hatch.py": "50f607738090b9720725679865a885700191a1caf54dc1f40a124b0492306a9d",
     "tools/cad_locks.py": "499cf499a6285a13a1ae10b196672e3afc78e8c82a09ae364e4d42eede8f6022",
     "tools/cad_pi5.py": "1ff5e858872275d0fcbfefc571af7757978e434bc9ac18fbb1da888a4a6a9109",
-    "tools/cad_shell.py": "4ed3ddb137efadd788bac1d2ce97ab5cb3f5ba242e2149a6e1ea9a79a83e5c9d",
+    "tools/cad_shell.py": "fd823d6b2dae245cee67b7953d72cdb6a63d9f7ea3d94e0b6fa379d8715fbef3",
     "tools/cad_shoulder.py": "a4dd045892aa956118598a2100125e36767068dd6384ec8ae827bc57d9f33c42",
     "tools/cad_stack.py": "27168072f5d0795b757196f32492bb0156cd17cfef2f8c432ddc34bb3b7930df",
     "tools/cad_tower_skin.py": "c8f66ebc153ca4d52c91bee02f97ed3421a46944f05f714c0299fb66a5b9628d",
@@ -73,29 +73,29 @@
     "tools/cad_wheel_braces.py": "a3379287f381ce1dffc684d280f521a401b2a56c3834b1cb44e6a431b0482c97",
     "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
     "tools/cad_wrist.py": "0590a8cad534edb2653afe96939fd516fa8ada7f42926aa99779ddf4db9b32c0",
-    "tools/datums.py": "6d62c09196cc744e037bd4bec419dfedc21b3e1fb5e83b43336866575ed83507",
-    "tools/params.py": "a88bee12056a33c3d94651915744a6d4cd1dfd1d8eeb5e245e0135e4d83605b7",
+    "tools/datums.py": "9d7a31b12c57154b414f3f13365a4f320b9a6b35151c53bc4f5ae5861ec89dfc",
+    "tools/params.py": "0a5c979b3dbb2c696b6b60500cae7ec4ebc03e1f768c598a5f3ea5e0522d41ef",
     "tools/panel_envelopes.py": "e56b4ecb8f2c3a3d864393931c02c66dfb80b6d1046dd4b90ad4027a9a377506",
     "tools/release_step.py": "83c98a4a64205ee67eb598722a7538a5af20f50bb8e52c30234240cf8b41da24",
     "tools/textcad_frames.py": "aab38d0d2979459b99ff5afae26d370f02cfa055f016f7a58e2a6391ee5cfe57",
     "cad/vendor/so101/so101_new_calib.urdf": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
     "cad/vendor/so101/so101_new_calib_camera.urdf": "4bc858e08883abfd6d5febeb07d5c4b7f682a4cd34c0ec35f821c5feac166060",
     "cad/vendor/so101/assets/motor_holder_so101_base_v1.stl": "31242ae6fb59d8b15c66617b88ad8e9bded62d57c35d11c0c43a70d2f4caa95b",
-    "cad/generated/step-manifest.json": "6bf6545f6bf80123a9536244de91e504917699f5cb2ddd287282a2871e19db44",
-    "cad/generated/current-model/frames.json": "5684426ba4cfed069a54a33880678ae9e05f90a1700a9908ab7b63d1fe200caf",
+    "cad/generated/step-manifest.json": "6e8fe7664ca04723db9d9a6908b34f25c86f30623d9fcba372d51f7cc736793e",
+    "cad/generated/current-model/frames.json": "57e75fb73009b95c00e36b79e695103c825d18a334d3500dfb2c406fd2bc6cc5",
     "tools/textcad_catalog.py": "a0d323cd4843729ed608b52a9ae1744e00150c82081555080ad91a786724d5b1",
     "cad/wrist-camera-selection.json": "36d863b3006f87b561139ba3b3636034234e35b4ac7e469455786fc435fc5683",
     "cad/vendor/so101/step/provenance.json": "30091e9add4b7a22a9ed599f8f53d967c31f716b084ecb6536274f4c986279a5",
     "cad/step/chassis.step": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
     "cad/generated/print-check/chassis.json": "7da52d833fd4b131430379a11b339320a35974792a7970b84ebcbf63ee1469b0",
-    "cad/step/gemini_holder.step": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191",
-    "cad/generated/print-check/gemini_holder.json": "10ad40e5a77abbe35bb15e8d6f928b4fbcb8d324625f8e9d8a23bcb52f166f5a",
+    "cad/step/gemini_holder.step": "d77b3e4fd4ad690ace7d4034d936e442449cc76a048e6073ccc254d6bd767ff5",
+    "cad/generated/print-check/gemini_holder.json": "65c55042eb5fd9ead0d4367b745ee3dc889b315d1f2656101aa59cd1adefa68f",
     "cad/step/wheel_mount_left.step": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
     "cad/generated/print-check/wheel_mount_left.json": "38a74dac440c93209dab6136af5f66b3bbc3eb15ebf92216e9a33a0876980cf9",
     "cad/step/wheel_mount_right.step": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
     "cad/generated/print-check/wheel_mount_right.json": "9d6be72c648bc2eec4f14aba0a8281bc22cca897863dc07d1dc8a08f4a8f31c4",
-    "cad/step/body_shell.step": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64",
-    "cad/generated/print-check/body_shell.json": "512cfa03060b1bea4dc04dfa5707b6a56635ab1514483edcdd961b5742b1dc7f",
+    "cad/step/body_shell.step": "bacb586af0691add03a247678915569e881c18f98266c6f11d5cdb44191a06cf",
+    "cad/generated/print-check/body_shell.json": "9ebe4aacb6833fc282858b49d4bc7373a0f0bfb1bb0fc819aac91ad0fba103c9",
     "cad/step/body_front_panel.step": "a3d2dd3decc1a73bdf38b91df175fcc12c35886d0234595492cf24cea524863a",
     "cad/generated/print-check/body_front_panel.json": "7e1407cee3378c1d7d5fd2689a88813cc749dda2be3fb0dc6918a54c7a4eba42",
     "cad/step/wrist_camera_mount.step": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
@@ -127,12 +127,12 @@
       "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",
       "tools/cad_fixings.py": "fdd792cf6228671355201728055b6a16dbc18328370c7609ed98a8875fa93a99",
       "tools/cad_front_panel.py": "118a41132258cbf1828a651efbb968199ebb6f9a8cba9e3d2f5b525bbedd51c7",
-      "tools/cad_gemini.py": "7773fe29ee122efd9b137ce6d08d14a8fd4315bdaeeb6dca6af622fb8ffec0c8",
+      "tools/cad_gemini.py": "087650c53ccec55147265f33131916143fe4420afe225bb492f0d08822fe5e3e",
       "tools/cad_hat_mount.py": "cfd0093e952079c95a7a5ac6ffe78a063a6497d415b76e94b42c8266fb9036c1",
       "tools/cad_hatch.py": "50f607738090b9720725679865a885700191a1caf54dc1f40a124b0492306a9d",
       "tools/cad_locks.py": "499cf499a6285a13a1ae10b196672e3afc78e8c82a09ae364e4d42eede8f6022",
       "tools/cad_pi5.py": "1ff5e858872275d0fcbfefc571af7757978e434bc9ac18fbb1da888a4a6a9109",
-      "tools/cad_shell.py": "4ed3ddb137efadd788bac1d2ce97ab5cb3f5ba242e2149a6e1ea9a79a83e5c9d",
+      "tools/cad_shell.py": "fd823d6b2dae245cee67b7953d72cdb6a63d9f7ea3d94e0b6fa379d8715fbef3",
       "tools/cad_shoulder.py": "a4dd045892aa956118598a2100125e36767068dd6384ec8ae827bc57d9f33c42",
       "tools/cad_stack.py": "27168072f5d0795b757196f32492bb0156cd17cfef2f8c432ddc34bb3b7930df",
       "tools/cad_tower_skin.py": "c8f66ebc153ca4d52c91bee02f97ed3421a46944f05f714c0299fb66a5b9628d",
@@ -140,8 +140,8 @@
       "tools/cad_wheel_braces.py": "a3379287f381ce1dffc684d280f521a401b2a56c3834b1cb44e6a431b0482c97",
       "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
       "tools/cad_wrist.py": "0590a8cad534edb2653afe96939fd516fa8ada7f42926aa99779ddf4db9b32c0",
-      "tools/datums.py": "6d62c09196cc744e037bd4bec419dfedc21b3e1fb5e83b43336866575ed83507",
-      "tools/params.py": "a88bee12056a33c3d94651915744a6d4cd1dfd1d8eeb5e245e0135e4d83605b7",
+      "tools/datums.py": "9d7a31b12c57154b414f3f13365a4f320b9a6b35151c53bc4f5ae5861ec89dfc",
+      "tools/params.py": "0a5c979b3dbb2c696b6b60500cae7ec4ebc03e1f768c598a5f3ea5e0522d41ef",
       "tools/panel_envelopes.py": "e56b4ecb8f2c3a3d864393931c02c66dfb80b6d1046dd4b90ad4027a9a377506",
       "tools/release_step.py": "83c98a4a64205ee67eb598722a7538a5af20f50bb8e52c30234240cf8b41da24",
       "tools/textcad_frames.py": "aab38d0d2979459b99ff5afae26d370f02cfa055f016f7a58e2a6391ee5cfe57",
@@ -1121,11 +1121,11 @@
       "color": "graphite",
       "selected": {
         "file": "cad/step/gemini_holder.step",
-        "sha256": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191"
+        "sha256": "d77b3e4fd4ad690ace7d4034d936e442449cc76a048e6073ccc254d6bd767ff5"
       },
       "reference": {
         "file": "cad/step/gemini_holder.step",
-        "sha256": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191"
+        "sha256": "d77b3e4fd4ad690ace7d4034d936e442449cc76a048e6073ccc254d6bd767ff5"
       },
       "reference_frame": "bed",
       "source_frame": "robot",
@@ -1208,23 +1208,23 @@
           1.0
         ]
       ],
-      "volume_mm3": 11540.067859616458,
+      "volume_mm3": 6685.867288156656,
       "reference_bounds_mm": [
         [
           46.849999999632,
           57.7,
-          -4.192202140984591e-13
+          -4.0437098114409764e-13
         ],
         [
           133.15000000036,
           122.3,
-          35.167082840949
+          23.924
         ]
       ],
       "provenance": "cad/generated/step-manifest.json",
       "print_check": {
         "file": "cad/generated/print-check/gemini_holder.json",
-        "sha256": "10ad40e5a77abbe35bb15e8d6f928b4fbcb8d324625f8e9d8a23bcb52f166f5a",
+        "sha256": "65c55042eb5fd9ead0d4367b745ee3dc889b315d1f2656101aa59cd1adefa68f",
         "status": "pass",
         "exit": 0,
         "scope": "print-check report for this STEP file; all 13 rules"
@@ -1478,11 +1478,11 @@
       "color": "chalk",
       "selected": {
         "file": "cad/step/body_shell.step",
-        "sha256": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64"
+        "sha256": "bacb586af0691add03a247678915569e881c18f98266c6f11d5cdb44191a06cf"
       },
       "reference": {
         "file": "cad/step/body_shell.step",
-        "sha256": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64"
+        "sha256": "bacb586af0691add03a247678915569e881c18f98266c6f11d5cdb44191a06cf"
       },
       "reference_frame": "bed",
       "source_frame": "robot",
@@ -1491,19 +1491,19 @@
           -1.0,
           -0.0,
           -0.0,
-          90.00000000000001
+          90.0
         ],
         [
           0.0,
           1.0,
           0.0,
-          -90.0
+          -90.00000000000001
         ],
         [
           -0.0,
           -0.0,
           -1.0,
-          128.0000001
+          122.5000001
         ],
         [
           0.0,
@@ -1517,19 +1517,19 @@
           -1.0,
           -0.0,
           -0.0,
-          90.00000000000001
+          90.0
         ],
         [
           0.0,
           1.0,
           0.0,
-          90.0
+          90.00000000000001
         ],
         [
           -0.0,
           -0.0,
           -1.0,
-          128.0000001
+          122.5000001
         ],
         [
           0.0,
@@ -1565,23 +1565,23 @@
           1.0
         ]
       ],
-      "volume_mm3": 200694.2153055779,
+      "volume_mm3": 193924.67703569945,
       "reference_bounds_mm": [
         [
-          5.999999899999997,
           5.999999899999995,
+          5.99999989999999,
           -5.936819993047942e-15
         ],
         [
           174.00000010000002,
-          174.00000010000002,
-          110.1272466
+          174.00000010000005,
+          104.62724659999999
         ]
       ],
       "provenance": "cad/generated/step-manifest.json",
       "print_check": {
         "file": "cad/generated/print-check/body_shell.json",
-        "sha256": "512cfa03060b1bea4dc04dfa5707b6a56635ab1514483edcdd961b5742b1dc7f",
+        "sha256": "9ebe4aacb6833fc282858b49d4bc7373a0f0bfb1bb0fc819aac91ad0fba103c9",
         "status": "warn",
         "exit": 0,
         "scope": "print-check report for this STEP file; all 13 rules"

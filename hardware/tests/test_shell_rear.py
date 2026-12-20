@@ -75,7 +75,7 @@ class Geometry(unittest.TestCase):
         for dz in (0,1,2,3,4,4.5,5,5.15):
             self.assertLess(collision(nose.translate((0,0,dz)),floor),1e-5)
 
-    def test_original_roof_plane_and_hidden_tower_returns(self):
+    def test_lowered_roof_meets_fixed_tower(self):
         from cad_common import box
         from cad_shell import envelopes, shoulder_opening
         from params import roof_z
@@ -83,15 +83,15 @@ class Geometry(unittest.TestCase):
         from release_step import bounds
         chassis=robot_parts('chassis')['chassis']
         self.assertAlmostEqual(bounds(chassis)[1,2],121.95,places=5)
-        # The only addition is inside the original roof, not a recess or
-        # raised collar. Check the complete original skin outside the exit.
+        self.assertAlmostEqual(bounds(self.shell)[1,2],122.5,places=5)
+        # The roof itself surrounds the tower without a collar or recess.
         outer,inner,_=envelopes()
         region=box(-44,44,-16,42,93,135)
         original=((outer-inner)&region)-shoulder_opening()
         actual=self.shell&region
         self.assertAlmostEqual(collision(original,actual),original.volume,places=3)
         self.assertAlmostEqual(collision(actual,outer),actual.volume,places=3)
-        for x,y,dx,dy in [(34.,14.,1,0),(-31.5,14.,-1,0),(0,29.7,0,1),(0,-1.7,0,-1)]:
+        for x,y,dx,dy in [(21.3,14.,1,0),(-20.4,23.,-1,0),(0,29.7,0,1),(0,-1.7,0,-1)]:
             for dz,offset,material in [(-.1,.41,False),(-.1,.49,True),(.1,.49,False)]:
                 a,b=-x-dx*offset,18-y-dy*offset
                 top=roof_z(b)
@@ -101,7 +101,7 @@ class Geometry(unittest.TestCase):
                     low=probe.translate((0,0,121.5-top))
                     self.assertAlmostEqual(collision(low,self.shell)/low.volume,float(material),places=4)
         self.assertLess(collision(box(20.5,24.8,3,14,118,130),self.shell),1e-5)
-        for x,y in [(37.,4.),(-38.,4.)]:
+        for x,y in [(29.,4.),(-29.,4.),(37.,4.),(-38.,4.)]:
             pad=box(x-1,x+1,y-1,y+1,roof_z(y)-2,roof_z(y)-.3)
             self.assertAlmostEqual(collision(pad,self.shell),pad.volume,places=4)
 
@@ -118,6 +118,21 @@ class Geometry(unittest.TestCase):
             with self.subTest(degrees=angle):
                 self.assertLess(collision(arm,self.shell),1e-5)
                 self.assertGreater(arm.distance_to(self.shell),1.)
+
+    def test_level_camera_and_clear_aperture(self):
+        import numpy as np
+        from cad_common import box
+        from cad_custom import camera_envelope
+        from datums import CAMT
+        from release_step import bounds
+        from validate_liners import collision
+        np.testing.assert_allclose(CAMT[:3,2],[0,-1,0],atol=1e-10)
+        np.testing.assert_allclose(CAMT[:3,3],[0,-79.5,99.7])
+        camera = camera_envelope()
+        np.testing.assert_allclose(bounds(camera)[:,2],[87.2,112.2],atol=1e-5)
+        self.assertLess(collision(box(-45,45,-86,-79.5,87.2,112.2),self.shell),1e-5)
+        self.assertLess(collision(camera,self.shell),1e-5)
+        self.assertAlmostEqual(bounds(self.shell)[1,2]-2.4-bounds(camera)[1,2],7.9,places=4)
 
     def test_camera_wall_and_roof_are_unvented(self):
         from cad_common import box, cyl, xf

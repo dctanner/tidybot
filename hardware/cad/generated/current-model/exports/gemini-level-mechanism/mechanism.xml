@@ -38,7 +38,7 @@
       <geom class="visual" type="mesh" mesh="gemini_holder" name="gemini_holder" rgba="0.203922176 0.215685177 0.231372469 1" pos="-0.10465 -0.1336 0.081176"/>
       <geom class="visual" type="mesh" mesh="wheel_mount_left" name="wheel_mount_left" rgba="0.203922176 0.215685177 0.231372469 1" pos="-0.041 -0.056 -0.054375" quat="0.707106781 0 -0.707106781 0"/>
       <geom class="visual" type="mesh" mesh="wheel_mount_right" name="wheel_mount_right" rgba="0.203922176 0.215685177 0.231372469 1" pos="0.041 -0.056 0.125625" quat="0.707106781 0 0.707106781 0"/>
-      <geom class="visual" type="mesh" mesh="body_shell" name="body_shell" rgba="0.92549019 0.909803793 0.878431263 1" pos="0.09 -0.09 0.128" quat="0 0 1 0"/>
+      <geom class="visual" type="mesh" mesh="body_shell" name="body_shell" rgba="0.92549019 0.909803793 0.878431263 1" pos="0.09 -0.09 0.1225" quat="0 0 1 0"/>
       <geom class="visual" type="mesh" mesh="body_front_panel" name="body_front_panel" rgba="0.92549019 0.909803793 0.878431263 1" pos="0.09 0.084 0.143846377" quat="0 0 -0.707106781 0.707106781"/>
       <geom class="visual" type="mesh" mesh="part7" name="part7" rgba="0.8 0.8 0.8 1" pos="-0.0615 0.034 0.03525" quat="0.707106781 0 0.707106781 0"/>
       <geom class="visual" type="mesh" mesh="part7" name="part8" rgba="0.8 0.8 0.8 1" pos="0.047 0.034 0.03525" quat="0.707106781 0 0.707106781 0"/>
@@ -46,7 +46,7 @@
       <geom class="collision" type="mesh" mesh="gemini_holder" name="gemini_holder_collision" pos="-0.10465 -0.1336 0.081176"/>
       <geom class="collision" type="mesh" mesh="wheel_mount_left" name="wheel_mount_left_collision" pos="-0.041 -0.056 -0.054375" quat="0.707106781 0 -0.707106781 0"/>
       <geom class="collision" type="mesh" mesh="wheel_mount_right" name="wheel_mount_right_collision" pos="0.041 -0.056 0.125625" quat="0.707106781 0 0.707106781 0"/>
-      <geom class="collision" type="mesh" mesh="body_shell" name="body_shell_collision" pos="0.09 -0.09 0.128" quat="0 0 1 0"/>
+      <geom class="collision" type="mesh" mesh="body_shell" name="body_shell_collision" pos="0.09 -0.09 0.1225" quat="0 0 1 0"/>
       <geom class="collision" type="mesh" mesh="body_front_panel" name="body_front_panel_collision" pos="0.09 0.084 0.143846377" quat="0 0 -0.707106781 0.707106781"/>
       <geom class="collision" type="mesh" mesh="part7" name="part7_collision" pos="-0.0615 0.034 0.03525" quat="0.707106781 0 0.707106781 0"/>
       <geom class="collision" type="mesh" mesh="part7" name="part8_collision" pos="0.047 0.034 0.03525" quat="0.707106781 0 0.707106781 0"/>
@@ -91,7 +91,6 @@
   </worldbody>
 
   <contact>
-    <exclude body1="base" body2="upper_arm"/>
     <exclude body1="base" body2="wheel_left"/>
     <exclude body1="base" body2="wheel_right"/>
     <exclude body1="wrist" body2="gripper"/>

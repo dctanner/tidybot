@@ -7,9 +7,9 @@
 Use the seven matching STEP files individually at 100% in the supplied bed orientations. The guide also offers derived STL previews. Use the [A1 mini profiles](cad/bambu/README.md) as starting points, not qualified settings. Inspect the slice before any print.
 
 - **Chassis:** floor down. Use build-plate supports. Remove support inside all four hollow Pi posts and beneath the caster seat. Inspect the shoulders, pilots, wheel-brace roots, cable lanes and tower. Never force the shoulder servo into the pocket.
-- **Gemini holder:** one piece, flat mounting faces down. Check the narrow rib, the countersink and the four recessed screw lands. Test the tower pilot in matching material first.
+- **Gemini holder:** one piece, flat mounting faces down. Check the narrow rib, both horizontal pads, the countersink and the four recessed screw lands. Test the tower pilot in matching material first.
 - **Wheel mounts:** print both hands, recessed inboard face down and raised stops up. Check all three hub screw seats and both locknut slots on each [wheel mount](docs/WHEEL_LINERS.md).
-- **Shell:** roof down. Inspect bridging, thin walls, the shoulder cut and long camera aperture. Floating-fill messages remain open. Do not assume a clean roof or a safe snap fit.
+- **Shell:** roof down. Inspect the 87 mm unsupported bridge over the camera aperture, the 0.874 mm thin section, the roof-edge bevels and the shoulder cut. Review support options for the bridge before printing. Do not assume a clean roof or a safe snap fit.
 - **Rear cover:** `body_front_panel` is the battery access part. Exterior down. Inspect the top hook, side keys and both underside tabs.
 - **Wrist holder:** side down. [Wrist screw clearance](docs/WRIST_CAMERA.md) remains on hold; assess on the bench only.
 

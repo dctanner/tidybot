@@ -3,7 +3,8 @@ import numpy as np
 import datums as ref
 from params import (CAM, M3_CLEAR_R, GEMINI_GRIP, GEMINI_SHELF, GEMINI_LIP_T,
                     GEMINI_LIP_W, GEMINI_PAD_START, GEMINI_END_R, BUTTON_LENGTH)
-from cad_common import box, cyl, xf, hull_points
+from build123d import Face, Solid, Wire
+from cad_common import cyl, xf
 
 CAMERA_GRIP = GEMINI_GRIP
 CAMERA_HOLE_X = (-22.5,22.5)
@@ -21,23 +22,26 @@ def camera_seat(robot_x, bearing):
     """Narrow back, forward bearing pad and a sloping rib down to the base.
 
     The leg carries the M3 screw. Only the final 8 mm of the foot contacts
-    the housing, under the front half. Neither upright runs across the camera.
+    the housing, centred under its depth. Neither upright spans the camera.
     """
     x = -robot_x  # detector X is opposite robot X
     t = camera_frame()
     lo,hi = x-GEMINI_LIP_W/2,x+GEMINI_LIP_W/2
     bottom = -CAM['h']/2
     sole = bottom-GEMINI_LIP_T
-    upright = box(lo,hi,sole,GEMINI_END_R,-CAMERA_GRIP,0)
-    upright -= cyl(M3_CLEAR_R,CAMERA_GRIP+2,at=(x,0,-CAMERA_GRIP-1))
-    foot = box(lo,hi,sole,bottom-.6,0,GEMINI_SHELF)
-    foot += box(lo,hi,sole,bottom,GEMINI_PAD_START,GEMINI_SHELF)
-    # Heel grows from a flat print plane. Stop short of the GPIO header
-    # at the bottom; meet the full foot above the populated board.
-    root = [(a,y,bearing) for a in (-hi,-lo) for y in (-64.5,-51.3)]
-    cap = [tuple((t@[a,sole+.6,d,1])[:3]) for a in (lo,hi)
-           for d in (-CAMERA_GRIP,GEMINI_SHELF)]
-    return xf(upright+foot,t) + hull_points(root+cap)
+    # Rise one millimetre per millimetre of reach. The nose stops behind
+    # P2; the heel climbs over the DC jack before the 3 mm upright begins.
+    z0 = bearing - t[2,3]
+    toe = GEMINI_SHELF - (sole-z0)
+    heel = 3.25  # root at Y−52.75; clear DC1 and leave a full rib end at the bed
+    profile = [(z0,heel), (z0,toe), (sole,GEMINI_SHELF),
+               (bottom,GEMINI_SHELF), (bottom,GEMINI_PAD_START),
+               (bottom-.6,GEMINI_PAD_START), (bottom-.6,0.),
+               (GEMINI_END_R,0.), (GEMINI_END_R,-CAMERA_GRIP),
+               (z0+heel+CAMERA_GRIP,-CAMERA_GRIP)]
+    wire = Wire.make_polygon([(lo,y,d) for y,d in profile])
+    seat = Solid.extrude(Face(wire),(hi-lo,0,0))
+    return xf(seat-cyl(M3_CLEAR_R,CAMERA_GRIP+2,at=(x,0,-CAMERA_GRIP-1)),t)
 
 
 def camera_head(x, radius=2.85, height=1.8):

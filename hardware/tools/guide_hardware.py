@@ -124,13 +124,19 @@ def main():
         ),
     ]:
         end = -21 if key == "hat" else -22
+        pieces = [(box(x, x + width, y0 + y, end + y, lo, hi), colour)]
+        if key == "ddsm_hat":
+            # Bound the unmated P2 above the inverted board, not just the PCB.
+            # validate_ddsm_hat measures clearance against the populated STEP.
+            pieces.append((box(x+6.944, x+58.244, -77.853+y, -71.253+y, hi, hi+5.2), DARK))
         add(
             "hw_" + key,
             label,
             bom,
             "pi",
-            [(box(x, x + width, y0 + y, end + y, lo, hi), colour)],
-            note="Board outline only. Check header seating, electrical isolation and both 20 mm gaps.",
+            pieces,
+            note="Board and P2 envelope. Measure the nominal 1.024 mm camera gap before assembly."
+            if key == "ddsm_hat" else "Board outline only. Check header seating, isolation and both gaps.",
         )
     add(
         "hw_cooler",

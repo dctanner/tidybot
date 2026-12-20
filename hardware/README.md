@@ -1,6 +1,6 @@
 # TidyBot V1 · Raspberry Pi 5
 
-The Pi 5 robot has a [lift-up battery hatch with a push-fit hinge and round ON/OFF rocker](docs/REAR_CONTROLS.md). The pack slides out without removing the Pi. There is no robot-mounted BMS or charger.
+The Pi 5 robot has a [removable rear battery cover and round ON/OFF rocker](docs/REAR_CONTROLS.md). The pack slides out without removing the Pi. There is no robot-mounted BMS or charger.
 
 A simple, purposeful home appliance for picking up everyday clutter.
 
@@ -12,12 +12,12 @@ Inspired by [MOSS](https://github.com/metrox-eth/moss/) by [metrox-eth](https://
 
 | | |
 |---|---|
-| Form | Warm chalk sloping body, 132 mm high at the rear and 102 mm at the nose, a level lower edge across both hub motors, a low dark camera window and a flush shoulder |
-| Size | Body 168 mm wide and 164 mm long; no wheel protrusion outside the 168 mm shell. Equipped mass and tipping margin unmeasured |
-| Printer | Bambu A1 mini, 180 mm bed. 20 prints: 14 custom PETG parts and 6 official SO-101 parts |
+| Form | Warm chalk shell, level roof at Z122.5, a horizontal camera window and close-fitting shoulder opening |
+| Size | Body 168 × 168 mm; roof 124.5 mm above nominal ground. Equipped mass and tipping margin unmeasured |
+| Printer | Bambu A1 mini, 180 mm bed. 13 prints: 7 custom PETG parts and 6 official SO-101 parts |
 | Arm | Official **SO-101 follower** ([TheRobotStudio](https://github.com/TheRobotStudio/SO-ARM100), Apache-2.0) mounted at its shoulder_lift joint in a flush roof insert. No base or pan servo: the wheels give heading. Shoulder limited to −29° to +46° |
-| Drive | 2 × [Waveshare **DDSM210** hub motors](docs/WHEEL_LINERS.md), Ø74.5 mm on 135 mm track, a rear ball caster and a front anti-tip caster |
-| Main camera | **Orbbec Gemini 335** behind the front panel, pointing 10° down |
+| Drive | 2 × [Waveshare **DDSM210** hub motors](docs/WHEEL_LINERS.md), Ø74.5 mm on 135 mm track, a front ball caster and rear anti-tip caster |
+| Main camera | **Orbbec Gemini 335** facing forward at 0° pitch on the [low holder](docs/GEMINI_MOUNT.md) |
 | Wrist camera | [Waveshare IMX335 5MP USB Camera (B)](https://www.waveshare.com/imx335-5mp-usb-camera-b.htm) on the [compact PETG holder](docs/WRIST_CAMERA.md) |
 | Compute | **Raspberry Pi 5** with a **Bus Servo Driver HAT (A)** and an [inverted DDSM Driver HAT (A)](docs/DDSM_STACK.md) above it; heavy inference runs on an external GPU computer |
 | Servo bus | Lower HAT direct USB, 1 Mbaud to arm IDs 1–5. Upper HAT ESP32-USB, 115200 baud; dedicated DDSM210 wheel ports, IDs 1–2. No upper GPIO connection |

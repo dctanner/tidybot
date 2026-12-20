@@ -1,23 +1,23 @@
 {
  "by": "tools/guide_hardware.py",
  "glb": "cad/generated/hardware/hardware.glb",
- "glb_sha256": "8e57ee6ee01746bac7d7dbaea04279707629dc8d49e02230329c0733d3297871",
+ "glb_sha256": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
  "inputs_sha256": {
-  "tools/guide_hardware.py": "98651059dc7155bce3a4710a50708615812d6aff79fb2e44e52b2145a03d01fc",
+  "tools/guide_hardware.py": "bbd00ee9f76a61430907456faf3bdbb3084a4e6404514e89ab839cb55999b961",
   "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",
   "tools/cad_fixings.py": "fdd792cf6228671355201728055b6a16dbc18328370c7609ed98a8875fa93a99",
   "tools/cad_hat_mount.py": "cfd0093e952079c95a7a5ac6ffe78a063a6497d415b76e94b42c8266fb9036c1",
-  "tools/cad_gemini.py": "7773fe29ee122efd9b137ce6d08d14a8fd4315bdaeeb6dca6af622fb8ffec0c8",
+  "tools/cad_gemini.py": "087650c53ccec55147265f33131916143fe4420afe225bb492f0d08822fe5e3e",
   "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
   "tools/cad_custom.py": "9771bf74140e13d5d8eff76d906fa4d3d2ea6700a0add6505f953cb567bc45f7",
   "tools/cad_hatch.py": "50f607738090b9720725679865a885700191a1caf54dc1f40a124b0492306a9d",
   "tools/cad_pi5.py": "1ff5e858872275d0fcbfefc571af7757978e434bc9ac18fbb1da888a4a6a9109",
-  "tools/params.py": "a88bee12056a33c3d94651915744a6d4cd1dfd1d8eeb5e245e0135e4d83605b7",
-  "tools/datums.py": "6d62c09196cc744e037bd4bec419dfedc21b3e1fb5e83b43336866575ed83507",
+  "tools/params.py": "0a5c979b3dbb2c696b6b60500cae7ec4ebc03e1f768c598a5f3ea5e0522d41ef",
+  "tools/datums.py": "9d7a31b12c57154b414f3f13365a4f320b9a6b35151c53bc4f5ae5861ec89dfc",
   "tools/panel_envelopes.py": "e56b4ecb8f2c3a3d864393931c02c66dfb80b6d1046dd4b90ad4027a9a377506",
-  "cad/current-consumers.json": "6bef821872974c5fc70ddf111191a1b45f4121cdbdeb75a2395b69cf23e06f84",
-  "cad/generated/current-model/catalogue.json": "b702326cee516fa57e76dada6b3ee159b3cff377423e8b8071950a6abaa59181",
-  "cad/generated/current-model/exports/level-r1-assembly/receipt.json": "3fec3cb46d3293b5a263f17a0e80c8fc7ab2c9723fb571ca3c2b29f009a49792"
+  "cad/current-consumers.json": "7bd67c3cc05bfb32995f3e675f77c8ff04ccc47b889db6f64ff6eb2e0fa7d801",
+  "cad/generated/current-model/catalogue.json": "583c3746d3cda96a675bd0e9fe45ee870fb408a0982d79f1d720dfa7f6dd2f7c",
+  "cad/generated/current-model/exports/gemini-level-assembly/receipt.json": "3ddb5998c3a59422776a9f77d20beb595aedc2cc71056d8be90772f45906757b"
  },
  "note": "Build the public guide's purchased-part layer. Coordinates: robot mm, nose \u2212Y.\n\nIllustrative envelopes and connector endpoints only. No routed harness, qualified\nassembly paths or vendor component triangulations are distributed.",
  "parts": {
@@ -30,7 +30,7 @@
     0,
     40
    ],
-   "approx": "Board outline only. Check header seating, electrical isolation and both 20 mm gaps.",
+   "approx": "Board outline only. Check header seating, isolation and both gaps.",
    "bb": [
     [
      -54.5,
@@ -60,7 +60,7 @@
     0,
     40
    ],
-   "approx": "Board outline only. Check header seating, electrical isolation and both 20 mm gaps.",
+   "approx": "Board outline only. Check header seating, isolation and both gaps.",
    "bb": [
     [
      -54.5,
@@ -90,7 +90,7 @@
     0,
     40
    ],
-   "approx": "Board outline only. Check header seating, electrical isolation and both 20 mm gaps.",
+   "approx": "Board and P2 envelope. Measure the nominal 1.024 mm camera gap before assembly.",
    "bb": [
     [
      -54.5,
@@ -100,13 +100,13 @@
     [
      30.5,
      -20.4,
-     80.976
+     86.176
     ]
    ],
    "c": [
     -12.0,
     -48.9,
-    80.176
+    82.776
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
@@ -994,19 +994,19 @@
    "bb": [
     [
      -45.0,
-     -80.5989,
-     91.9732
+     -79.8,
+     87.2
     ],
     [
      45.0,
-     -46.0567,
-     122.6642
+     -49.5,
+     112.2
     ]
    ],
    "c": [
     0.0,
-    -63.3278,
-    107.3187
+    -64.65,
+    99.7
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""
@@ -1024,19 +1024,19 @@
    "bb": [
     [
      -25.35,
-     -51.9019,
-     108.2734
+     -52.5,
+     96.85
     ],
     [
      25.35,
-     -43.3679,
-     114.223
+     -44.7,
+     102.55
     ]
    ],
    "c": [
     0.0,
-    -47.6349,
-    111.2482
+    -48.6,
+    99.7
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""

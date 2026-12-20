@@ -1,6 +1,6 @@
 {
-  "links": "cad/generated/current-model/exports/level-r1-links",
-  "prints": "cad/generated/current-model/exports/level-r1-prints",
-  "assembly": "cad/generated/current-model/exports/level-r1-assembly",
-  "mechanism": "cad/generated/current-model/exports/level-r1-mechanism"
+  "links": "cad/generated/current-model/exports/gemini-level-links",
+  "prints": "cad/generated/current-model/exports/gemini-level-prints",
+  "assembly": "cad/generated/current-model/exports/gemini-level-assembly",
+  "mechanism": "cad/generated/current-model/exports/gemini-level-mechanism"
 }

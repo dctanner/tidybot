@@ -69,8 +69,8 @@
           "solids": 1,
           "extents_mm": [
             168.00000020000002,
-            168.00000020000002,
-            110.1272466
+            168.00000020000007,
+            104.62724659999999
           ]
         },
         "findings": [
@@ -81,7 +81,7 @@
             "value": 236.04,
             "where": [
               90.0,
-              9.13,
+              7.54,
               0.75
             ],
             "plain": "a chamfer along 236mm2 of the bottom edge, where it costs the first layer its grip on the plate",
@@ -90,27 +90,27 @@
           {
             "rule": "bed_bevel",
             "severity": "warn",
-            "message": "38deg face meets the build plate over 56.4mm2, which is polish on the first layer",
-            "value": 56.42,
+            "message": "38deg face meets the build plate over 61.2mm2, which is polish on the first layer",
+            "value": 61.18,
             "where": [
-              165.34,
-              14.66,
+              166.47,
+              13.53,
               0.75
             ],
-            "plain": "a chamfer along 56mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "plain": "a chamfer along 61mm2 of the bottom edge, where it costs the first layer its grip on the plate",
             "label": "poor bed grip"
           },
           {
             "rule": "bed_bevel",
             "severity": "warn",
-            "message": "38deg face meets the build plate over 56.4mm2, which is polish on the first layer",
-            "value": 56.42,
+            "message": "38deg face meets the build plate over 61.2mm2, which is polish on the first layer",
+            "value": 61.18,
             "where": [
-              14.66,
-              14.66,
+              13.53,
+              13.53,
               0.75
             ],
-            "plain": "a chamfer along 56mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "plain": "a chamfer along 61mm2 of the bottom edge, where it costs the first layer its grip on the plate",
             "label": "poor bed grip"
           },
           {
@@ -119,7 +119,7 @@
             "message": "38deg face meets the build plate over 236.0mm2, which is polish on the first layer",
             "value": 236.04,
             "where": [
-              9.13,
+              7.54,
               90.0,
               0.75
             ],
@@ -132,7 +132,7 @@
             "message": "38deg face meets the build plate over 236.0mm2, which is polish on the first layer",
             "value": 236.04,
             "where": [
-              170.87,
+              172.46,
               90.0,
               0.75
             ],
@@ -142,27 +142,27 @@
           {
             "rule": "bed_bevel",
             "severity": "warn",
-            "message": "38deg face meets the build plate over 56.4mm2, which is polish on the first layer",
-            "value": 56.42,
+            "message": "38deg face meets the build plate over 61.2mm2, which is polish on the first layer",
+            "value": 61.18,
             "where": [
-              14.66,
-              165.34,
+              13.53,
+              166.47,
               0.75
             ],
-            "plain": "a chamfer along 56mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "plain": "a chamfer along 61mm2 of the bottom edge, where it costs the first layer its grip on the plate",
             "label": "poor bed grip"
           },
           {
             "rule": "bed_bevel",
             "severity": "warn",
-            "message": "38deg face meets the build plate over 56.4mm2, which is polish on the first layer",
-            "value": 56.42,
+            "message": "38deg face meets the build plate over 61.2mm2, which is polish on the first layer",
+            "value": 61.18,
             "where": [
-              165.34,
-              165.34,
+              166.47,
+              166.47,
               0.75
             ],
-            "plain": "a chamfer along 56mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "plain": "a chamfer along 61mm2 of the bottom edge, where it costs the first layer its grip on the plate",
             "label": "poor bed grip"
           },
           {
@@ -172,11 +172,63 @@
             "value": 236.04,
             "where": [
               90.0,
-              170.87,
+              172.46,
               0.75
             ],
             "plain": "a chamfer along 236mm2 of the bottom edge, where it costs the first layer its grip on the plate",
             "label": "poor bed grip"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.7mm strip sitting in a concave junction over 90.9mm2, which is polish where a structural chamfer belongs",
+            "value": 0.73,
+            "where": [
+              90.0,
+              9.07,
+              2.69
+            ],
+            "plain": "a 0.7mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.7mm strip sitting in a concave junction over 90.9mm2, which is polish where a structural chamfer belongs",
+            "value": 0.73,
+            "where": [
+              9.07,
+              90.0,
+              2.69
+            ],
+            "plain": "a 0.7mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.7mm strip sitting in a concave junction over 90.9mm2, which is polish where a structural chamfer belongs",
+            "value": 0.73,
+            "where": [
+              170.93,
+              90.0,
+              2.69
+            ],
+            "plain": "a 0.7mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.7mm strip sitting in a concave junction over 90.9mm2, which is polish where a structural chamfer belongs",
+            "value": 0.73,
+            "where": [
+              90.0,
+              170.93,
+              2.69
+            ],
+            "plain": "a 0.7mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
           },
           {
             "rule": "concave_cosmetic",
@@ -186,7 +238,7 @@
             "where": [
               126.0,
               169.8,
-              45.05
+              39.55
             ],
             "plain": "a 1.3mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
             "label": "inside corner"
@@ -199,7 +251,7 @@
             "where": [
               107.0,
               169.8,
-              45.05
+              39.55
             ],
             "plain": "a 1.3mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
             "label": "inside corner"
@@ -212,7 +264,7 @@
             "where": [
               73.0,
               169.8,
-              45.05
+              39.55
             ],
             "plain": "a 1.3mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
             "label": "inside corner"
@@ -225,7 +277,7 @@
             "where": [
               54.0,
               169.8,
-              45.05
+              39.55
             ],
             "plain": "a 1.3mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
             "label": "inside corner"
@@ -238,7 +290,7 @@
             "where": [
               16.31,
               42.5,
-              108.0
+              102.5
             ],
             "plain": "0.87mm section, under the 1.00mm this printer lays down reliably",
             "label": "thin wall"
@@ -246,12 +298,12 @@
           {
             "rule": "overhang",
             "severity": "warn",
-            "message": "87mm bridge over 213.5mm2, past the 30mm this printer spans",
+            "message": "87mm bridge over 208.8mm2, past the 30mm this printer spans",
             "value": 87.0,
             "where": [
               90.0,
               7.2,
-              41.18
+              38.8
             ],
             "plain": "a 87mm gap to cross in mid-air; this printer holds a span up to 30mm",
             "label": "steep slope"
@@ -267,5 +319,5 @@
       }
     ]
   },
-  "step_sha256": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64"
+  "step_sha256": "bacb586af0691add03a247678915569e881c18f98266c6f11d5cdb44191a06cf"
 }

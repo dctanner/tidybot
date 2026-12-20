@@ -84,8 +84,12 @@ $('#country').onchange = e => {
 };
 // Recheck only the affected assemblies. Keep paid amounts, measured spare
 // counts and progress on the unchanged bolted wheels.
-const mountRevision = 'level-chassis';
-if (P.mountRevision !== mountRevision) {
+const mountRevision = 'level-gemini';
+if (P.mountRevision === 'level-chassis') {
+  for (const id of ['gemini_holder','body_shell']) delete P.printed[id];
+  for (const id of ['G-01','G-04','G-11','G-13','G-14','G-18']) delete P.steps[id];
+  P.mountRevision = mountRevision;
+} else if (P.mountRevision !== mountRevision) {
   const sameWrist = ['snug-slots','fixed-gemini','camera-cradle','slim-shoulder','tower-lip','motor-wrap','caster-cup','close-roof'].includes(P.mountRevision);
   if (!sameWrist && P.mountRevision !== 'bolted-wheels') {
     if (P.mountRevision !== 'horn-lock') delete P.hardware[horn.code];

@@ -24,7 +24,7 @@ These are nominal dimensions, not torque or strength ratings. Measure the screw 
 
 Print **one `gemini_holder.step`**, flat mounting face down. A single 4 mm wide, 3.5 mm thick rib with 1.5 mm inside radii links the two feet at the top PCB level. The rib spans the 20.5 mm gap between the mounting rails. All material above that plane remains in two distinct L-shaped supports, with a 33 mm opening between them. No upper beam or continuous camera shelf is needed.
 
-Local rebates lower the screw heads without thinning the main rib or changing camera pitch. The A1 mini PETG test slice estimates 10.47 g and 45 minutes. Inspect the countersink, the 1.2 mm PCB screw lands and the ends of the rib in the slicer. The holder STEP returned no print-check findings.
+Local rebates lower the screw heads without thinning the main rib. The A1 mini PETG test slice estimates 7.09 g and 32 minutes for the holder. Inspect the countersink, the 1.2 mm PCB screw lands and the ends of the rib in the slicer. The holder STEP returned no print-check findings.
 
 ## How the walls work
 
@@ -66,7 +66,9 @@ The A1 mini test slice puts support inside all four Ø5.4 mm access bores. Remov
 
 ## Camera mounting
 
-The camera rests on two separate 12 × 8 mm pads, 45 mm apart. Each foot extends 25 mm under the 30 mm housing. The pads end 5 mm behind the front face; the heels are relieved by 0.6 mm. The middle is open. The 12° downtilt and the position of the front glass are unchanged.
+The camera looks along −Y with 0° pitch. The face centre is (0, −79.5, 99.7) mm. Two 12 × 8 mm pads, 45 mm apart, seat the housing at mid-depth. Each foot reaches 19 mm from the back and ends 11 mm behind the glass, clear of the P2 header. The heels are relieved by 0.6 mm. The housing underside at Z87.2 clears the actual vendor model's pin tips by 1.024 mm nominally. Verify the real header and insulation.
+
+The flat roof is at Z122.5. Its 2.4 mm skin sits 7.9 mm above the housing vertically; the shoulder rim at Z121.95 limits how far the roof can drop without exposing the tower. The 4.5 mm edge radius keeps the rocker bezel on the flat rear wall. Check the straight opening, leads and arm movement before closing.
 
 - The holder lands on the four brass columns at X−51 and X+7 mm. Its +X rail extends directly to the tower boss. The round countersunk tower hole is inline with the two PCB screws, 8.8 mm beyond its nearest neighbour.
 - `chassis.step` includes the hollow posts and recessed heads’ bearing surfaces. `body_front_panel.step` is the rear battery cover. Use the individual files, not the combined assembly, for slicing.
@@ -83,6 +85,6 @@ The camera rests on two separate 12 × 8 mm pads, 45 mm apart. Each foot extends
 
 The reserved rotating envelopes clear the shell by 0.86 mm and the pack by 5.85 mm. The pack is 1 mm from each stationary wheel mount. Check real tyre runout, motor leads and pack dimensions. The raised anti-tip now sits only 14 mm behind the axle. Confirm its engagement and the loads at all three ground contacts before driving; the longer wheelbase alone does not establish a safe reach or payload.
 
-All seven custom STEP parts completed 13 print-check rules without failures. There were 27 chassis warnings, including hole ceilings, overhang, sliver and warp risk, and 14 shell warnings, including thin wall and bridging. Bambu Studio completed both changed-part test slices; OpenGL thumbnail generation was unavailable. The unchanged shell still has floating-fill messages from its own slice. Inspect the layers, the long camera aperture, caster recess, underside screw seats and tower tie before printing. See `CAD-checks/PRINT_CHECK_FINDINGS.md` for the exact-solid checks. Verify electrical isolation, cooling without vents and the snug servo fit. No simulation, physical fit or load qualification for this layout.
+All seven custom STEP parts completed 13 print-check rules without failures. There were 27 chassis warnings and 18 shell warnings, including a 0.874 mm thin section and the 87 mm window bridge. Bambu Studio completed both changed-part test slices; the shell estimate was 215.88 g and 8 h 17 min. OpenGL thumbnail generation was unavailable. Inspect the layers, camera aperture, caster recess, underside screw seats and tower tie before printing. See [print findings](../../docs/PRINT_CHECK_FINDINGS.md) for locations. Verify electrical isolation, cooling without vents and the snug servo fit. No physical fit or load qualification for this layout.
 
 TidyBot original work © 2026 Damien Tanner · CERN-OHL-P-2.0 hardware. Modified design for review. TheRobotStudio SO-101 arm (Apache-2.0); display meshes simplified. Three.js r170 (MIT). See enclosed notices.

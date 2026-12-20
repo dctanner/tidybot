@@ -963,12 +963,16 @@
     },
     {
       "check": "negative shelf stops downward motion",
-      "overlap_mm3": 9.59999999986064,
+      "overlap_mm3": 9.599999999996726,
       "passed": true
     },
     {
       "check": "negative seating face stops rearward motion",
-      "overlap_mm3": 20.572079723986732,
+      "overlap_mm3": 20.57207972311378,
+      "passed": true
+    },
+    {
+      "check": "level camera looking along \u2212Y",
       "passed": true
     },
     {
@@ -977,7 +981,7 @@
       "passed": true
     },
     {
-      "check": "nothing under front 5 mm",
+      "check": "no raised support ahead of pads",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1010,7 +1014,7 @@
     },
     {
       "check": "negative forward pad bears X-22.5",
-      "overlap_mm3": 4.7999999999303204,
+      "overlap_mm3": 4.799999999998363,
       "passed": true
     },
     {
@@ -1039,7 +1043,7 @@
     },
     {
       "check": "negative M3 at X-22.5 oversize shank",
-      "overlap_mm3": 0.3213849284591106,
+      "overlap_mm3": 0.3213849284621837,
       "passed": true
     },
     {
@@ -1049,12 +1053,12 @@
     },
     {
       "check": "M3 at X-22.5 flat head seat without recess",
-      "edge_margin_mm": 2.550000000000304,
+      "edge_margin_mm": 2.5499999999999914,
       "passed": true
     },
     {
       "check": "M3 at X-22.5 R2.7 L5.8 nominal thread entry",
-      "entry_mm": 2.8000000000000043,
+      "entry_mm": 2.8,
       "passed": true
     },
     {
@@ -1074,7 +1078,7 @@
     },
     {
       "check": "M3 at X-22.5 R2.85 L5.8 nominal thread entry",
-      "entry_mm": 2.8000000000000043,
+      "entry_mm": 2.8,
       "passed": true
     },
     {
@@ -1104,22 +1108,22 @@
     },
     {
       "check": "negative M3 at X-22.5 cannot pull head through seat",
-      "overlap_mm3": 16.438383559841018,
+      "overlap_mm3": 16.43838355990851,
       "passed": true
     },
     {
       "check": "negative M3 at X-22.5 lower stop",
-      "overlap_mm3": 2.158357993580157,
+      "overlap_mm3": 2.1583579935804575,
       "passed": true
     },
     {
       "check": "negative M3 at X-22.5 closed upper rim",
-      "overlap_mm3": 2.158357993580322,
+      "overlap_mm3": 2.158357993580456,
       "passed": true
     },
     {
       "check": "negative M3 at X-22.5 side stop",
-      "overlap_mm3": 2.15835799365,
+      "overlap_mm3": 2.158357993650198,
       "passed": true
     },
     {
@@ -1265,11 +1269,11 @@
     {
       "check": "M3 at X-22.5 straight shaft / loose bracket only",
       "passed": true,
-      "clearance_mm": 1.799999999999602
+      "clearance_mm": 1.7999999999999972
     },
     {
       "check": "negative M3 at X-22.5 long straight driver blocked by installed tower",
-      "overlap_mm3": 8.18097066738541,
+      "overlap_mm3": 10.409051799302535,
       "passed": true
     },
     {
@@ -1464,7 +1468,7 @@
     },
     {
       "check": "negative forward pad bears X22.5",
-      "overlap_mm3": 4.7999999999303204,
+      "overlap_mm3": 4.799999999998363,
       "passed": true
     },
     {
@@ -1493,7 +1497,7 @@
     },
     {
       "check": "negative M3 at X22.5 oversize shank",
-      "overlap_mm3": 0.32138492845910704,
+      "overlap_mm3": 0.3213849284621837,
       "passed": true
     },
     {
@@ -1503,12 +1507,12 @@
     },
     {
       "check": "M3 at X22.5 flat head seat without recess",
-      "edge_margin_mm": 2.550000000000304,
+      "edge_margin_mm": 2.5499999999999914,
       "passed": true
     },
     {
       "check": "M3 at X22.5 R2.7 L5.8 nominal thread entry",
-      "entry_mm": 2.8000000000000043,
+      "entry_mm": 2.8,
       "passed": true
     },
     {
@@ -1528,7 +1532,7 @@
     },
     {
       "check": "M3 at X22.5 R2.85 L5.8 nominal thread entry",
-      "entry_mm": 2.8000000000000043,
+      "entry_mm": 2.8,
       "passed": true
     },
     {
@@ -1558,22 +1562,22 @@
     },
     {
       "check": "negative M3 at X22.5 cannot pull head through seat",
-      "overlap_mm3": 16.438383559841014,
+      "overlap_mm3": 16.43838355990851,
       "passed": true
     },
     {
       "check": "negative M3 at X22.5 lower stop",
-      "overlap_mm3": 2.15835799358063,
+      "overlap_mm3": 2.158357993580466,
       "passed": true
     },
     {
       "check": "negative M3 at X22.5 closed upper rim",
-      "overlap_mm3": 2.1583579935802852,
+      "overlap_mm3": 2.1583579935804558,
       "passed": true
     },
     {
       "check": "negative M3 at X22.5 side stop",
-      "overlap_mm3": 2.1583579935804718,
+      "overlap_mm3": 2.158357993580587,
       "passed": true
     },
     {
@@ -1719,11 +1723,11 @@
     {
       "check": "M3 at X22.5 straight shaft / loose bracket only",
       "passed": true,
-      "clearance_mm": 1.799999999999602
+      "clearance_mm": 1.7999999999999972
     },
     {
       "check": "negative M3 at X22.5 long straight driver blocked by installed tower",
-      "overlap_mm3": 64.86260164107266,
+      "overlap_mm3": 88.29451032805302,
       "passed": true
     },
     {
@@ -2152,7 +2156,7 @@
     },
     {
       "check": "usb_plug 16 direction1/body_shell",
-      "overlap_mm3": 210.5838230537465,
+      "overlap_mm3": 246.699200546572,
       "passed": false
     },
     {
@@ -2192,327 +2196,327 @@
     },
     {
       "check": "usb_plug 16 direction1 descent 1",
-      "overlap_mm3": 210.58382305374658,
+      "overlap_mm3": 246.699200546572,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 2",
-      "overlap_mm3": 210.5838230537466,
+      "overlap_mm3": 246.69920054657194,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 3",
-      "overlap_mm3": 210.58382305374656,
+      "overlap_mm3": 246.699200546572,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 4",
-      "overlap_mm3": 210.58382305374656,
+      "overlap_mm3": 246.699200546572,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 5",
-      "overlap_mm3": 210.58382305374639,
+      "overlap_mm3": 246.69920054657194,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 6",
-      "overlap_mm3": 210.5838230537465,
+      "overlap_mm3": 246.699200546572,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 7",
-      "overlap_mm3": 210.58385817873915,
+      "overlap_mm3": 246.70024248469016,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 8",
-      "overlap_mm3": 210.63363674618594,
+      "overlap_mm3": 246.83027001510848,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 9",
-      "overlap_mm3": 210.9480235132471,
+      "overlap_mm3": 247.47545795200742,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 10",
-      "overlap_mm3": 211.82399620126375,
+      "overlap_mm3": 249.10083325539156,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 11",
-      "overlap_mm3": 213.65330939858242,
+      "overlap_mm3": 252.29512994583848,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 12",
-      "overlap_mm3": 217.01455835396797,
+      "overlap_mm3": 257.97252696249296,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 13",
-      "overlap_mm3": 223.03767525132676,
+      "overlap_mm3": 267.7136412859419,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 14",
-      "overlap_mm3": 231.0949260658649,
+      "overlap_mm3": 278.4854499972964,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 15",
-      "overlap_mm3": 239.81642004435446,
+      "overlap_mm3": 288.95164588844756,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 16",
-      "overlap_mm3": 248.7237898913157,
+      "overlap_mm3": 298.67983614867364,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 17",
-      "overlap_mm3": 257.22236273207704,
+      "overlap_mm3": 307.15619175340464,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 18",
-      "overlap_mm3": 264.50469392982046,
+      "overlap_mm3": 313.6728327587902,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 19",
-      "overlap_mm3": 269.3161428406854,
+      "overlap_mm3": 316.8835686484861,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 20",
-      "overlap_mm3": 270.12271850179434,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 21",
-      "overlap_mm3": 270.1227185017944,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 22",
-      "overlap_mm3": 270.12271850179434,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 23",
-      "overlap_mm3": 270.1227185017941,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 24",
-      "overlap_mm3": 270.12271850179445,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 25",
-      "overlap_mm3": 270.12271850179434,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 26",
-      "overlap_mm3": 270.1227185017945,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 27",
-      "overlap_mm3": 270.12271850179445,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 28",
-      "overlap_mm3": 270.1227185017946,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 29",
-      "overlap_mm3": 270.1227185017945,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 30",
-      "overlap_mm3": 270.12271850179405,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 31",
-      "overlap_mm3": 270.122718501794,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 32",
-      "overlap_mm3": 270.1227185017943,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 33",
-      "overlap_mm3": 270.1227185017938,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 34",
-      "overlap_mm3": 270.12271850179417,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 35",
-      "overlap_mm3": 270.122718501794,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 36",
-      "overlap_mm3": 270.1227185017946,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 37",
-      "overlap_mm3": 270.1227185017943,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 38",
-      "overlap_mm3": 270.1227185017946,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 39",
-      "overlap_mm3": 270.1227185017942,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 40",
-      "overlap_mm3": 270.12271850179485,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 41",
-      "overlap_mm3": 270.1227185017946,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 42",
-      "overlap_mm3": 270.122718501795,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 43",
-      "overlap_mm3": 270.1227185017947,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 44",
-      "overlap_mm3": 270.1227185017939,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 45",
-      "overlap_mm3": 270.1227185017942,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 46",
-      "overlap_mm3": 270.1227185017947,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 47",
-      "overlap_mm3": 270.1227185017942,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 48",
-      "overlap_mm3": 270.12271850179394,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 49",
-      "overlap_mm3": 270.122718501794,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 50",
-      "overlap_mm3": 270.12271850179405,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 51",
-      "overlap_mm3": 270.1227185017946,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 52",
-      "overlap_mm3": 270.12271850179394,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 53",
-      "overlap_mm3": 270.1227185017945,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 54",
-      "overlap_mm3": 270.12271850179417,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 55",
-      "overlap_mm3": 270.1227185017945,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 56",
-      "overlap_mm3": 270.12271850179434,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 57",
-      "overlap_mm3": 270.1227185017947,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 58",
-      "overlap_mm3": 270.1227185017942,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 59",
-      "overlap_mm3": 270.1227185017945,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 60",
-      "overlap_mm3": 270.12271850179405,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 61",
-      "overlap_mm3": 270.1227185017943,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 62",
-      "overlap_mm3": 270.1227185017939,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 63",
-      "overlap_mm3": 270.12271850179434,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 64",
-      "overlap_mm3": 270.12271850179417,
+      "overlap_mm3": 316.89920054657216,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 65",
-      "overlap_mm3": 270.12271850179417,
+      "overlap_mm3": 316.8992005465721,
       "passed": false
     },
     {
@@ -2655,7 +2659,7 @@
     },
     {
       "check": "usb_plug 18 direction1/body_shell",
-      "overlap_mm3": 22.73796179497297,
+      "overlap_mm3": 171.44984655584665,
       "passed": false
     },
     {
@@ -2695,327 +2699,327 @@
     },
     {
       "check": "usb_plug 18 direction1 descent 1",
-      "overlap_mm3": 22.737961794972996,
+      "overlap_mm3": 171.44984655584665,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 2",
-      "overlap_mm3": 22.737961794972954,
+      "overlap_mm3": 171.44984655584665,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 3",
-      "overlap_mm3": 22.73796179497292,
+      "overlap_mm3": 171.44984655584665,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 4",
-      "overlap_mm3": 22.737961794972968,
+      "overlap_mm3": 171.44984655584665,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 5",
-      "overlap_mm3": 22.73796179497291,
+      "overlap_mm3": 171.44984655584665,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 6",
-      "overlap_mm3": 22.737961794972968,
+      "overlap_mm3": 171.44984655584665,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 7",
-      "overlap_mm3": 22.73796179497294,
+      "overlap_mm3": 171.45056288831597,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 8",
-      "overlap_mm3": 22.737961794972975,
+      "overlap_mm3": 171.53995681547772,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 9",
-      "overlap_mm3": 22.73796179497313,
+      "overlap_mm3": 171.98352352209562,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 10",
-      "overlap_mm3": 22.737962000970914,
+      "overlap_mm3": 173.10096904317194,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 11",
-      "overlap_mm3": 22.74002893030493,
+      "overlap_mm3": 175.29704801785397,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 12",
-      "overlap_mm3": 22.76513602105278,
+      "overlap_mm3": 179.20025846680653,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 13",
-      "overlap_mm3": 22.86807560934023,
+      "overlap_mm3": 185.89727456417606,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 14",
-      "overlap_mm3": 23.141972965081226,
+      "overlap_mm3": 193.30289305321998,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 15",
-      "overlap_mm3": 23.67374548473902,
+      "overlap_mm3": 200.49840272838642,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 16",
-      "overlap_mm3": 24.552271271124255,
+      "overlap_mm3": 207.18653353229195,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 17",
-      "overlap_mm3": 25.867448115540725,
+      "overlap_mm3": 213.0140280105448,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 18",
-      "overlap_mm3": 27.378025976025064,
+      "overlap_mm3": 217.49421870174743,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 19",
-      "overlap_mm3": 28.620006593572334,
+      "overlap_mm3": 219.70159962591325,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 20",
-      "overlap_mm3": 28.858257956164078,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 21",
-      "overlap_mm3": 28.85825795616426,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 22",
-      "overlap_mm3": 28.85825795616409,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 23",
-      "overlap_mm3": 28.85825795616418,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 24",
-      "overlap_mm3": 28.85825795616421,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 25",
-      "overlap_mm3": 28.85825795616422,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 26",
-      "overlap_mm3": 28.85825795616411,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 27",
-      "overlap_mm3": 28.85825795616429,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 28",
-      "overlap_mm3": 28.85825795616435,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 29",
-      "overlap_mm3": 28.858257956164152,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 30",
-      "overlap_mm3": 28.85825795616411,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 31",
-      "overlap_mm3": 28.858257956164092,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 32",
-      "overlap_mm3": 28.85825795616429,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 33",
-      "overlap_mm3": 28.858257956164284,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 34",
-      "overlap_mm3": 28.858257956164135,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 35",
-      "overlap_mm3": 28.858257956164135,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 36",
-      "overlap_mm3": 28.858257956164156,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 37",
-      "overlap_mm3": 28.858257956164223,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 38",
-      "overlap_mm3": 28.858257956164138,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 39",
-      "overlap_mm3": 28.858257956164124,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 40",
-      "overlap_mm3": 28.858257956164174,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 41",
-      "overlap_mm3": 28.85825795616432,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 42",
-      "overlap_mm3": 28.858257956164223,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 43",
-      "overlap_mm3": 28.858257956164138,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 44",
-      "overlap_mm3": 28.85825795616432,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 45",
-      "overlap_mm3": 28.858257956164074,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 46",
-      "overlap_mm3": 28.858257956164266,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 47",
-      "overlap_mm3": 28.858257956164117,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 48",
-      "overlap_mm3": 28.858257956164252,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 49",
-      "overlap_mm3": 28.85825795616416,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 50",
-      "overlap_mm3": 28.858257956164287,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 51",
-      "overlap_mm3": 28.858257956164525,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 52",
-      "overlap_mm3": 28.8582579561643,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 53",
-      "overlap_mm3": 28.858257956164202,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 54",
-      "overlap_mm3": 28.858257956164422,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 55",
-      "overlap_mm3": 28.858257956164294,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 56",
-      "overlap_mm3": 28.858257956164255,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 57",
-      "overlap_mm3": 28.858257956164366,
+      "overlap_mm3": 219.71234655584644,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 58",
-      "overlap_mm3": 28.85825795616424,
+      "overlap_mm3": 219.71234655584644,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 59",
-      "overlap_mm3": 28.858257956163982,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 60",
-      "overlap_mm3": 28.858257956164316,
+      "overlap_mm3": 219.71234655584638,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 61",
-      "overlap_mm3": 28.85825795616437,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 62",
-      "overlap_mm3": 28.858257956163953,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 63",
-      "overlap_mm3": 28.858257956164294,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 64",
-      "overlap_mm3": 28.858257956164636,
+      "overlap_mm3": 219.7123465558464,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 65",
-      "overlap_mm3": 28.858257956164465,
+      "overlap_mm3": 219.71234655584644,
       "passed": false
     }
   ],
@@ -3023,13 +3027,13 @@
   "head_clearances": [
     {
       "x_mm": -22.5,
-      "driver_min_mm": 1.799999999999602,
-      "head_edge_margin_mm": 2.550000000000304
+      "driver_min_mm": 1.7999999999999972,
+      "head_edge_margin_mm": 2.5499999999999914
     },
     {
       "x_mm": 22.5,
-      "driver_min_mm": 1.799999999999602,
-      "head_edge_margin_mm": 2.550000000000304
+      "driver_min_mm": 1.7999999999999972,
+      "head_edge_margin_mm": 2.5499999999999914
     }
   ],
   "passed_wall_and_hardware": true,
@@ -3038,10 +3042,10 @@
   "design_revision": "tidybot-v1-ddsm210",
   "step_sha256": {
     "chassis": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
-    "gemini_holder": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191",
+    "gemini_holder": "d77b3e4fd4ad690ace7d4034d936e442449cc76a048e6073ccc254d6bd767ff5",
     "wheel_mount_left": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
     "wheel_mount_right": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
-    "body_shell": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64",
+    "body_shell": "bacb586af0691add03a247678915569e881c18f98266c6f11d5cdb44191a06cf",
     "body_front_panel": "a3d2dd3decc1a73bdf38b91df175fcc12c35886d0234595492cf24cea524863a",
     "wrist_camera_mount": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
     "Motor_holder_SO101_Wrist": "ad5e44640abb020042fe4976ace5a22f422fe079c3ecb740c37b766a4d784c42",
@@ -3051,11 +3055,23 @@
     "Wrist_Roll_Follower_SO101": "1f520b7b1b8668a584a410240ec859e23e39dc1e658d4252c8668eaa1dae49bf",
     "Moving_Jaw_SO101": "76b31d9de9a86337b3e584e5bd9ca2662585fb456bb1b894b0f55e3f27299296"
   },
-  "shelf_reach_mm": 25.0,
-  "front_setback_mm": 5.0,
+  "shelf_reach_mm": 19.0,
+  "front_setback_mm": 11.0,
   "bearing_per_side_mm2": 96.0,
   "driver_angle_deg": 0,
   "grip_mm": 3.0,
+  "face_centre_mm": [
+    0.0,
+    -79.5,
+    99.7
+  ],
+  "optical_direction": [
+    0.0,
+    -1.0,
+    0.0
+  ],
+  "camera_bottom_mm": 87.19999999999996,
+  "vertical_to_inner_roof_mm": 7.9,
   "limitations": [
     "3 mm nominal entry is the limit. Reject overlong screws or thin seats. Measure actual projection before use.",
     "Bracket and tower screws first. An installed tower blocks the long straight driver. Use the short arm of a 2 mm hex key.",

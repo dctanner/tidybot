@@ -15,7 +15,8 @@ from datums import T_ZERO
 from cad_wheels import purchased_wheel, rotation_reservation
 from cad_gemini import (HOLDER_ID, CAMERA_HOLE_X, CAMERA_GRIP, GEMINI_SHELF,
                         camera_frame, camera_screw, driver)
-from params import GEMINI_PAD_START, GEMINI_LIP_W, GEMINI_LINK_Y, GEMINI_LINK_W, CAM
+from params import (GEMINI_PAD_START, GEMINI_LIP_W, GEMINI_LINK_Y, GEMINI_LINK_W,
+                    CAM, ROOF_Z, SHELL_T)
 from datums import CAMT
 from release_step import ROOT, bounds
 from validate_liners import collision, exported_parts
@@ -56,8 +57,14 @@ def main():
             empty(f'approach {offset} / {label}',moving,solid)
     blocked('shelf stops downward motion',move(camera,up=-.05),mount)
     blocked('seating face stops rearward motion',move(camera,out=-.05),mount)
-    empty('open span between the L seats',xf(box(-16,16,-16,5,-4,30),t),mount)
-    empty('nothing under front 5 mm',xf(box(-40,40,-18,-12.5,25.01,30),t),mount)
+    # The base link and mounting rails occupy the PCB plane. Check the
+    # whole open span above them, including the space for the P2 header.
+    checks.append(dict(check='level camera looking along −Y',
+                       passed=bool(np.allclose(t[:3,2],[0,-1,0],atol=1e-10))))
+    base = TOP - t[2,3]
+    empty('open span between the L seats',xf(box(-16,16,base,5,-4,30),t),mount)
+    empty('no raised support ahead of pads',
+          xf(box(-40,40,base,-12.5,GEMINI_SHELF+.01,30),t),mount)
     # There must be a continuous web at the PCB, and only the two L seats
     # above it. Test the exported solid rather than its construction pieces.
     checks.append(dict(check='one print',passed=mount.is_valid and len(mount.solids())==1))
@@ -176,7 +183,9 @@ def main():
                 design_revision=manifest['design_revision'],step_sha256={p['id']:p['sha256'] for p in manifest['parts']},
                 shelf_reach_mm=GEMINI_SHELF,front_setback_mm=CAM['d']-GEMINI_SHELF,
                 bearing_per_side_mm2=GEMINI_LIP_W*(GEMINI_SHELF-GEMINI_PAD_START),
-                driver_angle_deg=0,grip_mm=CAMERA_GRIP,
+                driver_angle_deg=0,grip_mm=CAMERA_GRIP,face_centre_mm=CAMT[:3,3].tolist(),
+                optical_direction=CAMT[:3,2].tolist(),camera_bottom_mm=float(bounds(camera)[0,2]),
+                vertical_to_inner_roof_mm=round(ROOF_Z-SHELL_T-bounds(camera)[1,2],4),
                 limitations=['3 mm nominal entry is the limit. Reject overlong screws or thin seats. Measure actual projection before use.',
                              'Bracket and tower screws first. An installed tower blocks the long straight driver. Use the short arm of a 2 mm hex key.',
                              'Sampled insertion and descent. Handle envelope only, not hand access or a physical strength or connector test.'])

@@ -33,6 +33,8 @@ class DDSMStackEvidence(unittest.TestCase):
             self.assertGreater(gaps[f'mount hardware / {label} population'],.01)
         self.assertGreater(gaps['leads / all mounting hardware'],.01)
         self.assertGreater(gaps['tower screw / stack'],.01)
+        self.assertAlmostEqual(gaps['Gemini / populated P2 header'],1.024,places=3)
+        self.assertGreaterEqual(gaps['level Gemini insertion / populated stack and leads'],1.)
 
 
 @unittest.skipUnless(HAS_CAD,'needs .venv-cad')
@@ -102,6 +104,6 @@ class DDSMStackGeometry(unittest.TestCase):
         self.assertEqual(len(shoes),2)
         self.assertAlmostEqual(shoes[0].distance_to(shoes[1]),33.,places=4)
         for shoe,x in zip(shoes,(22.5,-22.5)):
-            for d0,d1,contact in [(.1,16.99,False),(17,25,True),(25.01,30,False)]:
+            for d0,d1,contact in [(.1,10.99,False),(11,19,True),(19.01,30,False)]:
                 strip=xf(box(x-6,x+6,-12.6,-12.5,d0,d1),camera_frame())
                 self.assertAlmostEqual(collision(shoe,strip),strip.volume if contact else 0.,places=4)

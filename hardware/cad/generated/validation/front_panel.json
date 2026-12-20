@@ -160,32 +160,32 @@
     },
     {
       "check": "negative hooked tongue: 0.6mm straight outward pull",
-      "overlap_mm3": 53.79397236288123,
+      "overlap_mm3": 53.79397236288238,
       "passed": true
     },
     {
       "check": "negative web: 0.3mm inward push",
-      "overlap_mm3": 206.29174959551472,
+      "overlap_mm3": 206.29174959550676,
       "passed": true
     },
     {
       "check": "negative lip/keys: 0.6mm upward slide",
-      "overlap_mm3": 159.71994071145957,
+      "overlap_mm3": 159.71994071146042,
       "passed": true
     },
     {
       "check": "negative keys: 0.6mm downward slide",
-      "overlap_mm3": 25.919999999986747,
+      "overlap_mm3": 25.919999999986494,
       "passed": true
     },
     {
       "check": "negative keys/sides: 0.6mm sideways -1",
-      "overlap_mm3": 66.76770922038672,
+      "overlap_mm3": 66.76770922038446,
       "passed": true
     },
     {
       "check": "negative keys/sides: 0.6mm sideways 1",
-      "overlap_mm3": 66.76770922037801,
+      "overlap_mm3": 66.76770922037907,
       "passed": true
     },
     {
@@ -195,17 +195,17 @@
     },
     {
       "check": "key 0 belongs to panel",
-      "missing_mm3": 3.907985046680551e-13,
+      "missing_mm3": 4.440892098500626e-13,
       "passed": true
     },
     {
       "check": "negative shifted key 0",
-      "overlap_mm3": 1.9924106546127198,
+      "overlap_mm3": 1.9924106546127502,
       "passed": true
     },
     {
       "check": "negative radially shifted key 0",
-      "overlap_mm3": 6.479999999996939,
+      "overlap_mm3": 6.479999999996853,
       "passed": true
     },
     {
@@ -215,17 +215,17 @@
     },
     {
       "check": "key 1 belongs to panel",
-      "missing_mm3": 3.907985046680551e-13,
+      "missing_mm3": 4.440892098500626e-13,
       "passed": true
     },
     {
       "check": "negative shifted key 1",
-      "overlap_mm3": 1.9924106546127114,
+      "overlap_mm3": 1.9924106546127414,
       "passed": true
     },
     {
       "check": "negative radially shifted key 1",
-      "overlap_mm3": 6.479999999996939,
+      "overlap_mm3": 6.479999999996853,
       "passed": true
     },
     {
@@ -235,17 +235,17 @@
     },
     {
       "check": "key 2 belongs to panel",
-      "missing_mm3": 3.907985046680551e-13,
+      "missing_mm3": 4.440892098500626e-13,
       "passed": true
     },
     {
       "check": "negative shifted key 2",
-      "overlap_mm3": 1.9924106546127127,
+      "overlap_mm3": 1.9924106546127427,
       "passed": true
     },
     {
       "check": "negative radially shifted key 2",
-      "overlap_mm3": 6.479999999996938,
+      "overlap_mm3": 6.479999999996849,
       "passed": true
     },
     {
@@ -255,17 +255,17 @@
     },
     {
       "check": "key 3 belongs to panel",
-      "missing_mm3": 3.907985046680551e-13,
+      "missing_mm3": 4.440892098500626e-13,
       "passed": true
     },
     {
       "check": "negative shifted key 3",
-      "overlap_mm3": 1.9924106546127198,
+      "overlap_mm3": 1.9924106546127502,
       "passed": true
     },
     {
       "check": "negative radially shifted key 3",
-      "overlap_mm3": 6.479999999996939,
+      "overlap_mm3": 6.479999999996853,
       "passed": true
     },
     {
@@ -2430,7 +2430,7 @@
     },
     {
       "check": "negative floor catches lifted hook -76.0",
-      "overlap_mm3": 3.5748437500034767,
+      "overlap_mm3": 3.5748437500034154,
       "passed": true
     },
     {
@@ -2455,17 +2455,17 @@
     },
     {
       "check": "negative tail stop takes inward pull -1",
-      "overlap_mm3": 2.429999999992158,
+      "overlap_mm3": 2.4299999999925244,
       "passed": true
     },
     {
       "check": "negative tail landing takes downforce -1",
-      "overlap_mm3": 1.199999999999917,
+      "overlap_mm3": 1.1999999999999256,
       "passed": true
     },
     {
       "check": "negative floor catches lifted hook 76.0",
-      "overlap_mm3": 3.5748437500018686,
+      "overlap_mm3": 3.574843750001898,
       "passed": true
     },
     {
@@ -2490,12 +2490,12 @@
     },
     {
       "check": "negative tail stop takes inward pull 1",
-      "overlap_mm3": 2.4299999999921624,
+      "overlap_mm3": 2.429999999992526,
       "passed": true
     },
     {
       "check": "negative tail landing takes downforce 1",
-      "overlap_mm3": 1.1999999999999171,
+      "overlap_mm3": 1.1999999999999253,
       "passed": true
     },
     {
@@ -2582,10 +2582,10 @@
   "design_revision": "tidybot-v1-ddsm210",
   "step_sha256": {
     "chassis": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
-    "gemini_holder": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191",
+    "gemini_holder": "d77b3e4fd4ad690ace7d4034d936e442449cc76a048e6073ccc254d6bd767ff5",
     "wheel_mount_left": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
     "wheel_mount_right": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
-    "body_shell": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64",
+    "body_shell": "bacb586af0691add03a247678915569e881c18f98266c6f11d5cdb44191a06cf",
     "body_front_panel": "a3d2dd3decc1a73bdf38b91df175fcc12c35886d0234595492cf24cea524863a",
     "wrist_camera_mount": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
     "Motor_holder_SO101_Wrist": "ad5e44640abb020042fe4976ace5a22f422fe079c3ecb740c37b766a4d784c42",

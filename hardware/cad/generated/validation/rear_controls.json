@@ -12,12 +12,12 @@
     },
     {
       "check": "negative: offset rocker",
-      "overlap_mm3": 50.63009536699901,
+      "overlap_mm3": 50.630095366999846,
       "passed": true
     },
     {
       "check": "negative: inverted key",
-      "overlap_mm3": 4.85761411923458,
+      "overlap_mm3": 4.857614119234556,
       "passed": true
     },
     {
@@ -185,10 +185,10 @@
   "passed": true,
   "step_sha256": {
     "chassis": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
-    "gemini_holder": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191",
+    "gemini_holder": "d77b3e4fd4ad690ace7d4034d936e442449cc76a048e6073ccc254d6bd767ff5",
     "wheel_mount_left": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
     "wheel_mount_right": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
-    "body_shell": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64",
+    "body_shell": "bacb586af0691add03a247678915569e881c18f98266c6f11d5cdb44191a06cf",
     "body_front_panel": "a3d2dd3decc1a73bdf38b91df175fcc12c35886d0234595492cf24cea524863a",
     "wrist_camera_mount": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
     "Motor_holder_SO101_Wrist": "ad5e44640abb020042fe4976ace5a22f422fe079c3ecb740c37b766a4d784c42",

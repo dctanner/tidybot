@@ -129,9 +129,9 @@ def print_record(p, receipt, bambu_for_part):
         note = 'STEP file in print orientation. The preview is a mesh made from it.'
         if p['id'] == 'body_front_panel': note += ' Rear battery cover. Exterior face down; keep both release tabs free.'
         elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
-        elif p['id'] == 'body_shell': note += ' Roof down. Check the shoulder opening and cable relief before assembly.'
+        elif p['id'] == 'body_shell': note += ' Roof down. Inspect the 87 mm camera-window bridge, shoulder opening and lead slot. Pair with the level Gemini holder.'
         elif p['id'] == 'chassis': note += ' Floor down, hollow Pi posts and shoulder tower up. Inspect the wheel braces and recessed caster seat.'
-        elif p['id'] == 'gemini_holder': note += ' Flat mounting face down. Inspect the countersink, rib and 1.2 mm screw lands.'
+        elif p['id'] == 'gemini_holder': note += ' Flat mounting face down. Check both level pads, the countersink, rib and 1.2 mm screw lands. Measure clearance over P2.'
         elif p['id'].startswith('wheel_mount_'): note += ' Recessed inboard face down, raised stops up. Check the countersinks, both locknut slots and flat foot seats.'
         status = f"print-check on the STEP file: {check['status']}. Inspect the slice before printing."
         if not receipt['checks'][p['id']]['mesh']['watertight']:

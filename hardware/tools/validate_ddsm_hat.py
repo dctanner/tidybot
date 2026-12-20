@@ -148,6 +148,16 @@ def validate():
     # the moving tyre reservation and the vendor hub with its dressed lead.
     fixed = {k:parts[k] for k in ('body_shell','chassis',HOLDER_ID)}
     fixed['Gemini'] = item('Gemini', camera_envelope())
+    header, = [i for i in boards['ddsm_hat'] if i.name == 'ddsm_hat/P2']
+    camera = fixed['Gemini']
+    gap = camera.shape.distance_to(header.shape)
+    rows.append(dict(check='Gemini / populated P2 header',clearance_at_least_mm=round(gap,4),
+                     ok=gap>=1.0))
+    # The camera slides in from the front with the bracket in place.
+    sweep = camera.bb.copy()
+    sweep[0,1] -= 60.
+    nearest(rows,'level Gemini insertion / populated stack and leads',
+            [item('housing sweep',box_for(sweep))],sum(boards.values(),[])+hardware+leads)
     wheels = {}
     for side in ('left','right'):
         wheels[side+' wheel sweep'] = item(side+' wheel sweep', rotation_reservation(side))

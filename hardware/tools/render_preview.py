@@ -51,9 +51,9 @@ def main():
         svg = image(shape, direction).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
         (front_images / (name + '.svg')).write_text(svg + '\n')
     review=[]
-    for label,shown,view in [('Screwless front slot, closed',panel,[1,1,.6]),
-                             (f'Front panel swung {SWING_DEG:.0f} degrees open (bench only)',robot(swing(local(panel),SWING_DEG)),[1,1,.6]),
-                             ('Rear wall: bottom-open battery hatch and round on/off rocker',None,[-1,-1,.5])]:
+    for label,shown,view in [('Rear battery cover and rocker opening',panel,[1,1,.6]),
+                             (f'Rear cover tilted {SWING_DEG:.0f} degrees for removal',robot(swing(local(panel),SWING_DEG)),[1,1,.6]),
+                             ('Level Gemini window and low roof',None,[-1,-1,.5])]:
         scene=shell_parts['body_shell'] if shown is None else b.Compound(children=[shell_parts['body_shell'],shown])
         review.append(f'<section><h2>{label}</h2>{image(scene,view)}<p>Exported parts in the robot frame. Hardware, camera and chassis are not drawn.</p></section>')
     revision=manifest['design_revision']

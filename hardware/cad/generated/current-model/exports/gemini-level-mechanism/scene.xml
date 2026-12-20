@@ -1,7 +1,7 @@
 <mujoco model="tidybot_mechanism scene">
   <include file="mechanism.xml"/>
 
-  <statistic center="2.47731806e-09 -0.120699745 0.143148456" extent="0.529248751"/>
+  <statistic center="2.47731805e-09 -0.120699745 0.143148456" extent="0.529248751"/>
 
   <visual>
     <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
@@ -16,7 +16,7 @@
   </asset>
 
   <worldbody>
-    <light pos="2.47731806e-09 -0.120699745 1.498" dir="0 0 -1" directional="true"/>
+    <light pos="2.47731805e-09 -0.120699745 1.498" dir="0 0 -1" directional="true"/>
     <geom name="floor" pos="0 0 -0.00200000098" size="0 0 0.05" type="plane" material="groundplane"/>
   </worldbody>
 </mujoco>

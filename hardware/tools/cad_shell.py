@@ -96,12 +96,9 @@ def shell_bosses():
 
 def shoulder_outline(g, z0, z1):
     x0,x1,y0,y1 = ref.INSERT_PLAN
-    case = rrect_prism(x0-g,x1+g,y0-g,y1+g,HOUSING_R+g,z0,z1)
-    # At the lower seat height the circular arm cheeks extend 0.8 mm
-    # below roof level. Give them two rounded wings on the same aperture;
-    # the main roof stays flat and the return follows the relieved edge.
-    cheeks = rrect_prism(-31.5-g,34.+g,TOWER_LOCAL_Y-9.5-g,TOWER_LOCAL_Y+9.5+g,4.+g,z0,z1)
-    return case + cheeks
+    # The arm cheeks now clear the entire roof. Only the case and leads
+    # pass through it; keep the roof closed on either side of the servo.
+    return rrect_prism(x0-g,x1+g,y0-g,y1+g,HOUSING_R+g,z0,z1)
 
 
 def shoulder_opening():
@@ -123,10 +120,8 @@ def _unsplit_shell():
     w, h = WINDOW['w'], WINDOW['h']
     window = rrect_prism(-w/2, w/2, -h/2, h/2, 6., -8, 20)
     shell = shell - xf(window, ref.CAMT)
-    # Short vertical returns meet the fixed frame inside the shell. Crop
-    # them at the original skin: no raised rim, bevel or recess on top.
-    lip = tower_to_robot(shoulder_outline(POD_REVEAL+POD_RETURN,HOUSING_Z[1]-1.,ROOF_Z+1)) & outer
-    shell = (shell + lip) - shoulder_opening()
+    # The 2.4 mm roof itself overlaps the shoulder rim by 1.85 mm.
+    shell -= shoulder_opening()
     from panel_envelopes import opening
     shell -= opening()
     return shell, points

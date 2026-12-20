@@ -25,12 +25,14 @@ WRIST_ARM_Z = (10., 18.1)
 # ---------- one-piece level shell (printed roof-down) ----------
 SHELL_LU = 168.0
 SHELL_W = 168.0                # body width = print footprint width
-ROOF_Z = 128.0                 # flat with clearance above the tilted Gemini
+ROOF_Z = 122.5                 # 0.55 above the fixed shoulder rim
 SHELL_Y0 = -84.0               # camera end
 SHELL_Y1 = SHELL_Y0 + SHELL_LU # service end
 SHELL_T = 2.4
 PLAN_R = 22.0
-EDGE_BEVEL, EDGE_R, EDGE_ANGLE = 1.5, 12., math.radians(38)
+# Start the roll above the rear rocker bezel (Z117.75). The matching
+# inner radius is 2.1 mm with the 2.4 mm wall.
+EDGE_BEVEL, EDGE_R, EDGE_ANGLE = 1.5, 4.5, math.radians(38)
 
 def roof_z(y):
     return ROOF_Z
@@ -64,7 +66,8 @@ TOWER_LOCAL_Y = 14.0           # pocket/servo construction coordinates
 LIFT_Y = 4.0                   # installed shoulder_lift axis Y; forward is -Y
 LIFT_RANGE = (-0.50, 0.80)     # rad (URDF +-1.745): forward-only; floor picks need -0.5..0.8 (see DESIGN.md)
 SEAT_DROP = 3.0                # deeper pocket, not a shorter tower
-RIM_RAISE = ROOF_Z - 112.55
+TOWER_RIM_Z = 121.95           # keep the arm origin independent of the enclosure
+RIM_RAISE = TOWER_RIM_Z - 106.5
 LIFT_RAISE = RIM_RAISE - SEAT_DROP
 # Plan coordinates below are in the tower construction frame (see datums.ROBOT_FROM_TOWER).
 POST_HW = 22.0                 # spread the corner load paths at the floor
@@ -84,7 +87,6 @@ HOUSING_X = (-20.4, 21.3)      # 3 mm beyond the cover and rib reliefs
 HOUSING_Y = (-1.7, 29.7)       # 3.15 mm outside the fitted case
 HOUSING_R = 3.2
 POD_REVEAL = .45               # clearance per side, not a bearing surface
-POD_RETURN = 1.8               # shell-only locating lip under the roof
 WIRE_EXIT_W = 4.9              # local -X connector (robot +X)
 # Z, X limits, Y limits and radius of the spline control sections. End
 # profiles repeat at different heights for tangency to the vertical faces.
@@ -111,12 +113,13 @@ CAM = dict(w=90.0, h=25.0, d=30.0)
 PANEL_CZ = 64.0
 SHELL_ZB = 17.8727536          # retain lower rim and floor snap height
 PANEL_BOTTOM = SHELL_ZB - PANEL_CZ
-GEMINI_FACE = (0., -78., 104.2)
-GEMINI_TILT = math.radians(12.)
+GEMINI_BOTTOM = 87.2           # 1.024 above the inverted DDSM P2 pins
+GEMINI_FACE = (0., -79.5, GEMINI_BOTTOM + CAM['h']/2)
+GEMINI_TILT = 0.               # radians; optical direction parallel to the floor
 WINDOW = dict(w=99.0, h=32.0)
-GEMINI_GRIP = 3.0              # measured perpendicular to camera back, not along Y
-GEMINI_SHELF = 25.0            # support ends 5 mm behind the front glass
-GEMINI_PAD_START = 17.0        # rear portion relieved, front 8 mm carries the camera
+GEMINI_GRIP = 3.0              # normal to the camera back
+GEMINI_SHELF = 19.0            # stop at Y−68.5, 1.153 mm behind the P2 header
+GEMINI_PAD_START = GEMINI_SHELF - 8.  # keep the full 12 × 8 bearing patches
 GEMINI_LIP_T = 3.0             # front pad thickness
 GEMINI_LIP_W = 12.0            # each of the two independent L seats
 GEMINI_END_R = 5.4            # radius of the screw lands

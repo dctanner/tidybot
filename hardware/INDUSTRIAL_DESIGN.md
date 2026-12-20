@@ -6,18 +6,18 @@ The approved picture fixes the character and the architecture. It is not a dimen
 
 ## Form
 
-- **One calm sloping body.** High at the rear for electronics and cooling (132 mm), low at the nose for the camera and arm access (102 mm). Not a flat-topped box.
-- **Flush forward shoulder.** The arm emerges at its first real joint from a chalk tower below a close-fitting straight cut in the original roof. The hidden inner lip has 0.45 mm nominal clearance. No pedestal, turntable or neck; the wheels give heading. The concept picture shows an upright socket; the flush insert is a deliberate refinement of it.
+- **One low, level body.** A 168 mm square shell with rounded corners. Its roof at Z122.5 sits just 0.55 mm above the shoulder rim.
+- **Flush forward shoulder.** The roof follows the tower with 0.45 mm clearance per side and a lead slot. The arm emerges at its first joint. No pedestal, turntable or neck; the wheels give heading.
 - **Honest arm.** The real SO-101 links, wrist and gripper at their real proportions, exposed. Nothing is replaced by a smooth tube for looks.
 - **Enclosed wheels.** Each chalk side wall has one straight horizontal lower edge across the hub, 19.87 mm above ground. The lower tyre shows beneath it. There is no wheel arch, dropped skirt, hubcap or visible axle fastener.
-- **Low open camera face.** One restrained dark window, with no decorative glazing or expression.
-- **Clean roof.** No button, tower or vents on the roof. A round ON/OFF rocker sits above the rear hatch; exhaust slots are high on the rear wall.
+- **Level camera face.** One dark window centred on the forward-facing Gemini above the board stack. No decorative glazing or expression.
+- **Clean roof.** No button or vents on the roof. A round ON/OFF rocker sits above the removable rear cover. Cooling needs testing.
 
 ## Materials and detail
 
 Warm chalk (white) PETG for the shell, front panel and chassis (with its integral open shoulder frame). Graphite at real joints, in the camera window, on the removable wheel mounts and on internal brackets and mounts. Dark tyres and honest metal hardware. No logo, light bar, texture or dark body belt.
 
-The shell is one piece, printed roof-down, so the roof takes the texture of the build plate. Its roof edges start with a 45° chamfer and blend into a radius. Inspect the inside lip around the shoulder opening when printing roof-down. All fasteners are underneath. The only seams on the chalk surfaces are around the front panel and the shoulder insert. Layer lines and seams are shown as they are; a print is not passed off as a moulding.
+The one-piece shell prints roof-down, taking the texture of the build plate. The roof edges blend into a 4.5 mm radius above the camera and rear rocker. Inspect the camera bridge and shoulder opening. The chalk surfaces have seams around the rear cover and shoulder opening, with no visible exterior fasteners.
 
 Battery access, cooling, cable strain relief and removable covers are functional requirements and come before hiding a seam. The battery and electronics carry no arm loads. The shell is not a tested pinch guard or impact structure.
 

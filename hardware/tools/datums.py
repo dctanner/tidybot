@@ -105,7 +105,7 @@ def _tower_arm_base(zb, x=0.0):
 def _place():
     """Centre the holder at X=0 and follow the lowered servo seat."""
     hb = _link_mesh_bounds('shoulder_link', U.fk({}, base=_tower_arm_base(0.0))['shoulder_link'], 'motor_holder_so101_base_v1')
-    return ROOF_Z - 2. - SEAT_DROP - hb[1][2], -(hb[0][0] + hb[1][0]) / 2
+    return TOWER_RIM_Z + 4.05 - SEAT_DROP - hb[1][2], -(hb[0][0] + hb[1][0]) / 2
 
 
 TOWER_FROM_ARM = _tower_arm_base(*_place())
@@ -128,7 +128,7 @@ def P2R():
 PANEL_FRAME = _tr([0,SHELL_Y1-SHELL_T-.8,PANEL_CZ]) @ _R([1,0,0],[0,0,1],[0,1,0])
 
 # Gemini front glass: left-handed camera coordinates, X toward robot -X,
-# Y up the face, Z out through the vertical -Y wall and slightly down.
+# Y up the face, Z out through the vertical −Y wall.
 _s, _c = math.sin(GEMINI_TILT), math.cos(GEMINI_TILT)
 CAMT = _tr(GEMINI_FACE) @ _R([-1, 0, 0], [0, -_s, _c], [0, -_c, -_s])
 
