@@ -14,37 +14,7 @@
       "passed": true
     },
     {
-      "check": "static main/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static main/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static main/battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static main/pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static main/pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static main/pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static main/pcb_clip_front_right",
+      "check": "static main/gemini_holder",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -59,17 +29,22 @@
       "passed": true
     },
     {
-      "check": "static main/battery_hatch",
+      "check": "static main/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "static main/camera",
+      "check": "static main/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "static main/battery_wrap",
+      "check": "static main/input",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static main/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -99,37 +74,7 @@
       "passed": true
     },
     {
-      "check": "static panel/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static panel/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static panel/battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static panel/pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static panel/pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static panel/pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static panel/pcb_clip_front_right",
+      "check": "static panel/gemini_holder",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -144,17 +89,22 @@
       "passed": true
     },
     {
-      "check": "static panel/battery_hatch",
+      "check": "static panel/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "static panel/camera",
+      "check": "static panel/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "static panel/battery_wrap",
+      "check": "static panel/input",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "static panel/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -179,7 +129,7 @@
       "passed": true
     },
     {
-      "check": "no main-shell nose pillars or wall below lip",
+      "check": "no main-shell pillars or wall below lip",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -190,6 +140,11 @@
     },
     {
       "check": "panel exterior upper band unbroken",
+      "missing_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "solid pack cover",
       "missing_mm3": 0.0,
       "passed": true
     },
@@ -205,32 +160,32 @@
     },
     {
       "check": "negative hooked tongue: 0.6mm straight outward pull",
-      "overlap_mm3": 53.79397236292728,
+      "overlap_mm3": 53.79397236288123,
       "passed": true
     },
     {
       "check": "negative web: 0.3mm inward push",
-      "overlap_mm3": 240.56345690409648,
+      "overlap_mm3": 206.29174959551472,
       "passed": true
     },
     {
       "check": "negative lip/keys: 0.6mm upward slide",
-      "overlap_mm3": 159.7162607114102,
+      "overlap_mm3": 159.71994071145957,
       "passed": true
     },
     {
       "check": "negative keys: 0.6mm downward slide",
-      "overlap_mm3": 25.91999999982562,
+      "overlap_mm3": 25.919999999986747,
       "passed": true
     },
     {
       "check": "negative keys/sides: 0.6mm sideways -1",
-      "overlap_mm3": 68.27368673384473,
+      "overlap_mm3": 66.76770922038672,
       "passed": true
     },
     {
       "check": "negative keys/sides: 0.6mm sideways 1",
-      "overlap_mm3": 68.27368673473234,
+      "overlap_mm3": 66.76770922037801,
       "passed": true
     },
     {
@@ -240,17 +195,17 @@
     },
     {
       "check": "key 0 belongs to panel",
-      "missing_mm3": -5.329070518200751e-13,
+      "missing_mm3": 3.907985046680551e-13,
       "passed": true
     },
     {
       "check": "negative shifted key 0",
-      "overlap_mm3": 2.5451162862196064,
+      "overlap_mm3": 1.9924106546127198,
       "passed": true
     },
     {
       "check": "negative radially shifted key 0",
-      "overlap_mm3": 6.479999999950892,
+      "overlap_mm3": 6.479999999996939,
       "passed": true
     },
     {
@@ -260,17 +215,17 @@
     },
     {
       "check": "key 1 belongs to panel",
-      "missing_mm3": -5.329070518200751e-13,
+      "missing_mm3": 3.907985046680551e-13,
       "passed": true
     },
     {
       "check": "negative shifted key 1",
-      "overlap_mm3": 2.5451162862195953,
+      "overlap_mm3": 1.9924106546127114,
       "passed": true
     },
     {
       "check": "negative radially shifted key 1",
-      "overlap_mm3": 6.479999999950892,
+      "overlap_mm3": 6.479999999996939,
       "passed": true
     },
     {
@@ -280,17 +235,17 @@
     },
     {
       "check": "key 2 belongs to panel",
-      "missing_mm3": -5.329070518200751e-13,
+      "missing_mm3": 3.907985046680551e-13,
       "passed": true
     },
     {
       "check": "negative shifted key 2",
-      "overlap_mm3": 2.5451162862195957,
+      "overlap_mm3": 1.9924106546127127,
       "passed": true
     },
     {
       "check": "negative radially shifted key 2",
-      "overlap_mm3": 6.479999999950892,
+      "overlap_mm3": 6.479999999996938,
       "passed": true
     },
     {
@@ -300,17 +255,17 @@
     },
     {
       "check": "key 3 belongs to panel",
-      "missing_mm3": -5.329070518200751e-13,
+      "missing_mm3": 3.907985046680551e-13,
       "passed": true
     },
     {
       "check": "negative shifted key 3",
-      "overlap_mm3": 2.5451162862196064,
+      "overlap_mm3": 1.9924106546127198,
       "passed": true
     },
     {
       "check": "negative radially shifted key 3",
-      "overlap_mm3": 6.479999999950892,
+      "overlap_mm3": 6.479999999996939,
       "passed": true
     },
     {
@@ -570,7 +525,12 @@
     },
     {
       "check": "both tabs on panel",
-      "missing_mm3": 2.667093212949112e-10,
+      "missing_mm3": 6.821210263296962e-13,
+      "passed": true
+    },
+    {
+      "check": "negative negative: early release at 1 degree",
+      "overlap_mm3": 1.78084225834932,
       "passed": true
     },
     {
@@ -584,22 +544,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 0/camera",
+      "check": "detached tab swing 0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 0/compact",
+      "check": "detached tab swing 0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 0/screw -22.5",
+      "check": "detached tab swing 0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 0/screw 22.5",
+      "check": "detached tab swing 0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -614,22 +574,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 0.1/camera",
+      "check": "detached tab swing 0.1/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 0.1/compact",
+      "check": "detached tab swing 0.1/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 0.1/screw -22.5",
+      "check": "detached tab swing 0.1/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 0.1/screw 22.5",
+      "check": "detached tab swing 0.1/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -644,22 +604,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 0.25/camera",
+      "check": "detached tab swing 0.25/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 0.25/compact",
+      "check": "detached tab swing 0.25/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 0.25/screw -22.5",
+      "check": "detached tab swing 0.25/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 0.25/screw 22.5",
+      "check": "detached tab swing 0.25/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -674,22 +634,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 0.5/camera",
+      "check": "detached tab swing 0.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 0.5/compact",
+      "check": "detached tab swing 0.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 0.5/screw -22.5",
+      "check": "detached tab swing 0.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 0.5/screw 22.5",
+      "check": "detached tab swing 0.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -704,22 +664,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 1.0/camera",
+      "check": "detached tab swing 1.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 1.0/compact",
+      "check": "detached tab swing 1.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 1.0/screw -22.5",
+      "check": "detached tab swing 1.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 1.0/screw 22.5",
+      "check": "detached tab swing 1.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -734,22 +694,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 1.5/camera",
+      "check": "detached tab swing 1.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 1.5/compact",
+      "check": "detached tab swing 1.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 1.5/screw -22.5",
+      "check": "detached tab swing 1.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 1.5/screw 22.5",
+      "check": "detached tab swing 1.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -764,22 +724,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 2.0/camera",
+      "check": "detached tab swing 2.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 2.0/compact",
+      "check": "detached tab swing 2.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 2.0/screw -22.5",
+      "check": "detached tab swing 2.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 2.0/screw 22.5",
+      "check": "detached tab swing 2.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -794,22 +754,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 2.5/camera",
+      "check": "detached tab swing 2.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 2.5/compact",
+      "check": "detached tab swing 2.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 2.5/screw -22.5",
+      "check": "detached tab swing 2.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 2.5/screw 22.5",
+      "check": "detached tab swing 2.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -824,22 +784,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 3.0/camera",
+      "check": "detached tab swing 3.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 3.0/compact",
+      "check": "detached tab swing 3.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 3.0/screw -22.5",
+      "check": "detached tab swing 3.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 3.0/screw 22.5",
+      "check": "detached tab swing 3.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -854,22 +814,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 3.5/camera",
+      "check": "detached tab swing 3.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 3.5/compact",
+      "check": "detached tab swing 3.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 3.5/screw -22.5",
+      "check": "detached tab swing 3.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 3.5/screw 22.5",
+      "check": "detached tab swing 3.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -884,22 +844,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 4.0/camera",
+      "check": "detached tab swing 4.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 4.0/compact",
+      "check": "detached tab swing 4.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 4.0/screw -22.5",
+      "check": "detached tab swing 4.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 4.0/screw 22.5",
+      "check": "detached tab swing 4.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -914,22 +874,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 4.5/camera",
+      "check": "detached tab swing 4.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 4.5/compact",
+      "check": "detached tab swing 4.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 4.5/screw -22.5",
+      "check": "detached tab swing 4.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 4.5/screw 22.5",
+      "check": "detached tab swing 4.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -944,22 +904,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 5.0/camera",
+      "check": "detached tab swing 5.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 5.0/compact",
+      "check": "detached tab swing 5.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 5.0/screw -22.5",
+      "check": "detached tab swing 5.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 5.0/screw 22.5",
+      "check": "detached tab swing 5.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -974,22 +934,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 5.5/camera",
+      "check": "detached tab swing 5.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 5.5/compact",
+      "check": "detached tab swing 5.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 5.5/screw -22.5",
+      "check": "detached tab swing 5.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 5.5/screw 22.5",
+      "check": "detached tab swing 5.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1004,22 +964,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 6.0/camera",
+      "check": "detached tab swing 6.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 6.0/compact",
+      "check": "detached tab swing 6.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 6.0/screw -22.5",
+      "check": "detached tab swing 6.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 6.0/screw 22.5",
+      "check": "detached tab swing 6.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1034,22 +994,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 6.5/camera",
+      "check": "detached tab swing 6.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 6.5/compact",
+      "check": "detached tab swing 6.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 6.5/screw -22.5",
+      "check": "detached tab swing 6.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 6.5/screw 22.5",
+      "check": "detached tab swing 6.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1064,22 +1024,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 7.0/camera",
+      "check": "detached tab swing 7.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 7.0/compact",
+      "check": "detached tab swing 7.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 7.0/screw -22.5",
+      "check": "detached tab swing 7.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 7.0/screw 22.5",
+      "check": "detached tab swing 7.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1094,22 +1054,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 7.5/camera",
+      "check": "detached tab swing 7.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 7.5/compact",
+      "check": "detached tab swing 7.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 7.5/screw -22.5",
+      "check": "detached tab swing 7.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 7.5/screw 22.5",
+      "check": "detached tab swing 7.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1124,22 +1084,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 8.0/camera",
+      "check": "detached tab swing 8.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 8.0/compact",
+      "check": "detached tab swing 8.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 8.0/screw -22.5",
+      "check": "detached tab swing 8.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 8.0/screw 22.5",
+      "check": "detached tab swing 8.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1154,22 +1114,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 8.5/camera",
+      "check": "detached tab swing 8.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 8.5/compact",
+      "check": "detached tab swing 8.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 8.5/screw -22.5",
+      "check": "detached tab swing 8.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 8.5/screw 22.5",
+      "check": "detached tab swing 8.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1184,22 +1144,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 9.0/camera",
+      "check": "detached tab swing 9.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 9.0/compact",
+      "check": "detached tab swing 9.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 9.0/screw -22.5",
+      "check": "detached tab swing 9.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 9.0/screw 22.5",
+      "check": "detached tab swing 9.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1214,22 +1174,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 9.5/camera",
+      "check": "detached tab swing 9.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 9.5/compact",
+      "check": "detached tab swing 9.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 9.5/screw -22.5",
+      "check": "detached tab swing 9.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 9.5/screw 22.5",
+      "check": "detached tab swing 9.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1244,22 +1204,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 10.0/camera",
+      "check": "detached tab swing 10.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 10.0/compact",
+      "check": "detached tab swing 10.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 10.0/screw -22.5",
+      "check": "detached tab swing 10.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 10.0/screw 22.5",
+      "check": "detached tab swing 10.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1274,22 +1234,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 10.5/camera",
+      "check": "detached tab swing 10.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 10.5/compact",
+      "check": "detached tab swing 10.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 10.5/screw -22.5",
+      "check": "detached tab swing 10.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 10.5/screw 22.5",
+      "check": "detached tab swing 10.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1304,22 +1264,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 11.0/camera",
+      "check": "detached tab swing 11.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 11.0/compact",
+      "check": "detached tab swing 11.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 11.0/screw -22.5",
+      "check": "detached tab swing 11.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 11.0/screw 22.5",
+      "check": "detached tab swing 11.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1334,22 +1294,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 11.5/camera",
+      "check": "detached tab swing 11.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 11.5/compact",
+      "check": "detached tab swing 11.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 11.5/screw -22.5",
+      "check": "detached tab swing 11.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 11.5/screw 22.5",
+      "check": "detached tab swing 11.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1364,22 +1324,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 12.0/camera",
+      "check": "detached tab swing 12.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 12.0/compact",
+      "check": "detached tab swing 12.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 12.0/screw -22.5",
+      "check": "detached tab swing 12.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 12.0/screw 22.5",
+      "check": "detached tab swing 12.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1394,22 +1354,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 12.5/camera",
+      "check": "detached tab swing 12.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 12.5/compact",
+      "check": "detached tab swing 12.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 12.5/screw -22.5",
+      "check": "detached tab swing 12.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 12.5/screw 22.5",
+      "check": "detached tab swing 12.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1424,22 +1384,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 13.0/camera",
+      "check": "detached tab swing 13.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 13.0/compact",
+      "check": "detached tab swing 13.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 13.0/screw -22.5",
+      "check": "detached tab swing 13.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 13.0/screw 22.5",
+      "check": "detached tab swing 13.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1454,22 +1414,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 13.5/camera",
+      "check": "detached tab swing 13.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 13.5/compact",
+      "check": "detached tab swing 13.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 13.5/screw -22.5",
+      "check": "detached tab swing 13.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 13.5/screw 22.5",
+      "check": "detached tab swing 13.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1484,22 +1444,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 14.0/camera",
+      "check": "detached tab swing 14.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 14.0/compact",
+      "check": "detached tab swing 14.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 14.0/screw -22.5",
+      "check": "detached tab swing 14.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 14.0/screw 22.5",
+      "check": "detached tab swing 14.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1514,22 +1474,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 14.5/camera",
+      "check": "detached tab swing 14.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 14.5/compact",
+      "check": "detached tab swing 14.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 14.5/screw -22.5",
+      "check": "detached tab swing 14.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 14.5/screw 22.5",
+      "check": "detached tab swing 14.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1544,22 +1504,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 15.0/camera",
+      "check": "detached tab swing 15.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 15.0/compact",
+      "check": "detached tab swing 15.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 15.0/screw -22.5",
+      "check": "detached tab swing 15.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 15.0/screw 22.5",
+      "check": "detached tab swing 15.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1574,22 +1534,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 15.5/camera",
+      "check": "detached tab swing 15.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 15.5/compact",
+      "check": "detached tab swing 15.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 15.5/screw -22.5",
+      "check": "detached tab swing 15.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 15.5/screw 22.5",
+      "check": "detached tab swing 15.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1604,22 +1564,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 16.0/camera",
+      "check": "detached tab swing 16.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 16.0/compact",
+      "check": "detached tab swing 16.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 16.0/screw -22.5",
+      "check": "detached tab swing 16.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 16.0/screw 22.5",
+      "check": "detached tab swing 16.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1634,22 +1594,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 16.5/camera",
+      "check": "detached tab swing 16.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 16.5/compact",
+      "check": "detached tab swing 16.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 16.5/screw -22.5",
+      "check": "detached tab swing 16.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 16.5/screw 22.5",
+      "check": "detached tab swing 16.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1664,22 +1624,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 17.0/camera",
+      "check": "detached tab swing 17.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 17.0/compact",
+      "check": "detached tab swing 17.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 17.0/screw -22.5",
+      "check": "detached tab swing 17.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 17.0/screw 22.5",
+      "check": "detached tab swing 17.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1694,22 +1654,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 17.5/camera",
+      "check": "detached tab swing 17.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 17.5/compact",
+      "check": "detached tab swing 17.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 17.5/screw -22.5",
+      "check": "detached tab swing 17.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 17.5/screw 22.5",
+      "check": "detached tab swing 17.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1724,22 +1684,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 18.0/camera",
+      "check": "detached tab swing 18.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 18.0/compact",
+      "check": "detached tab swing 18.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 18.0/screw -22.5",
+      "check": "detached tab swing 18.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 18.0/screw 22.5",
+      "check": "detached tab swing 18.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1754,22 +1714,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 18.5/camera",
+      "check": "detached tab swing 18.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 18.5/compact",
+      "check": "detached tab swing 18.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 18.5/screw -22.5",
+      "check": "detached tab swing 18.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 18.5/screw 22.5",
+      "check": "detached tab swing 18.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1784,22 +1744,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 19.0/camera",
+      "check": "detached tab swing 19.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 19.0/compact",
+      "check": "detached tab swing 19.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 19.0/screw -22.5",
+      "check": "detached tab swing 19.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 19.0/screw 22.5",
+      "check": "detached tab swing 19.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1814,22 +1774,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 19.5/camera",
+      "check": "detached tab swing 19.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 19.5/compact",
+      "check": "detached tab swing 19.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 19.5/screw -22.5",
+      "check": "detached tab swing 19.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 19.5/screw 22.5",
+      "check": "detached tab swing 19.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1844,22 +1804,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 20.0/camera",
+      "check": "detached tab swing 20.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 20.0/compact",
+      "check": "detached tab swing 20.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 20.0/screw -22.5",
+      "check": "detached tab swing 20.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 20.0/screw 22.5",
+      "check": "detached tab swing 20.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1874,22 +1834,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 20.5/camera",
+      "check": "detached tab swing 20.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 20.5/compact",
+      "check": "detached tab swing 20.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 20.5/screw -22.5",
+      "check": "detached tab swing 20.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 20.5/screw 22.5",
+      "check": "detached tab swing 20.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1904,22 +1864,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 21.0/camera",
+      "check": "detached tab swing 21.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 21.0/compact",
+      "check": "detached tab swing 21.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 21.0/screw -22.5",
+      "check": "detached tab swing 21.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 21.0/screw 22.5",
+      "check": "detached tab swing 21.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1934,22 +1894,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 21.5/camera",
+      "check": "detached tab swing 21.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 21.5/compact",
+      "check": "detached tab swing 21.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 21.5/screw -22.5",
+      "check": "detached tab swing 21.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 21.5/screw 22.5",
+      "check": "detached tab swing 21.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1964,22 +1924,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 22.0/camera",
+      "check": "detached tab swing 22.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 22.0/compact",
+      "check": "detached tab swing 22.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 22.0/screw -22.5",
+      "check": "detached tab swing 22.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 22.0/screw 22.5",
+      "check": "detached tab swing 22.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -1994,22 +1954,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 22.5/camera",
+      "check": "detached tab swing 22.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 22.5/compact",
+      "check": "detached tab swing 22.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 22.5/screw -22.5",
+      "check": "detached tab swing 22.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 22.5/screw 22.5",
+      "check": "detached tab swing 22.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2024,22 +1984,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 23.0/camera",
+      "check": "detached tab swing 23.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 23.0/compact",
+      "check": "detached tab swing 23.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 23.0/screw -22.5",
+      "check": "detached tab swing 23.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 23.0/screw 22.5",
+      "check": "detached tab swing 23.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2054,22 +2014,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 23.5/camera",
+      "check": "detached tab swing 23.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 23.5/compact",
+      "check": "detached tab swing 23.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 23.5/screw -22.5",
+      "check": "detached tab swing 23.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 23.5/screw 22.5",
+      "check": "detached tab swing 23.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2084,22 +2044,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 24.0/camera",
+      "check": "detached tab swing 24.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 24.0/compact",
+      "check": "detached tab swing 24.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 24.0/screw -22.5",
+      "check": "detached tab swing 24.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 24.0/screw 22.5",
+      "check": "detached tab swing 24.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2114,22 +2074,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 24.5/camera",
+      "check": "detached tab swing 24.5/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 24.5/compact",
+      "check": "detached tab swing 24.5/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 24.5/screw -22.5",
+      "check": "detached tab swing 24.5/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 24.5/screw 22.5",
+      "check": "detached tab swing 24.5/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2144,22 +2104,22 @@
       "passed": true
     },
     {
-      "check": "detached tab swing 25.0/camera",
+      "check": "detached tab swing 25.0/pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 25.0/compact",
+      "check": "detached tab swing 25.0/keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 25.0/screw -22.5",
+      "check": "detached tab swing 25.0/input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "detached tab swing 25.0/screw 22.5",
+      "check": "detached tab swing 25.0/balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2264,213 +2224,213 @@
       "passed": true
     },
     {
-      "check": "unhook 1mm /camera",
+      "check": "unhook 1mm /pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 2mm /camera",
+      "check": "unhook 2mm /pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 3mm /camera",
+      "check": "unhook 3mm /pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 4mm /camera",
+      "check": "unhook 4mm /pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 2mm /camera",
+      "check": "withdraw 2mm /pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 5mm /camera",
+      "check": "withdraw 5mm /pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 10mm /camera",
+      "check": "withdraw 10mm /pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 20mm /camera",
+      "check": "withdraw 20mm /pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 40mm /camera",
+      "check": "withdraw 40mm /pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 60mm /camera",
+      "check": "withdraw 60mm /pack",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 1mm /compact",
+      "check": "unhook 1mm /keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 2mm /compact",
+      "check": "unhook 2mm /keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 3mm /compact",
+      "check": "unhook 3mm /keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 4mm /compact",
+      "check": "unhook 4mm /keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 2mm /compact",
+      "check": "withdraw 2mm /keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 5mm /compact",
+      "check": "withdraw 5mm /keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 10mm /compact",
+      "check": "withdraw 10mm /keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 20mm /compact",
+      "check": "withdraw 20mm /keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 40mm /compact",
+      "check": "withdraw 40mm /keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 60mm /compact",
+      "check": "withdraw 60mm /keeper",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 1mm /screw -22.5",
+      "check": "unhook 1mm /input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 2mm /screw -22.5",
+      "check": "unhook 2mm /input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 3mm /screw -22.5",
+      "check": "unhook 3mm /input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 4mm /screw -22.5",
+      "check": "unhook 4mm /input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 2mm /screw -22.5",
+      "check": "withdraw 2mm /input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 5mm /screw -22.5",
+      "check": "withdraw 5mm /input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 10mm /screw -22.5",
+      "check": "withdraw 10mm /input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 20mm /screw -22.5",
+      "check": "withdraw 20mm /input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 40mm /screw -22.5",
+      "check": "withdraw 40mm /input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 60mm /screw -22.5",
+      "check": "withdraw 60mm /input",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 1mm /screw 22.5",
+      "check": "unhook 1mm /balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 2mm /screw 22.5",
+      "check": "unhook 2mm /balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 3mm /screw 22.5",
+      "check": "unhook 3mm /balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "unhook 4mm /screw 22.5",
+      "check": "unhook 4mm /balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 2mm /screw 22.5",
+      "check": "withdraw 2mm /balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 5mm /screw 22.5",
+      "check": "withdraw 5mm /balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 10mm /screw 22.5",
+      "check": "withdraw 10mm /balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 20mm /screw 22.5",
+      "check": "withdraw 20mm /balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 40mm /screw 22.5",
+      "check": "withdraw 40mm /balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "withdraw 60mm /screw 22.5",
+      "check": "withdraw 60mm /balance",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
       "check": "negative between-sample obstruction is detected by swing samples",
-      "overlap_mm3": 19.200000000014207,
+      "overlap_mm3": 15.999999999999961,
       "passed": true
     },
     {
       "check": "negative floor catches lifted hook -76.0",
-      "overlap_mm3": 3.574843750002693,
+      "overlap_mm3": 3.5748437500034767,
       "passed": true
     },
     {
@@ -2484,28 +2444,28 @@
       "passed": true
     },
     {
-      "check": "negative front tab blocks opening -1",
-      "overlap_mm3": 2.0778758527791283,
+      "check": "negative panel tab blocks opening -1",
+      "overlap_mm3": 1.4788842620997535,
       "passed": true
     },
     {
-      "check": "negative front tab blocks lateral shift -1",
-      "overlap_mm3": 0.2201111111108941,
+      "check": "negative panel tab blocks lateral shift -1",
+      "overlap_mm3": 0.2201111111111097,
       "passed": true
     },
     {
-      "check": "negative front stop takes rearward pull -1",
-      "overlap_mm3": 2.8349999999664255,
+      "check": "negative tail stop takes inward pull -1",
+      "overlap_mm3": 2.429999999992158,
       "passed": true
     },
     {
-      "check": "negative front landing takes downforce -1",
-      "overlap_mm3": 4.199999999900464,
+      "check": "negative tail landing takes downforce -1",
+      "overlap_mm3": 1.199999999999917,
       "passed": true
     },
     {
       "check": "negative floor catches lifted hook 76.0",
-      "overlap_mm3": 3.574843750002858,
+      "overlap_mm3": 3.5748437500018686,
       "passed": true
     },
     {
@@ -2519,23 +2479,23 @@
       "passed": true
     },
     {
-      "check": "negative front tab blocks opening 1",
-      "overlap_mm3": 2.0778758527791292,
+      "check": "negative panel tab blocks opening 1",
+      "overlap_mm3": 1.4788842620997535,
       "passed": true
     },
     {
-      "check": "negative front tab blocks lateral shift 1",
-      "overlap_mm3": 0.22011111111103546,
+      "check": "negative panel tab blocks lateral shift 1",
+      "overlap_mm3": 0.22011111111111087,
       "passed": true
     },
     {
-      "check": "negative front stop takes rearward pull 1",
-      "overlap_mm3": 2.834999999966495,
+      "check": "negative tail stop takes inward pull 1",
+      "overlap_mm3": 2.4299999999921624,
       "passed": true
     },
     {
-      "check": "negative front landing takes downforce 1",
-      "overlap_mm3": 4.199999999902424,
+      "check": "negative tail landing takes downforce 1",
+      "overlap_mm3": 1.1999999999999171,
       "passed": true
     },
     {
@@ -2615,237 +2575,18 @@
     },
     {
       "check": "negative opening swing with chassis on",
-      "overlap_mm3": 4.15575170559329,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/pcb_clip_front_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/wheel_mount_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/wheel_mount_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/body_shell",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV -25.0/battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/pcb_clip_front_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/wheel_mount_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/wheel_mount_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/body_shell",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "depth FOV 25.0/battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "window centre clear",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "negative blocked aperture",
+      "overlap_mm3": 2.957768524199777,
       "passed": true
     }
   ],
-  "usb_plug_checks": [
-    {
-      "check": "usb plug seated direction-1/main",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb plug seated direction-1/panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb plug swing 5.0deg direction-1/panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb plug swing 10.0deg direction-1/panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb plug swing 15.0deg direction-1/panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb plug swing 20.0deg direction-1/panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb plug swing 25.0deg direction-1/panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb plug seated direction1/main",
-      "overlap_mm3": 79.54549527355434,
-      "passed": false
-    },
-    {
-      "check": "usb plug seated direction1/panel",
-      "overlap_mm3": 188.95250033411875,
-      "passed": false
-    },
-    {
-      "check": "usb plug swing 5.0deg direction1/panel",
-      "overlap_mm3": 189.69113696686375,
-      "passed": false
-    },
-    {
-      "check": "usb plug swing 10.0deg direction1/panel",
-      "overlap_mm3": 46.957931240049184,
-      "passed": false
-    },
-    {
-      "check": "usb plug swing 15.0deg direction1/panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb plug swing 20.0deg direction1/panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb plug swing 25.0deg direction1/panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    }
-  ],
-  "usb_plug_failures": 4,
   "design_revision": "tidybot-v1-ddsm210",
   "step_sha256": {
-    "chassis": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506",
-    "battery_deck": "8bead79ac276e91d1573b188f75a7781beb458a8458f05afced575b156244884",
-    "electronics_deck": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51",
-    "battery_stop": "56f7cd660d84db7de576e7d522d82bfb734fdff4e4a48e6262d96b0bec789db9",
-    "pcb_clip_rear_left": "2907bf86b0ca413f3724c7aefe773b8ff7a594eb0c3b07c4cb973eb83a3a9bbd",
-    "pcb_clip_front_left": "5e36584edb2b251041dfd6cdf6272d8aa256f2378cd6c8b3ad0091017b1c8eaa",
-    "pcb_clip_rear_right": "e98135619c650fe0a6bb92be69c831b4381dc5a75a89db2573905be50e4cf2ea",
-    "pcb_clip_front_right": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f",
+    "chassis": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
+    "gemini_holder": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191",
     "wheel_mount_left": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
     "wheel_mount_right": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
-    "body_shell": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305",
-    "body_front_panel": "15ad5a7165d457b48364767c927bb7565c808ae4689ca2f61de8b3b0df75041f",
-    "battery_hatch": "76dc2eefae2b631e21034bfc7c02e010679116477f95e180e2c7080e64de264e",
+    "body_shell": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64",
+    "body_front_panel": "a3d2dd3decc1a73bdf38b91df175fcc12c35886d0234595492cf24cea524863a",
     "wrist_camera_mount": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
     "Motor_holder_SO101_Wrist": "ad5e44640abb020042fe4976ace5a22f422fe079c3ecb740c37b766a4d784c42",
     "Upper_arm_SO101": "452636a3ac855f8e72d00a9649fcda9ac5d42a7290adb9af27668a16d9727a58",
@@ -2854,19 +2595,19 @@
     "Wrist_Roll_Follower_SO101": "1f520b7b1b8668a584a410240ec859e23e39dc1e658d4252c8668eaa1dae49bf",
     "Moving_Jaw_SO101": "76b31d9de9a86337b3e584e5bd9ca2662585fb456bb1b894b0f55e3f27299296"
   },
-  "visible_front_fasteners": 0,
+  "visible_panel_fasteners": 0,
+  "hold_release_to_deg": 3.0,
   "swing_deg": 25.0,
   "swing_sample_deg": 0.5,
   "seam_mm": 0.25,
   "half_width_mm": 60.0,
-  "panel_lower_edge_robot_z_mm": 17.872753597418566,
+  "panel_lower_edge_robot_z_mm": 17.87275359999998,
   "limitations": [
-    "Swing, unhook and withdrawal are sampled positions; the camera remains fixed.",
+    "Swing, unhook and withdrawal are sampled positions; the pack remains seated.",
     "Nominal zero-play keys and flare. PETG tolerance, elephant foot on the tongue, creep and rattle are untested.",
-    "Closure relies on the two front floor catches; no force, fatigue or impact qualification.",
-    "Idealized 0.70 mm front tab travel and 0.725 mm lateral tongue clearance, not elastic simulation.",
-    "The full-size USB plug envelope is provisional; no cable is selected.",
-    "Depth field of view uses nominal 90 x 65 degrees, not measured optical centres.",
+    "Closure relies on the two tail floor catches; no force, fatigue or impact qualification.",
+    "Idealized 0.70 mm panel tab travel and 0.725 mm lateral tongue clearance, not elastic simulation.",
+    "Input plug allowance excludes cable bends and strain relief.",
     "No hand or tool model. passed is always false: this is a prototype check, not a release."
   ]
 }

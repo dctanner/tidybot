@@ -38,29 +38,29 @@
     {
       "id": "chassis",
       "file": "cad/step/chassis.step",
-      "sha256": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506",
+      "sha256": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
       "qty": 1,
       "material": "petg",
       "material_label": "PETG, chalk",
       "bounds_mm": [
         [
-          8.899999899999992,
-          17.419312568073032,
-          -2.22105379634288e-12
+          8.8999999,
+          8.8999998999986,
+          -7.69910911867778e-14
         ],
         [
-          171.10000010000002,
-          162.58068743191998,
-          86.50000019999999
+          171.1000001,
+          171.1000001,
+          101.95000019999999
         ]
       ],
       "bed_extents_xyz_mm": [
-        162.20000020000003,
-        145.16137486384696,
-        86.5000002000022
+        162.20000019999998,
+        162.2000002000014,
+        101.95000020000006
       ],
-      "min_xy_margin_mm": 8.899999899999983,
-      "volume_mm3": 106528.64396235163,
+      "min_xy_margin_mm": 8.8999998999986,
+      "volume_mm3": 126524.5858040787,
       "bed_from_source": [
         [
           1.0,
@@ -72,7 +72,7 @@
           0.0,
           1.0,
           0.0,
-          98.56592451018605
+          90.00000000000031
         ],
         [
           0.0,
@@ -90,373 +90,49 @@
       "source_frame": "robot"
     },
     {
-      "id": "battery_deck",
-      "file": "cad/step/battery_deck.step",
-      "sha256": "8bead79ac276e91d1573b188f75a7781beb458a8458f05afced575b156244884",
+      "id": "gemini_holder",
+      "file": "cad/step/gemini_holder.step",
+      "sha256": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191",
       "qty": 1,
       "material": "petg",
       "material_label": "PETG, graphite",
       "bounds_mm": [
         [
-          18.199999999999996,
-          50.624999999984,
-          0.0
+          46.849999999632,
+          57.7,
+          -4.192202140984591e-13
         ],
         [
-          161.8,
-          129.37500000001,
-          36.35
+          133.15000000036,
+          122.3,
+          35.167082840949
         ]
       ],
       "bed_extents_xyz_mm": [
-        143.60000000000002,
-        78.750000000026,
-        36.35
+        86.300000000728,
+        64.6,
+        35.16708284094942
       ],
-      "min_xy_margin_mm": 18.19999999999999,
-      "volume_mm3": 35106.75421108065,
+      "min_xy_margin_mm": 46.849999999632,
+      "volume_mm3": 11540.067859616458,
       "bed_from_source": [
         [
           1.0,
           0.0,
           0.0,
-          90.0
+          104.65000000036801
         ],
         [
           0.0,
           1.0,
           0.0,
-          140.8749999999844
+          133.6
         ],
         [
           0.0,
           0.0,
           1.0,
-          -32.99999999999999
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "source_frame": "robot"
-    },
-    {
-      "id": "electronics_deck",
-      "file": "cad/step/electronics_deck.step",
-      "sha256": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51",
-      "qty": 1,
-      "material": "petg",
-      "material_label": "PETG, graphite",
-      "bounds_mm": [
-        [
-          26.1,
-          59.5,
-          0.0
-        ],
-        [
-          153.9,
-          120.5,
-          9.0
-        ]
-      ],
-      "bed_extents_xyz_mm": [
-        127.80000000000001,
-        61.0,
-        9.0
-      ],
-      "min_xy_margin_mm": 26.099999999999994,
-      "volume_mm3": 20265.82322315447,
-      "bed_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          90.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          138.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          -63.99999999999999
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "source_frame": "robot"
-    },
-    {
-      "id": "battery_stop",
-      "file": "cad/step/battery_stop.step",
-      "sha256": "56f7cd660d84db7de576e7d522d82bfb734fdff4e4a48e6262d96b0bec789db9",
-      "qty": 1,
-      "material": "petg",
-      "material_label": "PETG, graphite",
-      "bounds_mm": [
-        [
-          37.75,
-          76.7,
-          0.0
-        ],
-        [
-          142.25,
-          103.3,
-          7.4
-        ]
-      ],
-      "bed_extents_xyz_mm": [
-        104.5,
-        26.599999999999994,
-        7.4
-      ],
-      "min_xy_margin_mm": 37.75,
-      "volume_mm3": 2734.0800000000004,
-      "bed_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          90.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0,
-          40.7
-        ],
-        [
-          0.0,
-          -1.0,
-          0.0,
-          -12.9
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "source_frame": "robot"
-    },
-    {
-      "id": "pcb_clip_rear_left",
-      "file": "cad/step/pcb_clip_rear_left.step",
-      "sha256": "2907bf86b0ca413f3724c7aefe773b8ff7a594eb0c3b07c4cb973eb83a3a9bbd",
-      "qty": 1,
-      "material": "petg",
-      "material_label": "PETG, graphite",
-      "bounds_mm": [
-        [
-          63.087,
-          80.9,
-          0.0
-        ],
-        [
-          116.91300000000001,
-          99.1,
-          3.4
-        ]
-      ],
-      "bed_extents_xyz_mm": [
-        53.82600000000001,
-        18.19999999999999,
-        3.4
-      ],
-      "min_xy_margin_mm": 63.08699999999999,
-      "volume_mm3": 584.13298533129,
-      "bed_from_source": [
-        [
-          0.0,
-          0.0,
-          -1.0,
-          179.16299999999998
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          160.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0,
-          52.7
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "source_frame": "robot"
-    },
-    {
-      "id": "pcb_clip_front_left",
-      "file": "cad/step/pcb_clip_front_left.step",
-      "sha256": "5e36584edb2b251041dfd6cdf6272d8aa256f2378cd6c8b3ad0091017b1c8eaa",
-      "qty": 1,
-      "material": "petg",
-      "material_label": "PETG, graphite",
-      "bounds_mm": [
-        [
-          63.087,
-          80.89999999999999,
-          0.0
-        ],
-        [
-          116.91300000000001,
-          99.10000000000001,
-          3.4
-        ]
-      ],
-      "bed_extents_xyz_mm": [
-        53.82600000000001,
-        18.200000000000017,
-        3.4
-      ],
-      "min_xy_margin_mm": 63.08699999999999,
-      "volume_mm3": 584.1329853312938,
-      "bed_from_source": [
-        [
-          0.0,
-          0.0,
-          -1.0,
-          179.16299999999998
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          116.8
-        ],
-        [
-          1.0,
-          0.0,
-          0.0,
-          52.7
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "source_frame": "robot"
-    },
-    {
-      "id": "pcb_clip_rear_right",
-      "file": "cad/step/pcb_clip_rear_right.step",
-      "sha256": "e98135619c650fe0a6bb92be69c831b4381dc5a75a89db2573905be50e4cf2ea",
-      "qty": 1,
-      "material": "petg",
-      "material_label": "PETG, graphite",
-      "bounds_mm": [
-        [
-          63.087,
-          80.9,
-          8.881784197001e-16
-        ],
-        [
-          116.913,
-          99.1,
-          3.4
-        ]
-      ],
-      "bed_extents_xyz_mm": [
-        53.82599999999999,
-        18.19999999999999,
-        3.399999999999999
-      ],
-      "min_xy_margin_mm": 63.087,
-      "volume_mm3": 584.132985331291,
-      "bed_from_source": [
-        [
-          0.0,
-          0.0,
-          -1.0,
-          179.16299999999998
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          160.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0,
-          -5.299999999999999
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "source_frame": "robot"
-    },
-    {
-      "id": "pcb_clip_front_right",
-      "file": "cad/step/pcb_clip_front_right.step",
-      "sha256": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f",
-      "qty": 1,
-      "material": "petg",
-      "material_label": "PETG, graphite",
-      "bounds_mm": [
-        [
-          63.087,
-          80.89999999999999,
-          8.881784197001e-16
-        ],
-        [
-          116.913,
-          99.10000000000001,
-          3.4
-        ]
-      ],
-      "bed_extents_xyz_mm": [
-        53.82599999999999,
-        18.200000000000017,
-        3.399999999999999
-      ],
-      "min_xy_margin_mm": 63.087,
-      "volume_mm3": 584.1329853312942,
-      "bed_from_source": [
-        [
-          0.0,
-          0.0,
-          -1.0,
-          179.16299999999998
-        ],
-        [
-          0.0,
-          1.0,
-          0.0,
-          116.8
-        ],
-        [
-          1.0,
-          0.0,
-          0.0,
-          -5.299999999999999
+          -81.176
         ],
         [
           0.0,
@@ -504,7 +180,7 @@
           0.0,
           1.0,
           0.0,
-          79.0
+          56.0
         ],
         [
           -1.0,
@@ -558,7 +234,7 @@
           0.0,
           1.0,
           0.0,
-          79.0
+          56.0
         ],
         [
           1.0,
@@ -578,47 +254,47 @@
     {
       "id": "body_shell",
       "file": "cad/step/body_shell.step",
-      "sha256": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305",
+      "sha256": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64",
       "qty": 1,
       "material": "petg",
       "material_label": "PETG, chalk",
       "bounds_mm": [
         [
-          5.999999899997914,
-          7.816058355870159,
-          -9.381300940048811e-15
+          5.999999899999997,
+          5.999999899999995,
+          -5.936819993047942e-15
         ],
         [
-          174.0000001000021,
-          172.18394164413,
-          112.29287377876113
+          174.00000010000002,
+          174.00000010000002,
+          110.1272466
         ]
       ],
       "bed_extents_xyz_mm": [
-        168.0000002000042,
-        164.36788328825983,
-        112.29287377876115
+        168.00000020000002,
+        168.00000020000002,
+        110.1272466
       ],
-      "min_xy_margin_mm": 5.999999899997903,
-      "volume_mm3": 172749.5896856971,
+      "min_xy_margin_mm": 5.9999998999999775,
+      "volume_mm3": 200694.2153055779,
       "bed_from_source": [
         [
           -1.0,
           -0.0,
           -0.0,
-          90.0
+          90.00000000000001
         ],
         [
           0.0,
-          0.9839269509968508,
-          -0.17857142857142858,
-          110.4052339992935
+          1.0,
+          0.0,
+          90.0
         ],
         [
           -0.0,
-          -0.17857142857142855,
-          -0.9839269509968508,
-          114.87835763158431
+          -0.0,
+          -1.0,
+          128.0000001
         ],
         [
           0.0,
@@ -632,29 +308,29 @@
     {
       "id": "body_front_panel",
       "file": "cad/step/body_front_panel.step",
-      "sha256": "15ad5a7165d457b48364767c927bb7565c808ae4689ca2f61de8b3b0df75041f",
+      "sha256": "a3d2dd3decc1a73bdf38b91df175fcc12c35886d0234595492cf24cea524863a",
       "qty": 1,
       "material": "petg",
       "material_label": "PETG, chalk",
       "bounds_mm": [
         [
           30.0,
-          52.1429931309618,
-          -2.109766486923853e-15
+          54.0263767999998,
+          5.684341886080802e-14
         ],
         [
           150.0,
-          127.85700686903024,
-          23.041277223402332
+          125.97362320000002,
+          39.0
         ]
       ],
       "bed_extents_xyz_mm": [
         120.0,
-        75.71401373806845,
-        23.041277223402336
+        71.94724640000021,
+        38.99999999999994
       ],
       "min_xy_margin_mm": 30.0,
-      "volume_mm3": 15005.411077170114,
+      "volume_mm3": 26498.635084980415,
       "bed_from_source": [
         [
           -1.0,
@@ -664,69 +340,15 @@
         ],
         [
           0.0,
-          -0.17857142857142858,
-          -0.9839269509968508,
-          153.63983419595195
-        ],
-        [
-          0.0,
-          -0.9839269509968508,
-          0.17857142857142858,
-          61.77870754483795
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "source_frame": "robot"
-    },
-    {
-      "id": "battery_hatch",
-      "file": "cad/step/battery_hatch.step",
-      "sha256": "76dc2eefae2b631e21034bfc7c02e010679116477f95e180e2c7080e64de264e",
-      "qty": 1,
-      "material": "petg",
-      "material_label": "PETG, graphite",
-      "bounds_mm": [
-        [
-          34.9,
-          66.636376798708,
-          -2.371838636748611e-15
-        ],
-        [
-          145.1,
-          113.36362320129,
-          20.7
-        ]
-      ],
-      "bed_extents_xyz_mm": [
-        110.19999999999999,
-        46.727246402582,
-        20.700000000000003
-      ],
-      "min_xy_margin_mm": 34.9,
-      "volume_mm3": 13035.64250182514,
-      "bed_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0,
-          90.0
-        ],
-        [
-          0.0,
           0.0,
           -1.0,
-          131.23637679870865
+          143.8463768
         ],
         [
           0.0,
-          1.0,
+          -1.0,
           0.0,
-          93.2
+          84.00000000000006
         ],
         [
           0.0,
@@ -1118,23 +740,26 @@
   ],
   "generator_sources_sha256": {
     "tools/cad_common.py": "8c498f46bbbace1d85c2e611c650bcd7e2301ab5142b9fd9fc02062d4d27d7bc",
-    "tools/cad_custom.py": "21dea30d3488520b8ac2e904f386e031ec20d66fc97e48b889810339c48acd6d",
-    "tools/cad_ddsm_hat.py": "c8213a67cad8f75e4cd9816c4664d045a58b3a16b427a9b99a6fead14b9c309f",
-    "tools/cad_fixings.py": "de56f76ec44e73e3ab9cba15bc8b078a2b05d475140474d98a1563d46c0b33e9",
-    "tools/cad_front_panel.py": "42eeed146ef0e6334b14fffde32a8d600da331ecd70beeb69c0373ae967bc23e",
-    "tools/cad_gemini.py": "00ad5e3e6acd91cdb5b63cee2c8ff3444efb72a95445480a0d9fa4385acea47b",
-    "tools/cad_hat_mount.py": "07ceb42fc3af406d82f0b14b4854c28fd8a12c6cb8d47d84b8184b9241202a61",
-    "tools/cad_hatch.py": "ae9be3a05cced9864bad8ea9f3dc01ece63910416fc6fc91677a2f15e500a90b",
-    "tools/cad_locks.py": "d3d51a14af4e310db1a5c5d3425386b41fb68a07f3ba59b036eeb706734bf695",
-    "tools/cad_pi5.py": "3513de6dde4d90fd1584588edf1731786ff745e6b4d2a18efd5e3ddfa0be035e",
-    "tools/cad_shell.py": "1a749d4f48d3abb47e8907f25b56a1688236fb58502a50109550cc2cfaac5aaf",
-    "tools/cad_shoulder.py": "026e0faec5a5fe71f57235e9afca1f2671472e1eae224b598c2385fa0f97b094",
+    "tools/cad_custom.py": "9771bf74140e13d5d8eff76d906fa4d3d2ea6700a0add6505f953cb567bc45f7",
+    "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",
+    "tools/cad_fixings.py": "fdd792cf6228671355201728055b6a16dbc18328370c7609ed98a8875fa93a99",
+    "tools/cad_front_panel.py": "118a41132258cbf1828a651efbb968199ebb6f9a8cba9e3d2f5b525bbedd51c7",
+    "tools/cad_gemini.py": "7773fe29ee122efd9b137ce6d08d14a8fd4315bdaeeb6dca6af622fb8ffec0c8",
+    "tools/cad_hat_mount.py": "cfd0093e952079c95a7a5ac6ffe78a063a6497d415b76e94b42c8266fb9036c1",
+    "tools/cad_hatch.py": "50f607738090b9720725679865a885700191a1caf54dc1f40a124b0492306a9d",
+    "tools/cad_locks.py": "499cf499a6285a13a1ae10b196672e3afc78e8c82a09ae364e4d42eede8f6022",
+    "tools/cad_pi5.py": "1ff5e858872275d0fcbfefc571af7757978e434bc9ac18fbb1da888a4a6a9109",
+    "tools/cad_shell.py": "4ed3ddb137efadd788bac1d2ce97ab5cb3f5ba242e2149a6e1ea9a79a83e5c9d",
+    "tools/cad_shoulder.py": "a4dd045892aa956118598a2100125e36767068dd6384ec8ae827bc57d9f33c42",
+    "tools/cad_stack.py": "27168072f5d0795b757196f32492bb0156cd17cfef2f8c432ddc34bb3b7930df",
     "tools/cad_tower_skin.py": "c8f66ebc153ca4d52c91bee02f97ed3421a46944f05f714c0299fb66a5b9628d",
     "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
-    "tools/cad_wheels.py": "ca5abf2349b95cf832b6208b4b1bc82e3bbd47aaabd3b96223106c50af630d89",
+    "tools/cad_wheel_braces.py": "a3379287f381ce1dffc684d280f521a401b2a56c3834b1cb44e6a431b0482c97",
+    "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
     "tools/cad_wrist.py": "0590a8cad534edb2653afe96939fd516fa8ada7f42926aa99779ddf4db9b32c0",
-    "tools/datums.py": "13e89a4f1ad614b77b0546dbc62b4320b3d3b5296c1984463449cf8559455b4d",
-    "tools/params.py": "8e9f2fade3f0a698fa6125b508d9511adefc04c85bf5e32afbc83fa01d37dfc2",
-    "tools/release_step.py": "026e8351c0e3485a3488b0fb9cddade502b0686ac1624e383397a619a9ca62d2"
+    "tools/datums.py": "6d62c09196cc744e037bd4bec419dfedc21b3e1fb5e83b43336866575ed83507",
+    "tools/params.py": "a88bee12056a33c3d94651915744a6d4cd1dfd1d8eeb5e245e0135e4d83605b7",
+    "tools/panel_envelopes.py": "e56b4ecb8f2c3a3d864393931c02c66dfb80b6d1046dd4b90ad4027a9a377506",
+    "tools/release_step.py": "83c98a4a64205ee67eb598722a7538a5af20f50bb8e52c30234240cf8b41da24"
   }
 }

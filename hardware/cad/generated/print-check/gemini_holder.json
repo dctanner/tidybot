@@ -1,9 +1,9 @@
 {
-  "id": "pcb_clip_front_right",
+  "id": "gemini_holder",
   "command": [
     "print-check",
     "check",
-    "cad/step/pcb_clip_front_right.step",
+    "cad/step/gemini_holder.step",
     "--printer",
     "bambu_a1_mini",
     "--material",
@@ -23,9 +23,9 @@
     "exit_code": 0,
     "results": [
       {
-        "path": "cad/step/pcb_clip_front_right.step",
+        "path": "cad/step/gemini_holder.step",
         "mode": "solid",
-        "status": "warn",
+        "status": "pass",
         "rules_run": [
           "solids",
           "sliver",
@@ -68,26 +68,12 @@
         "stats": {
           "solids": 1,
           "extents_mm": [
-            53.82599999999999,
-            18.200000000000017,
-            3.399999999999999
+            86.300000000728,
+            64.6,
+            35.16708284094942
           ]
         },
-        "findings": [
-          {
-            "rule": "sliver",
-            "severity": "warn",
-            "message": "1 faces under 1.0mm2, 0 accounted for",
-            "value": 0.85,
-            "where": [
-              106.89,
-              98.97,
-              1.7
-            ],
-            "plain": "1 detail too small to print cleanly, coming out as smears rather than shapes",
-            "label": "tiny detail"
-          }
-        ],
+        "findings": [],
         "limitations": [
           "Heuristic findings, not proof of printability or mechanical safety.",
           "Curved faces and wall thickness are sampled; local defects can be missed.",
@@ -98,5 +84,5 @@
       }
     ]
   },
-  "step_sha256": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f"
+  "step_sha256": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191"
 }

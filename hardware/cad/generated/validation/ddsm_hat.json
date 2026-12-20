@@ -1,16 +1,12 @@
 {
-  "passed_nominal_geometry": false,
+  "passed_nominal_geometry": true,
   "physical_release": false,
   "units": "mm",
   "revision": "tidybot-v1-ddsm210",
   "step_sha256": {
-    "chassis": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506",
-    "electronics_deck": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51",
-    "pcb_clip_rear_left": "2907bf86b0ca413f3724c7aefe773b8ff7a594eb0c3b07c4cb973eb83a3a9bbd",
-    "pcb_clip_front_left": "5e36584edb2b251041dfd6cdf6272d8aa256f2378cd6c8b3ad0091017b1c8eaa",
-    "pcb_clip_rear_right": "e98135619c650fe0a6bb92be69c831b4381dc5a75a89db2573905be50e4cf2ea",
-    "pcb_clip_front_right": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f",
-    "body_shell": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305"
+    "chassis": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
+    "gemini_holder": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191",
+    "body_shell": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64"
   },
   "vendor_step_sha256": {
     "pi5": "78164070c1cc7ab854382950d2e85926c6e35432f1e5a146b733397a7c6afb44",
@@ -35,7 +31,7 @@
         0.0,
         0.0,
         1.0,
-        69.97
+        36.47
       ],
       [
         0.0,
@@ -61,7 +57,7 @@
         0.0,
         0.0,
         1.0,
-        92.87599999999999
+        59.376
       ],
       [
         0.0,
@@ -87,7 +83,7 @@
         0.0,
         0.0,
         -1.0,
-        112.87599999999999
+        79.376
       ],
       [
         0.0,
@@ -99,56 +95,57 @@
   },
   "candidate_comparison": {
     "upright, coaxial holes": {
-      "P3_plug_to_roof_overlap_mm3": 94.9333
+      "P3_plug_to_roof_overlap_mm3": 0.0,
+      "P3_plug_to_gemini_holder_overlap_mm3": 0.0
     }
   },
   "local_vertical_or_side_shell_gap_mm": {
-    "clip, front left": 1.8514,
-    "unmated DDSM GPIO socket": 4.6048,
-    "right USB-A wire exit": 15.6,
-    "left wheel-lead exit": 8.6
+    "tower screw": 40.924,
+    "unmated DDSM GPIO socket": 39.424,
+    "right USB-A wire exit": 14.0972,
+    "left wheel-lead exit": 16.6
   },
   "bounds_mm": {
     "pi5": [
       [
         -54.95,
         -78.0304,
-        68.52
+        35.02
       ],
       [
         33.55,
         -20.4,
-        87.496
+        53.996
       ]
     ],
     "servo_hat": [
       [
         -54.5109,
         -76.994,
-        86.076
+        52.576
       ],
       [
         10.6472,
         -19.3891,
-        107.2272
+        73.7272
       ]
     ],
     "ddsm_hat": [
       [
         -54.5109,
         -77.4109,
-        100.8252
+        67.3252
       ],
       [
         31.4501,
         -20.3892,
-        119.676
+        86.176
       ]
     ]
   },
   "checks": [
     {
-      "check": "stack clips / deck",
+      "check": "brass columns, fasteners / frame / floor excluding tower thread zone",
       "overlaps_mm3": [],
       "ok": true
     },
@@ -190,10 +187,10 @@
     },
     {
       "check": "cooler / mounting hardware",
-      "clearance_at_least_mm": 1.4,
+      "clearance_at_least_mm": 0.85,
       "limiting_pair": [
         "Active Cooler allocation",
-        "pcb_clip_rear_left"
+        "pi_screw_1"
       ],
       "ok": true
     },
@@ -217,46 +214,46 @@
     },
     {
       "check": "lower GPIO coupler / mounting hardware",
-      "clearance_at_least_mm": 1.55,
+      "clearance_at_least_mm": 0.9406,
       "limiting_pair": [
         "lower 2\u00d720 coupler",
-        "pcb_clip_front_right"
+        "brass_lower_4"
       ],
       "ok": true
     },
     {
       "check": "mount hardware / pi5 population",
-      "clearance_at_least_mm": 0.3,
+      "clearance_at_least_mm": 0.83,
       "limiting_pair": [
-        "pcb_clip_front_right",
-        "pi5/OBJ8185"
+        "pi_screw_1",
+        "pi5/OBJ5101"
       ],
       "ok": true
     },
     {
       "check": "mount hardware / servo_hat population",
-      "clearance_at_least_mm": 1.3498,
+      "clearance_at_least_mm": 0.9469,
       "limiting_pair": [
-        "pcb_clip_rear_right",
-        "servo_hat/D10"
+        "brass_lower_4",
+        "servo_hat/P2"
       ],
       "ok": true
     },
     {
       "check": "mount hardware / ddsm_hat population",
-      "clearance_at_least_mm": 0.6499,
+      "clearance_at_least_mm": 0.7563,
       "limiting_pair": [
-        "pcb_clip_rear_right",
-        "ddsm_hat/S1"
+        "washer_3",
+        "ddsm_hat/P2"
       ],
       "ok": true
     },
     {
       "check": "leads / all mounting hardware",
-      "clearance_at_least_mm": 1.8,
+      "clearance_at_least_mm": 2.2074,
       "limiting_pair": [
-        "servo XT60/0",
-        "pcb_clip_rear_right"
+        "DDSM ESP32 Type_C2/0",
+        "gemini_holder"
       ],
       "ok": true
     },
@@ -1054,112 +1051,282 @@
     },
     {
       "check": "pi5 / body_shell",
-      "clearance_at_least_mm": 3.6082,
+      "clearance_at_least_mm": 3.5696,
       "ok": true
     },
     {
       "check": "pi5 / chassis",
-      "clearance_at_least_mm": 15.7074,
+      "clearance_at_least_mm": 0.0746,
+      "ok": true
+    },
+    {
+      "check": "pi5 / gemini_holder",
+      "clearance_at_least_mm": 27.18,
+      "ok": true
+    },
+    {
+      "check": "pi5 / Gemini",
+      "clearance_at_least_mm": 37.9772,
+      "ok": true
+    },
+    {
+      "check": "pi5 / left wheel sweep",
+      "clearance_at_least_mm": 16.7757,
+      "ok": true
+    },
+    {
+      "check": "pi5 / left hub",
+      "clearance_at_least_mm": 41.9323,
+      "ok": true
+    },
+    {
+      "check": "pi5 / right wheel sweep",
+      "clearance_at_least_mm": 28.7598,
+      "ok": true
+    },
+    {
+      "check": "pi5 / right hub",
+      "clearance_at_least_mm": 46.9789,
       "ok": true
     },
     {
       "check": "pi5 / S1 body and insulated terminals",
-      "clearance_at_least_mm": 1.004,
+      "clearance_at_least_mm": 76.0726,
       "limiting_pair": [
-        "pi5/OBJ3719",
+        "pi5/OBJ3727",
         "S1 body and insulated terminals"
       ],
       "ok": true
     },
     {
       "check": "servo_hat / body_shell",
-      "clearance_at_least_mm": 4.6445,
+      "clearance_at_least_mm": 4.606,
       "ok": true
     },
     {
       "check": "servo_hat / chassis",
-      "clearance_at_least_mm": 16.6262,
+      "clearance_at_least_mm": 0.7891,
+      "ok": true
+    },
+    {
+      "check": "servo_hat / gemini_holder",
+      "clearance_at_least_mm": 7.4488,
+      "ok": true
+    },
+    {
+      "check": "servo_hat / Gemini",
+      "clearance_at_least_mm": 18.246,
+      "ok": true
+    },
+    {
+      "check": "servo_hat / left wheel sweep",
+      "clearance_at_least_mm": 18.5479,
+      "ok": true
+    },
+    {
+      "check": "servo_hat / left hub",
+      "clearance_at_least_mm": 43.6799,
+      "ok": true
+    },
+    {
+      "check": "servo_hat / right wheel sweep",
+      "clearance_at_least_mm": 49.8639,
+      "ok": true
+    },
+    {
+      "check": "servo_hat / right hub",
+      "clearance_at_least_mm": 52.5293,
       "ok": true
     },
     {
       "check": "servo_hat / S1 body and insulated terminals",
-      "clearance_at_least_mm": 22.8528,
+      "clearance_at_least_mm": 75.7016,
       "limiting_pair": [
-        "servo_hat/Type_C1",
+        "servo_hat/Board",
         "S1 body and insulated terminals"
       ],
       "ok": true
     },
     {
       "check": "ddsm_hat / body_shell",
-      "clearance_at_least_mm": 1.2934,
+      "clearance_at_least_mm": 4.1891,
       "ok": true
     },
     {
       "check": "ddsm_hat / chassis",
-      "clearance_at_least_mm": 18.6892,
+      "clearance_at_least_mm": 1.7892,
+      "ok": true
+    },
+    {
+      "check": "ddsm_hat / gemini_holder",
+      "clearance_at_least_mm": 0.2,
+      "ok": true
+    },
+    {
+      "check": "ddsm_hat / Gemini",
+      "clearance_at_least_mm": 5.7972,
+      "ok": true
+    },
+    {
+      "check": "ddsm_hat / left wheel sweep",
+      "clearance_at_least_mm": 25.5144,
+      "ok": true
+    },
+    {
+      "check": "ddsm_hat / left hub",
+      "clearance_at_least_mm": 50.6856,
+      "ok": true
+    },
+    {
+      "check": "ddsm_hat / right wheel sweep",
+      "clearance_at_least_mm": 36.0221,
+      "ok": true
+    },
+    {
+      "check": "ddsm_hat / right hub",
+      "clearance_at_least_mm": 50.7294,
       "ok": true
     },
     {
       "check": "ddsm_hat / S1 body and insulated terminals",
-      "clearance_at_least_mm": 2.0499,
+      "clearance_at_least_mm": 64.2196,
       "limiting_pair": [
-        "ddsm_hat/DC1",
+        "ddsm_hat/Board",
         "S1 body and insulated terminals"
       ],
       "ok": true
     },
     {
       "check": "mount hardware / body_shell",
-      "clearance_at_least_mm": 1.4089,
+      "clearance_at_least_mm": 6.2,
       "ok": true
     },
     {
-      "check": "mount hardware / chassis",
-      "clearance_at_least_mm": 12.6966,
+      "check": "mount hardware / Gemini",
+      "clearance_at_least_mm": 7.2972,
+      "ok": true
+    },
+    {
+      "check": "mount hardware / left wheel sweep",
+      "clearance_at_least_mm": 9.2849,
+      "ok": true
+    },
+    {
+      "check": "mount hardware / left hub",
+      "clearance_at_least_mm": 33.9908,
+      "ok": true
+    },
+    {
+      "check": "mount hardware / right wheel sweep",
+      "clearance_at_least_mm": 47.9251,
+      "ok": true
+    },
+    {
+      "check": "mount hardware / right hub",
+      "clearance_at_least_mm": 46.5112,
       "ok": true
     },
     {
       "check": "mount hardware / S1 body and insulated terminals",
-      "clearance_at_least_mm": 24.8,
+      "clearance_at_least_mm": 61.8102,
       "limiting_pair": [
-        "pcb_clip_rear_right",
+        "tower_screw",
         "S1 body and insulated terminals"
       ],
       "ok": true
     },
     {
       "check": "plugs and first bends / body_shell",
-      "clearance_at_least_mm": 0.7815,
+      "clearance_at_least_mm": 1.7,
       "ok": true
     },
     {
       "check": "plugs and first bends / chassis",
-      "clearance_at_least_mm": 17.5173,
+      "clearance_at_least_mm": 1.3,
+      "ok": true
+    },
+    {
+      "check": "plugs and first bends / gemini_holder",
+      "clearance_at_least_mm": 0.5,
+      "ok": true
+    },
+    {
+      "check": "plugs and first bends / Gemini",
+      "clearance_at_least_mm": 11.2972,
+      "ok": true
+    },
+    {
+      "check": "plugs and first bends / left wheel sweep",
+      "clearance_at_least_mm": 18.358,
+      "ok": true
+    },
+    {
+      "check": "plugs and first bends / left hub",
+      "clearance_at_least_mm": 43.608,
+      "ok": true
+    },
+    {
+      "check": "plugs and first bends / right wheel sweep",
+      "clearance_at_least_mm": 18.358,
+      "ok": true
+    },
+    {
+      "check": "plugs and first bends / right hub",
+      "clearance_at_least_mm": 43.608,
       "ok": true
     },
     {
       "check": "plugs and first bends / S1 body and insulated terminals",
-      "clearance_at_least_mm": 0.0,
+      "clearance_at_least_mm": 65.8229,
       "limiting_pair": [
-        "DDSM ESP32 Type_C2/0",
+        "DDSM XT60/0",
         "S1 body and insulated terminals"
       ],
-      "ok": false
+      "ok": true
     },
     {
       "check": "cooler / body_shell",
-      "clearance_at_least_mm": 11.9886,
+      "clearance_at_least_mm": 11.95,
       "ok": true
     },
     {
       "check": "cooler / chassis",
-      "clearance_at_least_mm": 22.6053,
+      "clearance_at_least_mm": 1.4801,
+      "ok": true
+    },
+    {
+      "check": "cooler / gemini_holder",
+      "clearance_at_least_mm": 29.7,
+      "ok": true
+    },
+    {
+      "check": "cooler / Gemini",
+      "clearance_at_least_mm": 40.9035,
+      "ok": true
+    },
+    {
+      "check": "cooler / left wheel sweep",
+      "clearance_at_least_mm": 23.6763,
+      "ok": true
+    },
+    {
+      "check": "cooler / left hub",
+      "clearance_at_least_mm": 48.7851,
+      "ok": true
+    },
+    {
+      "check": "cooler / right wheel sweep",
+      "clearance_at_least_mm": 52.75,
+      "ok": true
+    },
+    {
+      "check": "cooler / right hub",
+      "clearance_at_least_mm": 60.1021,
       "ok": true
     },
     {
       "check": "cooler / S1 body and insulated terminals",
-      "clearance_at_least_mm": 24.01,
+      "clearance_at_least_mm": 86.0398,
       "limiting_pair": [
         "Active Cooler allocation",
         "S1 body and insulated terminals"
@@ -1167,11 +1334,92 @@
       "ok": true
     },
     {
-      "check": "outboard deck keys / stack",
-      "clearance_at_least_mm": 1.2777,
+      "check": "camera holder / left wheel sweep",
+      "clearance_at_least_mm": 11.1288,
       "limiting_pair": [
-        "deck key (-58.6, -36.8)",
-        "pi5/OBJ8569"
+        "gemini_holder",
+        "left wheel sweep"
+      ],
+      "ok": true
+    },
+    {
+      "check": "camera holder / left hub",
+      "clearance_at_least_mm": 39.2551,
+      "limiting_pair": [
+        "gemini_holder",
+        "left hub"
+      ],
+      "ok": true
+    },
+    {
+      "check": "camera holder / right wheel sweep",
+      "clearance_at_least_mm": 29.5275,
+      "limiting_pair": [
+        "gemini_holder",
+        "right wheel sweep"
+      ],
+      "ok": true
+    },
+    {
+      "check": "camera holder / right hub",
+      "clearance_at_least_mm": 39.2857,
+      "limiting_pair": [
+        "gemini_holder",
+        "right hub"
+      ],
+      "ok": true
+    },
+    {
+      "check": "tower screw / stack",
+      "clearance_at_least_mm": 2.5392,
+      "limiting_pair": [
+        "tower_screw",
+        "ddsm_hat/Board"
+      ],
+      "ok": true
+    },
+    {
+      "check": "top driver 1 / populated stack",
+      "clearance_at_least_mm": 0.9437,
+      "limiting_pair": [
+        "driver",
+        "ddsm_hat/P2"
+      ],
+      "ok": true
+    },
+    {
+      "check": "top driver 2 / populated stack",
+      "clearance_at_least_mm": 1.4,
+      "limiting_pair": [
+        "driver",
+        "ddsm_hat/Board"
+      ],
+      "ok": true
+    },
+    {
+      "check": "top driver 3 / populated stack",
+      "clearance_at_least_mm": 0.7563,
+      "limiting_pair": [
+        "driver",
+        "ddsm_hat/P2"
+      ],
+      "ok": true
+    },
+    {
+      "check": "top driver 4 / populated stack",
+      "clearance_at_least_mm": 1.4,
+      "limiting_pair": [
+        "driver",
+        "ddsm_hat/Board"
+      ],
+      "ok": true
+    },
+    {
+      "check": "top driver 5 / populated stack",
+      "clearance_at_least_mm": 4.3509,
+      "limiting_pair": [
+        "driver",
+        "ddsm_hat/Board"
       ],
       "ok": true
     },
@@ -1263,5 +1511,5 @@
       "ok": true
     }
   ],
-  "limits": "Rigid board/nominal fit and local plug-body/first-turn allocations only. Lower header seating, cable parts, full loom bends, service, tolerances, thermal/electrical behaviour and hardware untested."
+  "limits": "Rigid board/nominal fit and local plug-body/first-turn allocations only. Pilot contact is intentional; verify plastic thread retention and pad isolation. Lower header seating, cable parts, full loom bends, service, tolerances, thermal/electrical behaviour and hardware untested."
 }

@@ -1,68 +1,78 @@
-"""Four interchangeable side-printed combs. Local +Y points outwards.
+"""Purchased stack hardware. Nominal mm, not prints or thread models.
 
-Slide over the supported boards from the edge. Each HAT uses the same
-two flexible slot faces and shallow, opposing circular locating buttons.
+From below, a screw goes through the hollow boss and Pi into a female-female
+post. The upper male-female post screws into the other end via the servo HAT.
+The two feet of the camera holder bolt through washers and the inverted HAT.
 """
-import build123d as b
-from cad_common import box, cyl, hull_points
-from cad_pi5 import PI_HOLES, PI_SEAT, SERVO_TOP, DDSM_FACE, PI_STEP_TOP, PI_STEP_BOTTOM
-from params import DECK_Z, DECK_T, CLIP_LIP_HEIGHT
+import math
+from cad_common import cyl
+from cad_fixings import self_tapper
+from cad_pi5 import PI_HOLES, PI_SEAT, PI_STEP_TOP, PI_STEP_BOTTOM, SERVO_TOP, DDSM_FACE
+from params import (PI_POST_HEIGHT, HAT_FACE_SPACING, FLOOR_Z0, CASTER_Y,
+                    CASTER_RECESS_R, CASTER_MOUNT_Z)
 
-CLIPS = dict(zip(('pcb_clip_rear_left','pcb_clip_front_left',
-                  'pcb_clip_rear_right','pcb_clip_front_right'), PI_HOLES))
-WIDTH = 3.4
-EDGE = 3.5  # match the Pi edge, not the former relieved stem
-BOARD_T = 1.6
-SLOT_PLAY = 0.
-DETENT = .10  # each face cams open by 0.10 mm
-SPINE = 4.85  # clears the 4.5 mm edge offset on either board
-OUTER = 6.20
-LEAF = CLIP_LIP_HEIGHT - SLOT_PLAY
-
-
-def placed(shape, x, y):
-    if y < -50:
-        shape = shape.mirror(b.Plane.XZ)
-    return shape.translate((x,y,0))
-
-
-def clip_seats(deck):
-    for x,y in PI_HOLES:
-        # Separate bearing and locating pin. The deck, not a flexure,
-        # takes the GPIO mating load. Allow clearance in the 2.7 mm bore.
-        deck += cyl(2.5, PI_SEAT-DECK_Z-DECK_T, at=(x,y,DECK_Z+DECK_T))
-        deck += cyl(1.1,1.05,at=(x,y,PI_SEAT),r2=.95)
-        deck -= placed(box(-WIDTH/2,WIDTH/2,EDGE,14,60,71),x,y)
-        deck -= placed(box(-WIDTH/2,WIDTH/2,-12,-8,62,69),x,y)
-    return deck
+SHANK_R = 1.25
+CLEAR_R = 1.45
+HEAD_R, HEAD_H = 2.4, 1.6
+SCREW_L = 6.                   # eight M2.5 stack screws; tower uses a plastic screw
+HEX_AF = 4.
+STUD_L, FEMALE_DEPTH = 5., 6.
+TIE_DRILL = 5.2
+HEAD_POCKET_R = 2.70
+PI_LAND = 1.6                  # roof of each hollow chassis post
+WASHER_H, WASHER_R = .2, 2.5  # thin insulating shim, not a full-thickness washer
+BEARING = DDSM_FACE + 1.6 + WASHER_H
+CAP_T = 3.5
+TOP = BEARING + CAP_T
+HAT_LAND = 1.2                 # local thickness only at the four PCB screws
+HAT_SEAT = BEARING + HAT_LAND
+TOWER_SEAT = TOP               # flat top of the 90° countersink, not an under-head land
+TIE = (max(x for x,y in PI_HOLES),-15.1)  # on the +X bracket's existing rail
+ANCHORS = (*PI_HOLES,TIE)
+TIERS = (('lower',PI_SEAT+PI_STEP_TOP-PI_STEP_BOTTOM,PI_POST_HEIGHT),
+         ('upper',SERVO_TOP,HAT_FACE_SPACING))
 
 
-def clip(x, y):
-    # Prismatic profiles print flat on their side; no standing thin towers.
-    def block(a,c,lo,hi):
-        return box(-WIDTH/2,WIDTH/2,a,c,lo,hi)
-
-    def wedge(points):
-        return hull_points([(u,v,z) for u in (-WIDTH/2,WIDTH/2) for v,z in points])
-
-    pi_top = PI_SEAT + PI_STEP_TOP - PI_STEP_BOTTOM
-    # The foot wraps the notched deck. Press the barb down into free air
-    # below the deck to release; the upper cheek bears on its top surface.
-    part = block(EDGE,5.95,DECK_Z-1.75,pi_top+.7)
-    part += block(2.7,5.5,DECK_Z+DECK_T,PI_SEAT)
-    part += block(-12,5,DECK_Z-1.75,DECK_Z)
-    part += wedge([(-11.95,63.6),(-10.35,64.575),(-8,64.575),(-8,63.6)])
-    part += block(-1.85,5.95,pi_top,pi_top+2.25)
-    part += block(SPINE,OUTER,pi_top+1,DDSM_FACE+BOARD_T+CLIP_LIP_HEIGHT)
-    for low in (SERVO_TOP-BOARD_T, DDSM_FACE):
-        high=low+BOARD_T+SLOT_PLAY
-        # Both faces touch a nominal board. The tapered rims cam open.
-        part += block(-1.85,OUTER,low-LEAF,low)
-        part += block(-1.85,OUTER,high,high+LEAF)
-        part += cyl(1.20,DETENT,at=(0,0,low),r2=.75)
-        part += cyl(.75,DETENT+SLOT_PLAY,at=(0,0,high-DETENT-SLOT_PLAY),r2=1.20)
-    return placed(part,x,y)
+def bottom_fixing(x,y):
+    """Counterbore up from the local underside to one common bearing Z."""
+    r = math.hypot(x,y-CASTER_Y)
+    if r+HEAD_POCKET_R < CASTER_RECESS_R:
+        underside = CASTER_MOUNT_Z
+    elif r-HEAD_POCKET_R <= CASTER_RECESS_R:
+        raise ValueError('Split bearing surface at caster rim')
+    else:
+        underside = FLOOR_Z0
+    return underside, PI_SEAT-PI_LAND, SCREW_L
 
 
-def clips():
-    return {name:clip(*point) for name,point in CLIPS.items()}
+def standoff(x,y,z,gap,*,female_both_ends):
+    """M2.5 hex body, nominal major diameter on both sides of each joint."""
+    body = cyl(HEX_AF/math.sqrt(3),gap,at=(x,y,z),seg=6)
+    if female_both_ends:
+        body -= cyl(SHANK_R,FEMALE_DEPTH+1,at=(x,y,z-1))
+    else:
+        body += cyl(SHANK_R,STUD_L,at=(x,y,z-STUD_L))
+    return body-cyl(SHANK_R,FEMALE_DEPTH+1,at=(x,y,z+gap-FEMALE_DEPTH))
+
+
+def screw(x,y,*,bearing,up=False):
+    # Smooth head envelope, with hex socket at the accessible end.
+    head_z = bearing-HEAD_H if up else bearing
+    socket_z = head_z-.4 if up else head_z+HEAD_H-1.
+    head = cyl(HEAD_R,HEAD_H,at=(x,y,head_z))
+    head -= cyl(1.5/math.sqrt(3),1.4,at=(x,y,socket_z),seg=6)
+    return head+cyl(SHANK_R,SCREW_L,at=(x,y,bearing if up else bearing-SCREW_L))
+
+
+def hardware():
+    items = {}
+    for i,(x,y) in enumerate(PI_HOLES,1):
+        for tier,z,gap in TIERS:
+            items[f'brass_{tier}_{i}'] = standoff(x,y,z,gap,female_both_ends=tier=='lower')
+        items[f'washer_{i}'] = (cyl(WASHER_R,WASHER_H,at=(x,y,BEARING-WASHER_H))
+                               -cyl(1.35,WASHER_H+2,at=(x,y,BEARING-WASHER_H-1)))
+        _,seat,_ = bottom_fixing(x,y)
+        items[f'pi_screw_{i}'] = screw(x,y,bearing=seat,up=True)
+        items[f'stack_screw_{i}'] = screw(x,y,bearing=HAT_SEAT)
+    items['tower_screw'] = self_tapper(*TIE,TOWER_SEAT,up=False)
+    return items

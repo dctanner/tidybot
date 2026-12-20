@@ -68,63 +68,362 @@
         "stats": {
           "solids": 1,
           "extents_mm": [
-            162.20000020000003,
-            145.16137486384696,
-            86.5000002000022
+            162.20000019999998,
+            162.2000002000014,
+            101.95000020000006
           ]
         },
         "findings": [
           {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.0mm strip sitting in a concave junction over 0.1mm2, which is polish where a structural chamfer belongs",
+            "value": 0.02,
+            "where": [
+              128.0,
+              143.2,
+              6.05
+            ],
+            "plain": "a 0.0mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.5mm strip sitting in a concave junction over 14.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.53,
+            "where": [
+              54.36,
+              134.55,
+              3.8
+            ],
+            "plain": "a 1.5mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.5mm strip sitting in a concave junction over 14.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.53,
+            "where": [
+              54.36,
+              129.45,
+              3.8
+            ],
+            "plain": "a 1.5mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.5mm strip sitting in a concave junction over 14.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.53,
+            "where": [
+              125.64,
+              134.55,
+              3.8
+            ],
+            "plain": "a 1.5mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.5mm strip sitting in a concave junction over 14.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.53,
+            "where": [
+              125.64,
+              129.45,
+              3.8
+            ],
+            "plain": "a 1.5mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.3mm strip sitting in a concave junction over 8.8mm2, which is polish where a structural chamfer belongs",
+            "value": 1.29,
+            "where": [
+              66.3,
+              114.84,
+              3.87
+            ],
+            "plain": "a 1.3mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.5mm strip sitting in a concave junction over 14.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.53,
+            "where": [
+              54.36,
+              118.55,
+              3.8
+            ],
+            "plain": "a 1.5mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.3mm strip sitting in a concave junction over 8.8mm2, which is polish where a structural chamfer belongs",
+            "value": 1.29,
+            "where": [
+              113.7,
+              114.84,
+              3.87
+            ],
+            "plain": "a 1.3mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.5mm strip sitting in a concave junction over 14.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.53,
+            "where": [
+              54.36,
+              113.45,
+              3.8
+            ],
+            "plain": "a 1.5mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.5mm strip sitting in a concave junction over 14.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.53,
+            "where": [
+              125.64,
+              118.55,
+              3.8
+            ],
+            "plain": "a 1.5mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.4mm strip sitting in a concave junction over 12.0mm2, which is polish where a structural chamfer belongs",
+            "value": 1.44,
+            "where": [
+              63.85,
+              110.39,
+              3.85
+            ],
+            "plain": "a 1.4mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.5mm strip sitting in a concave junction over 14.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.53,
+            "where": [
+              125.64,
+              113.45,
+              3.8
+            ],
+            "plain": "a 1.5mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.4mm strip sitting in a concave junction over 12.0mm2, which is polish where a structural chamfer belongs",
+            "value": 1.44,
+            "where": [
+              116.15,
+              110.39,
+              3.85
+            ],
+            "plain": "a 1.4mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.2mm strip sitting in a concave junction over 4.2mm2, which is polish where a structural chamfer belongs",
+            "value": 0.2,
+            "where": [
+              63.5,
+              143.2,
+              10.0
+            ],
+            "plain": "a 0.2mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.0mm strip sitting in a concave junction over 0.1mm2, which is polish where a structural chamfer belongs",
+            "value": 0.02,
+            "where": [
+              52.0,
+              143.2,
+              6.05
+            ],
+            "plain": "a 0.0mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.2mm strip sitting in a concave junction over 3.8mm2, which is polish where a structural chamfer belongs",
+            "value": 0.2,
+            "where": [
+              38.2,
+              155.62,
+              10.0
+            ],
+            "plain": "a 0.2mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
             "rule": "hole_ceiling",
             "severity": "warn",
-            "message": "a 2.8mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
-            "value": 2.8,
+            "message": "a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 2.9,
+            "where": [
+              97.0,
+              66.1,
+              14.9
+            ],
+            "plain": "the top of a 2.9mm hole starts in mid-air, with the pocket open underneath it",
+            "label": "hole on air"
+          },
+          {
+            "rule": "hole_ceiling",
+            "severity": "warn",
+            "message": "a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 2.5,
             "where": [
               83.94,
-              33.07,
+              24.5,
               7.0
             ],
-            "plain": "the top of a 2.8mm hole starts in mid-air, with the pocket open underneath it",
+            "plain": "the top of a 2.5mm hole starts in mid-air, with the pocket open underneath it",
             "label": "hole on air"
           },
           {
             "rule": "hole_ceiling",
             "severity": "warn",
-            "message": "a 2.8mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
-            "value": 2.8,
+            "message": "a 5.4mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 5.4,
+            "where": [
+              97.0,
+              17.1,
+              7.0
+            ],
+            "plain": "the top of a 5.4mm hole starts in mid-air, with the pocket open underneath it",
+            "label": "hole on air"
+          },
+          {
+            "rule": "hole_ceiling",
+            "severity": "warn",
+            "message": "a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 2.5,
             "where": [
               96.06,
-              33.07,
+              24.5,
               7.0
             ],
-            "plain": "the top of a 2.8mm hole starts in mid-air, with the pocket open underneath it",
+            "plain": "the top of a 2.5mm hole starts in mid-air, with the pocket open underneath it",
             "label": "hole on air"
           },
           {
             "rule": "hole_ceiling",
             "severity": "warn",
-            "message": "a 2.8mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
-            "value": 2.8,
+            "message": "a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 2.5,
             "where": [
               90.0,
-              43.57,
+              35.0,
               7.0
             ],
-            "plain": "the top of a 2.8mm hole starts in mid-air, with the pocket open underneath it",
+            "plain": "the top of a 2.5mm hole starts in mid-air, with the pocket open underneath it",
+            "label": "hole on air"
+          },
+          {
+            "rule": "hole_ceiling",
+            "severity": "warn",
+            "message": "a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 2.9,
+            "where": [
+              97.0,
+              17.1,
+              14.9
+            ],
+            "plain": "the top of a 2.9mm hole starts in mid-air, with the pocket open underneath it",
+            "label": "hole on air"
+          },
+          {
+            "rule": "hole_ceiling",
+            "severity": "warn",
+            "message": "a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 2.9,
+            "where": [
+              39.0,
+              66.1,
+              14.9
+            ],
+            "plain": "the top of a 2.9mm hole starts in mid-air, with the pocket open underneath it",
+            "label": "hole on air"
+          },
+          {
+            "rule": "hole_ceiling",
+            "severity": "warn",
+            "message": "a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 2.9,
+            "where": [
+              39.0,
+              17.1,
+              14.9
+            ],
+            "plain": "the top of a 2.9mm hole starts in mid-air, with the pocket open underneath it",
             "label": "hole on air"
           },
           {
             "rule": "overhang",
             "severity": "warn",
-            "message": "35mm bridge over 954.7mm2, past the 30mm this printer spans",
+            "message": "35mm bridge over 935.5mm2, past the 30mm this printer spans",
             "value": 35.2,
             "where": [
-              90.0,
-              36.57,
+              89.83,
+              28.27,
               7.0
             ],
             "plain": "a 35mm gap to cross in mid-air; this printer holds a span up to 30mm",
             "label": "steep slope"
+          },
+          {
+            "rule": "sliver",
+            "severity": "warn",
+            "message": "20 faces under 1.0mm2, 0 accounted for",
+            "value": 0.028,
+            "where": [
+              74.74,
+              143.2,
+              9.74
+            ],
+            "plain": "20 details too small to print cleanly, coming out as smears rather than shapes",
+            "label": "tiny detail"
+          },
+          {
+            "rule": "warp_risk",
+            "severity": "warn",
+            "message": "4 sharp corners on a 20956mm2 first layer; contraction peels them as the print cools. Round plan corners past 8mm, rib the floor instead of a solid slab, and print with a brim",
+            "value": 4,
+            "where": [
+              11.18,
+              160.17,
+              0.0
+            ],
+            "plain": "a big flat base with sharp corners. The plastic shrinks as it cools and curls them off the bed; rounded corners and a brim keep it down",
+            "label": "corners lift"
           }
         ],
         "limitations": [
@@ -137,5 +436,5 @@
       }
     ]
   },
-  "step_sha256": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506"
+  "step_sha256": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625"
 }

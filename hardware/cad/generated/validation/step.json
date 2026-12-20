@@ -1,19 +1,12 @@
 {
   "design_revision": "tidybot-v1-ddsm210",
   "step_sha256": {
-    "chassis": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506",
-    "battery_deck": "8bead79ac276e91d1573b188f75a7781beb458a8458f05afced575b156244884",
-    "electronics_deck": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51",
-    "battery_stop": "56f7cd660d84db7de576e7d522d82bfb734fdff4e4a48e6262d96b0bec789db9",
-    "pcb_clip_rear_left": "2907bf86b0ca413f3724c7aefe773b8ff7a594eb0c3b07c4cb973eb83a3a9bbd",
-    "pcb_clip_front_left": "5e36584edb2b251041dfd6cdf6272d8aa256f2378cd6c8b3ad0091017b1c8eaa",
-    "pcb_clip_rear_right": "e98135619c650fe0a6bb92be69c831b4381dc5a75a89db2573905be50e4cf2ea",
-    "pcb_clip_front_right": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f",
+    "chassis": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
+    "gemini_holder": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191",
     "wheel_mount_left": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
     "wheel_mount_right": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
-    "body_shell": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305",
-    "body_front_panel": "15ad5a7165d457b48364767c927bb7565c808ae4689ca2f61de8b3b0df75041f",
-    "battery_hatch": "76dc2eefae2b631e21034bfc7c02e010679116477f95e180e2c7080e64de264e",
+    "body_shell": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64",
+    "body_front_panel": "a3d2dd3decc1a73bdf38b91df175fcc12c35886d0234595492cf24cea524863a",
     "wrist_camera_mount": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
     "Motor_holder_SO101_Wrist": "ad5e44640abb020042fe4976ace5a22f422fe079c3ecb740c37b766a4d784c42",
     "Upper_arm_SO101": "452636a3ac855f8e72d00a9649fcda9ac5d42a7290adb9af27668a16d9727a58",
@@ -25,7 +18,7 @@
   "tessellations": [
     {
       "id": "chassis",
-      "step_sha256": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506",
+      "step_sha256": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
       "closed": true,
       "attempts": [
         {
@@ -41,110 +34,8 @@
       ]
     },
     {
-      "id": "battery_deck",
-      "step_sha256": "8bead79ac276e91d1573b188f75a7781beb458a8458f05afced575b156244884",
-      "closed": true,
-      "attempts": [
-        {
-          "relative_deflection": 0.025,
-          "angular_tolerance_rad": 0.1,
-          "raw_watertight": true,
-          "collapsed_triangle_count": 0,
-          "discarded_area_mm2": 0.0,
-          "watertight": true,
-          "boundary_edge_count": 0,
-          "nonmanifold_edge_count": 0
-        }
-      ]
-    },
-    {
-      "id": "electronics_deck",
-      "step_sha256": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51",
-      "closed": true,
-      "attempts": [
-        {
-          "relative_deflection": 0.025,
-          "angular_tolerance_rad": 0.1,
-          "raw_watertight": true,
-          "collapsed_triangle_count": 0,
-          "discarded_area_mm2": 0.0,
-          "watertight": true,
-          "boundary_edge_count": 0,
-          "nonmanifold_edge_count": 0
-        }
-      ]
-    },
-    {
-      "id": "battery_stop",
-      "step_sha256": "56f7cd660d84db7de576e7d522d82bfb734fdff4e4a48e6262d96b0bec789db9",
-      "closed": true,
-      "attempts": [
-        {
-          "relative_deflection": 0.025,
-          "angular_tolerance_rad": 0.1,
-          "raw_watertight": true,
-          "collapsed_triangle_count": 0,
-          "discarded_area_mm2": 0.0,
-          "watertight": true,
-          "boundary_edge_count": 0,
-          "nonmanifold_edge_count": 0
-        }
-      ]
-    },
-    {
-      "id": "pcb_clip_rear_left",
-      "step_sha256": "2907bf86b0ca413f3724c7aefe773b8ff7a594eb0c3b07c4cb973eb83a3a9bbd",
-      "closed": true,
-      "attempts": [
-        {
-          "relative_deflection": 0.025,
-          "angular_tolerance_rad": 0.1,
-          "raw_watertight": true,
-          "collapsed_triangle_count": 0,
-          "discarded_area_mm2": 0.0,
-          "watertight": true,
-          "boundary_edge_count": 0,
-          "nonmanifold_edge_count": 0
-        }
-      ]
-    },
-    {
-      "id": "pcb_clip_front_left",
-      "step_sha256": "5e36584edb2b251041dfd6cdf6272d8aa256f2378cd6c8b3ad0091017b1c8eaa",
-      "closed": true,
-      "attempts": [
-        {
-          "relative_deflection": 0.025,
-          "angular_tolerance_rad": 0.1,
-          "raw_watertight": true,
-          "collapsed_triangle_count": 0,
-          "discarded_area_mm2": 0.0,
-          "watertight": true,
-          "boundary_edge_count": 0,
-          "nonmanifold_edge_count": 0
-        }
-      ]
-    },
-    {
-      "id": "pcb_clip_rear_right",
-      "step_sha256": "e98135619c650fe0a6bb92be69c831b4381dc5a75a89db2573905be50e4cf2ea",
-      "closed": true,
-      "attempts": [
-        {
-          "relative_deflection": 0.025,
-          "angular_tolerance_rad": 0.1,
-          "raw_watertight": true,
-          "collapsed_triangle_count": 0,
-          "discarded_area_mm2": 0.0,
-          "watertight": true,
-          "boundary_edge_count": 0,
-          "nonmanifold_edge_count": 0
-        }
-      ]
-    },
-    {
-      "id": "pcb_clip_front_right",
-      "step_sha256": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f",
+      "id": "gemini_holder",
+      "step_sha256": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191",
       "closed": true,
       "attempts": [
         {
@@ -195,7 +86,7 @@
     },
     {
       "id": "body_shell",
-      "step_sha256": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305",
+      "step_sha256": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64",
       "closed": true,
       "attempts": [
         {
@@ -212,24 +103,7 @@
     },
     {
       "id": "body_front_panel",
-      "step_sha256": "15ad5a7165d457b48364767c927bb7565c808ae4689ca2f61de8b3b0df75041f",
-      "closed": true,
-      "attempts": [
-        {
-          "relative_deflection": 0.025,
-          "angular_tolerance_rad": 0.1,
-          "raw_watertight": true,
-          "collapsed_triangle_count": 0,
-          "discarded_area_mm2": 0.0,
-          "watertight": true,
-          "boundary_edge_count": 0,
-          "nonmanifold_edge_count": 0
-        }
-      ]
-    },
-    {
-      "id": "battery_hatch",
-      "step_sha256": "76dc2eefae2b631e21034bfc7c02e010679116477f95e180e2c7080e64de264e",
+      "step_sha256": "a3d2dd3decc1a73bdf38b91df175fcc12c35886d0234595492cf24cea524863a",
       "closed": true,
       "attempts": [
         {
@@ -265,43 +139,7 @@
   "static_intersections": [
     {
       "a": "chassis",
-      "b": "battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "chassis",
-      "b": "electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "chassis",
-      "b": "battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "chassis",
-      "b": "pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "chassis",
-      "b": "pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "chassis",
-      "b": "pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "chassis",
-      "b": "pcb_clip_front_right",
+      "b": "gemini_holder",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -326,12 +164,6 @@
     {
       "a": "chassis",
       "b": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "chassis",
-      "b": "battery_hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -342,379 +174,31 @@
       "passed": true
     },
     {
-      "a": "battery_deck",
-      "b": "electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_deck",
-      "b": "battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_deck",
-      "b": "pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_deck",
-      "b": "pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_deck",
-      "b": "pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_deck",
-      "b": "pcb_clip_front_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_deck",
+      "a": "gemini_holder",
       "b": "wheel_mount_left",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "a": "battery_deck",
+      "a": "gemini_holder",
       "b": "wheel_mount_right",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "a": "battery_deck",
+      "a": "gemini_holder",
       "b": "body_shell",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "a": "battery_deck",
+      "a": "gemini_holder",
       "b": "body_front_panel",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "a": "battery_deck",
-      "b": "battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_deck",
-      "b": "wrist_camera_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "electronics_deck",
-      "b": "battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "electronics_deck",
-      "b": "pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "electronics_deck",
-      "b": "pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "electronics_deck",
-      "b": "pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "electronics_deck",
-      "b": "pcb_clip_front_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "electronics_deck",
-      "b": "wheel_mount_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "electronics_deck",
-      "b": "wheel_mount_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "electronics_deck",
-      "b": "body_shell",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "electronics_deck",
-      "b": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "electronics_deck",
-      "b": "battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "electronics_deck",
-      "b": "wrist_camera_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_stop",
-      "b": "pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_stop",
-      "b": "pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_stop",
-      "b": "pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_stop",
-      "b": "pcb_clip_front_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_stop",
-      "b": "wheel_mount_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_stop",
-      "b": "wheel_mount_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_stop",
-      "b": "body_shell",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_stop",
-      "b": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_stop",
-      "b": "battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_stop",
-      "b": "wrist_camera_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_left",
-      "b": "pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_left",
-      "b": "pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_left",
-      "b": "pcb_clip_front_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_left",
-      "b": "wheel_mount_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_left",
-      "b": "wheel_mount_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_left",
-      "b": "body_shell",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_left",
-      "b": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_left",
-      "b": "battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_left",
-      "b": "wrist_camera_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_left",
-      "b": "pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_left",
-      "b": "pcb_clip_front_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_left",
-      "b": "wheel_mount_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_left",
-      "b": "wheel_mount_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_left",
-      "b": "body_shell",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_left",
-      "b": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_left",
-      "b": "battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_left",
-      "b": "wrist_camera_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_right",
-      "b": "pcb_clip_front_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_right",
-      "b": "wheel_mount_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_right",
-      "b": "wheel_mount_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_right",
-      "b": "body_shell",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_right",
-      "b": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_right",
-      "b": "battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_rear_right",
-      "b": "wrist_camera_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_right",
-      "b": "wheel_mount_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_right",
-      "b": "wheel_mount_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_right",
-      "b": "body_shell",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_right",
-      "b": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_right",
-      "b": "battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "pcb_clip_front_right",
+      "a": "gemini_holder",
       "b": "wrist_camera_mount",
       "overlap_mm3": 0.0,
       "passed": true
@@ -734,12 +218,6 @@
     {
       "a": "wheel_mount_left",
       "b": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "wheel_mount_left",
-      "b": "battery_hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -758,12 +236,6 @@
     {
       "a": "wheel_mount_right",
       "b": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "wheel_mount_right",
-      "b": "battery_hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -776,12 +248,6 @@
     {
       "a": "body_shell",
       "b": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "body_shell",
-      "b": "battery_hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -793,18 +259,6 @@
     },
     {
       "a": "body_front_panel",
-      "b": "battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "body_front_panel",
-      "b": "wrist_camera_mount",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "a": "battery_hatch",
       "b": "wrist_camera_mount",
       "overlap_mm3": 0.0,
       "passed": true
@@ -815,162 +269,162 @@
       "shoulder_lift_rad": -0.5,
       "against": "body_shell",
       "overlap_mm3": 0.0,
-      "clearance_mm": 0.3324903092141368,
-      "passed": false
-    },
-    {
-      "shoulder_lift_rad": -0.5,
-      "against": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "clearance_mm": 60.92136901888778,
+      "clearance_mm": 2.730842622821927,
       "passed": true
     },
     {
       "shoulder_lift_rad": -0.5,
+      "against": "body_front_panel",
+      "overlap_mm3": 0.0,
+      "clearance_mm": 79.97877264907939,
+      "passed": true
+    },
+    {
+      "shoulder_lift_rad": -0.5,
       "against": "chassis",
       "overlap_mm3": 0.0,
-      "clearance_mm": 8.248066123801774,
+      "clearance_mm": 5.249983663037916,
       "passed": true
     },
     {
       "shoulder_lift_rad": -0.2833333333333333,
       "against": "body_shell",
       "overlap_mm3": 0.0,
-      "clearance_mm": 0.33247984695677046,
-      "passed": false
-    },
-    {
-      "shoulder_lift_rad": -0.2833333333333333,
-      "against": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "clearance_mm": 60.92135531900176,
+      "clearance_mm": 2.73084768736501,
       "passed": true
     },
     {
       "shoulder_lift_rad": -0.2833333333333333,
+      "against": "body_front_panel",
+      "overlap_mm3": 0.0,
+      "clearance_mm": 79.97877763448771,
+      "passed": true
+    },
+    {
+      "shoulder_lift_rad": -0.2833333333333333,
       "against": "chassis",
       "overlap_mm3": 0.0,
-      "clearance_mm": 8.24805638315143,
+      "clearance_mm": 5.249973922390199,
       "passed": true
     },
     {
       "shoulder_lift_rad": -0.06666666666666665,
       "against": "body_shell",
       "overlap_mm3": 0.0,
-      "clearance_mm": 0.33246629574411396,
-      "passed": false
-    },
-    {
-      "shoulder_lift_rad": -0.06666666666666665,
-      "against": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "clearance_mm": 60.92134349829802,
+      "clearance_mm": 2.7308527858282097,
       "passed": true
     },
     {
       "shoulder_lift_rad": -0.06666666666666665,
+      "against": "body_front_panel",
+      "overlap_mm3": 0.0,
+      "clearance_mm": 79.97878565854275,
+      "passed": true
+    },
+    {
+      "shoulder_lift_rad": -0.06666666666666665,
       "against": "chassis",
       "overlap_mm3": 0.0,
-      "clearance_mm": 8.248045458071903,
+      "clearance_mm": 5.249962997314372,
       "passed": true
     },
     {
       "shoulder_lift_rad": 0.15000000000000002,
       "against": "body_shell",
       "overlap_mm3": 0.0,
-      "clearance_mm": 0.33245144354386486,
-      "passed": false
-    },
-    {
-      "shoulder_lift_rad": 0.15000000000000002,
-      "against": "body_front_panel",
-      "overlap_mm3": 0.0,
-      "clearance_mm": 60.92133410952576,
+      "clearance_mm": 2.730857679803253,
       "passed": true
     },
     {
       "shoulder_lift_rad": 0.15000000000000002,
+      "against": "body_front_panel",
+      "overlap_mm3": 0.0,
+      "clearance_mm": 79.97879634603082,
+      "passed": true
+    },
+    {
+      "shoulder_lift_rad": 0.15000000000000002,
       "against": "chassis",
       "overlap_mm3": 0.0,
-      "clearance_mm": 8.248033859431029,
+      "clearance_mm": 5.249951398678269,
       "passed": true
     },
     {
       "shoulder_lift_rad": 0.3666666666666667,
       "against": "body_shell",
       "overlap_mm3": 0.0,
-      "clearance_mm": 0.332435984861232,
-      "passed": false
+      "clearance_mm": 2.730862140439224,
+      "passed": true
     },
     {
       "shoulder_lift_rad": 0.3666666666666667,
       "against": "body_front_panel",
       "overlap_mm3": 0.0,
-      "clearance_mm": 60.92132759171457,
+      "clearance_mm": 79.97880919719329,
       "passed": true
     },
     {
       "shoulder_lift_rad": 0.3666666666666667,
       "against": "chassis",
       "overlap_mm3": 0.0,
-      "clearance_mm": 8.248022129594023,
+      "clearance_mm": 5.249939668846799,
       "passed": true
     },
     {
       "shoulder_lift_rad": 0.5833333333333335,
       "against": "body_shell",
       "overlap_mm3": 0.0,
-      "clearance_mm": 0.3324206425608124,
-      "passed": false
+      "clearance_mm": 2.7308659591446625,
+      "passed": true
     },
     {
       "shoulder_lift_rad": 0.5833333333333335,
       "against": "body_front_panel",
       "overlap_mm3": 0.0,
-      "clearance_mm": 60.852596899741364,
+      "clearance_mm": 79.9788236110958,
       "passed": true
     },
     {
       "shoulder_lift_rad": 0.5833333333333335,
       "against": "chassis",
       "overlap_mm3": 0.0,
-      "clearance_mm": 8.24801081706179,
+      "clearance_mm": 5.249928356320483,
       "passed": true
     },
     {
       "shoulder_lift_rad": 0.8,
       "against": "body_shell",
       "overlap_mm3": 0.0,
-      "clearance_mm": 0.3324061340647728,
-      "passed": false
+      "clearance_mm": 2.7308689573428064,
+      "passed": true
     },
     {
       "shoulder_lift_rad": 0.8,
       "against": "body_front_panel",
       "overlap_mm3": 0.0,
-      "clearance_mm": 58.46881393881965,
+      "clearance_mm": 79.97883891372877,
       "passed": true
     },
     {
       "shoulder_lift_rad": 0.8,
       "against": "chassis",
       "overlap_mm3": 0.0,
-      "clearance_mm": 8.248000450822257,
+      "clearance_mm": 5.249917990086687,
       "passed": true
     }
   ],
   "passed_tessellation": true,
   "passed_static": true,
-  "passed_arm": false,
+  "passed_arm": true,
   "upper_arm_min_clearance_mm": {
-    "body_shell": 0.3324061340647728,
-    "body_front_panel": 58.46881393881965,
-    "chassis": 8.248000450822257
+    "body_shell": 2.730842622821927,
+    "body_front_panel": 79.97877264907939,
+    "chassis": 5.249917990086687
   },
   "limitations": [
     "Static pairs only: no shell fitting path, other arm joints, tool access or purchased parts.",
     "Tessellation is a validation aid, not a manufacturing output; no holes are filled.",
     "No load, wiring or physical-fit test."
   ],
-  "passed": false
+  "passed": true
 }

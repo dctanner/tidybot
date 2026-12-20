@@ -2,457 +2,1030 @@
   "passed": false,
   "checks": [
     {
-      "check": "level camera approach 60/chassis",
+      "check": "axial camera approach 60",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 60/left_stationary",
+      "check": "approach 60 / chassis",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 60/left_tyre_sweep",
+      "check": "approach 60 / servo",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 60/right_stationary",
+      "check": "approach 60 / pi_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 60/right_tyre_sweep",
+      "check": "approach 60 / stack_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 40/chassis",
+      "check": "approach 60 / pi_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 40/left_stationary",
+      "check": "approach 60 / stack_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 40/left_tyre_sweep",
+      "check": "approach 60 / pi_screw_3",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 40/right_stationary",
+      "check": "approach 60 / stack_screw_3",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 40/right_tyre_sweep",
+      "check": "approach 60 / pi_screw_4",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 30/chassis",
+      "check": "approach 60 / stack_screw_4",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 30/left_stationary",
+      "check": "approach 60 / tower_screw",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 30/left_tyre_sweep",
+      "check": "axial camera approach 40",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 30/right_stationary",
+      "check": "approach 40 / chassis",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 30/right_tyre_sweep",
+      "check": "approach 40 / servo",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 20/chassis",
+      "check": "approach 40 / pi_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 20/left_stationary",
+      "check": "approach 40 / stack_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 20/left_tyre_sweep",
+      "check": "approach 40 / pi_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 20/right_stationary",
+      "check": "approach 40 / stack_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 20/right_tyre_sweep",
+      "check": "approach 40 / pi_screw_3",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 15/chassis",
+      "check": "approach 40 / stack_screw_3",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 15/left_stationary",
+      "check": "approach 40 / pi_screw_4",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 15/left_tyre_sweep",
+      "check": "approach 40 / stack_screw_4",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 15/right_stationary",
+      "check": "approach 40 / tower_screw",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 15/right_tyre_sweep",
+      "check": "axial camera approach 30",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 10/chassis",
+      "check": "approach 30 / chassis",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 10/left_stationary",
+      "check": "approach 30 / servo",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 10/left_tyre_sweep",
+      "check": "approach 30 / pi_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 10/right_stationary",
+      "check": "approach 30 / stack_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 10/right_tyre_sweep",
+      "check": "approach 30 / pi_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 8/chassis",
+      "check": "approach 30 / stack_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 8/left_stationary",
+      "check": "approach 30 / pi_screw_3",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 8/left_tyre_sweep",
+      "check": "approach 30 / stack_screw_3",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 8/right_stationary",
+      "check": "approach 30 / pi_screw_4",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 8/right_tyre_sweep",
+      "check": "approach 30 / stack_screw_4",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 6/chassis",
+      "check": "approach 30 / tower_screw",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 6/left_stationary",
+      "check": "axial camera approach 20",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 6/left_tyre_sweep",
+      "check": "approach 20 / chassis",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 6/right_stationary",
+      "check": "approach 20 / servo",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 6/right_tyre_sweep",
+      "check": "approach 20 / pi_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 5/chassis",
+      "check": "approach 20 / stack_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 5/left_stationary",
+      "check": "approach 20 / pi_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 5/left_tyre_sweep",
+      "check": "approach 20 / stack_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 5/right_stationary",
+      "check": "approach 20 / pi_screw_3",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 5/right_tyre_sweep",
+      "check": "approach 20 / stack_screw_3",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 4/chassis",
+      "check": "approach 20 / pi_screw_4",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 4/left_stationary",
+      "check": "approach 20 / stack_screw_4",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 4/left_tyre_sweep",
+      "check": "approach 20 / tower_screw",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 4/right_stationary",
+      "check": "axial camera approach 15",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 4/right_tyre_sweep",
+      "check": "approach 15 / chassis",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 3/chassis",
+      "check": "approach 15 / servo",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 3/left_stationary",
+      "check": "approach 15 / pi_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 3/left_tyre_sweep",
+      "check": "approach 15 / stack_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 3/right_stationary",
+      "check": "approach 15 / pi_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 3/right_tyre_sweep",
+      "check": "approach 15 / stack_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 2/chassis",
+      "check": "approach 15 / pi_screw_3",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 2/left_stationary",
+      "check": "approach 15 / stack_screw_3",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 2/left_tyre_sweep",
+      "check": "approach 15 / pi_screw_4",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 2/right_stationary",
+      "check": "approach 15 / stack_screw_4",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 2/right_tyre_sweep",
+      "check": "approach 15 / tower_screw",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 1/chassis",
+      "check": "axial camera approach 10",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 1/left_stationary",
+      "check": "approach 10 / chassis",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 1/left_tyre_sweep",
+      "check": "approach 10 / servo",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 1/right_stationary",
+      "check": "approach 10 / pi_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 1/right_tyre_sweep",
+      "check": "approach 10 / stack_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0.5/chassis",
+      "check": "approach 10 / pi_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0.5/left_stationary",
+      "check": "approach 10 / stack_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0.5/left_tyre_sweep",
+      "check": "approach 10 / pi_screw_3",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0.5/right_stationary",
+      "check": "approach 10 / stack_screw_3",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0.5/right_tyre_sweep",
+      "check": "approach 10 / pi_screw_4",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0.1/chassis",
+      "check": "approach 10 / stack_screw_4",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0.1/left_stationary",
+      "check": "approach 10 / tower_screw",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0.1/left_tyre_sweep",
+      "check": "axial camera approach 8",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0.1/right_stationary",
+      "check": "approach 8 / chassis",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0.1/right_tyre_sweep",
+      "check": "approach 8 / servo",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0/chassis",
+      "check": "approach 8 / pi_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0/left_stationary",
+      "check": "approach 8 / stack_screw_1",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0/left_tyre_sweep",
+      "check": "approach 8 / pi_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0/right_stationary",
+      "check": "approach 8 / stack_screw_2",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "level camera approach 0/right_tyre_sweep",
+      "check": "approach 8 / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 8 / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 8 / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 8 / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 8 / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "axial camera approach 6",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 6 / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 6 / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 6 / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 6 / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 6 / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 6 / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 6 / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 6 / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 6 / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 6 / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 6 / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "axial camera approach 5",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 5 / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 5 / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 5 / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 5 / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 5 / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 5 / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 5 / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 5 / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 5 / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 5 / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 5 / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "axial camera approach 4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 4 / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 4 / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 4 / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 4 / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 4 / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 4 / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 4 / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 4 / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 4 / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 4 / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 4 / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "axial camera approach 3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 3 / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 3 / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 3 / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 3 / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 3 / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 3 / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 3 / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 3 / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 3 / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 3 / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 3 / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "axial camera approach 2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 2 / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 2 / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 2 / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 2 / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 2 / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 2 / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 2 / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 2 / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 2 / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 2 / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 2 / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "axial camera approach 1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 1 / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 1 / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 1 / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 1 / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 1 / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 1 / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 1 / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 1 / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 1 / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 1 / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 1 / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "axial camera approach 0.5",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.5 / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.5 / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.5 / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.5 / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.5 / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.5 / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.5 / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.5 / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.5 / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.5 / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.5 / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "axial camera approach 0.1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.1 / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.1 / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.1 / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.1 / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.1 / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.1 / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.1 / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.1 / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.1 / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.1 / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0.1 / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "axial camera approach 0",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0 / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0 / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0 / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0 / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0 / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0 / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0 / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0 / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0 / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0 / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "approach 0 / tower_screw",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
       "check": "negative shelf stops downward motion",
-      "overlap_mm3": 3.662193397113116,
+      "overlap_mm3": 9.59999999986064,
       "passed": true
     },
     {
       "check": "negative seating face stops rearward motion",
-      "overlap_mm3": 15.676098628678634,
+      "overlap_mm3": 20.572079723986732,
       "passed": true
     },
     {
-      "check": "open span between the ears",
+      "check": "open span between the L seats",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "shelf contact X-4.0",
+      "check": "nothing under front 5 mm",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "one print",
+      "passed": true
+    },
+    {
+      "check": "full cross-link at PCB level",
+      "passed": true
+    },
+    {
+      "check": "two independent upper seats",
+      "passed": true
+    },
+    {
+      "check": "open gap above the mounting plane",
+      "clearance_mm": 32.999999999992,
+      "passed": true
+    },
+    {
+      "check": "forward housing contact X-22.5",
       "fraction": 1.0,
       "passed": true
     },
     {
-      "check": "shelf contact X4.0",
-      "fraction": 1.0,
-      "passed": true
-    },
-    {
-      "check": "centre of radiused lip",
-      "passed": true
-    },
-    {
-      "check": "contact ends at 4 mm lip",
+      "check": "heel clearance X-22.5",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "no deep support below lip",
-      "overlap_mm3": 0.0,
+      "check": "negative forward pad bears X-22.5",
+      "overlap_mm3": 4.7999999999303204,
       "passed": true
     },
     {
       "check": "M3 at X-22.5 camera bearing face",
-      "fraction": 1.0000000000000002,
+      "fraction": 1.0,
       "passed": true
     },
     {
       "check": "M3 at X-22.5 R2.7 flat bearing coverage",
-      "fraction": 1.0000000000000007,
+      "fraction": 1.0,
       "passed": true
     },
     {
       "check": "M3 at X-22.5 R2.85 flat bearing coverage",
-      "fraction": 1.0000000000000002,
+      "fraction": 1.0,
       "passed": true
     },
     {
@@ -466,7 +1039,7 @@
     },
     {
       "check": "negative M3 at X-22.5 oversize shank",
-      "overlap_mm3": 0.321384928465843,
+      "overlap_mm3": 0.3213849284591106,
       "passed": true
     },
     {
@@ -476,12 +1049,12 @@
     },
     {
       "check": "M3 at X-22.5 flat head seat without recess",
-      "edge_margin_mm": 2.093746798841783,
+      "edge_margin_mm": 2.550000000000304,
       "passed": true
     },
     {
       "check": "M3 at X-22.5 R2.7 L5.8 nominal thread entry",
-      "entry_mm": 2.799999999999997,
+      "entry_mm": 2.8000000000000043,
       "passed": true
     },
     {
@@ -491,7 +1064,7 @@
     },
     {
       "check": "M3 at X-22.5 R2.7 L6.0 nominal thread entry",
-      "entry_mm": 2.999999999999993,
+      "entry_mm": 3.0,
       "passed": true
     },
     {
@@ -501,7 +1074,7 @@
     },
     {
       "check": "M3 at X-22.5 R2.85 L5.8 nominal thread entry",
-      "entry_mm": 2.799999999999997,
+      "entry_mm": 2.8000000000000043,
       "passed": true
     },
     {
@@ -511,7 +1084,7 @@
     },
     {
       "check": "M3 at X-22.5 R2.85 L6.0 nominal thread entry",
-      "entry_mm": 2.999999999999993,
+      "entry_mm": 3.0,
       "passed": true
     },
     {
@@ -531,728 +1104,368 @@
     },
     {
       "check": "negative M3 at X-22.5 cannot pull head through seat",
-      "overlap_mm3": 16.438383560313763,
+      "overlap_mm3": 16.438383559841018,
       "passed": true
     },
     {
       "check": "negative M3 at X-22.5 lower stop",
-      "overlap_mm3": 2.158357993581175,
+      "overlap_mm3": 2.158357993580157,
       "passed": true
     },
     {
       "check": "negative M3 at X-22.5 closed upper rim",
-      "overlap_mm3": 2.1583579935766015,
+      "overlap_mm3": 2.158357993580322,
       "passed": true
     },
     {
       "check": "negative M3 at X-22.5 side stop",
-      "overlap_mm3": 2.158357993577363,
+      "overlap_mm3": 2.15835799365,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 0.0/chassis",
+      "check": "M3 at X-22.5 straight driver 0.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 0.0/chassis",
+      "check": "M3 at X-22.5 axial screw 0.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 0.0/left_stationary",
+      "check": "M3 at X-22.5 straight driver 0.5",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 0.0/left_stationary",
+      "check": "M3 at X-22.5 axial screw 0.5",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 0.0/left_tyre_sweep",
+      "check": "M3 at X-22.5 straight driver 1.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 0.0/left_tyre_sweep",
+      "check": "M3 at X-22.5 axial screw 1.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 0.0/right_stationary",
+      "check": "M3 at X-22.5 straight driver 2.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 0.0/right_stationary",
+      "check": "M3 at X-22.5 axial screw 2.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 0.0/right_tyre_sweep",
+      "check": "M3 at X-22.5 straight driver 3.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 0.0/right_tyre_sweep",
+      "check": "M3 at X-22.5 axial screw 3.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 0.5/chassis",
+      "check": "M3 at X-22.5 straight driver 4.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 0.5/chassis",
+      "check": "M3 at X-22.5 axial screw 4.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 0.5/left_stationary",
+      "check": "M3 at X-22.5 straight driver 5.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 0.5/left_stationary",
+      "check": "M3 at X-22.5 axial screw 5.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 0.5/left_tyre_sweep",
+      "check": "M3 at X-22.5 straight driver 6.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 0.5/left_tyre_sweep",
+      "check": "M3 at X-22.5 axial screw 6.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 0.5/right_stationary",
+      "check": "M3 at X-22.5 straight driver 8.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 0.5/right_stationary",
+      "check": "M3 at X-22.5 axial screw 8.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 0.5/right_tyre_sweep",
+      "check": "M3 at X-22.5 straight driver 12.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 0.5/right_tyre_sweep",
+      "check": "M3 at X-22.5 axial screw 12.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 1.0/chassis",
+      "check": "M3 at X-22.5 straight driver 20.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 1.0/chassis",
+      "check": "M3 at X-22.5 axial screw 20.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 1.0/left_stationary",
+      "check": "M3 at X-22.5 straight driver 30.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 1.0/left_stationary",
+      "check": "M3 at X-22.5 axial screw 30.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 1.0/left_tyre_sweep",
+      "check": "M3 at X-22.5 straight driver 45.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 1.0/left_tyre_sweep",
+      "check": "M3 at X-22.5 axial screw 45.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 1.0/right_stationary",
+      "check": "M3 at X-22.5 straight driver 60.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 axial screw 1.0/right_stationary",
+      "check": "M3 at X-22.5 axial screw 60.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X-22.5 straight driver 1.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 1.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 2.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 2.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 2.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 2.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 2.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 2.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 2.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 2.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 2.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 2.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 3.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 3.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 3.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 3.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 3.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 3.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 3.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 3.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 3.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 3.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 4.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 4.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 4.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 4.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 4.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 4.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 4.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 4.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 4.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 4.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 5.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 5.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 5.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 5.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 5.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 5.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 5.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 5.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 5.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 5.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 6.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 6.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 6.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 6.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 6.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 6.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 6.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 6.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 6.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 6.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 8.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 8.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 8.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 8.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 8.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 8.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 8.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 8.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 8.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 8.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 12.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 12.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 12.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 12.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 12.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 12.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 12.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 12.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 12.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 12.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 20.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 20.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 20.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 20.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 20.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 20.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 20.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 20.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 20.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 20.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 30.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 30.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 30.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 30.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 30.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 30.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 30.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 30.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 30.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 30.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 45.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 45.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 45.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 45.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 45.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 45.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 45.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 45.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 45.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 45.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 60.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 60.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 60.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 60.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 60.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 60.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 60.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 60.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight driver 60.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 axial screw 60.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X-22.5 straight tool access",
+      "check": "M3 at X-22.5 straight shaft / loose bracket only",
       "passed": true,
-      "clearance_mm": 1.4978504307701357
+      "clearance_mm": 1.799999999999602
+    },
+    {
+      "check": "negative M3 at X-22.5 long straight driver blocked by installed tower",
+      "overlap_mm3": 8.18097066738541,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex handle / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex shaft / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 feed / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex handle / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex shaft / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 feed / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex handle / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex shaft / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 feed / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex handle / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex shaft / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 feed / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex handle / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex shaft / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 feed / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex handle / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex shaft / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 feed / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex handle / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex shaft / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 feed / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex handle / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex shaft / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 feed / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex handle / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex shaft / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 feed / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex handle / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex shaft / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 feed / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex handle / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex shaft / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 feed / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex handle / bracket",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 short hex shaft / bracket",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X-22.5 feed / bracket",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "forward housing contact X22.5",
+      "fraction": 1.0,
+      "passed": true
+    },
+    {
+      "check": "heel clearance X22.5",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "negative forward pad bears X22.5",
+      "overlap_mm3": 4.7999999999303204,
+      "passed": true
     },
     {
       "check": "M3 at X22.5 camera bearing face",
@@ -1261,12 +1474,12 @@
     },
     {
       "check": "M3 at X22.5 R2.7 flat bearing coverage",
-      "fraction": 1.0000000000000002,
+      "fraction": 1.0,
       "passed": true
     },
     {
       "check": "M3 at X22.5 R2.85 flat bearing coverage",
-      "fraction": 0.9999999999999999,
+      "fraction": 1.0,
       "passed": true
     },
     {
@@ -1280,7 +1493,7 @@
     },
     {
       "check": "negative M3 at X22.5 oversize shank",
-      "overlap_mm3": 0.32138492846583944,
+      "overlap_mm3": 0.32138492845910704,
       "passed": true
     },
     {
@@ -1290,12 +1503,12 @@
     },
     {
       "check": "M3 at X22.5 flat head seat without recess",
-      "edge_margin_mm": 2.093746798841783,
+      "edge_margin_mm": 2.550000000000304,
       "passed": true
     },
     {
       "check": "M3 at X22.5 R2.7 L5.8 nominal thread entry",
-      "entry_mm": 2.799999999999997,
+      "entry_mm": 2.8000000000000043,
       "passed": true
     },
     {
@@ -1305,7 +1518,7 @@
     },
     {
       "check": "M3 at X22.5 R2.7 L6.0 nominal thread entry",
-      "entry_mm": 2.999999999999993,
+      "entry_mm": 3.0,
       "passed": true
     },
     {
@@ -1315,7 +1528,7 @@
     },
     {
       "check": "M3 at X22.5 R2.85 L5.8 nominal thread entry",
-      "entry_mm": 2.799999999999997,
+      "entry_mm": 2.8000000000000043,
       "passed": true
     },
     {
@@ -1325,7 +1538,7 @@
     },
     {
       "check": "M3 at X22.5 R2.85 L6.0 nominal thread entry",
-      "entry_mm": 2.999999999999993,
+      "entry_mm": 3.0,
       "passed": true
     },
     {
@@ -1345,728 +1558,353 @@
     },
     {
       "check": "negative M3 at X22.5 cannot pull head through seat",
-      "overlap_mm3": 16.438383560313756,
+      "overlap_mm3": 16.438383559841014,
       "passed": true
     },
     {
       "check": "negative M3 at X22.5 lower stop",
-      "overlap_mm3": 2.158357993581309,
+      "overlap_mm3": 2.15835799358063,
       "passed": true
     },
     {
       "check": "negative M3 at X22.5 closed upper rim",
-      "overlap_mm3": 2.158357993576624,
+      "overlap_mm3": 2.1583579935802852,
       "passed": true
     },
     {
       "check": "negative M3 at X22.5 side stop",
-      "overlap_mm3": 2.1583579935780306,
+      "overlap_mm3": 2.1583579935804718,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 0.0/chassis",
+      "check": "M3 at X22.5 straight driver 0.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 0.0/chassis",
+      "check": "M3 at X22.5 axial screw 0.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 0.0/left_stationary",
+      "check": "M3 at X22.5 straight driver 0.5",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 0.0/left_stationary",
+      "check": "M3 at X22.5 axial screw 0.5",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 0.0/left_tyre_sweep",
+      "check": "M3 at X22.5 straight driver 1.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 0.0/left_tyre_sweep",
+      "check": "M3 at X22.5 axial screw 1.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 0.0/right_stationary",
+      "check": "M3 at X22.5 straight driver 2.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 0.0/right_stationary",
+      "check": "M3 at X22.5 axial screw 2.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 0.0/right_tyre_sweep",
+      "check": "M3 at X22.5 straight driver 3.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 0.0/right_tyre_sweep",
+      "check": "M3 at X22.5 axial screw 3.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 0.5/chassis",
+      "check": "M3 at X22.5 straight driver 4.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 0.5/chassis",
+      "check": "M3 at X22.5 axial screw 4.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 0.5/left_stationary",
+      "check": "M3 at X22.5 straight driver 5.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 0.5/left_stationary",
+      "check": "M3 at X22.5 axial screw 5.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 0.5/left_tyre_sweep",
+      "check": "M3 at X22.5 straight driver 6.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 0.5/left_tyre_sweep",
+      "check": "M3 at X22.5 axial screw 6.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 0.5/right_stationary",
+      "check": "M3 at X22.5 straight driver 8.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 0.5/right_stationary",
+      "check": "M3 at X22.5 axial screw 8.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 0.5/right_tyre_sweep",
+      "check": "M3 at X22.5 straight driver 12.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 0.5/right_tyre_sweep",
+      "check": "M3 at X22.5 axial screw 12.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 1.0/chassis",
+      "check": "M3 at X22.5 straight driver 20.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 1.0/chassis",
+      "check": "M3 at X22.5 axial screw 20.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 1.0/left_stationary",
+      "check": "M3 at X22.5 straight driver 30.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 1.0/left_stationary",
+      "check": "M3 at X22.5 axial screw 30.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 1.0/left_tyre_sweep",
+      "check": "M3 at X22.5 straight driver 45.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 1.0/left_tyre_sweep",
+      "check": "M3 at X22.5 axial screw 45.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 1.0/right_stationary",
+      "check": "M3 at X22.5 straight driver 60.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 axial screw 1.0/right_stationary",
+      "check": "M3 at X22.5 axial screw 60.0",
       "overlap_mm3": 0.0,
       "passed": true
     },
     {
-      "check": "M3 at X22.5 straight driver 1.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 1.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 2.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 2.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 2.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 2.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 2.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 2.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 2.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 2.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 2.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 2.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 3.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 3.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 3.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 3.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 3.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 3.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 3.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 3.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 3.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 3.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 4.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 4.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 4.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 4.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 4.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 4.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 4.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 4.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 4.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 4.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 5.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 5.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 5.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 5.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 5.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 5.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 5.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 5.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 5.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 5.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 6.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 6.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 6.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 6.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 6.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 6.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 6.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 6.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 6.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 6.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 8.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 8.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 8.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 8.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 8.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 8.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 8.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 8.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 8.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 8.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 12.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 12.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 12.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 12.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 12.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 12.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 12.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 12.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 12.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 12.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 20.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 20.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 20.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 20.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 20.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 20.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 20.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 20.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 20.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 20.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 30.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 30.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 30.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 30.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 30.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 30.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 30.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 30.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 30.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 30.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 45.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 45.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 45.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 45.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 45.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 45.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 45.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 45.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 45.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 45.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 60.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 60.0/chassis",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 60.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 60.0/left_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 60.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 60.0/left_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 60.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 60.0/right_stationary",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight driver 60.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 axial screw 60.0/right_tyre_sweep",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "M3 at X22.5 straight tool access",
+      "check": "M3 at X22.5 straight shaft / loose bracket only",
       "passed": true,
-      "clearance_mm": 1.2613612970484809
+      "clearance_mm": 1.799999999999602
+    },
+    {
+      "check": "negative M3 at X22.5 long straight driver blocked by installed tower",
+      "overlap_mm3": 64.86260164107266,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex handle / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex shaft / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 feed / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex handle / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex shaft / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 feed / servo",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex handle / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex shaft / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 feed / pi_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex handle / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex shaft / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 feed / stack_screw_1",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex handle / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex shaft / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 feed / pi_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex handle / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex shaft / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 feed / stack_screw_2",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex handle / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex shaft / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 feed / pi_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex handle / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex shaft / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 feed / stack_screw_3",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex handle / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex shaft / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 feed / pi_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex handle / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex shaft / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 feed / stack_screw_4",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex handle / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex shaft / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 feed / tower_screw",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex handle / bracket",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 short hex shaft / bracket",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "M3 at X22.5 feed / bracket",
+      "overlap_mm3": 0.0,
+      "passed": true
     },
     {
       "check": "static camera/chassis",
@@ -2074,37 +1912,7 @@
       "passed": true
     },
     {
-      "check": "static camera/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static camera/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static camera/battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static camera/pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static camera/pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static camera/pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static camera/pcb_clip_front_right",
+      "check": "static camera/gemini_holder",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2129,338 +1937,7 @@
       "passed": true
     },
     {
-      "check": "static camera/battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 0/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 1/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 2/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 3/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 4/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 5/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 6/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 7/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 8/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 9/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 10/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 11/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 12/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 13/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 14/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 15/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 16/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 17/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 18/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 19/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 20/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 21/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 22/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 23/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 24/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 25/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 26/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 27/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 28/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 29/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 30/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 31/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 32/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 33/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 34/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 35/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 36/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 37/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 38/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 39/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 40/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 41/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 42/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 43/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 44/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 45/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 46/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 47/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 48/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 49/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 50/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 51/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 52/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 53/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 54/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 55/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 56/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 57/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 58/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 59/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 60/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 61/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 62/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 63/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 64/camera",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 65/camera",
-      "overlap_mm3": 0.0,
+      "check": "shell descent/camera continuous box clearance",
       "passed": true
     },
     {
@@ -2469,37 +1946,7 @@
       "passed": true
     },
     {
-      "check": "static M3 at X-22.5/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static M3 at X-22.5/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static M3 at X-22.5/battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static M3 at X-22.5/pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static M3 at X-22.5/pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static M3 at X-22.5/pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static M3 at X-22.5/pcb_clip_front_right",
+      "check": "static M3 at X-22.5/gemini_holder",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2524,338 +1971,7 @@
       "passed": true
     },
     {
-      "check": "static M3 at X-22.5/battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 0/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 1/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 2/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 3/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 4/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 5/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 6/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 7/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 8/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 9/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 10/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 11/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 12/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 13/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 14/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 15/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 16/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 17/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 18/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 19/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 20/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 21/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 22/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 23/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 24/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 25/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 26/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 27/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 28/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 29/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 30/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 31/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 32/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 33/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 34/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 35/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 36/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 37/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 38/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 39/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 40/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 41/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 42/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 43/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 44/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 45/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 46/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 47/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 48/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 49/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 50/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 51/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 52/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 53/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 54/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 55/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 56/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 57/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 58/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 59/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 60/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 61/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 62/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 63/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 64/M3 at X-22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 65/M3 at X-22.5",
-      "overlap_mm3": 0.0,
+      "check": "shell descent/M3 at X-22.5 continuous box clearance",
       "passed": true
     },
     {
@@ -2864,37 +1980,7 @@
       "passed": true
     },
     {
-      "check": "static M3 at X22.5/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static M3 at X22.5/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static M3 at X22.5/battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static M3 at X22.5/pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static M3 at X22.5/pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static M3 at X22.5/pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "static M3 at X22.5/pcb_clip_front_right",
+      "check": "static M3 at X22.5/gemini_holder",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -2919,343 +2005,11 @@
       "passed": true
     },
     {
-      "check": "static M3 at X22.5/battery_hatch",
-      "overlap_mm3": 0.0,
+      "check": "shell descent/M3 at X22.5 continuous box clearance",
       "passed": true
     },
     {
-      "check": "shell descent 0/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 1/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 2/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 3/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 4/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 5/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 6/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 7/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 8/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 9/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 10/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 11/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 12/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 13/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 14/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 15/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 16/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 17/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 18/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 19/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 20/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 21/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 22/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 23/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 24/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 25/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 26/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 27/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 28/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 29/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 30/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 31/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 32/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 33/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 34/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 35/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 36/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 37/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 38/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 39/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 40/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 41/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 42/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 43/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 44/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 45/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 46/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 47/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 48/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 49/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 50/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 51/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 52/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 53/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 54/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 55/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 56/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 57/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 58/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 59/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 60/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 61/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 62/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 63/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 64/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "shell descent 65/M3 at X22.5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "negative panel must be removed before lifting shell",
-      "overlap_mm3": 723.5737616627125,
+      "check": "shell descent/gemini_holder continuous box clearance",
       "passed": true
     },
     {
@@ -3264,37 +2018,7 @@
       "passed": true
     },
     {
-      "check": "compact USB 16/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16/battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16/pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16/pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16/pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16/pcb_clip_front_right",
+      "check": "compact USB 16/gemini_holder",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -3319,11 +2043,6 @@
       "passed": true
     },
     {
-      "check": "compact USB 16/battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "compact USB 16/left_stationary",
       "overlap_mm3": 0.0,
       "passed": true
@@ -3344,333 +2063,7 @@
       "passed": true
     },
     {
-      "check": "compact USB 16 descent 0",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 1",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 2",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 3",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 4",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 6",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 7",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 8",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 9",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 10",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 11",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 12",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 13",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 14",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 15",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 16",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 17",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 18",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 19",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 20",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 21",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 22",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 23",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 24",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 25",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 26",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 27",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 28",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 29",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 30",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 31",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 32",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 33",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 34",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 35",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 36",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 37",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 38",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 39",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 40",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 41",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 42",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 43",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 44",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 45",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 46",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 47",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 48",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 49",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 50",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 51",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 52",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 53",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 54",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 55",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 56",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 57",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 58",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 59",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 60",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 61",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 62",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 63",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 64",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 16 descent 65",
-      "overlap_mm3": 0.0,
+      "check": "compact USB 16 descent continuous box clearance",
       "passed": true
     },
     {
@@ -3679,37 +2072,7 @@
       "passed": true
     },
     {
-      "check": "usb_plug 16 direction-1/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1/battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1/pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1/pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1/pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1/pcb_clip_front_right",
+      "check": "usb_plug 16 direction-1/gemini_holder",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -3730,11 +2093,6 @@
     },
     {
       "check": "usb_plug 16 direction-1/body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1/battery_hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -3769,328 +2127,7 @@
       "passed": true
     },
     {
-      "check": "usb_plug 16 direction-1 descent 1",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 2",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 3",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 4",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 6",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 7",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 8",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 9",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 10",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 11",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 12",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 13",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 14",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 15",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 16",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 17",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 18",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 19",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 20",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 21",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 22",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 23",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 24",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 25",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 26",
-      "overlap_mm3": 0.10172860735387344,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 27",
-      "overlap_mm3": 2.944116342468682,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 28",
-      "overlap_mm3": 9.689127124317567,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 29",
-      "overlap_mm3": 20.336760952900566,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 30",
-      "overlap_mm3": 34.88701782821764,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 31",
-      "overlap_mm3": 53.09226301572832,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 32",
-      "overlap_mm3": 72.10618468718448,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 33",
-      "overlap_mm3": 91.12010635864071,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 34",
-      "overlap_mm3": 110.13402803009666,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 35",
-      "overlap_mm3": 128.94891918272745,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 36",
-      "overlap_mm3": 145.4533663719139,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 37",
-      "overlap_mm3": 159.07961202622676,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 38",
-      "overlap_mm3": 169.82765614566645,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 39",
-      "overlap_mm3": 177.69749873023287,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 40",
-      "overlap_mm3": 180.23579128383324,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 41",
-      "overlap_mm3": 160.7926862434421,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 42",
-      "overlap_mm3": 133.86103452053135,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 43",
-      "overlap_mm3": 106.06998625064152,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 44",
-      "overlap_mm3": 77.49853742146121,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 45",
-      "overlap_mm3": 48.146688032990156,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 46",
-      "overlap_mm3": 18.047828890251356,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 47",
-      "overlap_mm3": 0.6502841555785012,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 48",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 49",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 50",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 51",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 52",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 53",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 54",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 55",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 56",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 57",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 58",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 59",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 60",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 61",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 62",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 63",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 64",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction-1 descent 65",
-      "overlap_mm3": 0.0,
+      "check": "usb_plug 16 direction-1 descent continuous box clearance",
       "passed": true
     },
     {
@@ -4099,37 +2136,7 @@
       "passed": true
     },
     {
-      "check": "usb_plug 16 direction1/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction1/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction1/battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction1/pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction1/pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction1/pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 16 direction1/pcb_clip_front_right",
+      "check": "usb_plug 16 direction1/gemini_holder",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -4145,16 +2152,11 @@
     },
     {
       "check": "usb_plug 16 direction1/body_shell",
-      "overlap_mm3": 79.54549527355434,
+      "overlap_mm3": 210.5838230537465,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1/body_front_panel",
-      "overlap_mm3": 188.95250033411875,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 16 direction1/battery_hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -4190,328 +2192,328 @@
     },
     {
       "check": "usb_plug 16 direction1 descent 1",
-      "overlap_mm3": 79.54549527355434,
+      "overlap_mm3": 210.58382305374658,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 2",
-      "overlap_mm3": 79.5454952735544,
+      "overlap_mm3": 210.5838230537466,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 3",
-      "overlap_mm3": 79.54549527355432,
+      "overlap_mm3": 210.58382305374656,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 4",
-      "overlap_mm3": 79.54549527355434,
+      "overlap_mm3": 210.58382305374656,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 5",
-      "overlap_mm3": 79.54549527355435,
+      "overlap_mm3": 210.58382305374639,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 6",
-      "overlap_mm3": 79.54549527355435,
+      "overlap_mm3": 210.5838230537465,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 7",
-      "overlap_mm3": 79.54549527355441,
+      "overlap_mm3": 210.58385817873915,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 8",
-      "overlap_mm3": 79.54549527355432,
+      "overlap_mm3": 210.63363674618594,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 9",
-      "overlap_mm3": 79.54549527355444,
+      "overlap_mm3": 210.9480235132471,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 10",
-      "overlap_mm3": 79.54549527355437,
+      "overlap_mm3": 211.82399620126375,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 11",
-      "overlap_mm3": 79.54549527355448,
+      "overlap_mm3": 213.65330939858242,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 12",
-      "overlap_mm3": 79.54549527355435,
+      "overlap_mm3": 217.01455835396797,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 13",
-      "overlap_mm3": 79.54549527355437,
+      "overlap_mm3": 223.03767525132676,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 14",
-      "overlap_mm3": 79.54729815129738,
+      "overlap_mm3": 231.0949260658649,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 15",
-      "overlap_mm3": 80.13936904564352,
+      "overlap_mm3": 239.81642004435446,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 16",
-      "overlap_mm3": 82.57959871496502,
+      "overlap_mm3": 248.7237898913157,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 17",
-      "overlap_mm3": 87.14212639121374,
+      "overlap_mm3": 257.22236273207704,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 18",
-      "overlap_mm3": 93.82734026495592,
+      "overlap_mm3": 264.50469392982046,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 19",
-      "overlap_mm3": 102.63524033619181,
+      "overlap_mm3": 269.3161428406854,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 20",
-      "overlap_mm3": 113.56582660492107,
+      "overlap_mm3": 270.12271850179434,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 21",
-      "overlap_mm3": 126.54221581176921,
+      "overlap_mm3": 270.1227185017944,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 22",
-      "overlap_mm3": 140.49331066436383,
+      "overlap_mm3": 270.12271850179434,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 23",
-      "overlap_mm3": 154.5161609070757,
+      "overlap_mm3": 270.1227185017941,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 24",
-      "overlap_mm3": 168.53901114978765,
+      "overlap_mm3": 270.12271850179445,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 25",
-      "overlap_mm3": 182.56186139249948,
+      "overlap_mm3": 270.12271850179434,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 26",
-      "overlap_mm3": 196.5847116352117,
+      "overlap_mm3": 270.1227185017945,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 27",
-      "overlap_mm3": 210.6075618779236,
+      "overlap_mm3": 270.12271850179445,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 28",
-      "overlap_mm3": 224.63041212063533,
+      "overlap_mm3": 270.1227185017946,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 29",
-      "overlap_mm3": 238.65326236334764,
+      "overlap_mm3": 270.1227185017945,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 30",
-      "overlap_mm3": 252.67611260605952,
+      "overlap_mm3": 270.12271850179405,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 31",
-      "overlap_mm3": 266.6989628487715,
+      "overlap_mm3": 270.122718501794,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 32",
-      "overlap_mm3": 280.72181309148345,
+      "overlap_mm3": 270.1227185017943,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 33",
-      "overlap_mm3": 294.7446633341956,
+      "overlap_mm3": 270.1227185017938,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 34",
-      "overlap_mm3": 308.7675135769071,
+      "overlap_mm3": 270.12271850179417,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 35",
-      "overlap_mm3": 322.5913333009114,
+      "overlap_mm3": 270.122718501794,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 36",
-      "overlap_mm3": 334.10470906143604,
+      "overlap_mm3": 270.1227185017946,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 37",
-      "overlap_mm3": 342.7398832870973,
+      "overlap_mm3": 270.1227185017943,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 38",
-      "overlap_mm3": 348.49685597789556,
+      "overlap_mm3": 270.1227185017946,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 39",
-      "overlap_mm3": 351.33266505146946,
+      "overlap_mm3": 270.1227185017942,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 40",
-      "overlap_mm3": 338.69853947284315,
+      "overlap_mm3": 270.12271850179485,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 41",
-      "overlap_mm3": 301.42223648067625,
+      "overlap_mm3": 270.1227185017946,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 42",
-      "overlap_mm3": 257.30612015738797,
+      "overlap_mm3": 270.122718501795,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 43",
-      "overlap_mm3": 212.97923194242537,
+      "overlap_mm3": 270.1227185017947,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 44",
-      "overlap_mm3": 167.91980424692775,
+      "overlap_mm3": 270.1227185017939,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 45",
-      "overlap_mm3": 115.46690226567887,
+      "overlap_mm3": 270.1227185017942,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 46",
-      "overlap_mm3": 65.88651327500878,
+      "overlap_mm3": 270.1227185017947,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 47",
-      "overlap_mm3": 36.52625915743652,
+      "overlap_mm3": 270.1227185017942,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 48",
-      "overlap_mm3": 24.650087150394608,
+      "overlap_mm3": 270.12271850179394,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 49",
-      "overlap_mm3": 14.311490567335222,
+      "overlap_mm3": 270.122718501794,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 50",
-      "overlap_mm3": 4.860185252680132,
+      "overlap_mm3": 270.12271850179405,
       "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 51",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.1227185017946,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 52",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.12271850179394,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 53",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.1227185017945,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 54",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.12271850179417,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 55",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.1227185017945,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 56",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.12271850179434,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 57",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.1227185017947,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 58",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.1227185017942,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 59",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.1227185017945,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 60",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.12271850179405,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 61",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.1227185017943,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 62",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.1227185017939,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 63",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.12271850179434,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 64",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.12271850179417,
+      "passed": false
     },
     {
       "check": "usb_plug 16 direction1 descent 65",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 270.12271850179417,
+      "passed": false
     },
     {
       "check": "compact USB 18/chassis",
@@ -4519,37 +2521,7 @@
       "passed": true
     },
     {
-      "check": "compact USB 18/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18/battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18/pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18/pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18/pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18/pcb_clip_front_right",
+      "check": "compact USB 18/gemini_holder",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -4574,11 +2546,6 @@
       "passed": true
     },
     {
-      "check": "compact USB 18/battery_hatch",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
       "check": "compact USB 18/left_stationary",
       "overlap_mm3": 0.0,
       "passed": true
@@ -4599,333 +2566,7 @@
       "passed": true
     },
     {
-      "check": "compact USB 18 descent 0",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 1",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 2",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 3",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 4",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 6",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 7",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 8",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 9",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 10",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 11",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 12",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 13",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 14",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 15",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 16",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 17",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 18",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 19",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 20",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 21",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 22",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 23",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 24",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 25",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 26",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 27",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 28",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 29",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 30",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 31",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 32",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 33",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 34",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 35",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 36",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 37",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 38",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 39",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 40",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 41",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 42",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 43",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 44",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 45",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 46",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 47",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 48",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 49",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 50",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 51",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 52",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 53",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 54",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 55",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 56",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 57",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 58",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 59",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 60",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 61",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 62",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 63",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 64",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "compact USB 18 descent 65",
-      "overlap_mm3": 0.0,
+      "check": "compact USB 18 descent continuous box clearance",
       "passed": true
     },
     {
@@ -4934,37 +2575,7 @@
       "passed": true
     },
     {
-      "check": "usb_plug 18 direction-1/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1/battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1/pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1/pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1/pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1/pcb_clip_front_right",
+      "check": "usb_plug 18 direction-1/gemini_holder",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -4985,11 +2596,6 @@
     },
     {
       "check": "usb_plug 18 direction-1/body_front_panel",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1/battery_hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -5024,328 +2630,7 @@
       "passed": true
     },
     {
-      "check": "usb_plug 18 direction-1 descent 1",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 2",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 3",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 4",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 5",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 6",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 7",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 8",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 9",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 10",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 11",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 12",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 13",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 14",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 15",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 16",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 17",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 18",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 19",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 20",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 21",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 22",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 23",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 24",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 25",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 26",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 27",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 28",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 29",
-      "overlap_mm3": 0.16227292618431524,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 30",
-      "overlap_mm3": 3.2390088686820744,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 31",
-      "overlap_mm3": 10.218367857913908,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 32",
-      "overlap_mm3": 21.100349893879827,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 33",
-      "overlap_mm3": 35.884954976579834,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 34",
-      "overlap_mm3": 54.23402803009583,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 35",
-      "overlap_mm3": 73.0489191827257,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 36",
-      "overlap_mm3": 89.55336637191212,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 37",
-      "overlap_mm3": 103.17961202622512,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 38",
-      "overlap_mm3": 113.92765614566503,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 39",
-      "overlap_mm3": 121.79749873023128,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 40",
-      "overlap_mm3": 126.68865293916973,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 41",
-      "overlap_mm3": 115.98603416280916,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 42",
-      "overlap_mm3": 97.7948687039314,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 43",
-      "overlap_mm3": 78.74430669807387,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 44",
-      "overlap_mm3": 58.913344132925985,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 45",
-      "overlap_mm3": 38.30198100848735,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 46",
-      "overlap_mm3": 16.910217324758232,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 47",
-      "overlap_mm3": 0.650284155578443,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 48",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 49",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 50",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 51",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 52",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 53",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 54",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 55",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 56",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 57",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 58",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 59",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 60",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 61",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 62",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 63",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 64",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction-1 descent 65",
-      "overlap_mm3": 0.0,
+      "check": "usb_plug 18 direction-1 descent continuous box clearance",
       "passed": true
     },
     {
@@ -5354,37 +2639,7 @@
       "passed": true
     },
     {
-      "check": "usb_plug 18 direction1/battery_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction1/electronics_deck",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction1/battery_stop",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction1/pcb_clip_rear_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction1/pcb_clip_front_left",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction1/pcb_clip_rear_right",
-      "overlap_mm3": 0.0,
-      "passed": true
-    },
-    {
-      "check": "usb_plug 18 direction1/pcb_clip_front_right",
+      "check": "usb_plug 18 direction1/gemini_holder",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -5400,16 +2655,11 @@
     },
     {
       "check": "usb_plug 18 direction1/body_shell",
-      "overlap_mm3": 79.54549527355424,
+      "overlap_mm3": 22.73796179497297,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1/body_front_panel",
-      "overlap_mm3": 188.95250033411855,
-      "passed": false
-    },
-    {
-      "check": "usb_plug 18 direction1/battery_hatch",
       "overlap_mm3": 0.0,
       "passed": true
     },
@@ -5445,361 +2695,354 @@
     },
     {
       "check": "usb_plug 18 direction1 descent 1",
-      "overlap_mm3": 79.54549527355428,
+      "overlap_mm3": 22.737961794972996,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 2",
-      "overlap_mm3": 79.54549527355435,
+      "overlap_mm3": 22.737961794972954,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 3",
-      "overlap_mm3": 79.5454952735543,
+      "overlap_mm3": 22.73796179497292,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 4",
-      "overlap_mm3": 79.54549527355431,
+      "overlap_mm3": 22.737961794972968,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 5",
-      "overlap_mm3": 79.54549527355428,
+      "overlap_mm3": 22.73796179497291,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 6",
-      "overlap_mm3": 79.54549527355437,
+      "overlap_mm3": 22.737961794972968,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 7",
-      "overlap_mm3": 79.5454952735543,
+      "overlap_mm3": 22.73796179497294,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 8",
-      "overlap_mm3": 79.54549527355427,
+      "overlap_mm3": 22.737961794972975,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 9",
-      "overlap_mm3": 79.5454952735543,
+      "overlap_mm3": 22.73796179497313,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 10",
-      "overlap_mm3": 79.54549527355434,
+      "overlap_mm3": 22.737962000970914,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 11",
-      "overlap_mm3": 79.54549527355435,
+      "overlap_mm3": 22.74002893030493,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 12",
-      "overlap_mm3": 79.54549527355432,
+      "overlap_mm3": 22.76513602105278,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 13",
-      "overlap_mm3": 79.54549527355427,
+      "overlap_mm3": 22.86807560934023,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 14",
-      "overlap_mm3": 79.54729815129741,
+      "overlap_mm3": 23.141972965081226,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 15",
-      "overlap_mm3": 80.13936904564343,
+      "overlap_mm3": 23.67374548473902,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 16",
-      "overlap_mm3": 82.57959871496507,
+      "overlap_mm3": 24.552271271124255,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 17",
-      "overlap_mm3": 87.1421263912138,
+      "overlap_mm3": 25.867448115540725,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 18",
-      "overlap_mm3": 93.8273402649559,
+      "overlap_mm3": 27.378025976025064,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 19",
-      "overlap_mm3": 102.63524033619167,
+      "overlap_mm3": 28.620006593572334,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 20",
-      "overlap_mm3": 113.56582660492101,
+      "overlap_mm3": 28.858257956164078,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 21",
-      "overlap_mm3": 126.54221581176917,
+      "overlap_mm3": 28.85825795616426,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 22",
-      "overlap_mm3": 140.49331066436363,
+      "overlap_mm3": 28.85825795616409,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 23",
-      "overlap_mm3": 154.5161609070757,
+      "overlap_mm3": 28.85825795616418,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 24",
-      "overlap_mm3": 168.5390111497876,
+      "overlap_mm3": 28.85825795616421,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 25",
-      "overlap_mm3": 182.56186139249948,
+      "overlap_mm3": 28.85825795616422,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 26",
-      "overlap_mm3": 196.58471163521153,
+      "overlap_mm3": 28.85825795616411,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 27",
-      "overlap_mm3": 210.60756187792364,
+      "overlap_mm3": 28.85825795616429,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 28",
-      "overlap_mm3": 224.63041212063544,
+      "overlap_mm3": 28.85825795616435,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 29",
-      "overlap_mm3": 238.65326236334735,
+      "overlap_mm3": 28.858257956164152,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 30",
-      "overlap_mm3": 252.67611260605958,
+      "overlap_mm3": 28.85825795616411,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 31",
-      "overlap_mm3": 266.6989628487715,
+      "overlap_mm3": 28.858257956164092,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 32",
-      "overlap_mm3": 280.7218130914835,
+      "overlap_mm3": 28.85825795616429,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 33",
-      "overlap_mm3": 294.7446633341953,
+      "overlap_mm3": 28.858257956164284,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 34",
-      "overlap_mm3": 308.76751357690716,
+      "overlap_mm3": 28.858257956164135,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 35",
-      "overlap_mm3": 322.5913333009115,
+      "overlap_mm3": 28.858257956164135,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 36",
-      "overlap_mm3": 334.10470906143615,
+      "overlap_mm3": 28.858257956164156,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 37",
-      "overlap_mm3": 342.7398832870972,
+      "overlap_mm3": 28.858257956164223,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 38",
-      "overlap_mm3": 348.49685597789545,
+      "overlap_mm3": 28.858257956164138,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 39",
-      "overlap_mm3": 351.33266505146975,
+      "overlap_mm3": 28.858257956164124,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 40",
-      "overlap_mm3": 338.6985394728435,
+      "overlap_mm3": 28.858257956164174,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 41",
-      "overlap_mm3": 301.42223648067625,
+      "overlap_mm3": 28.85825795616432,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 42",
-      "overlap_mm3": 257.3061201573878,
+      "overlap_mm3": 28.858257956164223,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 43",
-      "overlap_mm3": 212.97923194242566,
+      "overlap_mm3": 28.858257956164138,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 44",
-      "overlap_mm3": 167.9198042469276,
+      "overlap_mm3": 28.85825795616432,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 45",
-      "overlap_mm3": 115.46690226567922,
+      "overlap_mm3": 28.858257956164074,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 46",
-      "overlap_mm3": 65.88651327500907,
+      "overlap_mm3": 28.858257956164266,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 47",
-      "overlap_mm3": 36.526259157436556,
+      "overlap_mm3": 28.858257956164117,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 48",
-      "overlap_mm3": 24.650087150394633,
+      "overlap_mm3": 28.858257956164252,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 49",
-      "overlap_mm3": 14.31149056733521,
+      "overlap_mm3": 28.85825795616416,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 50",
-      "overlap_mm3": 4.860185252680138,
+      "overlap_mm3": 28.858257956164287,
       "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 51",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.858257956164525,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 52",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.8582579561643,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 53",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.858257956164202,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 54",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.858257956164422,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 55",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.858257956164294,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 56",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.858257956164255,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 57",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.858257956164366,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 58",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.85825795616424,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 59",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.858257956163982,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 60",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.858257956164316,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 61",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.85825795616437,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 62",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.858257956163953,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 63",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.858257956164294,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 64",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.858257956164636,
+      "passed": false
     },
     {
       "check": "usb_plug 18 direction1 descent 65",
-      "overlap_mm3": 0.0,
-      "passed": true
+      "overlap_mm3": 28.858257956164465,
+      "passed": false
     }
   ],
-  "failed": 145,
+  "failed": 132,
   "head_clearances": [
     {
       "x_mm": -22.5,
-      "driver_min_mm": 1.4978504307701357,
-      "head_edge_margin_mm": 2.093746798841783
+      "driver_min_mm": 1.799999999999602,
+      "head_edge_margin_mm": 2.550000000000304
     },
     {
       "x_mm": 22.5,
-      "driver_min_mm": 1.2613612970484809,
-      "head_edge_margin_mm": 2.093746798841783
+      "driver_min_mm": 1.799999999999602,
+      "head_edge_margin_mm": 2.550000000000304
     }
   ],
   "passed_wall_and_hardware": true,
-  "usb_plug_checks": 336,
-  "usb_plug_failures": 145,
+  "usb_plug_checks": 180,
+  "usb_plug_failures": 132,
   "design_revision": "tidybot-v1-ddsm210",
   "step_sha256": {
-    "chassis": "38747213b48f5dd612475314a9c8707f3b3d0677e2959163853f0d5801867506",
-    "battery_deck": "8bead79ac276e91d1573b188f75a7781beb458a8458f05afced575b156244884",
-    "electronics_deck": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51",
-    "battery_stop": "56f7cd660d84db7de576e7d522d82bfb734fdff4e4a48e6262d96b0bec789db9",
-    "pcb_clip_rear_left": "2907bf86b0ca413f3724c7aefe773b8ff7a594eb0c3b07c4cb973eb83a3a9bbd",
-    "pcb_clip_front_left": "5e36584edb2b251041dfd6cdf6272d8aa256f2378cd6c8b3ad0091017b1c8eaa",
-    "pcb_clip_rear_right": "e98135619c650fe0a6bb92be69c831b4381dc5a75a89db2573905be50e4cf2ea",
-    "pcb_clip_front_right": "8e1ef5d4454ce58dad9f5510459ee28960453dc015aac690269d710fbd1c6d2f",
+    "chassis": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
+    "gemini_holder": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191",
     "wheel_mount_left": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
     "wheel_mount_right": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
-    "body_shell": "a450d0f6546592c05bc51c3adf751a45fbfbafb5f47073b44781d3aa2d977305",
-    "body_front_panel": "15ad5a7165d457b48364767c927bb7565c808ae4689ca2f61de8b3b0df75041f",
-    "battery_hatch": "76dc2eefae2b631e21034bfc7c02e010679116477f95e180e2c7080e64de264e",
+    "body_shell": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64",
+    "body_front_panel": "a3d2dd3decc1a73bdf38b91df175fcc12c35886d0234595492cf24cea524863a",
     "wrist_camera_mount": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
     "Motor_holder_SO101_Wrist": "ad5e44640abb020042fe4976ace5a22f422fe079c3ecb740c37b766a4d784c42",
     "Upper_arm_SO101": "452636a3ac855f8e72d00a9649fcda9ac5d42a7290adb9af27668a16d9727a58",
@@ -5808,12 +3051,14 @@
     "Wrist_Roll_Follower_SO101": "1f520b7b1b8668a584a410240ec859e23e39dc1e658d4252c8668eaa1dae49bf",
     "Moving_Jaw_SO101": "76b31d9de9a86337b3e584e5bd9ca2662585fb456bb1b894b0f55e3f27299296"
   },
-  "shelf_reach_mm": 4.0,
+  "shelf_reach_mm": 25.0,
+  "front_setback_mm": 5.0,
+  "bearing_per_side_mm2": 96.0,
   "driver_angle_deg": 0,
   "grip_mm": 3.0,
   "limitations": [
     "3 mm nominal entry is the limit. Reject overlong screws or thin seats. Measure actual projection before use.",
-    "Sampled loading and descent; 5 x 100 mm shaft, no driver handle, socket or hand model.",
-    "Install before the electronics and shell. No physical strength or connector tests."
+    "Bracket and tower screws first. An installed tower blocks the long straight driver. Use the short arm of a 2 mm hex key.",
+    "Sampled insertion and descent. Handle envelope only, not hand access or a physical strength or connector test."
   ]
 }

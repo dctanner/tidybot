@@ -71,8 +71,10 @@ def lead_allocations():
     for label,x in [('P3',-48.65),('P4',-42.67)]:
         groups[f'DDSM {label} TTL'] = [(x-2.5,x+2.5,-48.95,-40.45,d-12,d-4.5),
                                        (x-2.5,x+2.5,-51,-42,d-16,d-11)]
-    groups['DDSM P3 TTL'] += [(-70,-48,-47,-43,d-16,d-12)]
-    groups['DDSM P4 TTL'] += [(-45,-40.5,-56,-48,d-16,d-12), (-70,-41,-56,-52,d-16,d-12)]
+    # Split toward opposite ends of the -X bridge foot before reaching it.
+    groups['DDSM P3 TTL'] += [(-62,-48,-47,-43,d-16,d-12), (-62,-58,-44,-34,d-16,d-12)]
+    groups['DDSM P4 TTL'] += [(-45,-40.5,-56,-48,d-16,d-12), (-62,-41,-56,-52,d-16,d-12),
+                              (-62,-58,-64,-54,d-16,d-12)]
     # Four Pi USB-A boots (two pairs). Two camera leads and two independent HATs.
     for y,col in [(-49.,'USB3'),(-31.,'USB2')]:
         for h,row in [(0,'low'),(8,'high')]:

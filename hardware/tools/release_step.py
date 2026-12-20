@@ -60,12 +60,6 @@ def bounds(shape):
 
 
 def rotation(name):
-    if name.startswith('pcb_clip_'):
-        return RYM90
-    if name == 'battery_stop':
-        return RXM90
-    if name == 'battery_hatch':
-        return np.array([[1,0,0],[0,0,-1],[0,1,0]])  # exterior face down
     if name in STOCK_ROTATIONS:
         return STOCK_ROTATIONS[name]
     if name == FRONT_ID:
@@ -95,8 +89,6 @@ def placement_ok(shape):
 def build_all():
     parts = build_parts(envelopes)
     parts.update(build_shell_parts())
-    from cad_hatch import build_door
-    parts['battery_hatch']=build_door()
     parts[WRIST_MOUNT] = build_wrist_mount()
     parts.update({name: load_source(name) for name in STOCK_ROTATIONS})
     return parts
@@ -199,7 +191,7 @@ def main():
     stale = {p.name for p in OUT.rglob("*.step")} - {Path(e["file"]).name for e in entries}
     if stale:
         raise ValueError(f"STEP files not in the inventory: {sorted(stale)}")
-    sources = sorted((ROOT / "tools").glob("cad_*.py")) + [ROOT / "tools" / n for n in ("datums.py", "params.py", "release_step.py")]
+    sources = sorted((ROOT / "tools").glob("cad_*.py")) + [ROOT / "tools" / n for n in ("datums.py", "params.py", "panel_envelopes.py", "release_step.py")]
     manifest = {
         "format": "STEP", "units": "mm", "printer": "bambu_a1_mini",
         "bed_mm": [180, 180, 180], "up": [0, 0, 1], "part_limit_mm": [170, 170, 175],

@@ -87,5 +87,77 @@ class Geometry(unittest.TestCase):
         wrong=nominal_ground(rear_mount_z=29,front_mount_z=22.9)
         self.assertEqual((wrong['rear_contact_error_mm'],wrong['anti_tip_gap_mm']),(2,4))
 
+    def test_upper_contact_on_both_sides_of_each_cable(self):
+        import build123d as b
+        from cad_common import box
+        from _common import robot_parts
+        parts=robot_parts('chassis',*w.PRINTABLE_IDS)
+        floor=parts['chassis']
+        for side,sign in [('right',1),('left',-1)]:
+            mount=parts['wheel_mount_'+side]
+            axis=b.Axis((sign*w.BACK_X,w.AXLE_Y,23),(0,1,0))
+            for y in (25.,43.):
+                # Each land has to resist an inward tilt at the upper
+                # edge, not merely touch the mount down at the foot.
+                land=w.handed(box(40.,41.,y-3,y+3,34.5,47.75),side)
+                # The 6 mm face narrows to 5.75 mm one mm behind it.
+                self.assertAlmostEqual(collision(floor,land),13.25*(6+5.75)/2,places=4)
+                face,=[f for f in floor.faces() if abs(f.center().X-sign*41)<1e-5
+                       and abs(f.center().Y-y)<1e-5]
+                self.assertAlmostEqual(face.area,79.5,places=4)
+                self.assertLess(collision(land,mount),1e-5)
+                self.assertGreater(collision(land,mount.rotate(axis,-sign*.5)),12.)
+                self.assertLess(collision(land,mount.rotate(axis,sign*.5)),1e-5)
+            lane=w.handed(box(32,41,28,40,24.6,62),side)
+            self.assertLess(collision(floor,lane),1e-5)
+            self.assertGreater(w.dressed_lead(side).solids()[-1].distance_to(floor),1.)
+
+    def test_each_wall_continues_to_the_tower_and_floor(self):
+        from _common import robot_parts
+        from cad_common import box
+        from cad_wheel_braces import wheel_braces
+        from cad_shoulder import shoulder_tower_features
+        floor=robot_parts('chassis')['chassis']
+        tower,cuts=shoulder_tower_features()
+        tower=tower.cut(*cuts)
+        walls=list(wheel_braces())
+        self.assertEqual(len(walls),4)
+        for wall in walls:
+            core=wall & box(-42,42,0,47,27,47)
+            self.assertGreater(collision(core,tower),100.)
+            # Trim the intended vaulted void before comparing with STEP.
+            solid=core.cut(cuts[0])
+            self.assertAlmostEqual(collision(solid,floor),solid.volume,delta=.01)
+            # The foot intersects the same vault above Z23. The remaining
+            # material must be continuous through the floor along the run.
+            foot=(wall & box(-42,42,0,47,22.91,23.25)).cut(cuts[0])
+            self.assertEqual(len(foot.solids()),1)
+            self.assertAlmostEqual(collision(foot,floor),foot.volume,delta=.01)
+
+    def test_axle_battery_and_connector_bay(self):
+        from cad_hatch import pack, keeper, input_connector, balance_connector
+        from params import LIFT_Y, CASTER_Y, ANTITIP_Y
+        from _common import robot_parts
+        from release_step import bounds
+        self.assertEqual(w.AXLE_Y-LIFT_Y,30)
+        self.assertEqual(w.AXLE_Y-CASTER_Y,96)
+        self.assertEqual(ANTITIP_Y-w.AXLE_Y,14)
+        battery=pack()
+        np.testing.assert_allclose(tuple(battery.center()),(0.,65.5,46.),atol=1e-6)
+        self.assertGreater(w.AXLE_Y+w.WHEEL_RADIUS-bounds(battery)[0,1],16.)
+        parts=robot_parts('chassis','body_shell','wheel_mount_left','wheel_mount_right')
+        for side in ('left','right'):
+            reserve=w.rotation_reservation(side)
+            self.assertGreater(reserve.distance_to(parts['body_shell']),.8)
+            self.assertGreater(battery.distance_to(reserve),5.)
+            self.assertAlmostEqual(battery.distance_to(parts['wheel_mount_'+side]),1.,places=4)
+            self.assertLess(bounds(w.dressed_lead(side))[1,1],bounds(battery)[0,1])
+        for allowance in (input_connector,balance_connector):
+            self.assertLess(bounds(allowance())[1,1],bounds(battery)[0,1])
+            for solid in (battery,keeper(),*parts.values()):
+                self.assertLess(collision(allowance(True),solid),1e-5)
+        # A straight pull at the stowed height would go through the pack.
+        self.assertGreater(collision(input_connector().translate((0,25,0)),battery),1.)
+
 
 if __name__=='__main__': unittest.main()

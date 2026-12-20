@@ -84,7 +84,7 @@ def arm_chassis_gap(arm, chassis):
     even above the chassis bounding box. Bound the search by a horizontal
     plane. Never discard the lower portion if it could be closer.
     """
-    z = 91.45
+    z = ref.SERVO_FLOOR_Z
     lo, hi = bounds(chassis)
     cap = chassis & box(lo[0]-1,hi[0]+1,lo[1]-1,hi[1]+1,z,hi[2]+1)
     distance = arm.distance_to(cap)

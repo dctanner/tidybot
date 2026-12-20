@@ -4,7 +4,7 @@ import math
 import unittest
 from _common import ROOT, HAS_CAD, sha, manifest, validation
 
-CUSTOM = 14
+CUSTOM = 7
 STOCK = 6
 
 

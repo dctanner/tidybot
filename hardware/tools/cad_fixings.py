@@ -1,20 +1,42 @@
-"""M3 buttons and wheel locknuts. Smooth clearance gauges, not thread models."""
-from build123d import Axis, RegularPolygon, extrude
+"""Fastener envelopes. Nominal major diameter, no thread helix or torque model."""
+from build123d import Axis, RegularPolygon, extrude, Solid, Plane
 from cad_common import cyl
 from cad_wheels import FOOT_X, FOOT_Y
 from datums import CASTER_PTS
 from params import (CASTER_MOUNT_Z, FLOOR_Z0, WRIST_ARM_Y, WRIST_ARM_Z,
                     WRIST_SCREW_LAND, BUTTON_LENGTH, FLOOR_TOP, M3_NUT_AF,
-                    WHEEL_NUT_LAND, WHEEL_LOCK_H, WHEEL_BOLT_L)
+                    WHEEL_NUT_LAND, WHEEL_LOCK_H, WHEEL_BOLT_L,
+                    TAP_L, TAP_D, TAP_HEAD_R, TAP_HEAD_H, CASTER_GRIP,
+                    CASTER_SEAT_R, CASTER_SEAT_T)
 
 
 def button(x, y, bearing, length=BUTTON_LENGTH):
     return cyl(2.85,1.8,at=(x,y,bearing-1.8)) + cyl(1.5,length,at=(x,y,bearing))
 
 
+def countersink(x,y,flush,*,up):
+    """90° cone, truncated by the clearance bore when subtracted."""
+    return Solid.make_cone(TAP_HEAD_R,TAP_D/2,TAP_HEAD_H,
+                            Plane(origin=(x,y,flush),z_dir=(0,0,1 if up else -1)))
+
+
+def self_tapper(x,y,flush,*,up):
+    """3 × 8 K30 plastic screw; flat top to tip. Nominal major envelope."""
+    return (countersink(x,y,flush,up=up)
+            + cyl(TAP_D/2,TAP_L,at=(x,y,flush if up else flush-TAP_L)))
+
+
+def caster_seats():
+    """Provisional metal finishing washers, not printed or part of the caster."""
+    face = CASTER_MOUNT_Z-CASTER_GRIP-CASTER_SEAT_T
+    return [cyl(CASTER_SEAT_R,CASTER_SEAT_T,at=(x,y,face))
+            -cyl(1.6,CASTER_SEAT_T+2,at=(x,y,face-1))
+            -countersink(x,y,face,up=True) for x,y in CASTER_PTS]
+
+
 def caster_screws():
-    """Estimated 1.6 mm caster flange grip; measure the kit."""
-    return [button(x,y,CASTER_MOUNT_Z-1.6) for x,y in CASTER_PTS]
+    return [self_tapper(x,y,CASTER_MOUNT_Z-CASTER_GRIP-CASTER_SEAT_T,up=True)
+            for x,y in CASTER_PTS]
 
 
 def wheel_joints():

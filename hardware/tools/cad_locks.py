@@ -64,10 +64,11 @@ def keyed_plate(plate, posts, z):
 # adjoining floor beam can be pushed away with a fingertip from below.
 SIDE_X = 76.
 SIDE_THROW = .725
-FRONT_X = 40.
+FRONT_X = 27.               # inside the wheel wells and clear of the caster
 FRONT_THROW = .70
-FRONT_HALF = 4.
-NOSE_Y = 55.
+FRONT_HALF = 3.
+TAB_Y = 47.                 # both release windows forward of the pack
+NOSE_Y = 78.                # short landing behind the rotating tyre
 
 
 def floor_windows(floor):
@@ -77,7 +78,7 @@ def floor_windows(floor):
     slot += box(-5.33,1,3,4.25,18,24)
     for sign in (-1,1):
         floor -= side_shape(slot.translate((SIDE_X,SIDE_BOSS_Y,0)),sign)
-        floor -= box(sign*FRONT_X-FRONT_HALF,sign*FRONT_X+FRONT_HALF,45,49,18,24)
+        floor -= box(sign*FRONT_X-FRONT_HALF,sign*FRONT_X+FRONT_HALF,TAB_Y,TAB_Y+4,18,24)
     return floor
 
 
@@ -95,16 +96,16 @@ def shell_hooks(bosses):
 
 def nose_locators():
     """Rigid left/right floor shoulders; load travels here, not to the lens."""
-    lug=box(61,68,51,NOSE_Y,22.8,27)
-    lug+=hull_points([(x,y,z) for x in (61,68) for y,z in
-                      [(51,27),(NOSE_Y,27),(NOSE_Y-1,28),(51,28)]])
+    lug=box(61,67,NOSE_Y-4,NOSE_Y,22.8,27)
+    lug+=hull_points([(x,y,z) for x in (61,67) for y,z in
+                      [(NOSE_Y-4,27),(NOSE_Y,27),(NOSE_Y-1,28),(NOSE_Y-4,28)]])
     return lug+lug.mirror(b.Plane.YZ)
 
 
 def nose_seats():
     """A roof-down ramp behind each front corner to mate with a floor lug."""
-    seat=hull_points([(x,y,z) for x in (61,68)
-                      for y,z in [(NOSE_Y,23),(NOSE_Y,29),(71,50),(71,23)]])
+    seat=hull_points([(x,y,z) for x in (61,67)
+                      for y,z in [(NOSE_Y,23),(NOSE_Y,29),(83,36),(83,23)]])
     return seat+seat.mirror(b.Plane.YZ)
 
 
@@ -115,13 +116,13 @@ def panel_tab(sign, drop=0.):
     """
     x=sign*FRONT_X
     def section(y,z):
-        t=min(1.,max(0.,(64.-y)/15.))
+        t=min(1.,max(0.,(80.-y)/(80.-TAB_Y-4)))
         return z-drop*t*t*(3-2*t)
-    segments=[43.,49.,53.,57.,61.,64.,66.] if drop else [43.,66.]
+    segments=[TAB_Y-2,TAB_Y+4,59.,67.,74.,80.,83.] if drop else [TAB_Y-2,83.]
     beam=union([hull_points([(u,y,section(y,z)) for u in (x-FRONT_HALF,x+FRONT_HALF)
                              for y in (a,c) for z in (18.4,20)])
                 for a,c in zip(segments,segments[1:])])
     tooth=hull_points([(u,y,z-drop) for u in (x-FRONT_HALF,x+FRONT_HALF)
-                       for y,z in [(45,19.8),(46.4,20+FRONT_THROW),
-                                   (49,20+FRONT_THROW),(49,19.8)]])
+                       for y,z in [(TAB_Y,19.8),(TAB_Y+1.4,20+FRONT_THROW),
+                                   (TAB_Y+4,20+FRONT_THROW),(TAB_Y+4,19.8)]])
     return beam+tooth

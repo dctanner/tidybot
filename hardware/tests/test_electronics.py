@@ -1,4 +1,4 @@
-"""Electronics deck Pi mounting, and the planning budget arithmetic."""
+"""Direct Pi mounting and planning budget arithmetic."""
 import unittest
 from _common import HAS_CAD, validation, robot_parts
 from budget import MASS_G, PACK_WH, SCENARIOS, power_budget, report
@@ -41,24 +41,48 @@ class Evidence(unittest.TestCase):
         r = validation("pi5")
         self.assertFalse(r["passed"])
         self.assertEqual(r["stack_status"], "NOT VERIFIED")
-        self.assertTrue(r["passed_deck_mounting"])
+        self.assertTrue(r["passed_bracket_mounting"])
+        self.assertTrue(all(check["passed"] for check in r["checks"]))
 
 
 @unittest.skipUnless(HAS_CAD, "needs .venv-cad")
 class Geometry(unittest.TestCase):
     def test_pi_holes_and_negative_cases(self):
-        from cad_pi5 import PI_HOLES
+        from cad_pi5 import PI_HOLES, PI_SEAT
         from cad_common import cyl
-        from params import DECK_Z
-        from validate_pi5 import pin_fits, seating_fraction
-        deck = robot_parts("electronics_deck")["electronics_deck"]
+        from validate_liners import collision
+        from cad_hat_mount import TIE, BEARING, TIE_DRILL, hardware, bottom_fixing
+        floor = robot_parts("chassis")["chassis"]
         self.assertEqual(PI_HOLES, ((-51., -72.9), (-51., -23.9), (7., -72.9), (7., -23.9)))
-        for x, y in PI_HOLES:
-            self.assertTrue(pin_fits(deck, x, y))
-            self.assertGreater(seating_fraction(deck, x, y), .99)
-            self.assertFalse(pin_fits(deck, x+2, y))
-            self.assertFalse(pin_fits(deck + cyl(1.41, 3, "z", (x, y, DECK_Z+5)), x, y))
-            self.assertLess(seating_fraction(deck - cyl(3, 8, "z", (x, y, DECK_Z-1)), x, y), .01)
+        bought=hardware()
+        self.assertFalse(any('insert' in k for k in bought))
+        for i,(x,y) in enumerate((*PI_HOLES,TIE),1):
+            if i==5:
+                z,depth,r=BEARING,TIE_DRILL,1.25
+            else:
+                underside,seat,length=bottom_fixing(x,y)
+                z,depth,r=PI_SEAT,PI_SEAT-seat,1.45
+                bolt=bought[f'pi_screw_{i}']
+                self.assertEqual(length,6.)
+                self.assertAlmostEqual(seat,PI_SEAT-1.6,places=5)
+                self.assertAlmostEqual(bolt.bounding_box().min.Z-underside,6.3 if i==3 else 13.3,places=5)
+                self.assertLess(collision(floor,bolt),1e-5)
+                self.assertGreater(collision(floor,bolt.translate((0,0,.1))),.5)
+                post=bought[f'brass_lower_{i}']
+                self.assertAlmostEqual(post.bounding_box().size.Z,20.)
+                for end in (0.,14.):
+                    probe=cyl(1.24,6.,at=(x,y,post.bounding_box().min.Z+end))
+                    self.assertLess(collision(post,probe),1e-5)
+            bore = cyl(r-.01,depth,at=(x,y,z-depth))
+            self.assertLess(collision(floor,bore),1e-5)
+            self.assertGreater(collision(floor,bore.translate((.2,0,0))),.5)
+            if i==5:
+                # The 0.1 mm probe must encounter solid stock over its full area.
+                from math import pi
+                self.assertAlmostEqual(collision(floor,bore.translate((0,0,-.1))),pi*(r-.01)**2*.1,places=4)
+            thickness=4. if i==5 else 1.6
+            land = cyl(2.49,thickness,at=(x,y,z-thickness))-cyl(r+.01,thickness,at=(x,y,z-thickness))
+            self.assertAlmostEqual(collision(floor,land),land.volume,places=4)
 
     def test_stack_transforms_need_measured_heights(self):
         import numpy as np

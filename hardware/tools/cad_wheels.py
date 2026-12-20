@@ -182,5 +182,7 @@ def wheel_mount(side):
 
 def wheel_floor_relief():
     """Through-notches for both moving wheels, clear beyond their full width."""
-    right = cyl(WHEEL_R+2,60,'x',(WHEEL_MOUNT_X+1.5,AXLE_Y,AXLE_Z))
+    # Keep 1.3 mm of floor beside the recessed Pi screw without entering
+    # the wheel allowance (rotor cover starts 2.85 mm out from the seat).
+    right = cyl(WHEEL_R+2,60,'x',(WHEEL_MOUNT_X+2.,AXLE_Y,AXLE_Z))
     return union((right, handed(right,'left')))

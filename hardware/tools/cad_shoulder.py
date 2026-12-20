@@ -2,17 +2,15 @@
 
 Replaces the stock SO-101 base, shoulder_pan servo, Rotation_Pitch cradle,
 Motor_holder_SO101_Base sleeve and any bolted shoulder joint with a single
-continuous tapered tower with diagonal webs and a radiused foot. The camera seat grows from
-its front skin, with no separate pedestal or external reinforcement blocks.
+continuous tapered tower with diagonal webs and a radiused foot.
 The STS3215 shoulder_lift servo drops directly into an analytic pocket
 and bolts through four 2.2 mm clamp lands with its supplied M2 screws.
-The leads exit an open notch at -X and run outside the tower. The hollow
+The leads exit an open notch at robot +X and run outside the tower. The hollow
 core has a pitched ceiling beneath the full servo seat.
 """
 import math
 
 import build123d as b
-import numpy as np
 
 import datums as ref
 from params import *
@@ -28,9 +26,13 @@ def placed_vendor(name, mesh_name, link, pose):
     raise KeyError(mesh_name)
 
 
-# Lower four M2 mounting-hole axes of the STS3215 shoulder_lift servo, expressed
-# relative to the motor-holder datum box so they track datums.T_ZERO exactly:
-# (side, dy from HOLDER_BOUNDS min Y, dz from HOLDER_BOUNDS min Z).
+def tower_to_robot(shape):
+    """Place a tower feature or matching roof cut/return in robot coordinates."""
+    return xf(shape, ref.ROBOT_FROM_TOWER)
+
+
+# Tower frame throughout construction. Lower STS3215 M2 screws are
+# (side, dy from holder min Y, dz from holder min Z).
 SERVO_SCREWS = [
     (-1, 7.647, 11.400),
     (-1, 28.147, 11.400),
@@ -45,14 +47,14 @@ POCKET_X = (-15.16 - SERVO_SIDE_GAP, 16.64 + SERVO_SIDE_GAP)
 POCKET_Y = (1.60 - SERVO_SIDE_GAP, 26.40 + SERVO_SIDE_GAP)
 RIB_RELIEF_X = (16.0, 18.30)      # clears the +X central rib (X=17.74, Y=7.0..21.0)
 RIB_RELIEF_Y = (6.50, 21.50)
-BULGE_RELIEF_X = (-17.40, -14.5)  # clears the -X electronics cover (X=-16.96, Y=4.8..23.2, Z>=96.85)
+BULGE_RELIEF_X = (-17.40, -14.5)  # clears the local -X electronics cover
 BULGE_RELIEF_Y = (4.55, 23.45)
-BULGE_RELIEF_Z = 96.60
+BULGE_RELIEF_Z = 96.60 + LIFT_RAISE
 
 
 def servo_screw_axes():
-    """(side, y, z) of the four lower M2 mounting screws into the shoulder_lift servo."""
-    hb = ref.HOLDER_BOUNDS
+    """(side, y, z) of the four lower M2 mounting screws in the tower frame."""
+    hb = ref.TOWER_HOLDER_BOUNDS
     return [(side, hb[0][1] + dy, hb[0][2] + dz) for side, dy, dz in SERVO_SCREWS]
 
 
@@ -68,8 +70,8 @@ def _teardrop_x(r, x0, length, yc, zc):
 
 
 def truss_windows():
-    """Stacked X webs. Leave the camera bearing area intact on the front."""
-    p, w = ref.LIFT[1], TRUSS_HALF
+    """Stacked X webs with a closed upper skin facing the electronics deck."""
+    p, w = TOWER_LOCAL_Y, TRUSS_HALF
     profiles = [
         [(-w,29), (w,29), (0,29+1.1*w)],
         [(0,46), (w,56.5), (0,67), (-w,56.5)],
@@ -83,20 +85,20 @@ def truss_windows():
         tool = b.Solid.extrude(b.Face(wire), (70,0,0))
         yield tool.fillet(TRUSS_RADIUS, tool.edges().filter_by(b.Axis.X))
 
-        # In the upper storeys stop in the cavity. The front face there
-        # already supports the full camera contact patch and lip.
+        # In the upper storeys stop in the cavity.
         through = max(z for x,z in profile) < 52
         if min(z for x,z in profile) >= 73:
             continue
         wire = b.Wire.make_polygon([(x,-15,z) for x,z in profile])
         if through and max(z for x,z in profile)>44:
-            # End the two front returns below the start of the camera lip.
+            # Keep the lower pair of returns short on the closed side.
             extra = b.Wire.make_polygon([((x+math.copysign(4.,x))*.7,14,39.5+(z-42.5)*.65)
                                          for x,z in profile])
             front = b.Solid.extrude(b.Face(extra),(0,35,0))
             yield front.fillet(TRUSS_RADIUS,front.edges().filter_by(b.Axis.Y))
             through = False
-        tool = b.Solid.extrude(b.Face(wire), (0,66 if through else 23,0))
+        # Clear the front skin without continuing through the nearest Pi tube.
+        tool = b.Solid.extrude(b.Face(wire), (0,51 if through else 23,0))
         yield tool.fillet(TRUSS_RADIUS, tool.edges().filter_by(b.Axis.Y))
 
 
@@ -123,7 +125,7 @@ def vaulted_core():
 def cable_notch():
     """One short drop-in notch at the lip below the two plug sockets."""
     r = CABLE_NOTCH / 2
-    return box(HOUSING_X[0]-1.,-14.5,LIFT_Y-r,LIFT_Y+r,
+    return box(HOUSING_X[0]-1.,-14.5,TOWER_LOCAL_Y-r,TOWER_LOCAL_Y+r,
                HOUSING_Z[1]-CABLE_NOTCH_DEPTH,HOUSING_Z[1]+1.)
 
 
@@ -132,7 +134,7 @@ def housing_reliefs():
     # SO-101-style openings in the front and rear walls. Retain the full
     # lower seat, four corner registers, central web and continuous rim.
     for mid in (-7.,7.):
-        wire = b.Wire.make_polygon([(mid+x,-15.,99.+z) for x,z in
+        wire = b.Wire.make_polygon([(mid+x,-15.,99.+LIFT_RAISE+z) for x,z in
                                    [(0,-5.25),(4.8,0),(0,5.25),(-4.8,0)]])
         tool = b.Solid.extrude(b.Face(wire), (0,60,0))
         yield tool.fillet(1.5, tool.edges().filter_by(b.Axis.Y))
@@ -169,7 +171,7 @@ def shoulder_tower_features():
     cuts = [vaulted_core(), cable_notch(), *truss_windows(),
             pocket_main, pocket_r_rib, pocket_l_bulge, *screw_cuts,
             *housing_reliefs()]
-    return additive, cuts
+    return tower_to_robot(additive), [tower_to_robot(cut) for cut in cuts]
 
 
 def blend_foot(body):
@@ -179,7 +181,8 @@ def blend_foot(body):
         bb=edge.bounding_box()
         if (abs(bb.min.Z-FLOOR_TOP)<1e-5 and abs(bb.max.Z-FLOOR_TOP)<1e-5
                 and bb.min.X>=-POST_HW-.01 and bb.max.X<=POST_HW+.01
-                and bb.min.Y>=STEM_Y[0]-.01 and bb.max.Y<=STEM_Y[1]+.01):
+                and bb.min.Y>=LIFT_Y+TOWER_LOCAL_Y-STEM_Y[1]-.01
+                and bb.max.Y<=LIFT_Y+TOWER_LOCAL_Y-STEM_Y[0]+.01):
             edges.append(edge)
     if len(edges)!=8:
         raise ValueError(f'Unexpected tower footprint: {len(edges)} edges')

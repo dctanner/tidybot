@@ -1,4 +1,4 @@
-"""Chassis, caster mount, Pi deck and fixed hatch shelf."""
+"""Chassis, caster socket, underside Pi fasteners and direct pack seat."""
 import unittest
 from _common import HAS_CAD, ROOT, manifest, robot_parts, brace_crown
 
@@ -10,14 +10,18 @@ class Geometry(unittest.TestCase):
         custom = [p["id"] for p in manifest()["parts"] if p["source_frame"] == "robot"]
         cls.parts = robot_parts(*custom)
 
-    def test_only_rear_caster_seat_needs_bed_support(self):
-        """One deliberately supported flat ceiling and the short lattice crowns."""
+    def test_floor_down_ceilings(self):
+        """Check the full caster seat minus its four holes, plus four counterbores."""
         import build123d as b
+        from math import pi
+        from cad_pi5 import PI_HOLES
+        from cad_hat_mount import bottom_fixing
         for p in manifest()["parts"]:
             if p["id"] != "chassis":
                 continue
             shape = b.import_step(ROOT / p["file"])
             seats = crowns = 0
+            head_seats = {(x,y,bottom_fixing(x,y)[1]) for x,y in PI_HOLES}
             for face in shape.faces():
                 c = face.center()
                 if c.Z < .05:
@@ -27,15 +31,19 @@ class Geometry(unittest.TestCase):
                     continue
                 xyz = [v-row[3] for v,row in zip(c,p['bed_from_source'])]
                 if face.geom_type==b.GeomType.PLANE and nz<-.99999:
-                    for v,expected in zip(xyz,(0,-62,27)):
-                        self.assertAlmostEqual(v,expected,places=4)
-                    self.assertEqual(len(face.inner_wires()),3)
-                    self.assertAlmostEqual(face.area,3.14159265359*(17.6**2-3*1.4**2),places=3)
-                    seats += 1
+                    if abs(xyz[2]-27)<1e-4:
+                        self.assertEqual(len(face.inner_wires()),4)
+                        self.assertAlmostEqual(face.area,pi*(17.6**2-3*1.25**2-2.7**2),places=3)
+                        seats += 1
+                    else:
+                        head_seats.remove(tuple(round(v,4) for v in xyz))
+                        self.assertEqual(len(face.inner_wires()),1)
+                        self.assertAlmostEqual(face.area,pi*(2.7**2-1.45**2),places=3)
                 else:
                     self.assertTrue(brace_crown(face,xyz),f"Unsupported face at {c}")
                     crowns += 1
             self.assertEqual(seats,1)
+            self.assertFalse(head_seats)
             self.assertEqual(crowns,27)
 
     def test_purchased_parts_clear_every_printed_part(self):
@@ -52,33 +60,30 @@ class Geometry(unittest.TestCase):
             for c in names[i+1:]:
                 self.assertLess(collision(hardware[a], hardware[c]), 1e-5, f"{a} / {c}")
 
-    def test_slide_keys_drop_then_lock(self):
-        from cad_common import box,cyl
-        from datums import DECK_POSTS, UPPER_POSTS
+    def test_bottom_screw_paths_and_caster_sequence(self):
+        from cad_common import cyl
+        from cad_custom import caster_envelopes
+        from cad_hat_mount import hardware, bottom_fixing
+        from cad_pi5 import PI_HOLES
         from validate_liners import collision
-        for base,plate,axes,z,h in [('chassis','battery_deck',DECK_POSTS,33,10),
-                                   ('battery_deck','electronics_deck',UPPER_POSTS,64,28)]:
-            fixed=self.parts[base]; moving=self.parts[plate]
-            self.assertEqual(len(set(axes)),4)
-            for x,y in axes:
-                column=cyl(4,h,at=(x,y,z-h))
-                self.assertAlmostEqual(collision(column,fixed),column.volume,places=4)
-                key=fixed & box(x-3.1,x+3.1,y-2,y+2,z,z+6)
-                self.assertGreater(collision(key,moving.translate((0,0,2))),1.)
-                if y > -50:
-                    # Only the outboard tooth can obstruct the sliding stem.
-                    self.assertGreater(collision(key,moving.translate((0,-2,0))),.5)
-                    tooth=box(*sorted((x,x+(4 if x>0 else -4))),y+1.6,y+3.11,z,z+1.91)
-                    moving=moving-tooth
-            for dz in (0,1,3,5,8):
-                self.assertLess(collision(moving.translate((0,-5,dz)),fixed),1e-5)
-            for dy in range(6):
-                self.assertLess(collision(moving.translate((0,-dy,0)),fixed),1e-5)
+        caster=caster_envelopes()['rear_caster']
+        bought=hardware()
+        for i,(x,y) in enumerate(PI_HOLES,1):
+            underside,z,length=bottom_fixing(x,y)
+            self.assertEqual(length,6.)
+            self.assertAlmostEqual(z-underside,7.9 if i==3 else 14.9)
+            path=cyl(2.65,z+50,at=(x,y,-50))
+            self.assertLess(collision(path,self.parts['chassis']),1e-5)
+            self.assertEqual(collision(path,caster)>1.,i==3)
+            screw=bought[f'pi_screw_{i}']
+            self.assertLess(collision(screw,caster),1e-5)
+            if i==3:
+                self.assertAlmostEqual(screw.distance_to(caster),6.3,places=4)
+                self.assertGreater(collision(screw.translate((0,0,-6.4)),caster),1.)
 
     def test_integral_caster_socket(self):
         from cad_common import cyl
         from cad_custom import caster_envelopes
-        from cad_hatch import keeper
         from validate_liners import collision
         self.assertNotIn('caster_mount',self.parts)
         floor=self.parts['chassis']
@@ -90,18 +95,24 @@ class Geometry(unittest.TestCase):
         self.assertAlmostEqual(collision(floor,ring),ring.volume,places=3)
         caster=caster_envelopes()['rear_caster']
         self.assertGreater(collision(floor,caster.translate((0,0,.1))),80)
-        self.assertGreaterEqual(keeper().distance_to(floor),.499)
 
-    def test_stop_indexes_outside_the_pack(self):
-        from cad_hatch import STOP_ROWS
-        from cad_common import box
+    def test_large_caster_tappers_and_unchanged_small_pattern(self):
+        from cad_common import cyl
+        from cad_fixings import caster_screws, caster_seats
+        from datums import ANTITIP_HOLES, CASTER_PTS
         from validate_liners import collision
-        for row in STOP_ROWS:
-            bar=self.parts['battery_stop'].translate((0,row-STOP_ROWS[0],0))
-            self.assertLess(collision(bar,self.parts['battery_deck']),1e-5)
-            self.assertGreater(collision(bar.translate((0,-1,0)),self.parts['battery_deck']),1)
-            self.assertGreater(collision(bar.translate((0,0,3)),self.parts['electronics_deck']),1)
-            self.assertLess(collision(bar,box(-50,50,-62,row-.5,36,57)),1e-5)
+        floor=self.parts['chassis']
+        self.assertEqual(ANTITIP_HOLES,[(-7.75,48.),(7.75,48.)])
+        for x,y in ANTITIP_HOLES:
+            self.assertLess(collision(cyl(1.24,5,at=(x,y,19)),floor),1e-5)
+            self.assertGreater(collision(cyl(1.26,5,at=(x,y,19)),floor),.1)
+        for (x,y),screw,seat in zip(CASTER_PTS,caster_screws(),caster_seats(),strict=True):
+            self.assertAlmostEqual(screw.bounding_box().size.Z,8.)
+            self.assertAlmostEqual(screw.bounding_box().max.Z,31.4)
+            self.assertLess(collision(seat,screw),1e-5)
+            self.assertGreater(collision(seat,screw.translate((0,0,.1))),1.)
+            self.assertLess(collision(cyl(1.24,4.8,at=(x,y,27)),floor),1e-5)
+            self.assertGreater(collision(cyl(1.26,4.8,at=(x,y,27)),floor),.1)
 
     def test_casters_meet_their_mount_faces(self):
         from cad_custom import caster_envelopes
@@ -114,31 +125,15 @@ class Geometry(unittest.TestCase):
         self.assertAlmostEqual(ANTITIP_MOUNT_Z - ANTITIP_H - GROUND, 1.1)
 
     def test_pack_support_and_independent_rear_exit(self):
-        from cad_hatch import pack,pack_sweep,door_open
-        from cad_pi5 import PI_HOLES
-        from params import DECK_Z
-        from cad_common import cyl
+        from cad_hatch import pack,pack_sweep,keeper
+        from cad_hat_mount import hardware
         from validate_liners import collision
-        p=pack();self.assertEqual(tuple(round(i,3) for i in p.bounding_box().size),(100.,46.,21.));self.assertAlmostEqual(p.distance_to(self.parts['battery_deck']),0.)
-        for n,s in self.parts.items():
-            self.assertLess(collision(pack_sweep(),door_open(s) if n=='battery_hatch' else s),1e-5,n)
-        self.assertGreater(collision(pack_sweep(),self.parts['battery_hatch']),10.)
-        for x,y in PI_HOLES:self.assertGreater(p.distance_to(cyl(2.25,2.5,at=(x,y,DECK_Z-2.5))),4.)
-
-    def test_push_fit_pivots_stay_attached_and_keeper(self):
-        from cad_hatch import door_open, keeper, pack_sweep, pivot, ear, SPREAD
-        from validate_liners import collision
-        cover, tray = self.parts['battery_hatch'], self.parts['battery_deck']
-        for side in (-1,1):
-            peg = pivot(side)
-            self.assertAlmostEqual(collision(peg,tray),peg.volume,places=5)
-            self.assertGreater(collision(ear(side,SPREAD),self.parts['body_shell']),1.)
-            for angle in (0,-25,-60,-94):
-                flap = door_open(cover,angle)
-                self.assertLess(collision(flap,tray),1e-5)
-                self.assertGreater(collision(flap.translate((0,-2,0)),peg),1.)
-        self.assertGreater(door_open(cover).distance_to(pack_sweep()),.35)
-        self.assertGreater(keeper().distance_to(pack_sweep()), .19)
+        self.assertAlmostEqual(pack().distance_to(self.parts['chassis']),0.)
+        for name,part in {**self.parts,**hardware()}.items():
+            self.assertLess(collision(keeper(),part),1e-5,name)
+            if name!='body_front_panel':
+                self.assertLess(collision(pack_sweep(),part),1e-5,name)
+        self.assertGreater(collision(pack_sweep(),self.parts['body_front_panel']),10.)
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 """Shared robot datums: arm placement, kinematics and fixed interface positions.
 
-Millimetres; robot frame +X right, +Y forward, +Z up. This module holds numbers
+Millimetres; CAD frame +X left, -Y working forward, +Z up. This module holds numbers
 and transforms only. Printable geometry lives in ``cad_*.py``.
 
 The SO-101 follower comes from the pinned TheRobotStudio URDF (Apache-2.0) in
@@ -90,54 +90,47 @@ def _tr(v):
     T = np.eye(4); T[:3, 3] = v; return T
 
 
-ROT_B = _R([0, 1, 0], [-1, 0, 0], [0, 0, 1])     # base +x -> robot +Y, base +y -> robot -X
+# All tower features, the motor, roof return and arm use this placement.
+ROBOT_FROM_TOWER = _tr([0, LIFT_Y + TOWER_LOCAL_Y, 0]) @ _R([-1, 0, 0], [0, -1, 0], [0, 0, 1])
+ROT_B = _R([0, 1, 0], [-1, 0, 0], [0, 0, 1])     # base +x -> tower +Y, base +y -> tower -X
 PAN_LOCAL = np.array([38.8353, 0.0, 0.0])        # pan axis in base_link
 
 
-def arm_base(zb, x=0.0):
+def _tower_arm_base(zb, x=0.0):
     B = _tr([x, 0.0, zb]) @ ROT_B @ _tr(-PAN_LOCAL)
     lift = U.fk({}, base=B)['upper_arm_link'][:3, 3]
-    return _tr([0, LIFT_Y - lift[1], 0]) @ B
+    return _tr([0, TOWER_LOCAL_Y - lift[1], 0]) @ B
 
 
 def _place():
-    """Centre the motor-holder footprint on X=0; holder top flush with the roof at its front."""
-    hb = _link_mesh_bounds('shoulder_link', U.fk({}, base=arm_base(0.0))['shoulder_link'], 'motor_holder_so101_base_v1')
-    return roof_z(hb[1][1]) - HOLDER_SINK - hb[1][2], -(hb[0][0] + hb[1][0]) / 2
+    """Centre the holder at X=0 and follow the lowered servo seat."""
+    hb = _link_mesh_bounds('shoulder_link', U.fk({}, base=_tower_arm_base(0.0))['shoulder_link'], 'motor_holder_so101_base_v1')
+    return ROOF_Z - 2. - SEAT_DROP - hb[1][2], -(hb[0][0] + hb[1][0]) / 2
 
 
-ZB, PAN_X = _place()
-BASE = arm_base(ZB, PAN_X)
+TOWER_FROM_ARM = _tower_arm_base(*_place())
+BASE = ROBOT_FROM_TOWER @ TOWER_FROM_ARM
 T_ZERO = U.fk({}, base=BASE)
 LIFT = T_ZERO['upper_arm_link'][:3, 3]           # shoulder_lift axis point
-HOLDER_BOUNDS = _link_mesh_bounds('shoulder_link', T_ZERO['shoulder_link'], 'motor_holder_so101_base_v1')
 
-# Integral shoulder motor surround, not the larger swept-arm recess.
+# Construction datums in the tower frame, before the half-turn.
+TOWER_HOLDER_BOUNDS = _link_mesh_bounds('shoulder_link', U.fk({}, base=TOWER_FROM_ARM)['shoulder_link'], 'motor_holder_so101_base_v1')
 INSERT_PLAN = (*HOUSING_X, *HOUSING_Y)
 
 
 # --------------------------------------------------------------------- frames
 def P2R():
-    """Shell print frame -> robot frame. Print X = robot -X, Y along the roof toward the nose, Z depth below the roof."""
-    c, s = math.cos(THETA), math.sin(THETA)
-    T = np.eye(4)
-    T[:3, 0] = [1, 0, 0]; T[:3, 1] = [0, c, -s]; T[:3, 2] = [0, -s, -c]
-    T[:3, 3] = [0, SHELL_Y0, ROOF_REAR]
-    T[:3, 0] *= -1
-    return T
+    """Roof-down print frame -> robot frame."""
+    return _tr([0,SHELL_Y0,ROOF_Z]) @ np.diag([-1.,1.,-1.,1.])
 
 
-def _cam_frame():
-    """Gemini front-face frame: X across the nose, Y up the nose plane, Z outward (left-handed)."""
-    c, s = math.cos(THETA), math.sin(THETA)
-    n = np.array([0, c, -s]); up = np.array([0, s, c])
-    p0 = np.array([0, SHELL_Y1, ROOF_FRONT]) - (SHELL_T + CAM_GAP) * n
-    o = p0 + (CAM_CZ - p0[2]) / up[2] * up
-    T = np.eye(4); T[:3, 0] = [1, 0, 0]; T[:3, 1] = up; T[:3, 2] = n; T[:3, 3] = o
-    return T
+# +Y service panel: X across, Y up the vertical face, Z outward.
+PANEL_FRAME = _tr([0,SHELL_Y1-SHELL_T-.8,PANEL_CZ]) @ _R([1,0,0],[0,0,1],[0,1,0])
 
-
-CAMT = _cam_frame()
+# Gemini front glass: left-handed camera coordinates, X toward robot -X,
+# Y up the face, Z out through the vertical -Y wall and slightly down.
+_s, _c = math.sin(GEMINI_TILT), math.cos(GEMINI_TILT)
+CAMT = _tr(GEMINI_FACE) @ _R([-1, 0, 0], [0, -_s, _c], [0, -_c, -_s])
 
 # Keep the SO-101 attachment datum, not the vendor camera pose.
 _CAMERA_URDF = {j.get('name'): rpy_xyz(j.find('origin'))
@@ -153,7 +146,6 @@ GRIPPER_FROM_WRIST_CAMERA = WRIST_MOUNT_JOINT @ MOUNT_FROM_BOARD
 SIDE_BOSS_Y = -47.5                              # centre floor latch between the two shelf stands
 CASTER_PTS = [(CASTER_HOLE_R * math.cos(math.radians(90 + 120 * k)), CASTER_Y + CASTER_HOLE_R * math.sin(math.radians(90 + 120 * k))) for k in range(3)]
 RAIL_ROWS = (-68.,-36.8)  # keep the forward key entry aft of the tyre sweep
-DECK_POSTS = [(x,y) for x in (-66.5,66.5) for y in RAIL_ROWS]
 UPPER_POSTS = [(x,y) for x in (-58.6,58.6) for y in RAIL_ROWS]
 ANTITIP_HOLES = [(-7.75, ANTITIP_Y), (7.75, ANTITIP_Y)]
 DECK_SLOTS = [(-48, -8), (20, 46)]

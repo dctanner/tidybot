@@ -1,0 +1,204 @@
+{
+  "checks": [
+    {
+      "check": "20.2 mm round rocker and key through shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "negative: oversize 20.3 mm",
+      "overlap_mm3": 7.369548031606314,
+      "passed": true
+    },
+    {
+      "check": "negative: offset rocker",
+      "overlap_mm3": 50.63009536699901,
+      "passed": true
+    },
+    {
+      "check": "negative: inverted key",
+      "overlap_mm3": 4.85761411923458,
+      "passed": true
+    },
+    {
+      "check": "negative: square corners",
+      "overlap_mm3": 5.400000000000013,
+      "passed": true
+    },
+    {
+      "check": "bezel seats flat on wall",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / gemini_holder",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / wheel_mount_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / wheel_mount_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / body_front_panel",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / pack",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / pack service",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / camera",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / power_path",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / balance_path",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / left rotor",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / left hub and lead",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / right rotor",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 body and insulated terminals / right hub and lead",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / chassis",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / gemini_holder",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / wheel_mount_left",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / wheel_mount_right",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / body_shell",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / body_front_panel",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / pack",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / pack service",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / camera",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / power_path",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / balance_path",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / left rotor",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / left hub and lead",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / right rotor",
+      "overlap_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "check": "S1 external rocker sweep / right hub and lead",
+      "overlap_mm3": 0.0,
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "passed": true,
+  "step_sha256": {
+    "chassis": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
+    "gemini_holder": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191",
+    "wheel_mount_left": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
+    "wheel_mount_right": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
+    "body_shell": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64",
+    "body_front_panel": "a3d2dd3decc1a73bdf38b91df175fcc12c35886d0234595492cf24cea524863a",
+    "wrist_camera_mount": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
+    "Motor_holder_SO101_Wrist": "ad5e44640abb020042fe4976ace5a22f422fe079c3ecb740c37b766a4d784c42",
+    "Upper_arm_SO101": "452636a3ac855f8e72d00a9649fcda9ac5d42a7290adb9af27668a16d9727a58",
+    "Under_arm_SO101": "b87b278082b279b027e68b99eae2d88f1f0f813ef269032e9038b319213d4c88",
+    "Wrist_Roll_Pitch_SO101": "eb5768aa34ffdf186786b97ebfce7490ac23f041275245fe90e6f3250114b4f3",
+    "Wrist_Roll_Follower_SO101": "1f520b7b1b8668a584a410240ec859e23e39dc1e658d4252c8668eaa1dae49bf",
+    "Moving_Jaw_SO101": "76b31d9de9a86337b3e584e5bd9ca2662585fb456bb1b894b0f55e3f27299296"
+  },
+  "limitations": [
+    "Nominal allowances only. Check retention, insulated terminals, service loop and arm sweep physically."
+  ]
+}

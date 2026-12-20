@@ -2,69 +2,571 @@
   "passed": false,
   "physical_release": false,
   "stack_status": "NOT VERIFIED",
-  "passed_nominal_geometry": false,
+  "passed_nominal_geometry": true,
   "stack_report": "ddsm_hat.json",
-  "passed_deck_mounting": true,
+  "passed_bracket_mounting": true,
   "checks": [
     {
-      "check": "Pi register -51.0,-72.9",
+      "check": "single connected Gemini holder",
       "passed": true
     },
     {
-      "check": "Pi spacer bearing -51.0,-72.9",
-      "fraction": 1.0,
+      "check": "no dedicated towers or printed spacers",
       "passed": true
     },
     {
-      "check": "Pi register -51.0,-23.9",
+      "check": "eight M2.5 x 6 fasteners",
       "passed": true
     },
     {
-      "check": "Pi spacer bearing -51.0,-23.9",
-      "fraction": 1.0,
+      "check": "tower 3 x 8 head included",
       "passed": true
     },
     {
-      "check": "Pi register 7.0,-72.9",
+      "check": "column 1 through bore",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 head path from below",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 flat head land",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 1 continuous boss",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 1 bottom screw / print",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 bottom screw / caster",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 / caster bolt 0",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 / caster bolt 1",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 / caster bolt 2",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 female-female thread entry",
+      "passed": true,
+      "length_mm": 6.0,
+      "nominal_engagement_mm": 3.124,
+      "bottom_gap_mm": 2.876
+    },
+    {
+      "check": "column 1 recessed head",
+      "passed": true,
+      "margin_mm": 13.3
+    },
+    {
+      "check": "column 1 post roof",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 1 counterbore wall",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 1 bracket through gauge",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 continuous head seat",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 1 driver / holder",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 driver / tower",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 driver / neighbouring fasteners",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 screw / camera",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 screw / retainer",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 screw / chassis",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 1 washer seat",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 2 through bore",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 head path from below",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 flat head land",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 2 continuous boss",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 2 bottom screw / print",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 bottom screw / caster",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 / caster bolt 0",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 / caster bolt 1",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 / caster bolt 2",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 female-female thread entry",
+      "passed": true,
+      "length_mm": 6.0,
+      "nominal_engagement_mm": 3.124,
+      "bottom_gap_mm": 2.876
+    },
+    {
+      "check": "column 2 recessed head",
+      "passed": true,
+      "margin_mm": 13.3
+    },
+    {
+      "check": "column 2 post roof",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 2 counterbore wall",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 2 bracket through gauge",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 continuous head seat",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 2 driver / holder",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 driver / tower",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 driver / neighbouring fasteners",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 screw / camera",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 screw / retainer",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 screw / chassis",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 2 washer seat",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 3 through bore",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 3 head path from below",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 3 flat head land",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 3 continuous boss",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 3 bottom screw / print",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 3 bottom screw / caster",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 3 / caster bolt 0",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 3 / caster bolt 1",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 3 / caster bolt 2",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "negative: installed caster blocks driver",
       "passed": true
     },
     {
-      "check": "Pi spacer bearing 7.0,-72.9",
-      "fraction": 1.0,
+      "check": "column 3 female-female thread entry",
+      "passed": true,
+      "length_mm": 6.0,
+      "nominal_engagement_mm": 3.124,
+      "bottom_gap_mm": 2.876
+    },
+    {
+      "check": "column 3 recessed head",
+      "passed": true,
+      "margin_mm": 6.3
+    },
+    {
+      "check": "column 3 post roof",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 3 counterbore wall",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 3 bracket through gauge",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 3 continuous head seat",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 3 driver / holder",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 3 driver / tower",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 3 driver / neighbouring fasteners",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "negative: camera first obstructs driver",
       "passed": true
     },
     {
-      "check": "Pi register 7.0,-23.9",
+      "check": "column 3 screw / camera",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 3 screw / retainer",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 3 screw / chassis",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 3 washer seat",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 4 through bore",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 head path from below",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 flat head land",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 4 continuous boss",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 4 bottom screw / print",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 bottom screw / caster",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 / caster bolt 0",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 / caster bolt 1",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 / caster bolt 2",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 female-female thread entry",
+      "passed": true,
+      "length_mm": 6.0,
+      "nominal_engagement_mm": 3.124,
+      "bottom_gap_mm": 2.876
+    },
+    {
+      "check": "column 4 recessed head",
+      "passed": true,
+      "margin_mm": 13.3
+    },
+    {
+      "check": "column 4 post roof",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 4 counterbore wall",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 4 bracket through gauge",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 continuous head seat",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "column 4 driver / holder",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 driver / tower",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 driver / neighbouring fasteners",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 screw / camera",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 screw / retainer",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 screw / chassis",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "column 4 washer seat",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "tower screw pilot",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "tower thread stock",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "tower blind bottom",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "tower thread forming only",
+      "passed": true,
+      "intended_overlap_mm3": 9.719302272043494
+    },
+    {
+      "check": "tower nominal entry incl lead",
+      "passed": true,
+      "entry_mm": 4.5,
+      "bottom_gap_mm": 0.7
+    },
+    {
+      "check": "tower bracket through gauge",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "tower continuous countersink support",
+      "passed": true,
+      "bearing_fraction": 1.0
+    },
+    {
+      "check": "negative: tower head cannot sink another 0.1 mm",
       "passed": true
     },
     {
-      "check": "Pi spacer bearing 7.0,-23.9",
-      "fraction": 1.0,
-      "passed": true
+      "check": "tower driver / holder",
+      "passed": true,
+      "overlap_mm3": 0.0
     },
     {
-      "check": "deck captured -58.6,-68.0",
-      "passed": true
+      "check": "tower driver / tower",
+      "passed": true,
+      "overlap_mm3": 0.0
     },
     {
-      "check": "deck captured -58.6,-36.8",
-      "passed": true
+      "check": "tower driver / neighbouring fasteners",
+      "passed": true,
+      "overlap_mm3": 0.0
     },
     {
-      "check": "deck captured 58.6,-68.0",
-      "passed": true
+      "check": "tower screw / camera",
+      "passed": true,
+      "overlap_mm3": 0.0
     },
     {
-      "check": "deck captured 58.6,-36.8",
-      "passed": true
+      "check": "tower screw / retainer",
+      "passed": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "upper stud / lower post",
+      "passed": true,
+      "nominal_engagement_mm": 3.4,
+      "bottom_gap_mm": 2.6
+    },
+    {
+      "check": "bracket screw / upper post",
+      "passed": true,
+      "nominal_engagement_mm": 3.0,
+      "bottom_gap_mm": 3.0
     }
   ],
   "missing": [
-    "received lower 2x20 coupler at target PCB gap",
-    "clip retention, pad isolation and hot creep",
-    "seated cooler and both wire looms",
-    "installation/service and thermal tests"
+    "Actual standoffs, self-tapper pilot fit and retention, PCB electrical isolation and connector seating.",
+    "Check actual stack and tower heights before clamping. No torque, creep, vibration or thermal qualification."
   ],
   "design_revision": "tidybot-v1-ddsm210",
-  "step_sha256": "01d3385d26e6ef11ce2e777459071ea296d5ba287c82df76795acb27377b3d51"
+  "step_sha256": {
+    "chassis": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
+    "gemini_holder": "14fad957d47d9d7b54f9d1e3e8ab98923c4a2f3ebebae746c4f3e4e923e90191",
+    "wheel_mount_left": "e3630e2d013de327d7d1dc599995dbceed95a9d81ed1b4472218c47da1d84bde",
+    "wheel_mount_right": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
+    "body_shell": "9758842e8dcc32f675e20f8a1517c438571f96c4604df072644f1e0c21afbb64",
+    "body_front_panel": "a3d2dd3decc1a73bdf38b91df175fcc12c35886d0234595492cf24cea524863a"
+  }
 }

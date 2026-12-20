@@ -1,14 +1,14 @@
 """Robot-from-vendor datums (mm); nominal hardware targets, not kit measurements."""
 import numpy as np
 
-from params import DECK_Z, DECK_T, PI_BOSS_H, PI_POST_HEIGHT, HAT_FACE_SPACING, PI_STACK_X, PI_STACK_Y
+from params import FLOOR_TOP, PI_BOSS_H, PI_POST_HEIGHT, HAT_FACE_SPACING, PI_STACK_X, PI_STACK_Y
 
 PI_X0 = -51.5 + PI_STACK_X
 PI_XY = ((PI_X0, PI_X0+85.), (-78.+PI_STACK_Y, -22.+PI_STACK_Y))
 PI_HOLES = tuple((x, y+PI_STACK_Y) for x in (PI_X0+3.5, PI_X0+61.5) for y in (-74.5, -25.5))
 # OBJ8569 (bare PCB) in Raspberry Pi Ltd's rpi-5b_no_graphics.step.
 PI_STEP_BOTTOM, PI_STEP_TOP = .030, 1.306
-PI_SEAT = DECK_Z + DECK_T + PI_BOSS_H
+PI_SEAT = FLOOR_TOP + PI_BOSS_H
 KIT_GAP = PI_POST_HEIGHT  # user fit check; verify socket engagement separately
 SERVO_TOP = PI_SEAT + PI_STEP_TOP - PI_STEP_BOTTOM + KIT_GAP + 1.6
 DDSM_FACE = SERVO_TOP + HAT_FACE_SPACING

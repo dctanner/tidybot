@@ -29,16 +29,25 @@ def brace_crown(face, robot_centre):
     x, y, z = robot_centre
     if face.geom_type != b.GeomType.CYLINDER:
         return False
-    if abs(z-103.527)<.01 and abs(abs(x)-7.)<.01 and abs(abs(y-14.)-14.125)<.01:
+    from math import atan
+    from params import LIFT_RAISE, HOUSING_Y, LIFT_Y, TOWER_LOCAL_Y
+    from cad_shoulder import POCKET_Y
+    # The tighter servo pocket changes the length of each cylindrical
+    # window crown. Require the exact R1.5 arc through the full wall.
+    wall = POCKET_Y[0]-HOUSING_Y[0]
+    centre = TOWER_LOCAL_Y - (HOUSING_Y[0]+POCKET_Y[0])/2
+    if abs(z-103.527-LIFT_RAISE)<.01 and abs(abs(x)-7.)<.01 and abs(abs(y-LIFT_Y)-centre)<.01:
         return (abs(face.radius-1.5)<1e-5
                 and abs(face.axis_of_rotation.direction.Y)>.99999
-                and face.bounding_box().size.X<2.26 and face.area<8)
+                and face.bounding_box().size.X<2.26
+                and abs(face.bounding_box().size.Y-wall)<.001
+                and abs(face.area-wall*3*atan(5.25/4.8))<.001)
     if abs(face.radius-1.6)>1e-5 or not 28<z<86:
         return False
     axis=face.axis_of_rotation.direction
     size=face.bounding_box().size
     return ((abs(axis.X)>.99999 and 17<abs(x)<21 and size.Y<2.85 and face.area<12)
-            or (abs(axis.Y)>.99999 and abs(x)<10 and (y<1 or y>33) and size.X<2.85 and face.area<23))
+            or (abs(axis.Y)>.99999 and abs(x)<10 and abs(y-LIFT_Y)>13 and size.X<2.85 and face.area<23))
 
 
 def robot_parts(*names):

@@ -4,7 +4,7 @@ Public solids are in robot coordinates, millimetres. Cross-sections have four
 true circular arcs and four straight edges. The chamfer and straight-wall
 intervals are ruled; blend intervals are continuous B-spline lofts through
 exact circular-profile stations. The inside profile is the exact normal offset
-of the 2-D chamfer/circle; the rear-wall lean is applied after that offset.
+of the 2-D chamfer/circle. All four walls are vertical.
 """
 from functools import lru_cache
 import math
@@ -15,29 +15,31 @@ from datums import P2R
 from params import *
 from cad_common import box, cyl, rrect_prism, xf, union, hull_points, intersect, trim_above
 from cad_locks import shell_hooks, nose_seats
+from cad_shoulder import tower_to_robot
 
 # Each arc interval is interpolated at this many sections (not mesh facets).
 BLEND_SECTIONS = 9
 
 
-def inset(key, w, offset=0.0):
+def inset(w, offset=0.0):
     """Exact inward normal offset of the source chamfer/circular side profile."""
-    chamfer, radius = EDGE[key]
-    hc = chamfer + radius / math.sqrt(2)
-    transition = chamfer + offset / math.sqrt(2)
+    chamfer, radius = EDGE_BEVEL, EDGE_R
+    c, s = math.cos(EDGE_ANGLE), math.sin(EDGE_ANGLE)
+    hc = chamfer + radius * s
+    transition = chamfer + offset * s
     if w >= hc:
         return offset
     if w <= transition:
-        return chamfer + radius * (1 - 1 / math.sqrt(2)) + offset * math.sqrt(2) - w
+        return radius*(1-c) + ((chamfer-w)*s + offset)/c
     return radius - math.sqrt(max(0.0, (radius - offset)**2 - (hc - w)**2))
 
 
 def ring_wire(w, offset=0.0):
     """True rounded-rectangle wire: eight edges, all lines or circles."""
-    side, front, rear = (inset(k, w, offset) for k in ('side', 'front', 'rear'))
+    side = inset(w, offset)
     x0, x1 = -SHELL_W / 2 + side, SHELL_W / 2 - side
-    y0, y1 = w * math.tan(THETA) + rear, SHELL_LU - front
-    r = max(2.5, PLAN_R - max(side, front, rear))
+    y0, y1 = side, SHELL_LU - side
+    r = PLAN_R - side
     edges = [
         Edge.make_line((x0+r, y0, w), (x1-r, y0, w)),
         Edge.make_circle(r, Plane(origin=(x1-r, y0+r, w)), 270, 360),
@@ -52,14 +54,9 @@ def ring_wire(w, offset=0.0):
 
 
 def _envelope(offset, depth):
-    # Partition at every exact derivative/curvature transition. The end segment
-    # has constant dimensions and linear rear drift, so requires only two wires.
-    transitions = [offset, depth]
-    for chamfer, radius in EDGE.values():
-        transitions += [chamfer + offset / math.sqrt(2), chamfer + radius / math.sqrt(2)]
-    levels = sorted(set(z for z in transitions if offset <= z <= depth))
-    chamfer_end = min(c + offset / math.sqrt(2) for c, _ in EDGE.values())
-    arc_end = max(c + r / math.sqrt(2) for c, r in EDGE.values())
+    chamfer_end = EDGE_BEVEL + offset * math.sin(EDGE_ANGLE)
+    arc_end = EDGE_BEVEL + EDGE_R * math.sin(EDGE_ANGLE)
+    levels = [offset, chamfer_end, arc_end, depth]
     pieces = []
     for lo, hi in zip(levels, levels[1:]):
         linear = hi <= chamfer_end + 1e-9 or lo >= arc_end - 1e-9
@@ -99,25 +96,19 @@ def shell_bosses():
 
 def shoulder_outline(g, z0, z1):
     x0,x1,y0,y1 = ref.INSERT_PLAN
-    return rrect_prism(x0-g,x1+g,y0-g,y1+g,HOUSING_R+g,z0,z1)
+    case = rrect_prism(x0-g,x1+g,y0-g,y1+g,HOUSING_R+g,z0,z1)
+    # At the lower seat height the circular arm cheeks extend 0.8 mm
+    # below roof level. Give them two rounded wings on the same aperture;
+    # the main roof stays flat and the return follows the relieved edge.
+    cheeks = rrect_prism(-31.5-g,34.+g,TOWER_LOCAL_Y-9.5-g,TOWER_LOCAL_Y+9.5+g,4.+g,z0,z1)
+    return case + cheeks
 
 
 def shoulder_opening():
     """Follow the tower directly, with one narrow slot for the -X leads."""
     x = HOUSING_X[0]-POD_REVEAL
     exit_slot = rrect_prism(x-WIRE_EXIT_W,x+4.,0.,17.75,2.2,90,140)
-    return shoulder_outline(POD_REVEAL,90,140) + exit_slot
-
-
-def skirt_lead_in(inner):
-    """Continue the inside of the nose vertically for the final few mm.
-
-    Otherwise the inward lean at the lower corners catches the front of
-    the chassis when the shell drops over it. The outside stays untouched.
-    """
-    z = FLOOR_TOP-1.
-    profile = section(inner, Plane(origin=(0,0,z))).faces()[0]
-    return Solid.extrude(profile,(0,0,SHELL_ZB-z-1)) & box(-90,90,40,90,15,24)
+    return tower_to_robot(shoulder_outline(POD_REVEAL,90,140) + exit_slot)
 
 
 def _unsplit_shell():
@@ -126,23 +117,18 @@ def _unsplit_shell():
     shell = trim_above(outer-inner,SHELL_ZB)
     bosses, points = shell_bosses()
     shell = union([shell, bosses])
+    # The Gemini looks through the -Y end. The slot is referenced
+    # to the glass, not to the separate tail service panel. Support the
+    # long closing edge during the roof-down print.
     w, h = WINDOW['w'], WINDOW['h']
-    window = rrect_prism(-w/2, w/2, -h/2, h/2, h/2-0.01, -8, 16)
+    window = rrect_prism(-w/2, w/2, -h/2, h/2, 6., -8, 20)
     shell = shell - xf(window, ref.CAMT)
     # Short vertical returns meet the fixed frame inside the shell. Crop
     # them at the original skin: no raised rim, bevel or recess on top.
-    lip = shoulder_outline(POD_REVEAL+POD_RETURN,HOUSING_Z[1]-1.,125.) & outer
+    lip = tower_to_robot(shoulder_outline(POD_REVEAL+POD_RETURN,HOUSING_Z[1]-1.,ROOF_Z+1)) & outer
     shell = (shell + lip) - shoulder_opening()
-    from cad_hatch import shell_hardware
-    shell = shell_hardware(shell,outer)  # bottom-open hatch and rocker
-    # Exhaust through the vertical rear wall behind the electronics; the roof
-    # stays unbroken. Four 5 x 26 mm slots at Z80...106 with 45-degree pointed
-    # ends (~470 mm2), 2 mm webs between them. Roof-down, each slot closes at
-    # its lower (robot) point without a bridge. They stay within |X|<13.1.
-    # Passive ventilation geometry only, not a thermal qualification.
-    for x in (-10.5, -3.5, 3.5, 10.5):
-        outline = [(x, 80.), (x+2.5, 82.5), (x+2.5, 103.5), (x, 106.), (x-2.5, 103.5), (x-2.5, 82.5)]
-        shell = shell - hull_points([(px, y, z) for y in (-90., -78.) for px, z in outline])
+    from panel_envelopes import opening
+    shell -= opening()
     return shell, points
 
 
@@ -150,9 +136,7 @@ def build_shell_parts():
     """Main roof-down shell and removable exterior-face-down front panel."""
     from cad_front_panel import split_front
     shell, _ = _unsplit_shell()
-    parts = split_front(shell, envelopes()[0])
-    parts['body_shell'] -= skirt_lead_in(envelopes()[1])
-    return parts
+    return split_front(shell, envelopes()[0])
 
 
 def build_shell():
