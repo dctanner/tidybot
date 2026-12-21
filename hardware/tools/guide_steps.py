@@ -62,7 +62,7 @@ SUBSTEPS={
      ('**Rear posts:**',['chassis','ups_adapter','hw_guard_screws']+WHEEL_LEADS,28),('**Wire guards:**',['ups_adapter']+MOUNTS+HUBS+WHEEL_LEADS+['hw_guard_screws'],36),
      ('**Removal:**',['chassis']+UPS+HUBS,45)],
  14:[('**Vertical drop:**',['body_shell','camera_base']+CAMERA,220),
-     ('**Front clips:**',['body_shell','chassis'],149),('**Rocker:**',['body_shell','hw_button'],30)],
+     ('**Rear clips:**',['body_shell','chassis'],18),('**Rocker:**',['body_shell','hw_button'],30)],
  15:[('**Clip guides:**',['camera_base','camera_house'],230),('**Fit last:**',['body_shell','camera_house','camera_base']+CAMERA,215)],
  18:[('**Shell off:**',OPEN,235),('**Battery side:**',OPEN,45),
      ('**Backplate:**',['camera_base','camera_house']+CAMERA,35)],

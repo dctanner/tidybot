@@ -3,20 +3,20 @@
   "cad/generated/current-model/exports/gemini-level-assembly/assembly.glb": "2367ce8913cbe9fa1002559dcd3c4a0cc6c57ecd82d4b0369906f0dbaeefe501",
   "cad/generated/hardware/hardware.glb": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
   "design/explorations/ups-cowl/review.py": "964fbe9a0c9adc24f21cd93e4b4a980859105af64abdacfb9ae6c0bd20763517",
-  "tools/guide_steps.py": "1e9d9dd135a148bdb0296d3c884eb534370dc3e9d72d77439fc0f138efd16d0e",
+  "tools/guide_steps.py": "c103804d6ce252d26b7511a9ed5f0f9b66f415c5d45c34fa935b413b11427b2d",
   "tools/guide_study.py": "7ae469fc5006592e201b1c6961f0ebc6d83607b3e858cf3a19b227273888cd42",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "810b200271c5b5117c4c9e48c49776c4a60a6dfde1be7037c43724e26f68f528",
+ "manifest_sha256": "87e7e7599c0e0ec6fb637bb30b8085bfd82618216f14253112faba4e585fe7db",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "9a725cfba144f1d3c31f041aa33dbb7db76723567eb254c7bae114927fed2ecf"
+   "sha256": "4f1cad0d05d123319f98f86b4ad9b94539c7789687fcfd25244ee6e8dea911b9"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
-   "sha256": "96ac95018420e53149c79460cab974b92dcf13970745dbbf0ddad073ef13fd91",
-   "source": "4ce235ebab5d824ba3ed97e2127f44fbf15170deeb9acf6193c28c51d3cb8443"
+   "sha256": "7c4f7cc6075c5c0a0947cc4ae74056fef051793bcd8328598f5ebfb77a57e04e",
+   "source": "1c48ac6b88462046e517eed21ea4596abd43f177ea10118da94805def6ed3be0"
   },
   "guide/data/ups-cowl/camera_base.stl": {
    "frame": "bed",
@@ -30,8 +30,8 @@
   },
   "guide/data/ups-cowl/chassis.stl": {
    "frame": "bed",
-   "sha256": "d2c1dff9cb74eac9dcbfd964176432f68d028593045570ff236151e558e9099e",
-   "source": "3bcfb89c9b6b8dd96befbda5bc48887ab488143e22e4086ec853a3698a708cc2"
+   "sha256": "196102030429aa4a9d9d4b4c86416262310685fae24e690864e9345f2710f787",
+   "source": "e767999445c946738f60a700396bb36fc888d2aa16162deff0fd641cc50e6663"
   },
   "guide/data/ups-cowl/hardware.glb": {
    "frame": "robot",
@@ -398,7 +398,7 @@
     [
      -84.0,
      -82.40441,
-     17.95
+     17.85
     ],
     [
      84.0,
@@ -409,7 +409,7 @@
    "c": [
     -0.0,
     1.7978,
-    65.69556
+    65.64556
    ],
    "color": "chalk",
    "explode": [

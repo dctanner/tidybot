@@ -16,7 +16,7 @@ Use the six original PLA+ follower STL files as supplied. Start from the [offici
 | `camera_base` | PCB lands down. Check the tower tab, screw recesses, vent slots and the span under the fins. |
 | `camera_house` | Front rim down. Check both clip roots and release ramps. |
 | `ups_adapter` | Flat underside down, tongue and wire guards up. Check first-layer spread at all four M2.5 countersinks. Confirm the hook passes under the bridge without flexing. Leave the deck flat for the acrylic. |
-| `body_shell` | Broad roof down, pitch already cancelled. Inspect both front and both side hook ramps and their return edges. Check the 5.09 mm minimum bed margin before any brim. |
+| `body_shell` | Broad roof down, pitch already cancelled. Inspect the two rear seats and all four hook ramps and return edges. Check the 5.09 mm minimum bed margin before any brim. |
 | `wheel_mount_left` | Recessed inboard face down. |
 | `wheel_mount_right` | Recessed inboard face down. |
 | `wrist_camera_mount` | Side down. Reference only, servo clearance on hold. |

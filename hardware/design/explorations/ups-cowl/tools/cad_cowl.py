@@ -81,24 +81,22 @@ def camera_house():
     return body.solids()[0].fillet(.6,roots)
 
 
-def front_hook():
-    """Rigid nose hook on a roof-down tapered rib. The floor beam flexes out."""
-    y=CLIP_Y
-    # Overlap the inside of the inclined nose without breaking its outer skin.
-    def root(z):
-        return (NOSE+WALL+S*(MID-z))/C-1.
-    # Narrow to a single apex in the rounded corner, directly above the
-    # loaded edge of the hook. The rib grows from the wall in print order.
-    pad=[(x,v,z) for x in (CLIP_X-2.8,CLIP_X+2.8) for v,z in
-         [(root(23.),23.),(y+3.,23.),(y+3.,25.),(root(29.),29.)]]
-    rib=hull_points(pad+[(BEAM_X,root(40.),40.)])
-    edge=BEAM_X-CAM_PLAY_X
+def rear_hook():
+    """Rear hard stop bears on the fixed rim; the cam catches the spring."""
+    def prism(half,profile):
+        wire=b.Wire.make_polygon([(CLIP_X-half,y,z) for y,z in profile])
+        return b.Solid.extrude(b.Face(wire),(2*half,0,0))
+    # The tapered rib grows from the rear wall when printed roof-down.
+    # Relieve the seat over the moving tongue so it can slide freely.
+    wall=TAIL-WALL+1.
+    foot=BEAM_Y+BEAM_W+BEAM_GAP+.15
+    rib=prism(3.1,[(73.,23.35),(wall,23.35),(wall,46.),(73.,25.5)])
+    rib+=prism(3.1,[(foot,23.),(wall,23.),(wall,24.),(foot,24.)])
+    edge=BEAM_Y-REAR_PLAY
+    tooth=BEAM_Y+CAM_THROW
     ledge=HEM-CAM_PLAY_Z
-    tooth=BEAM_X+CAM_THROW
-    profile=[(CLIP_X-2.,24.),(edge,24.),(edge,ledge),(tooth,ledge),
-             (tooth,HEM-.95),(edge-.25,HEM-2.05),(CLIP_X-2.,HEM-2.05)]
-    wire=b.Wire.make_polygon([(x,y-CLIP_HALF,z) for x,z in profile])
-    return rib+b.Solid.extrude(b.Face(wire),(0,2*CLIP_HALF,0))
+    return rib+prism(CLIP_HALF,[(CLIP_FRONT,24.),(edge,24.),(edge,ledge),
+        (tooth,ledge),(tooth,HEM-.95),(edge-.3,HEM-2.15),(CLIP_FRONT,HEM-2.15)])
 
 
 def shell():
@@ -109,7 +107,7 @@ def shell():
     opening=rrect_prism(-w,w,POD_NOSE-play,POST_BACK+play,play,76.,128.)
     body-=opening
     body+=shell_hooks(union(_boss('x',-47.5,-s,23)[0] for s in (-1,1)))
-    hook=front_hook()
+    hook=rear_hook()
     body+=hook+hook.mirror(b.Plane.YZ)
     body-=shoulder_cut()
     x,z=SWITCH

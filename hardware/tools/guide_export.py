@@ -32,7 +32,7 @@ GUIDE_INPUTS = ['cad/current-consumers.json', 'tools/textcad_paths.py', 'tools/g
                 study.STUDY+'/01-One-piece-shell.jpg',study.STUDY+'/02-Layout.jpg',study.STUDY+'/07-Tower-anchor.jpg',
                 study.STUDY+'/03-Adapter.jpg',study.STUDY+'/04-Service.jpg',study.STUDY+'/08-Wheel-wall.jpg',study.STUDY+'/09-UPS-panels.jpg',
                 study.STUDY+'/10-Wire-guards.jpg',study.STUDY+'/11-Low-stack.jpg',study.STUDY+'/UPS-removal.mp4',
-                study.STUDY+'/12-Front-clips.jpg',study.STUDY+'/Front-clip.mp4']
+                study.STUDY+'/12-Rear-clips.jpg',study.STUDY+'/Rear-clip.mp4']
 HOLD = ('Unpowered mechanical study. Verify kit insulation, panel thickness and M2.5 engagement. '
         'No live cells, charging, power or motion. Wrist mount on hold for servo clearance. '
         'Fit, stability, thread retention and cooling still require physical checks.')
@@ -138,7 +138,7 @@ def print_record(p, receipt, bambu_for_part):
         if changed:
             notes = dict(
                 chassis='Floor down. Clear all four shell spring slots. Inspect the caster bridge, wheel guards, rear posts, front Gemini pilot and rear tower notch.',
-                body_shell='Broad exterior roof down. One print with two front hooks and two side hooks. Check all four return edges. Classic walls, 15% infill, no brim.',
+                body_shell='Broad exterior roof down. One print with two rear hooks and two side hooks. Check both rear seats and all four return edges. Classic walls, 15% infill, no brim.',
                 camera_base='PCB lands down. Check the short front-facing tower tab, both M3 recesses and all 13 vents.',
                 camera_house='Front rim down, fingers rising vertically. This part clips on last and needs no USB hole.',
                 ups_adapter='Flat underside down, hook and guards up. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the four M2.5 countersinks for first-layer spread. Test the rigid hook in the matching tower notch.')
@@ -233,9 +233,9 @@ def build(write=True):
                 sub.update(focus='hw_guard_screws',az=0,el=72,hide_context=True)
             if key=='**Wire guards:**':
                 sub.update(focus='ups_adapter',el=37,hide_context=True)
-            if key=='**Front clips:**':
+            if key=='**Rear clips:**':
                 sub.update(focus='body_shell',el=-66,hide_context=True,
-                           detail_box=[[55,-68,17.95],[67,-39,23]],at=1.65)
+                           detail_box=[[43,72,17.85],[64,82,23]],at=1.65)
             if mode == 'final': sub['hide_context'] = True
             substeps.append(sub)
         steps.append(dict(id=sid, stage=0 if i <= 3 else 1 if i <= 7 else 2, title=title,
@@ -280,7 +280,7 @@ def build(write=True):
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
                 hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
-                revision='ups-front-clips',arm_pose=assembly['pose']),
+                revision='ups-rear-clips',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],

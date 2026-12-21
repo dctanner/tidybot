@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "810b200271c5b5117c4c9e48c49776c4a60a6dfde1be7037c43724e26f68f528",
+  "manifest_sha256": "87e7e7599c0e0ec6fb637bb30b8085bfd82618216f14253112faba4e585fe7db",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -21,7 +21,7 @@
   "main_braces_cm3": 16.807405264495536,
   "limitations": [
     "No proof of insulation, torque, cable flex, current capacity or cooling. Manufacturer requires acrylic insulating board.",
-    "Front and side snap contact is a geometric allowance only. Check release, retention, wear and spring recovery on prints.",
+    "Rear and side snap contact is a geometric allowance only. Check release, retention, wear and spring recovery on prints.",
     "15 mm upper tier reported dry-fit by owner. Side-exit first-turn allowances are not measured cable routes.",
     "Rearward dressed motor leads are constant-length design envelopes. Check the real four-wire bend, plug access and continuation before assembly.",
     "USB-C boot and cable are gauges. Check connector reach, jacket compression, flex and retention on real parts.",
@@ -2153,19 +2153,53 @@
       "rigid_overlap_mm3": 0
     },
     {
-      "check": "front release access / shell",
+      "check": "rear release access / shell",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "front release access / chassis",
+      "check": "rear release access / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "front springs / outward relief",
+      "check": "rear springs / deflection space",
       "ok": true,
       "overlap_mm3": 0.0
+    },
+    {
+      "check": "rear seats on fixed floor rim",
+      "ok": true
+    },
+    {
+      "check": "continuous rear hook sweep / left tread sweep",
+      "ok": true,
+      "gap_mm": 1.25
+    },
+    {
+      "check": "continuous rear hook sweep / right tread sweep",
+      "ok": true,
+      "gap_mm": 1.25
+    },
+    {
+      "check": "continuous rear hook sweep / UPS",
+      "ok": true,
+      "gap_mm": 9.4
+    },
+    {
+      "check": "continuous rear hook sweep / ups_adapter",
+      "ok": true,
+      "gap_mm": 3.8474
+    },
+    {
+      "check": "continuous rear hook sweep / lower panels",
+      "ok": true,
+      "gap_mm": 9.4
+    },
+    {
+      "check": "continuous rear hook sweep / upper guard",
+      "ok": true,
+      "gap_mm": 9.4
     },
     {
       "check": "lift case +0 / fixed housing",
@@ -2204,6 +2238,11 @@
     },
     {
       "check": "lift case +0 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -2258,6 +2297,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +0.1 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +0.1 / servo",
       "ok": true,
       "overlap_mm3": 0.0
@@ -2303,9 +2347,14 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift case +0.25 / front cams only",
+      "check": "lift case +0.25 / nose",
       "ok": true,
-      "rigid_overlap_mm3": 0.498
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.25 / rear cams only",
+      "ok": true,
+      "rigid_overlap_mm3": 0.88725
     },
     {
       "check": "lift case +0.25 / servo",
@@ -2353,9 +2402,14 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift case +1 / front cams only",
+      "check": "lift case +1 / nose",
       "ok": true,
-      "rigid_overlap_mm3": 4.2231
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +1 / rear cams only",
+      "ok": true,
+      "rigid_overlap_mm3": 5.3126
     },
     {
       "check": "lift case +1 / servo",
@@ -2403,9 +2457,14 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift case +2 / front cams only",
+      "check": "lift case +2 / nose",
       "ok": true,
-      "rigid_overlap_mm3": 5.54914
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +2 / rear cams only",
+      "ok": true,
+      "rigid_overlap_mm3": 7.03371
     },
     {
       "check": "lift case +2 / servo",
@@ -2453,9 +2512,14 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift case +3 / front cams only",
+      "check": "lift case +3 / nose",
       "ok": true,
-      "rigid_overlap_mm3": 5.54914
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +3 / rear cams only",
+      "ok": true,
+      "rigid_overlap_mm3": 7.03371
     },
     {
       "check": "lift case +3 / servo",
@@ -2503,9 +2567,14 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift case +4 / front cams only",
+      "check": "lift case +4 / nose",
       "ok": true,
-      "rigid_overlap_mm3": 1.32605
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4 / rear cams only",
+      "ok": true,
+      "rigid_overlap_mm3": 1.72111
     },
     {
       "check": "lift case +4 / servo",
@@ -2553,9 +2622,14 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift case +4.25 / front cams only",
+      "check": "lift case +4.25 / nose",
       "ok": true,
-      "rigid_overlap_mm3": 0.42767
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.25 / rear cams only",
+      "ok": true,
+      "rigid_overlap_mm3": 0.62389
     },
     {
       "check": "lift case +4.25 / servo",
@@ -2603,9 +2677,14 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift case +4.5 / front cams only",
+      "check": "lift case +4.5 / nose",
       "ok": true,
-      "rigid_overlap_mm3": 0.02446
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.5 / rear cams only",
+      "ok": true,
+      "rigid_overlap_mm3": 0.07173
     },
     {
       "check": "lift case +4.5 / servo",
@@ -2654,6 +2733,11 @@
     },
     {
       "check": "lift case +4.75 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.75 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -2708,6 +2792,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +5 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +5 / servo",
       "ok": true,
       "overlap_mm3": 0.0
@@ -2754,6 +2843,11 @@
     },
     {
       "check": "lift case +8 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +8 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -2808,6 +2902,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +12 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +12 / servo",
       "ok": true,
       "overlap_mm3": 0.0
@@ -2854,6 +2953,11 @@
     },
     {
       "check": "lift case +16 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +16 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -2908,6 +3012,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +20 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +20 / servo",
       "ok": true,
       "overlap_mm3": 0.0
@@ -2954,6 +3063,11 @@
     },
     {
       "check": "lift case +24 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +24 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -3008,6 +3122,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +28 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +28 / servo",
       "ok": true,
       "overlap_mm3": 0.0
@@ -3054,6 +3173,11 @@
     },
     {
       "check": "lift case +32 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +32 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -3108,6 +3232,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +36 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +36 / servo",
       "ok": true,
       "overlap_mm3": 0.0
@@ -3158,6 +3287,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +40 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +40 / servo",
       "ok": true,
       "overlap_mm3": 0.0
@@ -3169,6 +3303,11 @@
     },
     {
       "check": "lift case +44 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +44 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -3188,6 +3327,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +48 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +48 / servo",
       "ok": true,
       "overlap_mm3": 0.0
@@ -3203,12 +3347,22 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +52 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +52 / tower",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "lift case +56 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +56 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -3223,12 +3377,22 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +60 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +60 / tower",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "lift case +64 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +64 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -3243,12 +3407,22 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +68 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +68 / tower",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "lift case +72 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +72 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -3263,12 +3437,22 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +76 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +76 / tower",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "lift case +80 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +80 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -3283,12 +3467,22 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +84 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +84 / tower",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "lift case +88 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +88 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -3303,12 +3497,22 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +92 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +92 / tower",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "lift case +96 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +96 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -3323,6 +3527,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +100 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +100 / tower",
       "ok": true,
       "overlap_mm3": 0.0
@@ -3333,12 +3542,22 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +104 / rear",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +104 / tower",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "lift case +108 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +108 / rear",
       "ok": true,
       "overlap_mm3": 0.0
     },

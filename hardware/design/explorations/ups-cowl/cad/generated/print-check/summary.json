@@ -74,7 +74,7 @@
               "extents_mm": [
                 168.0000002000013,
                 169.8128808037816,
-                93.284157576093
+                93.5781718493088
               ]
             },
             "findings": [
@@ -310,7 +310,7 @@
           }
         ]
       },
-      "step_sha256": "4ce235ebab5d824ba3ed97e2127f44fbf15170deeb9acf6193c28c51d3cb8443"
+      "step_sha256": "1c48ac6b88462046e517eed21ea4596abd43f177ea10118da94805def6ed3be0"
     },
     {
       "id": "chassis",
@@ -542,7 +542,7 @@
           }
         ]
       },
-      "step_sha256": "3bcfb89c9b6b8dd96befbda5bc48887ab488143e22e4086ec853a3698a708cc2"
+      "step_sha256": "e767999445c946738f60a700396bb36fc888d2aa16162deff0fd641cc50e6663"
     },
     {
       "id": "camera_house",

@@ -33,17 +33,18 @@ CASTER_X=4.5       # keep the recessed Pi screw fully inside the caster bore
 CASTER_SHIFT=(CASTER_X,CASTER_Y+62.,0.)
 FLOOR_Y=-68.45
 HEM=20.
-# Front shell retention, independent of the two camera-trim fingers.
-CLIP_X=59.5
-CLIP_Y=-61.55
+# Two rear shell hooks on the strip behind the tyres. The nose-end
+# side catches are unchanged. The floor springs travel towards the tail.
+CLIP_X=59.
 CLIP_HALF=2.5
-BEAM_X=CLIP_X+2.
-BEAM_W=2.
-BEAM_ROOT=-37.5
-BEAM_GAP=1.65
-CAM_THROW=.60
-CAM_PLAY_X=.20
-CAM_PLAY_Z=.15
+CLIP_FRONT=73.4
+BEAM_Y=76.3
+BEAM_W=1.85
+BEAM_ROOT=34.
+BEAM_GAP=1.35
+CAM_THROW=.65
+REAR_PLAY=.20
+CAM_PLAY_Z=.10
 WALL=SHELL_T
 SIDE_R,FRONT_R,REAR_R=18.,16.,30.
 R_PLAN=24.
