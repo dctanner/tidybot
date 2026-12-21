@@ -81,6 +81,26 @@ def camera_house():
     return body.solids()[0].fillet(.6,roots)
 
 
+def front_hook():
+    """Rigid nose hook on a roof-down tapered rib. The floor beam flexes out."""
+    y=CLIP_Y
+    # Overlap the inside of the inclined nose without breaking its outer skin.
+    def root(z):
+        return (NOSE+WALL+S*(MID-z))/C-1.
+    # Narrow to a single apex in the rounded corner, directly above the
+    # loaded edge of the hook. The rib grows from the wall in print order.
+    pad=[(x,v,z) for x in (CLIP_X-2.8,CLIP_X+2.8) for v,z in
+         [(root(23.),23.),(y+3.,23.),(y+3.,25.),(root(29.),29.)]]
+    rib=hull_points(pad+[(BEAM_X,root(40.),40.)])
+    edge=BEAM_X-CAM_PLAY_X
+    ledge=HEM-CAM_PLAY_Z
+    tooth=BEAM_X+CAM_THROW
+    profile=[(CLIP_X-2.,24.),(edge,24.),(edge,ledge),(tooth,ledge),
+             (tooth,HEM-.95),(edge-.25,HEM-2.05),(CLIP_X-2.,HEM-2.05)]
+    wire=b.Wire.make_polygon([(x,y-CLIP_HALF,z) for x,z in profile])
+    return rib+b.Solid.extrude(b.Face(wire),(0,2*CLIP_HALF,0))
+
+
 def shell():
     body=(skin(0.)-skin(WALL))&box(-90,90,-95,90,HEM,130)
     # The stack mount and its four screw heads stay below the roof.
@@ -89,6 +109,8 @@ def shell():
     opening=rrect_prism(-w,w,POD_NOSE-play,POST_BACK+play,play,76.,128.)
     body-=opening
     body+=shell_hooks(union(_boss('x',-47.5,-s,23)[0] for s in (-1,1)))
+    hook=front_hook()
+    body+=hook+hook.mirror(b.Plane.YZ)
     body-=shoulder_cut()
     x,z=SWITCH
     key=hull_points([(u,y,v) for u in (x-1.1,x+1.1) for y in (TAIL-5,TAIL+1)

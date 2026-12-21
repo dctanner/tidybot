@@ -228,10 +228,21 @@ def check(path,source=False):
                    lo[2]>=TRIM_BOTTOM-.001 and hi[2]<=TRIM_BOTTOM+COWL_WALL+.001)
         record(f'trim {d} / only intended clip flex',ok,rigid_overlap_mm3=round(sum(r.volume for r in solids),5))
     # Shell service with both fasteners, camera and housing left installed.
-    # Exclude the deflecting side snaps from the rigid nose check.
+    # The nose crop omits the older side snaps. Keep both new front
+    # springs in the test and bound each intentional rigid contact.
     nose=base & box(-70,70,-78,-40,19,110)
     tower=base & box(-26,26,-17,24,65,125)
-    for z in range(0,112,4):
+    def pair_at_nose(shape):
+        return shape+shape.mirror(b.Plane.YZ)
+    cams=pair_at_nose(box(BEAM_X,BEAM_X+CAM_THROW,CLIP_Y-CLIP_HALF,CLIP_Y+CLIP_HALF,HEM,HEM+3))
+    # Below-floor access just behind the teeth. Check space for a blunt
+    # 1.5 × 2 mm tool, not the strength of the springs or a release force.
+    tool=pair_at_nose(box(BEAM_X-1.5,BEAM_X,-58.5,-56.5,10,22.5))
+    clear('front release access / shell',tool,case)
+    clear('front release access / chassis',tool,base)
+    relief=pair_at_nose(box(BEAM_X+BEAM_W,BEAM_X+BEAM_W+1.25,CLIP_Y-CLIP_HALF,-39.,HEM,HEM+3))
+    clear('front springs / outward relief',relief,base)
+    for z in sorted({*range(0,112,4),.1,.25,1,2,3,4.25,4.5,4.75,5}):
         lifted=case.translate((0,0,z))
         if z<=40:
             gap(f'lift case +{z} / fixed housing',lifted,house,.5)
@@ -240,7 +251,13 @@ def check(path,source=False):
             clear(f'lift case +{z} / fixed Gemini',lifted,cam)
             for depth in (PORT_DEPTH-.15,PORT_DEPTH,PORT_DEPTH+.15):
                 clear(f'lift case +{z} / elbow {depth}',lifted,elbow(depth))
-        clear(f'lift case +{z} / nose',lifted,nose)
+        if CAM_PLAY_Z<z<=4.5:
+            hit=lifted & nose
+            contacts=[s for s in hit.solids() if s.volume>1e-6] if hit else []
+            ok=(len(contacts)==2 and {np.sign(s.center().X) for s in contacts}=={-1,1}
+                and all(abs(overlap(s,cams)-s.volume)<1e-5 for s in contacts))
+            record(f'lift case +{z} / front cams only',ok,rigid_overlap_mm3=round(sum(s.volume for s in contacts),5))
+        else:clear(f'lift case +{z} / nose',lifted,nose)
         if z<=48:clear(f'lift case +{z} / servo',lifted,servo)
         clear(f'lift case +{z} / tower',lifted,tower)
     # Connect from the side before fitting the shell. Only the cable
@@ -309,6 +326,7 @@ def check(path,source=False):
             camera_face_mm=[0,CAM_FACE,CAM_Z],wall_mm=COWL_WALL,radial_play_mm=CAM_PLAY,
             wheel_wall_cm3=wheel_wall().volume/1000,adapter_cm3=plate.volume/1000,main_braces_cm3=sum(s.volume for s in wheel_braces())/1000,
             limitations=['No proof of insulation, torque, cable flex, current capacity or cooling. Manufacturer requires acrylic insulating board.',
+              'Front and side snap contact is a geometric allowance only. Check release, retention, wear and spring recovery on prints.',
               '15 mm upper tier reported dry-fit by owner. Side-exit first-turn allowances are not measured cable routes.',
               'Rearward dressed motor leads are constant-length design envelopes. Check the real four-wire bend, plug access and continuation before assembly.',
               'USB-C boot and cable are gauges. Check connector reach, jacket compression, flex and retention on real parts.',

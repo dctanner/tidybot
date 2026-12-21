@@ -361,24 +361,55 @@ class Layout(unittest.TestCase):
         # Negative control: lateral misalignment at the front lip.
         self.assertGreater(overlap(self.shell.translate((1.,0.,15)),self.house),.1)
 
+    def test_two_front_locks_and_release_pockets(self):
+        for sign in (-1,1):
+            def zone(x0,x1,y0,y1,z0,z1):
+                return box(*sorted((sign*x0,sign*x1)),y0,y1,z0,z1)
+            # Independent gauges on the exported parts, in robot coordinates.
+            tooth=zone(61.5,62.1,-63.2,-59.05,19.45,19.85)
+            self.assertAlmostEqual(overlap(tooth,self.shell),tooth.volume,places=5)
+            beam=zone(61.5,63.5,-63.2,-37.5,20.,23.)
+            self.assertAlmostEqual(overlap(beam,self.floor),beam.volume,places=5)
+            self.assertAlmostEqual(tooth.distance_to(beam),.15,places=5)
+            # The pad must rest on the fixed floor, not just the moving tongue.
+            pad=zone(57.,61.5,-66.,-65.,22.9,23.)
+            self.assertAlmostEqual(overlap(pad,self.floor),pad.volume,places=5)
+            self.assertAlmostEqual(overlap(pad.translate((0,0,.1)),self.shell),pad.volume,places=5)
+            # Clearance gauge: move the working end outwards, not the hook.
+            # This models available space, not a predicted loaded shape.
+            end=zone(61.5,63.5,-63.2,-56.,20.,23.)
+            released=end.translate((sign*.8,0,0))
+            stationary=self.floor-end
+            self.assertLess(overlap(released,stationary),1e-5)
+            for lift in (.25,1,2,3,4):
+                raised=self.shell.translate((0,0,lift))
+                self.assertGreater(overlap(raised,end),.05)
+                self.assertLess(overlap(raised,released),1e-5)
+
     def test_only_snap_ramps_interfere_during_release(self):
-        # Rigid CAD cannot flex the cantilevers. Bound the two intentional
-        # intersections to their 6 mm wide cams during partial engagement.
+        # Bound all four intentional contacts: 5 mm front and 6 mm side cams.
         for lift in (0,1,2,3,4,5,10,20,45,75,95):
             hit=self.shell.translate((0,0,lift)) & self.floor
             solids=[] if not hit else [s for s in hit.solids() if s.volume>1e-6]
             if not 0<lift<5:
                 self.assertFalse(solids,lift)
                 continue
-            self.assertEqual(len(solids),2,lift)
-            self.assertEqual({np.sign(s.center().X) for s in solids},{-1,1})
+            self.assertEqual(len(solids),4,lift)
+            self.assertEqual({(np.sign(s.center().X),s.center().Y<-55) for s in solids},
+                             {(sign,front) for sign in (-1,1) for front in (True,False)})
             for solid in solids:
                 lo,hi=bounds(solid)
                 left,right=sorted([abs(lo[0]),abs(hi[0])])
-                self.assertGreaterEqual(left,SIDE_X-1.95-SIDE_THROW-.001)
-                self.assertLessEqual(right,SIDE_X-1.95+.001)
-                self.assertGreaterEqual(lo[1],SIDE_BOSS_Y-3.001)
-                self.assertLessEqual(hi[1],SIDE_BOSS_Y+3.001)
+                if solid.center().Y<-55:
+                    self.assertGreaterEqual(left,BEAM_X-.001)
+                    self.assertLessEqual(right,BEAM_X+CAM_THROW+.001)
+                    self.assertGreaterEqual(lo[1],CLIP_Y-CLIP_HALF-.001)
+                    self.assertLessEqual(hi[1],CLIP_Y+CLIP_HALF+.001)
+                else:
+                    self.assertGreaterEqual(left,SIDE_X-1.95-SIDE_THROW-.001)
+                    self.assertLessEqual(right,SIDE_X-1.95+.001)
+                    self.assertGreaterEqual(lo[1],SIDE_BOSS_Y-3.001)
+                    self.assertLessEqual(hi[1],SIDE_BOSS_Y+3.001)
                 self.assertGreaterEqual(lo[2],HEM-.001)
                 self.assertLessEqual(hi[2],HEM+3.001)
 

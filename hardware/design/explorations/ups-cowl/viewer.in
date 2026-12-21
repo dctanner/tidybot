@@ -25,10 +25,11 @@ const views=[
  ['Hidden clips','One open-backed surround','Viewed from underneath. Two short spring fingers grow from the front sill and catch behind the saddle shoulders. Both are hidden once seated. Print with the front rim flat on the bed.','Two integral clips · 0.45 mm nominal flex',[.42,1,-1.26],[0,-52,105],110],
  ['Stack mount','Anchor at the PCB screw','The rear PCB screw rail turns up beside its M2.5 land. Drive one K30 from the front into the tower before installing the camera and leads.','Z86.25 · horizontal driver · 4.5 mm entry',[.22,-1,.06],[0,-17,86],56],
  ['Fit surround','Slide on from the front','Fit this part last. Drag the slider towards zero to bring the white surround over the fixed camera. Its short lower sill clears the roof and stops against the seats. Clip flex is not animated.','No screws or USB opening in the surround',[-.74,-1,.54],[0,-75,102],152],
- ['Shell lift','The Gemini stays put','Isolate power, support and remove the arm, free the rocker and cables and release the side snaps. The shell passes vertically over the installed camera. Surround hidden for clarity.','Illustration · snap flex and wiring not shown',[-.78,-1,.69],[0,0,119],331],
+ ['Shell lift','The Gemini stays put','Isolate power, support and remove the arm, free the rocker and cables and release the two nose and two side snaps. The shell passes vertically over the installed camera. Surround hidden for clarity.','Illustration · snap flex and wiring not shown',[-.78,-1,.69],[0,0,119],331],
  ['Rear screws','Recessed slim button heads','Two M3 × 6 screws secure the Gemini from behind. Each 1.65 mm head sits in a 1.85 mm deep counterbore, below the rear face. Measure thread projection before use.','2.8 mm nominal entry · 3 mm maximum',[-.46,1,.48],[0,-42,100],106],
  ['Backplate','A flush, vented rear face','The backplate follows the inside of the rounded trim, with a 0.40 mm seam. Both end at the same rear plane. Thirteen slots open into a 2.45 mm space behind the camera. Cooling has not been tested.','1.85 mm fins · 2.9 × 17 mm openings',[.6,1,.44],[-6,-48,102],116],
- ['Wire guards','Wire channels beside the board','Each curved wall is part of the carrier. Leave the wires inboard and secured away from the open ends. Check both tyres through a full rotation before use.','5.5 mm wiring corridor · 2.45 mm to wheel sweep',[.6,1,1.55],[47,45,59],86]
+ ['Wire guards','Wire channels beside the board','Each curved wall is part of the carrier. Leave the wires inboard and secured away from the open ends. Check both tyres through a full rotation before use.','5.5 mm wiring corridor · 2.45 mm to wheel sweep',[.6,1,1.55],[47,45,59],86],
+ ['Front clips','Two more hooks under the nose','Viewed from underneath. The two front hooks catch under the floor springs. Push the front springs outwards and the side springs inwards to release. Keep all four clear for the first 5 mm of lift.','0.60 mm front overlap · no visible front slots',[.27,.35,-1.5],[60,-55,21],44]
 ];
 const $=id=>document.getElementById(id),canvas=$('stage'),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,4000);cam.up.set(0,0,1);const pieces=[];let renderer,view=0,theta,phi,zoom,span,target;
 function render(){if(!renderer||!target)return;const w=canvas.clientWidth,h=canvas.clientHeight,ratio=w/h;renderer.setSize(w,h,false);const r=.5*span/zoom*Math.max(1,1.17/ratio);Object.assign(cam,{left:-r*ratio,right:r*ratio,top:r,bottom:-r});cam.position.set(Math.sin(theta)*Math.cos(phi),Math.cos(theta)*Math.cos(phi),Math.sin(phi)).multiplyScalar(950).add(target);cam.lookAt(target);cam.updateProjectionMatrix();renderer.render(scene,cam)}
@@ -50,6 +51,7 @@ function layout(){
   if(view===12||view===17)o.visible=['cradle','cameraFix','camera','usb'].includes(g);
   if(view===18)o.visible=['cradle','cameraFix','camera','usb','sleeve'].includes(g);
   if(view===19)o.visible=carrier||['base','drive','wire','guardFix'].includes(g);
+  if(view===20)o.visible=g==='base'||g==='shell';
   if(view===13)o.visible=g==='sleeve';
   if(view===14)o.visible=['boards','cradle','towerFix','base','motor'].includes(g);
   if((view===3||view===16)&&g==='sleeve')o.visible=false;
@@ -66,6 +68,7 @@ function layout(){
    o.position.y+=27.5;o.position.z+=52+lift;
   }
   o.material.color.set(view===18&&g==='cradle'?0xeeeae2:view===12&&g==='usb'?0xe48234:o.userData.col);
+  if(view===20)o.material.color.set(g==='shell'?0x139991:0x647382);
   if(view===15&&g==='sleeve')o.position.y=-motion*.6;
   if(view===9&&g==='shell')o.applyMatrix4(bedPose);
   if(view===11)o.position.z=({fix:-17,plate:0,shield:10,frame1:21,frame2:32})[g]??43;

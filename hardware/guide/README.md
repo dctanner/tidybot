@@ -4,6 +4,8 @@ This branch serves the [UPS-cowl study](../design/explorations/ups-cowl/README.m
 
 Use the matching low shell and chassis. Four **15 mm** male–female upper posts carry the inverted DDSM HAT. Keep the four lower Pi posts at **20 mm**. The stack illustration, purchase schedule and G-11 include this distinction.
 
+The [front shell clips](http://127.0.0.1:8770/#/step/G-14/front-clips) require the matching chassis windows. Two hooks under the nose supplement the two existing side hooks. The camera surround clips are separate.
+
 ## Run locally
 
 From `hardware/`, run `python3 guide/serve.py` and open http://127.0.0.1:8770/. Python 3 and a WebGL 2 browser are enough. The server listens on loopback by default. It verifies the source hashes before starting and serves only selected files and bound derivatives. No private vendor STEP download is required.

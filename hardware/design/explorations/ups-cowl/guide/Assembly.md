@@ -59,7 +59,8 @@ Identify the Pi, lower servo HAT and inverted upper DDSM HAT. Mark the two board
 
 ## Shell and rocker
 
-- **Vertical drop:** Leave the upper arm, rocker and clip-on surround off. Support the robot and lower the one-piece shell vertically around the fixed Gemini and shoulder. Check the two snap cams and the wire path. Stop if the camera or USB lead takes any load.
+- **Vertical drop:** Leave the upper arm, rocker and camera surround off. Check the wire path and lower the shell straight over the fixed Gemini and shoulder. Align all four hooks with their floor openings before pressing above the catches. Do not load the camera or USB plug.
+- **Front clips:** Check underneath both front corners. The two nose hooks must catch under their floor springs, in addition to the two side clips. This view shows one corner; the other mirrors it. For release, support the shell and push each front spring out towards its nearest wheel through the opening just behind the hook. Use a blunt flat tool from below. Release the side springs inwards. Hold all four clear for the first 5 mm of straight lift. Do not pry on the nose.
 - **Rocker:** Insert the low rear rocker only after the shell is seated. Check the terminal clearance with no power. Remove the rocker before lifting the shell.
 
 ## Front surround
@@ -73,6 +74,6 @@ Support the robot and arm. Follow the official SO-101 follower instructions from
 
 ## Review
 
-- **Shell off:** Review the Pi supports, tower anchor, released side snaps, camera clamp, cable drop and UPS clearances. The stack and camera remain on the chassis. Check the mount without its cosmetic surround.
+- **Shell off:** Review the Pi supports, tower anchor, front and side spring windows, camera clamp, cable drop and UPS clearances. The stack and camera remain on the chassis. Check the mount without its cosmetic surround.
 - **Battery side:** Check the UPS hook, both guard screws, cable bends and withdrawal clearance. No live cells. Resolve the insulating board requirement before power.
 - **Backplate:** Confirm the finned face sits flush with the surround, both slim button heads are recessed and the vertical slots are clear. Cooling, motion, torque and physical fit remain unverified.

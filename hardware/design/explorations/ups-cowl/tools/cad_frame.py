@@ -212,10 +212,30 @@ def camera_base():
     return base
 
 
+def front_window():
+    """Right front hook pocket. Leave the spring attached at the rear only."""
+    x,y=BEAM_X,CLIP_Y
+    tip=y-CLIP_HALF+.85
+    back=x+BEAM_W
+    def slot(a,b,c,d):
+        return box(a,b,c,d,HEM-1,HEM+4)
+    # The wider end behind the hook admits a small flat tool from below.
+    cut=slot(CLIP_X-2.45,x,tip-1.4,y+CLIP_HALF+3.5)
+    # Full semicircular ends: no flat slivers at the beam root.
+    cut+=slot(x-1.4,x,y,BEAM_ROOT-.7)
+    cut+=cyl(.7,5.,at=(x-.7,BEAM_ROOT-.7,HEM-1))
+    cut+=slot(x-.1,back+BEAM_GAP,tip-1.4,tip)
+    r=BEAM_GAP/2
+    cut+=slot(back,back+BEAM_GAP,tip-.1,BEAM_ROOT-r)
+    return cut+cyl(r,5.,at=(back+r,BEAM_ROOT-r,HEM-1))
+
+
 def chassis():
     floor=floor_windows(rrect_prism(-81.1,81.1,FLOOR_Y,81.1,21.1,20.,23.)-wheel_floor_relief())
     # Retain main's side locks, not its cover latch cutouts.
     floor+=box(23.5,30.5,46.5,51.5,20.,23.)+box(-30.5,-23.5,46.5,51.5,20.,23.)
+    window=front_window()
+    floor-=window+window.mirror(b.Plane.YZ)
     caster=rear_caster_boss().translate(CASTER_SHIFT) & box(-30,30,FLOOR_Y,-24,22,36)
     seats=[p.translate((0,STACK_SHIFT,0)) for p in pi_supports()]
     rib=guard()

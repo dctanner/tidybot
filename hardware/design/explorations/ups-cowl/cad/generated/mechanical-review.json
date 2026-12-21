@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "22f285d77931b80bc3b7db9e0b4b3a05a5894058a1a62968f4a2da20c9ec4e0c",
+  "manifest_sha256": "810b200271c5b5117c4c9e48c49776c4a60a6dfde1be7037c43724e26f68f528",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -21,6 +21,7 @@
   "main_braces_cm3": 16.807405264495536,
   "limitations": [
     "No proof of insulation, torque, cable flex, current capacity or cooling. Manufacturer requires acrylic insulating board.",
+    "Front and side snap contact is a geometric allowance only. Check release, retention, wear and spring recovery on prints.",
     "15 mm upper tier reported dry-fit by owner. Side-exit first-turn allowances are not measured cable routes.",
     "Rearward dressed motor leads are constant-length design envelopes. Check the real four-wire bend, plug access and continuation before assembly.",
     "USB-C boot and cable are gauges. Check connector reach, jacket compression, flex and retention on real parts.",
@@ -2152,6 +2153,21 @@
       "rigid_overlap_mm3": 0
     },
     {
+      "check": "front release access / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front release access / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front springs / outward relief",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +0 / fixed housing",
       "ok": true,
       "gap_mm": 0.55
@@ -2202,6 +2218,256 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +0.1 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +0.1 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.1 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.1 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.1 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.1 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.1 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.1 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.1 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.1 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.25 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +0.25 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.25 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.25 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.25 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.25 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.25 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.25 / front cams only",
+      "ok": true,
+      "rigid_overlap_mm3": 0.498
+    },
+    {
+      "check": "lift case +0.25 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0.25 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +1 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +1 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +1 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +1 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +1 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +1 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +1 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +1 / front cams only",
+      "ok": true,
+      "rigid_overlap_mm3": 4.2231
+    },
+    {
+      "check": "lift case +1 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +1 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +2 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +2 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +2 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +2 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +2 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +2 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +2 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +2 / front cams only",
+      "ok": true,
+      "rigid_overlap_mm3": 5.54914
+    },
+    {
+      "check": "lift case +2 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +2 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +3 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +3 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +3 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +3 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +3 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +3 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +3 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +3 / front cams only",
+      "ok": true,
+      "rigid_overlap_mm3": 5.54914
+    },
+    {
+      "check": "lift case +3 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +3 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +4 / fixed housing",
       "ok": true,
       "gap_mm": 0.55
@@ -2237,9 +2503,9 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift case +4 / nose",
+      "check": "lift case +4 / front cams only",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 1.32605
     },
     {
       "check": "lift case +4 / servo",
@@ -2248,6 +2514,206 @@
     },
     {
       "check": "lift case +4 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.25 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +4.25 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.25 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.25 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.25 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.25 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.25 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.25 / front cams only",
+      "ok": true,
+      "rigid_overlap_mm3": 0.42767
+    },
+    {
+      "check": "lift case +4.25 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.25 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.5 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +4.5 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.5 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.5 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.5 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.5 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.5 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.5 / front cams only",
+      "ok": true,
+      "rigid_overlap_mm3": 0.02446
+    },
+    {
+      "check": "lift case +4.5 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.5 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.75 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +4.75 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.75 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.75 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.75 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.75 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.75 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.75 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.75 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4.75 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +5 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +5 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +5 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +5 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +5 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +5 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +5 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +5 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +5 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +5 / tower",
       "ok": true,
       "overlap_mm3": 0.0
     },

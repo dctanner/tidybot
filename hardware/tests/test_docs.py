@@ -88,6 +88,10 @@ class Docs(unittest.TestCase):
         self.assertEqual(guide['steps'][12]['scene']['nodes']['ups_adapter']['pivot'],[0,27.5,52])
         self.assertEqual(guide['steps'][12]['scene']['nodes']['hw_guard_screws']['k'][0][1],[0,0,48])
         self.assertAlmostEqual(guide['parts']['hw_guard_screws']['bb'][1][2],55.)
+        clips=guide['steps'][13]['substeps'][1]
+        self.assertEqual(clips['title'],'Front clips')
+        self.assertEqual(set(clips['nodes']),{'body_shell','chassis'})
+        self.assertEqual(clips['at'],guide['steps'][13]['scene']['nodes']['body_shell']['k'][-1][0])
         self.assertFalse(guide["release_approved"])
         for file, digest in guide["generated"]["sources"].items():
             self.assertEqual(sha(ROOT / file), digest, f"guide.json is stale for {file}: regenerate the guide")

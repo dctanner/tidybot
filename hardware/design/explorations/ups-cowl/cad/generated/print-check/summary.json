@@ -310,7 +310,7 @@
           }
         ]
       },
-      "step_sha256": "e055284f13553cb6bdf653fe93d3dff659b018f8a79d3ccdd0e1079f2ae7e392"
+      "step_sha256": "4ce235ebab5d824ba3ed97e2127f44fbf15170deeb9acf6193c28c51d3cb8443"
     },
     {
       "id": "chassis",
@@ -542,7 +542,7 @@
           }
         ]
       },
-      "step_sha256": "cafcbe19ee93298d10b0464ea36bc65f06bbb0b0d84a225af37cc3bfe4bb557b"
+      "step_sha256": "3bcfb89c9b6b8dd96befbda5bc48887ab488143e22e4086ec853a3698a708cc2"
     },
     {
       "id": "camera_house",
