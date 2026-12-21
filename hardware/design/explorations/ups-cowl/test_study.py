@@ -10,7 +10,7 @@ from cad_fixings import self_tapper
 from cad_locks import SIDE_X, SIDE_THROW, SIDE_BOSS_Y
 from cad_wheels import wheel_mount,dressed_lead
 from cad_pi5 import PI_HOLES,PI_SEAT
-from cad_hat_mount import hardware,BEARING,HAT_SEAT
+from cad_hat_mount import hardware,BEARING,HAT_SEAT,TOP
 from release_step import bounds
 from validate_step import overlap
 
@@ -111,11 +111,13 @@ class Layout(unittest.TestCase):
         lands=[f for f in raw.faces() if abs(f.center().Z)<1e-5 and f.normal_at().Z<-.999]
         self.assertGreater(max(f.area for f in lands),18000.)
 
-    def test_stack_mount_and_internal_screws(self):
+    def test_stack_mount_and_recessed_buttons(self):
         self.assertGreater(self.house.distance_to(self.shell),.5)
-        self.assertAlmostEqual(self.house.distance_to(self.cradle),0.,places=5)
+        self.assertGreater(self.house.distance_to(self.cradle),.15)
         self.assertGreater(self.house.distance_to(self.floor),1.)
-        self.assertGreater(self.cradle.distance_to(self.shell),6.)
+        self.assertGreater(self.cradle.distance_to(self.shell),.5)
+        self.assertEqual(len(self.cradle.solids()),1)
+        self.assertAlmostEqual(self.cradle.distance_to(camera()),0.,places=5)
         fix=hardware()
         for i,(x,y) in enumerate(PI_HOLES,1):
             y+=STACK_SHIFT
@@ -124,17 +126,66 @@ class Layout(unittest.TestCase):
             self.assertGreater(overlap(self.cradle,clamp.translate((0,0,-.1))),.5)
             self.assertLess(overlap(self.cradle,cyl(2.4,60,at=(x,y,HAT_SEAT))),1e-5)
             self.assertAlmostEqual(bounds(self.cradle)[0,2],BEARING,places=5)
-        for x,y in CAM_POSTS:
-            tap=self_tapper(x,y,FOOT_Z+FOOT_H,up=False)
+        for x in CAM_SCREWS:
+            tap=camera_button(x)
             self.assertLess(overlap(tap,self.house),1e-5)
             self.assertLess(overlap(tap,self.shell),1e-5)
-            self.assertGreater(overlap(tap,self.cradle),10.)
-            self.assertAlmostEqual(tap.distance_to(camera()),.6,places=4)
-            self.assertGreater(overlap(self.house.translate((0,0,-.1)),
-                                       cyl(4.,1,at=(x,y,FOOT_Z-1))),1.)
-            # The front opening is the only route for the driver.
-            self.assertGreater(overlap(self.house,cyl(3.,50,at=(x,y,FOOT_Z+FOOT_H))),1.)
-            self.assertLess(overlap(self.house,box(x-7,x+7,-90,y+7,99.,110.)),1e-5)
+            self.assertLess(overlap(tap,self.cradle),1e-5)
+            self.assertGreater(overlap(tap.translate((0,-.1,0)),self.cradle),1.)
+            self.assertAlmostEqual(POST_BACK-bounds(tap)[1,1],.2,places=5)
+            self.assertAlmostEqual(BACK-bounds(tap)[0,1],2.8,places=5)
+            self.assertLess(overlap(self.cradle,cyl(3.19,2.,'y',(x,BACK+3.2,CAM_Z))),1e-5)
+            self.assertGreater(overlap(self.cradle,cyl(3.3,2.,'y',(x,BACK+3.2,CAM_Z))),1.)
+
+    def test_vertical_tower_anchor(self):
+        x,y=TOWER_ANCHOR
+        screw=self_tapper(x,y,TOP,up=False)
+        self.assertLess(overlap(screw,self.cradle),1e-5)
+        self.assertAlmostEqual(overlap(screw,self.floor),math.pi*(1.5**2-1.25**2)*4.5,places=4)
+        self.assertGreater(overlap(screw.translate((0,0,-.1)),self.cradle),.5)
+        self.assertLess(overlap(cyl(1.24,6.39,at=(x,y,BEARING-6.39)),self.floor),1e-5)
+        self.assertGreater(overlap(cyl(1.24,6.6,at=(x,y,BEARING-6.6)),self.floor),.8)
+        driver=cyl(4.,90.,at=(x,y,TOP))
+        self.assertGreater(driver.distance_to(self.floor),1.)
+        self.assertLess(overlap(self.cradle,driver),1e-5)
+        self.assertLess(overlap(self.shell,screw),1e-5)
+        self.assertGreater(overlap(self.cradle.translate((0,0,20)),self.floor),.5)
+        self.assertLess(overlap(self.cradle.translate((0,-4,20)),self.floor),1e-5)
+
+    def test_flush_backplate_and_perimeter_seam(self):
+        # Compare the actual STEP rear faces, not the assembly datums.
+        def rear_face(part):
+            return max((f for f in part.faces() if f.geom_type==b.GeomType.PLANE
+                        and f.normal_at().Y>.9999),key=lambda f:f.area)
+        panel,rim=map(rear_face,(self.cradle,self.house))
+        self.assertAlmostEqual(panel.center().Y,rim.center().Y,places=5)
+        self.assertAlmostEqual(panel.center().Y,POST_BACK,places=5)
+        self.assertAlmostEqual(panel.distance_to(rim),.4,places=4)
+        # The upper corners share the surround's arc centre. Sample the
+        # curved reveal, including the tangent onto the vertical sides.
+        for sign in (-1,1):
+            for theta in np.linspace(0,math.pi/2,9):
+                for radius,occupied in ((5.,(True,False)),(5.25,(False,False)),(5.5,(False,True))):
+                    q=(sign*(40+radius*math.cos(theta)),POST_BACK-.3,114.5+radius*math.sin(theta))
+                    self.assertEqual((self.cradle.is_inside(q),self.house.is_inside(q)),occupied)
+
+    def test_through_vents_and_fin_webs(self):
+        # Pass a real gauge from outside into the camera air gap. Check
+        # full-depth material next to each slot, not just the surface.
+        centres=sorted(VENT_X)
+        self.assertEqual(len(centres),13)
+        for x in centres:
+            clear=box(x-1.4,x+1.4,BACK+.05,POST_BACK+1,101.,114.8)
+            self.assertLess(overlap(self.cradle,clear),1e-5)
+            for z in (100.85,114.95):
+                self.assertLess(overlap(self.cradle,cyl(1.44,6,'y',(x,BACK+.05,z))),1e-5)
+        for a,c in zip(centres,centres[1:]):
+            if c-a>5:continue  # solid screw islands between the three banks
+            x=(a+c)/2
+            web=box(x-.9,x+.9,POST_BACK-2.6,POST_BACK,101.,114.8)
+            self.assertAlmostEqual(overlap(web,self.cradle),web.volume,places=4)
+        gap=box(-16.,16.,BACK+.01,POST_BACK-2.61,99.,116.)
+        self.assertLess(overlap(gap,self.cradle),1e-5)
 
     def test_camera_wrap_and_right_angle_exit(self):
         # Sample on a full cross-section forward of the port, clear of the roof.
@@ -154,29 +205,47 @@ class Layout(unittest.TestCase):
             self.assertLess(overlap(self.shell,elbow(d)),1e-5)
             self.assertLess(overlap(self.house,elbow(d)),1e-5)
         self.assertLess(overlap(camera(),elbow()),1e-5)
-        self.assertGreater(overlap(self.house,elbow().translate((-2.,0,0))),1.)
+        self.assertGreater(overlap(self.house,elbow().translate((-4.,0,0))),1.)
 
     def test_no_wings_and_lower_corners_square(self):
         self.assertAlmostEqual(self.shell.distance_to(self.house),.55,places=4)
         lo,hi=bounds(self.house)
         self.assertAlmostEqual(hi[0]-lo[0],95.,places=4)
         for sign in (-1,1):
-            # Former crescent gap: the outer corner extends below the roof.
-            self.assertTrue(self.house.is_inside((sign*47.45,POD_NOSE+.1,90.95)))
-            self.assertFalse(self.house.is_inside((sign*47.45,POD_NOSE+.1,120.85)))
+            self.assertTrue(self.house.is_inside((sign*47.45,POD_NOSE+.1,TRIM_BOTTOM+.05)))
+            self.assertFalse(self.house.is_inside((sign*47.45,POD_NOSE+.1,CROWN_Z-.05)))
             for u,v in [(48.1,-62.),(55.,-62.),(57.,-49.),(59.5,-62.)]:
                 self.assertTrue(self.shell.is_inside((sign*u,v,roof(v)-.6)))
                 self.assertFalse(self.house.is_inside((sign*u,v,roof(v)-.6)))
 
-    def test_cable_notch_open_at_rear(self):
-        # Rear entry into a round seat; the plug passes above the throat.
-        for v,r in [(PORT_Y,NOTCH_R),(BACK,THROAT/2),(BACK+2.9,THROAT/2)]:
-            for off,material in [(-.04,False),(.04,True)]:
-                self.assertEqual(self.house.is_inside((CORD_X+r+off,v,92.)),material)
+    def test_open_bottom_no_usb_aperture(self):
+        self.assertLess(overlap(self.house,box(-43,43,-43,-32,90.,116.)),1e-5)
         for u in (-46.,46.):
-            self.assertTrue(self.house.is_inside((u,PORT_Y,CAM_Z)))
-        self.assertFalse(self.house.is_inside((CORD_X,BACK+1,CAM_Z)))
+            skin=box(u-.2,u+.2,-68,-34.1,93.,112.)
+            self.assertAlmostEqual(overlap(self.house,skin),skin.volume,places=4)
+        self.assertLess(overlap(cyl(2.9,23.,at=(CORD_X,PORT_Y,80.)),self.cradle),1e-5)
         self.assertGreater(elbow().distance_to(self.cradle),.7)
+
+    def test_last_on_trim_and_concealed_cams(self):
+        # The shell and elbow are in place. Only the cantilever noses may
+        # pass through the two guide cheeks, not the top or the front rim.
+        for d in (40,36,29,20,16,14,10,6,3,1,0):
+            trim=self.house.translate((0,-d,0))
+            self.assertGreater(trim.distance_to(self.shell),.5,d)
+            self.assertGreater(trim.distance_to(elbow()),1.,d)
+            self.assertGreater(trim.distance_to(camera()),.4,d)
+            hit=trim & self.cradle
+            if d==0 or d>=16:
+                self.assertLess(overlap(trim,self.cradle),1e-5)
+            else:
+                self.assertEqual(len(hit.solids()),2)
+                for s in hit.solids():
+                    lo,hi=bounds(s)
+                    self.assertTrue(28.049<=min(abs(lo[0]),abs(hi[0])))
+                    self.assertTrue(max(abs(lo[0]),abs(hi[0]))<=28.501)
+                    self.assertLess(hi[2],CAM_BOTTOM)
+        # Positive stop against the two saddle toes on over-insertion.
+        self.assertGreater(overlap(self.house.translate((0,.6,0)),self.cradle),1.)
 
     def test_no_front_service_opening(self):
         # The raked surface should intersect a forward ray across the old
@@ -200,11 +269,8 @@ class Layout(unittest.TestCase):
         self.assertGreater(overlap(tail,box(-11.5,11.5,44,83.5,30.5,53.5)),1.)
 
     def test_shell_lifts_past_fixed_housing(self):
-        # A fixed camera and two seated screws remain on the chassis. Include
-        # the back screw heads: they sit aft of the nominal housing footprint.
-        fixed=b.Compound(children=[self.house, camera(), elbow(),
-            *(self_tapper(x,y,FOOT_Z+FOOT_H,up=False) for x,y in CAM_POSTS),
-            *(cyl(2.85,1.8,'y',(x,BACK+CAM_GRIP,CAM_Z)) for x in CAM_SCREWS)])
+        fixed=b.Compound(children=[self.house,self.cradle,camera(),elbow(),
+            *(camera_button(x) for x in CAM_SCREWS)])
         for z in (0,.5,1,2,3,5,7,10,13,15,17,21,25,29,32,36,40):
             self.assertGreater(self.shell.translate((0,0,z)).distance_to(fixed),.5,z)
         # Negative control: lateral misalignment at the front lip.

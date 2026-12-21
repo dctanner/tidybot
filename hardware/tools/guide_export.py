@@ -14,6 +14,7 @@ import numpy as np
 import trimesh
 import guide_data as GD
 import guide_steps as GS
+import guide_study as study
 from textcad import verify_export
 from textcad_catalog import ROOT, CATALOGUE, VIEW_FROM_ROBOT, read_catalogue, part_transform, require_placement, sha, verify_hashes
 
@@ -22,14 +23,16 @@ from textcad_paths import selected
 ASSEMBLY = selected()['assembly']
 PRINTS = selected()['prints']
 HARDWARE = ROOT / 'cad/generated/hardware/hardware.json'
-BAMBU_INDEX = ROOT / 'cad/bambu/profiles.json'
-BAMBU_README = 'cad/bambu/README.md'
+BAMBU_INDEX = ROOT / study.OUT / 'profiles.json'
+BAMBU_README = GD.GUIDE+'/Profiles.md'
 GUIDE_INPUTS = ['cad/current-consumers.json', 'tools/textcad_paths.py', 'tools/guide_data.py', 'tools/guide_steps.py', 'tools/guide_export.py',
                 'tools/guide_validate.py', 'guide/app.js', 'guide/index.html', 'guide/app.css', 'guide/serve.py',
-                'guide/wrist-mount.png', 'guide/wheel-mount.png', 'design/review/Chassis-review.png']
-HOLD = ('Unbuilt prototype. Check the caster seats, thread retention, shoulder interference, board isolation, '
-        'inward Gemini USB elbow, battery withdrawal and stability under load. Wrist saddle on hold for servo clearance. '
-        'Power, motion and cooling are not qualified.')
+                'guide/wrist-mount.png', 'guide/wheel-mount.png','cad/bambu/profiles.json',
+                'cad/bambu/process/tidybot_shell_petg.json',study.STUDY+'/cad/generated/mechanical-review.json',
+                study.STUDY+'/01-One-piece-shell.jpg',study.STUDY+'/02-Layout.jpg',study.STUDY+'/07-Tower-anchor.jpg']
+HOLD = ('Unpowered mechanical study. The lower acrylic insulation required by Waveshare is absent. '
+        'No live cells, charging, power or motion. Wrist mount on hold for servo clearance. '
+        'Fit, stability, thread retention and cooling still require physical checks.')
 
 
 DRAWN = ('Purchased parts are illustrative; select a part to see how it is represented. '
@@ -85,9 +88,9 @@ def hardware_nodes():
     return record, meta
 
 
-def bambu_profiles():
+def bambu_profiles(write=False):
     """Load Bambu Studio A1 mini profiles and return (index_data, bound_hashes)."""
-    raw = json.loads(BAMBU_INDEX.read_text())
+    raw = study.profiles(write)
     hashes = {rel(BAMBU_INDEX): sha(BAMBU_INDEX), BAMBU_README: sha(ROOT / BAMBU_README)}
     filaments = {}
     for mat, path in raw['filaments'].items():
@@ -119,7 +122,9 @@ def bambu_profiles():
 
 def print_record(p, receipt, bambu_for_part):
     official = p['kind'] != 'custom'
-    preview = p['selected']['file'] if official else rel(PRINTS / (p['id'] + '.stl'))
+    changed = p['id'] in study.CHANGED
+    preview = (p['selected']['file'] if official else study.OUT+'/'+p['id']+'.stl' if changed
+               else rel(PRINTS / (p['id'] + '.stl')))
     mesh = trimesh.load(ROOT / preview, force='mesh', process=False)
     check = p['print_check']
     if official:
@@ -127,14 +132,18 @@ def print_record(p, receipt, bambu_for_part):
         status = 'Not checked: print-check cannot read STL files. Not yet printed.'
     else:
         note = 'STEP file in print orientation. The preview is a mesh made from it.'
-        if p['id'] == 'body_front_panel': note += ' Rear battery cover. Exterior face down; keep both release tabs free.'
+        if changed:
+            notes = dict(
+                chassis='Floor down. Inspect the caster bridge and the blind Ø2.5 pilot on the right side of the tower.',
+                body_shell='Broad exterior roof down. One print; no separate hatch. Classic walls, 15% infill, no brim.',
+                camera_base='PCB lands down. Keep the vertical tower tab flat, both M3 recesses open and all 13 vent slots clear.',
+                camera_house='Front rim down, fingers rising vertically. This part clips on last and needs no USB hole.',
+                ups_adapter='Flat underside down. Inspect both tongues, countersinks and four 6.5 mm pads.')
+            note += ' '+notes[p['id']]
         elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
-        elif p['id'] == 'body_shell': note += ' Roof down. Inspect the 87 mm camera-window bridge, shoulder opening and lead slot. Pair with the level Gemini holder.'
-        elif p['id'] == 'chassis': note += ' Floor down, hollow Pi posts and shoulder tower up. Inspect the wheel braces and recessed caster seat.'
-        elif p['id'] == 'gemini_holder': note += ' Flat mounting face down. Check both level pads, the countersink, rib and 1.2 mm screw lands. Measure clearance over P2.'
         elif p['id'].startswith('wheel_mount_'): note += ' Recessed inboard face down, raised stops up. Check the countersinks, both locknut slots and flat foot seats.'
         status = f"print-check on the STEP file: {check['status']}. Inspect the slice before printing."
-        if not receipt['checks'][p['id']]['mesh']['watertight']:
+        if not changed and not receipt['checks'][p['id']]['mesh']['watertight']:
             status += ' The derived STL has an open edge: slice from the STEP file.'
     return dict(id=p['id'], qty=p['qty'], material=p['material'] + ' / ' + p['color'], so101=official,
                 file=p['selected']['file'], sha256=p['selected']['sha256'], preview=preview, preview_sha256=sha(ROOT / preview),
@@ -142,7 +151,8 @@ def print_record(p, receipt, bambu_for_part):
                 volume_note='Solid CAD volume, not sliced plastic.', note=note, status=status,
                 print_check=check, provenance=p['provenance'], orientation_html=GD.inline(note),
                 supports=('Use automatic build-plate supports. Clear the caster seat and all four Pi access bores.'
-                          if p['id']=='chassis' else 'Check the layers and supports in the slicer.'), settings=[],
+                          if p['id']=='chassis' else 'Supports off in the trial profile. Inspect the slice before printing.'
+                          if changed else 'Check the layers and supports in the slicer.'), settings=[],
                 bambu=bambu_for_part,
                 print_step='G-03' if p['id'] == GS.OPTIONAL else 'G-02' if official else 'G-01', used_in=[])
 
@@ -153,8 +163,10 @@ def build(write=True):
     meta = native_nodes(catalogue, assembly)
     hardware, hw_meta = hardware_nodes()
     if set(hw_meta) & set(meta): raise ValueError('Hardware ids clash with printed parts')
-    meta.update(hw_meta)
-    bom = GD.parse_bom()
+    inventory=study.inventory(catalogue)
+    meta,study_inputs=study.assets(inventory,rel(ASSEMBLY/'assembly.glb'),meta,hardware,hw_meta,write)
+    hw_meta={n:v for n,v in meta.items() if v['kind']=='purchased'}
+    bom = GD.study_bom()
     item_ids = {}
     keys = {key for key, _ in GS.BOM_USE}
     if {m['bom'] for m in hw_meta.values()} - keys - set(GS.HARDWARE_USE):
@@ -179,7 +191,7 @@ def build(write=True):
     for i, (title, source, heading, focus, mode) in enumerate(GS.STEPS, 1):
         sid = f'G-{i:02d}'
         focus = list(focus)
-        if mode == 'custom': focus = [p['id'] for p in catalogue['parts'] if p['kind'] == 'custom' and p['id'] != GS.OPTIONAL]
+        if mode == 'custom': focus = [p['id'] for p in inventory if p['kind'] == 'custom' and p['id'] != GS.OPTIONAL]
         if mode == 'final': focus = [n for n in meta if n != GS.OPTIONAL]
         nodes = {n: dict(s='old', g=1) for n in sorted(installed)} if mode == 'add' else {}
         animated = mode in ('add', 'bench')
@@ -189,24 +201,7 @@ def build(write=True):
                 nodes[n]['k'] = [[round(j*.12, 2), meta[n]['explode'] if n in hw_meta else GS.explode(n)], [round(1.1+j*.12, 2), [0, 0, 0]]]
             if mode == 'add':
                 installed.add(n)
-        if i == 8:
-            nodes['chassis'].pop('k')
-        if i == 14:
-            for n in ('body_shell','hw_button'):
-                nodes[n]['k']=[[0,[0,0,125]],[1.1,[0,0,0]]]
-        if i == 15:
-            from cad_front_panel import HINGE,SWING_DEG
-            from datums import PANEL_FRAME
-            # These are the mating references, not moving with the panel.
-            for n in ('body_shell','chassis','hw_pack'):
-                nodes[n]=dict(s='focus')
-            a=np.deg2rad(SWING_DEG)
-            up,out=PANEL_FRAME[:3,1],PANEL_FRAME[:3,2]
-            unhook=-4*(up*np.cos(a)-out*np.sin(a))
-            start=unhook+36*(up*np.sin(a)+out*np.cos(a))
-            nodes['body_front_panel'].update(
-                k=[[0,start.tolist()],[.3,unhook.tolist()],[.5,[0,0,0]]],
-                hinge=dict(pivot=(PANEL_FRAME@[0,*HINGE,1])[:3].tolist(),angle=SWING_DEG,close=[.5,1.1]))
+        duration=GS.motion(i,nodes)
         notes = [HOLD]
         if mode == 'instruction': notes.append('No 3D view for this step.')
         elif mode == 'reference': notes.append('The wrist camera mount is shown on its own, not placed on the arm. The camera, cable and screws are not modelled.')
@@ -224,6 +219,8 @@ def build(write=True):
             missing = [n for n in shown if n not in meta]
             if missing: raise ValueError(f'{sid} sub-step {key}: unknown parts {missing}')
             sub = dict(title=sub_title, html=sub_html, nodes=list(shown), az=view[0] if view else None)
+            if key=='**Tower anchor:**':
+                sub.update(focus='hw_tower_screw',el=58,hide_context=True)
             if mode == 'final': sub['hide_context'] = True
             substeps.append(sub)
         steps.append(dict(id=sid, stage=0 if i <= 3 else 1 if i <= 7 else 2, title=title,
@@ -238,12 +235,13 @@ def build(write=True):
                                 'Tools': 'Drivers for the listed fasteners. Tool access has not been checked.',
                                 'Cautions': HOLD, 'Check': 'A tick here is your own progress mark, not a test result.'},
                           gates=[], open_items=[], substeps=substeps,
-                          scene=dict(nodes=nodes, mode=mode, preview=not animated, dur=round(1.1+(len(focus)-1)*.12, 2) if animated else 0,
+                          scene=dict(nodes=nodes, mode=mode, preview=not animated, dur=duration,
                                      cam=dict(az=35 if i in GS.REAR_VIEW else 235, el=-28 if i in (8,9) else 22, zoom=.9, frame='hi'), notes=notes)))
-    bambu_info, bambu_hashes = bambu_profiles()
-    records = [print_record(p, prints, bambu_info['parts'][p['id']]) for p in catalogue['parts']]
+    bambu_info, bambu_hashes = bambu_profiles(write)
+    records = [print_record(p, prints, bambu_info['parts'][p['id']]) for p in inventory]
     for p in records: p['used_in'] = [s['id'] for s in steps if p['id'] in s['printed'] and s['stage'] > 0]
     inputs = dict(catalogue['inputs_sha256'])
+    inputs.update(study_inputs)
     inputs.update(hardware['inputs_sha256'])
     inputs.update(bambu_hashes)
     inputs[rel(HARDWARE)] = sha(HARDWARE)
@@ -265,20 +263,21 @@ def build(write=True):
     inputs = {k:v for k,v in inputs.items() if not k.startswith('cad/vendor/')}
     inputs.update({rel(p):sha(p) for p in (ROOT/'cad/sources').rglob('provenance.json')})
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
-                assembly=dict(file=rel(ASSEMBLY/'assembly.glb'), sha256=sha(ASSEMBLY/'assembly.glb')),
-                hardware=dict(file=hardware['glb'], sha256=hardware['glb_sha256']), arm_pose=assembly['pose']),
+                assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
+                hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
+                revision='ups-cowl-tower',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],
                           filaments=bambu_info['filaments'], processes=bambu_info['processes']),
-               stages=[dict(n=n, name=name, steps=[s['id'] for s in steps if s['stage'] == n]) for n, name in enumerate(['Print', 'Prepare and test power', 'Assemble and test'])],
+               stages=[dict(n=n, name=name, steps=[s['id'] for s in steps if s['stage'] == n]) for n, name in enumerate(['Print', 'Unpowered preparation', 'Mechanical assembly'])],
                printer=dict(name='Bambu A1 mini', limit=[170, 170, 175], bed=180,
-                            totals=dict(custom_definitions=sum(p['kind'] == 'custom' for p in catalogue['parts']), so101_definitions=sum(p['kind'] != 'custom' for p in catalogue['parts']))),
+                            totals=dict(custom_definitions=sum(p['kind'] == 'custom' for p in inventory), so101_definitions=sum(p['kind'] != 'custom' for p in inventory))),
                printing=dict(fits=[], so101_note='Six unmodified official PLA+ arm STL files in their supplied orientation. The wrist camera holder is a separate custom PETG print.'),
                tools='Short arm of a 2 mm hex key for Gemini, slim driver for Pi posts, calipers, pilot gauges, M2 tap and 1.6 mm drill, multimeter and protected power-test equipment.',
-               carries=[f'{len(prints["parts"])-1} printed parts are placed in the model. The wrist camera mount is shown on its own.',
+               carries=[f'{len(records)-1} printed parts are placed in the model. The wrist camera mount is shown on its own.',
                         f'{len(hw_meta)} purchased parts and leads are drawn for orientation, not fit checks. Gold marks the wheel locknuts.'],
-               unmodelled_hardware=catalogue['unmodelled_hardware'], open_items=[dict(id='HOLD', severity='hold', html=HOLD, action_html='See docs/STATUS.md and VALIDATION.md.')],
+               unmodelled_hardware=catalogue['unmodelled_hardware'], open_items=[dict(id='HOLD', severity='hold', html=HOLD, action_html='See the UPS isolation hold and mechanical review.')],
                release_approved=False)
     verify_hashes(inputs)
     if write:

@@ -8,7 +8,7 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 
 | Part | Exit | Fail | Warn |
 |---|---:|---:|---:|
-| `body_shell` | 0 | 0 | 25 |
+| `body_shell` | 0 | 0 | 17 |
 | `chassis` | 0 | 0 | 11 |
 | `camera_house` | 0 | 0 | 0 |
 | `camera_base` | 0 | 0 | 0 |
@@ -26,20 +26,12 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 | `bed_bevel` | warn | 50.99 | [164.6, 165.93, 0.75] | 38deg face meets the build plate over 51.0mm2, which is polish on the first layer |
 | `bed_bevel` | warn | 48.49 | [164.6, 14.14, 0.75] | 38deg face meets the build plate over 48.5mm2, which is polish on the first layer |
 | `bed_bevel` | warn | 243.03 | [169.6, 90.04, 0.75] | 38deg face meets the build plate over 243.0mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 2.11 | [42.11, 125.77, 1.22] | 4deg face meets the build plate over 2.1mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 2.11 | [42.11, 123.69, 1.22] | 4deg face meets the build plate over 2.1mm2, which is polish on the first layer |
 | `bed_bevel` | warn | 2.11 | [42.11, 161.41, 1.18] | 10deg face meets the build plate over 2.1mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 52.56 | [53.27, 125.6, 1.2] | 10deg face meets the build plate over 52.6mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 231.72 | [90.0, 123.52, 1.2] | 10deg face meets the build plate over 231.7mm2, which is polish on the first layer |
 | `bed_bevel` | warn | 231.72 | [90.0, 161.58, 1.2] | 10deg face meets the build plate over 231.7mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 2.11 | [137.89, 123.69, 1.22] | 10deg face meets the build plate over 2.1mm2, which is polish on the first layer |
 | `bed_bevel` | warn | 2.11 | [137.89, 161.41, 1.18] | 4deg face meets the build plate over 2.1mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 2.3 | [64.23, 123.91, 1.22] | 4deg face meets the build plate over 2.3mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 13.9 | [67.5, 123.72, 1.2] | 10deg face meets the build plate over 13.9mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 2.11 | [137.89, 125.77, 1.22] | 10deg face meets the build plate over 2.1mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 2.3 | [70.77, 123.91, 1.22] | 10deg face meets the build plate over 2.3mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 52.56 | [126.73, 125.6, 1.2] | 10deg face meets the build plate over 52.6mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 92.93 | [90.0, 125.6, 1.2] | 10deg face meets the build plate over 92.9mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 2.3 | [115.77, 123.91, 1.22] | 10deg face meets the build plate over 2.3mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 13.9 | [112.5, 123.72, 1.2] | 10deg face meets the build plate over 13.9mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 2.3 | [109.23, 123.91, 1.22] | 4deg face meets the build plate over 2.3mm2, which is polish on the first layer |
 | `concave_cosmetic` | warn | 0.73 | [90.0, 169.4, 2.69] | 0.7mm strip sitting in a concave junction over 91.7mm2, which is polish where a structural chamfer belongs |
 | `min_wall` | warn | 0.874 | [16.31, 151.13, 74.36] | 0.87mm section, under the 1.00mm this printer lays down reliably |
 | `sliver` | warn | 0.048 | [62.0, 8.63, 30.1] | 16 faces under 1.0mm2, 0 accounted for |
@@ -58,7 +50,7 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 | `hole_ceiling` | warn | 2.9 | [97.0, 19.98, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
 | `min_wall` | warn | 0.623 | [108.26, 78.64, 21.0] | 0.62mm section, under the 1.00mm this printer lays down reliably |
 | `overhang` | warn | 35.2 | [94.44, 34.47, 7.0] | 35mm bridge over 935.5mm2, past the 30mm this printer spans |
-| `sliver` | warn | 0.071 | [38.4, 157.68, 31.9] | 10 faces under 1.0mm2, 0 accounted for |
+| `sliver` | warn | 0.071 | [38.4, 157.68, 31.9] | 11 faces under 1.0mm2, 0 accounted for |
 
 ## ups_adapter
 

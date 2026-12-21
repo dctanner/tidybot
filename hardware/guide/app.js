@@ -41,7 +41,8 @@ const source = p => offer(p).source_html;
 const bomByKey = new Map([...G.bom.purchased, ...G.bom.hardware].map(p => [p.code || p.id, p]));
 const stepSource = key => `<span data-shop="${esc(key)}">${source(bomByKey.get(key))}</span>`;
 const subtotal = items => money(items.reduce((sum, p) => sum + p.qty * (offer(p).unit ?? 0), 0));
-const unpriced = () => buyHardware.filter(p => offer(p).unit === null).length;
+const unpriced = () => [...buyParts, ...buyHardware].filter(p => offer(p).unit === null).length;
+const study = '/design/explorations/ups-cowl/';
 function estimate(p) {
   const {unit, allowance} = offer(p);
   if (unit === null) return '<span class="estimate">TBD</span>';
@@ -84,13 +85,9 @@ $('#country').onchange = e => {
 };
 // Recheck only the affected assemblies. Keep paid amounts, measured spare
 // counts and progress on the unchanged bolted wheels.
-const mountRevision = 'level-gemini';
-if (P.mountRevision === 'level-chassis') {
-  for (const id of ['gemini_holder','body_shell']) delete P.printed[id];
-  for (const id of ['G-01','G-04','G-11','G-13','G-14','G-18']) delete P.steps[id];
-  P.mountRevision = mountRevision;
-} else if (P.mountRevision !== mountRevision) {
-  const sameWrist = ['snug-slots','fixed-gemini','camera-cradle','slim-shoulder','tower-lip','motor-wrap','caster-cup','close-roof'].includes(P.mountRevision);
+const mountRevision = G.generated.revision;
+if (P.mountRevision !== mountRevision) {
+  const sameWrist = ['level-gemini','level-chassis','snug-slots','fixed-gemini','camera-cradle','slim-shoulder','tower-lip','motor-wrap','caster-cup','close-roof'].includes(P.mountRevision);
   if (!sameWrist && P.mountRevision !== 'bolted-wheels') {
     if (P.mountRevision !== 'horn-lock') delete P.hardware[horn.code];
     for (const id of ['wheel_mount_left','wheel_mount_right']) delete P.printed[id];
@@ -101,7 +98,8 @@ if (P.mountRevision === 'level-chassis') {
     if (!PRINTS.some(p => p.id === id) || ['chassis','gemini_holder','body_shell','body_front_panel'].includes(id)) delete P.printed[id];
   }
   if (!sameWrist) { delete P.printed.wrist_camera_mount; delete P.steps['G-03']; delete P.steps['G-17']; }
-  for (const id of ['G-01','G-04','G-08','G-09','G-10','G-11','G-12','G-13','G-14','G-15','G-16','G-18']) delete P.steps[id];
+  delete P.hardware['F-K30']; // three caster + one tower + two UPS screws
+  for (const id of ['G-01','G-04','G-05','G-06','G-07','G-08','G-09','G-11','G-12','G-13','G-14','G-15','G-16','G-18']) delete P.steps[id];
 }
 P.hornSpares = Number.isInteger(P.hornSpares) ? Math.min(horn.qty,Math.max(0,P.hornSpares)) : 0;
 const orderHardware = () => buyHardware.map(h => h === horn ?
@@ -158,6 +156,11 @@ for (const src of [gltf.scene, hwGltf.scene]) src.traverse(o => {
   o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1);
   o.updateMatrix(); o.userData.group = id;
   o.material = o.material.clone(); o.material.side = THREE.DoubleSide;
+  // The STEP display meshes have no specified surface colour. Do not
+  // multiply the chosen filament colour by a generic grey vertex field.
+  if (PARTS[id].kind === 'printed') o.material.vertexColors = false;
+  o.material.metalness = .06;
+  o.material.roughness = .68;
   o.castShadow = o.receiveShadow = true;
   // display only: graphite / black parts are lifted toward grey so their features read against each other;
   // purchased parts carry their own vertex colours, so their material colour stays white
@@ -198,6 +201,7 @@ function paint() {
     m.color.copy(n.base); m.emissive.setRGB(0, 0, 0);
     // purchased parts keep their vendor colours and glow instead of being tinted
     const own = n.meta.kind === 'purchased';
+    if (S.sub>=0 && S.step.substeps[S.sub].focus && id==='camera_base') m.color.set(0x329f9b);
     if (hi && S.step.scene.mode !== 'final') { if (!own) m.color.lerp(ACC, .5); m.emissive.copy(ACC).multiplyScalar(own ? .16 : .22); }
     if (sel) { if (!own) m.color.lerp(SEL, .55); m.emissive.copy(SEL).multiplyScalar(own ? .35 : .45); }
     const g = ghost && !sel;
@@ -215,16 +219,7 @@ function place() {
     if (d.o) _a.add(r2t(d.o, _b));
     if (S.explode > 0) _a.addScaledVector(r2t(n.meta.explode, _b), S.explode);
     n.mesh.position.copy(_a);
-    if (id === 'body_front_panel') {
-      const close = d.hinge?.close;
-      const amount = close ? 1 - ease(THREE.MathUtils.clamp((S.t-close[0])/(close[1]-close[0]),0,1)) : 1;
-      n.mesh.rotation.x = THREE.MathUtils.degToRad((d.hinge?.angle ?? 0)*amount);
-      if (d.hinge) {
-        const pivot = r2t(d.hinge.pivot, _b);
-        n.mesh.position.add(pivot).sub(_c.copy(pivot).applyQuaternion(n.mesh.quaternion));
-      }
-    }
-    if (!isGhost(id, d)) lo = Math.min(lo, d.hinge ? new THREE.Box3().setFromObject(n.mesh).min.y : n.meta.bb[0][2] / 1000 + _a.y);
+    if (!isGhost(id, d)) lo = Math.min(lo, n.meta.bb[0][2] / 1000 + _a.y);
   }
   ground.position.y = (isFinite(lo) ? lo : 0) - .0005;
   S.dirty = true;
@@ -235,10 +230,6 @@ function frameBox(sc, which) {
     const hi = isHi(d);
     if (which === 'hi' && !hi) continue;
     if (which === 'all' && d.s === 'ghost' && !S.step.scene.preview) continue;
-    if (d.hinge) {
-      box.expandByObject(NODES[id].mesh);
-      if (!d.hinge.close) continue;
-    }
     const bb = NODES[id].meta.bb, offs = [[0, 0, 0]];
     if (d.k) for (const k of d.k) offs.push(k[1]);
     for (const o of offs) for (const cx of [0, 1]) for (const cy of [0, 1]) for (const cz of [0, 1]) {
@@ -262,6 +253,8 @@ function stepView() {
   const c = S.step.scene.cam, box = frameBox(curNodes(), S.sub >= 0 ? 'hi' : c.frame);
   const az = S.sub >= 0 && S.step.substeps[S.sub].az != null ? S.step.substeps[S.sub].az : c.az;
   const sph = box.getBoundingSphere(new THREE.Sphere());
+  const detail = S.sub>=0 ? S.step.substeps[S.sub] : null;
+  if (detail?.focus) return setView(az, detail.el, sph.center, .036);
   // 'hi' frames the highlighted parts over their whole insertion path (never cropped, so zoom is not applied); 'all' frames everything shown
   if (S.step.scene.mode === 'final') setView(az, c.el, sph.center, sph.radius * 1.05);
   else if (c.frame === 'hi' || S.sub >= 0) setView(az, c.el, sph.center, Math.max(sph.radius, S.sub >= 0 ? .025 : .05) * 1.45, 1);
@@ -366,10 +359,13 @@ function renderHome() {
     ${card('#/step', '3 · Assemble', sc, STEPS.length, `${G.stages.length} stages; each shown in 3D`)}
     <a class="card" href="#/step/${next.id}" style="background:var(--ink);color:#fff"><h3 style="color:#c9c9c9">${sc ? 'Continue' : 'Start'}</h3><h2>${next.id}: ${esc(next.title)}</h2><span style="opacity:.75">Stage ${next.stage}: ${esc(stageOf[next.stage].name)} →</span></a>
   </div>
-  <div class="box warn" style="margin-bottom:14px"><b class="h">Level chassis · unbuilt prototype</b>${G.prints.length} prints: ${G.printer.totals.custom_definitions} custom PETG (including the IMX335-B holder) + ${G.printer.totals.so101_definitions} official SO-101 arm parts (PLA+). Fit the Pi before the large caster. Purchased parts are illustrative, not fit gauges. <a href="#/step/G-18">See the assembled robot with or without its shell</a> · <a href="#/power/review">Check the hardware and open issues</a>.</div>
+  <div class="box warn" style="margin-bottom:14px"><b class="h">Sloped-shell study · unpowered review</b>Use the matching chassis and finned Gemini mount. The UPS insulation is unresolved. Do not install live cells, charge or power up. <a href="#/power/review">Read the fit checks and limitations</a>.</div>
+  <div class="card home-power"><h2>Review the updated assembly</h2>
+    <a href="#/step/G-11/tower-anchor">Vertical tower anchor</a> · <a href="#/step/G-13">Removable UPS</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
+  </div>
   <div class="card home-power">
     <h2><a href="#/power">Power &amp; operation →</a></h2>
-    <p><a href="#/power">Harness parts</a> · <a href="#/power/wiring">Wiring diagram</a> · <a href="#/power/operation">Battery and bench power</a> · <a href="#/power/print-check-findings">Print checks</a></p>
+    <p><a href="#/power">UPS parts</a> · <a href="#/power/wiring">Isolation hold</a> · <a href="#/power/print-check-findings">Print checks</a></p>
     <details><summary>Build documents</summary><div class="stagegrid">
       <a href="#/buy">Bill of materials</a>
       ${G.articles.map(a => `<a href="#/power/${a.id}">${esc(a.title)}</a>`).join('')}
@@ -426,7 +422,7 @@ function renderPrint(id) {
     <h3>Used in</h3><p>${p.used_in.map(link).join(' · ') || '—'}</p>
     <a class="dl" href="/${p.file}" download>Download ${esc(p.format)}${p.so101 ? ' — official file' : ''}</a>
     ${!p.so101 ? `<a class="dl" href="/${p.preview}" download>Download derived STL</a>` : ''}
-    <p><a href="#/power/review">Level chassis: measuring the fasteners and checking the fit</a></p>
+    <p><a href="#/power/review">Check the fasteners and fit limitations</a></p>
     ${p.bambu ? `<h3>Bambu Studio A1 mini settings (JSON)</h3>
       ${p.bambu.petg ? `<p style="margin:6px 0"><a class="dl" href="/${p.bambu.petg.process.file}" download>PETG process: ${esc(p.bambu.petg.process.name)}</a> <a class="dl" href="/${p.bambu.petg.filament.file}" download>PETG filament JSON</a></p>` : ''}
       ${p.bambu.pla ? `<p style="margin:6px 0"><a class="dl" href="/${p.bambu.pla.process.file}" download>PLA process: ${esc(p.bambu.pla.process.name)}</a> <a class="dl" href="/${p.bambu.pla.filament.file}" download>PLA filament JSON</a></p>` : ''}
@@ -448,9 +444,8 @@ function harnessOverview() {
   const harness = STEPS[stepIx['G-05']];
   return `<div class="power-content">
     <section class="card">
-      <h2>Solder-free power harness</h2>
-      <p>Battery or bench adapter → MINI fuse → ON/OFF rocker → parallel XT60 Y → both HATs.</p>
-      <div class="box warn"><b class="h">Unpowered fit check only</b>Confirm the pre-made holder takes a regular MINI blade. Do not use its supplied 15 A fuse. There is no automatic low-voltage cutoff. Read the <a href="#/power/wiring">wiring and protection requirements</a>.</div>
+      <h2>Waveshare UPS Module 3S</h2>
+      <div class="box warn"><b class="h">Unpowered fit check only</b>The required acrylic insulation is not present in this layout. Do not fit live cells or apply power. <a href="#/power/wiring">Review the isolation hold</a>.</div>
       <p>Ticks are shared with <a href="#/buy">Buy</a>. Expand a part to check its specification.</p>
       <div class="tablewrap"><table class="bom" id="power-list">
         <tr><th>Have</th><th>Qty</th><th>Part &amp; specification</th><th>Line (${currency()})</th><th>Source</th></tr>
@@ -467,14 +462,13 @@ function harnessOverview() {
       ${harness.do.join('')}
       <a class="dl" href="#/step/${harness.id}">Open ${harness.id} in 3D →</a>
     </section>
-    <img src="/design/review/Chassis-review.png" alt="Level chassis, wheel braces and electronics stack">
+    <img src="${study}02-Layout.jpg" alt="Gemini mount, electronics stack and cable clearance">
   </div>`;
 }
 function renderPower(topic) {
   const article = G.articles.find(a => a.id === topic);
-  const shortcuts = [['', 'Harness parts'], ['wiring', 'Wiring diagram & checks'],
-    ['operation', 'Battery & bench power'], ['rear-controls', 'Hatch & switch'],
-    ['electronics', 'Electronics'], ['print-check-findings', 'Print checks']];
+  const shortcuts = [['', 'UPS parts'], ['wiring', 'Isolation hold'], ['assembly','Assembly notes'],
+    ['review','Fit and service'], ['printing','Print inventory'], ['print-check-findings', 'Print checks']];
   $('#view-power').innerHTML = `
     <aside class="card power-nav">
       <h3>Power &amp; operation</h3>
@@ -521,7 +515,7 @@ function renderBuy() {
   $('#view-buy').innerHTML = `
   <div class="cards">
     <div class="card"><h3>Priced subtotal · ${currency()}</h3><div class="big" id="total">${orderEstimate()}</div>
-      <p class="sub">Excludes ${unpriced()} unpriced hardware lines</p></div>
+      <p class="sub">Excludes ${unpriced()} unpriced lines</p></div>
     <div class="card"><h3>Purchased items</h3><div class="big">${partsDone()} <span style="color:var(--mute);font-weight:400">/ ${buyParts.length}</span></div>
       <p class="sub">${subtotal(buyParts)} estimated</p></div>
     <div class="card"><h3>Hardware lines</h3><div class="big">${hardwareDone()} <span style="color:var(--mute);font-weight:400">/ ${order.length}</span></div>
@@ -538,8 +532,8 @@ function renderBuy() {
     <label>Verified spare M3 × 6 horn screws
       <select id="horn-spares">${Array.from({length:horn.qty+1},(_,n)=>`<option ${n===P.hornSpares?'selected':''}>${n}</option>`).join('')}</select>
     </label>
-    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 2 wrist saddle (on hold), 2 Gemini. The large caster and tower require separate K30 thread-formers, not M3 screws.</p>
-    <p>Reserve the arm set first. <a href="#/power/gemini-mount">Measure camera screw projection</a> before counting spares.</p>
+    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 2 wrist saddle (on hold), 2 Gemini. The caster, tower and UPS use six separate K30 thread-formers, not M3 screws.</p>
+    <p>Reserve the arm set first. <a href="#/power/review">Measure camera head size and screw projection</a> before counting spares.</p>
     ${partsTable(hw)}
     ${supplied.length ? `<details id="included-parts" open class="box ok"><summary>Included in kits (${supplied.length}) · already checked, no separate order</summary>
       ${supplied.map(p => `<label style="display:block;margin-top:8px"><input type="checkbox" data-supplied="${esc(p.code || p.id)}" checked disabled>
@@ -604,6 +598,8 @@ function renderStep(id) {
     ${sc.notes.map(n => `<div class="box note">${esc(n)}</div>`).join('')}
     ${['G-03', 'G-17'].includes(s.id) ? `<a href="/wrist-mount.png" target="_blank" rel="noopener"><img src="/wrist-mount.png" style="width:100%" alt="Flat IMX335-B frame with component pocket and rear slot">Enlarge the wrist mounting diagram</a>` : ''}
     ${['G-04','G-08','G-09','G-11','G-12'].includes(s.id) ? `<a href="#/power/review">Chassis dimensions, hardware and fit checks →</a>` : ''}
+    ${s.id==='G-11' ? `<a href="${study}07-Tower-anchor.jpg" target="_blank" rel="noopener"><img src="${study}07-Tower-anchor.jpg" style="width:100%" alt="Vertical screw into the tower boss">Enlarge the tower anchor detail</a>` : ''}
+    ${s.id==='G-15' ? `<a href="${study}01-One-piece-shell.jpg" target="_blank" rel="noopener"><img src="${study}01-One-piece-shell.jpg" style="width:100%" alt="Finned Gemini surround">Enlarge the finished assembly</a>` : ''}
     ${s.id === 'G-10' ? `<div class="box warn"><b>Use KA2.5 × 12 countersunk self-tappers, measured including the head.</b> Check that each seated tip projects 5 mm before fitting the hub. Use M3 × 12 bolts and DIN 985 locknuts for the floor. Check the nylon collar faces up.</div>
       <a href="/wheel-mount.png" target="_blank" rel="noopener"><img src="/wheel-mount.png" style="width:100%" alt="Two printed stops flank the stationary hub flats without touching the rotor">Enlarge the wheel mounting diagram</a>` : ''}
     ${s.substeps.length ? `<h3>Sub-steps <span style="font-weight:400;color:var(--mute)">· shown one at a time in 3D · keys [ and ]</span></h3>
@@ -640,7 +636,7 @@ function selectSub(k) {
     const u = s.substeps[k], nodes = {};
     // context: the step's printed parts, ghosted; other purchased parts and leads are hidden
     if (!u.hide_context) for (const n of Object.keys(s.scene.nodes)) if (PARTS[n].kind !== 'purchased') nodes[n] = { s: 'ghost' };
-    for (const n of u.nodes) nodes[n] = { s: 'focus' };
+    for (const n of u.nodes) nodes[n] = { s: !u.focus || n===u.focus ? 'focus' : 'old' };
     S.subNodes = nodes; S.playing = false; S.t = S.dur; S.explode = S.explodeTo = 0;
     $('#subcap').innerHTML = `<b>${s.id.slice(2)}.${k + 1} · ${esc(u.title)}</b><span>${u.html}</span>`;
   }
@@ -678,6 +674,8 @@ function route() {
     renderStep(b && b in stepIx ? b : (P.last in stepIx ? P.last : STEPS[0].id));
     if (b === 'G-18' && view === 'shell-off') selectSub(0);
     if (b === 'G-18' && view === 'battery-side') selectSub(1);
+    if (b === 'G-18' && view === 'backplate') selectSub(2);
+    if (b === 'G-11' && view === 'tower-anchor') selectSub(3);
   }
   else { show('home'); renderHome(); }
   if (a !== 'step' && a !== 'print') scrollTo(0, 0);

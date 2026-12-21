@@ -7,6 +7,7 @@ import numpy as np
 import guide_data as GD
 import guide_steps as GS
 import guide_export as GE
+import guide_study as study
 from textcad_catalog import read_catalogue, verify_hashes
 
 
@@ -15,10 +16,22 @@ def check(doc):
     def need(condition, message):
         if not condition: errors.append(message)
     catalogue = read_catalogue()
-    parts = {p['id']: p for p in catalogue['parts']}
+    parts = {p['id']: p for p in study.inventory(catalogue)}
     ids = {p['id'] for p in doc['prints']}
     need(len(doc['prints']) == len(parts) and ids == set(parts), 'selected prints must equal catalogue without duplicates')
-    _, hardware = GE.hardware_nodes()
+    receipt=json.loads((GE.ROOT/study.RECEIPT).read_text())
+    hardware={k:v for k,v in receipt['parts'].items() if v['kind']=='purchased'}
+    need(doc['parts']==receipt['parts'],'wrong study placement or display metadata')
+    screen=json.loads((GE.ROOT/study.STUDY/'cad/generated/mechanical-review.json').read_text())
+    need(screen['manifest_sha256']==GD.sha(study.MANIFEST) and not screen['failures'] and
+         not screen['physical_release'],'stale, failed or incorrectly released study')
+    for layer,names in [('assembly',ids),('hardware',set(hardware))]:
+        scene=GE.trimesh.load(GE.ROOT/doc['generated'][layer]['file'],force='scene',process=False)
+        need(set(scene.graph.nodes_geometry)==names,layer+': wrong model leaves')
+        for key in names:
+            transform,geom=scene.graph[key]
+            mesh=scene.geometry[geom].copy().apply_transform(np.linalg.inv(GE.VIEW_FROM_ROBOT)@transform)
+            need(np.allclose(mesh.bounds,doc['parts'][key]['bb'],atol=.001),key+': incorrect bounds')
     need(set(doc['parts']) == set(parts) | set(hardware), 'geometry leaves must be the catalogue parts plus the hardware layer')
     for name, part in doc['parts'].items():
         if name in hardware:
@@ -70,9 +83,9 @@ def check(doc):
                 for kind in ('process', 'filament'):
                     item = bambu[mat][kind]
                     need(doc['generated']['sources'].get(item['file']) == item['sha256'], 'unbound Bambu profile: ' + item['file'])
-    text = GD.section('PRINTING.md', 'Print inventory')
+    text = GD.section(GS.PRINTING, 'Print inventory')
     need(set(re.findall(r'^\| `([^`]+)` \|', text, re.M)) == ids, 'PRINTING inventory differs')
-    expected = GD.parse_bom()
+    expected = GD.study_bom()
     need(doc['bom']['totals'] == expected['totals'], 'country estimates differ from BOM')
     articles = doc['articles']
     need({a['file'] for a in articles} == set(doc['documents']) - {'BOM.md'},

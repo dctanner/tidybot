@@ -1,0 +1,73 @@
+{
+  "printer": "Bambu Lab A1 mini 0.4 nozzle",
+  "filaments": {
+    "petg": "cad/bambu/filament/tidybot_petg_a1m.json",
+    "pla": "cad/bambu/filament/tidybot_pla_a1m.json"
+  },
+  "parts": {
+    "chassis": {
+      "default": "petg",
+      "petg": "cad/bambu/process/tidybot_chassis_petg.json",
+      "pla": "cad/bambu/process/tidybot_chassis_pla.json"
+    },
+    "wheel_mount_left": {
+      "default": "petg",
+      "petg": "cad/bambu/process/tidybot_structural_petg.json",
+      "pla": "cad/bambu/process/tidybot_structural_pla.json"
+    },
+    "wheel_mount_right": {
+      "default": "petg",
+      "petg": "cad/bambu/process/tidybot_structural_petg.json",
+      "pla": "cad/bambu/process/tidybot_structural_pla.json"
+    },
+    "body_shell": {
+      "default": "petg",
+      "petg": "guide/data/ups-cowl/roof_down_petg.json",
+      "pla": "cad/bambu/process/tidybot_shell_pla.json"
+    },
+    "Motor_holder_SO101_Wrist": {
+      "default": "pla",
+      "pla": "cad/bambu/process/tidybot_so101_arm_pla.json"
+    },
+    "Upper_arm_SO101": {
+      "default": "pla",
+      "pla": "cad/bambu/process/tidybot_so101_arm_pla.json"
+    },
+    "Under_arm_SO101": {
+      "default": "pla",
+      "pla": "cad/bambu/process/tidybot_so101_arm_pla.json"
+    },
+    "Wrist_Roll_Pitch_SO101": {
+      "default": "pla",
+      "pla": "cad/bambu/process/tidybot_so101_arm_pla.json"
+    },
+    "Wrist_Roll_Follower_SO101": {
+      "default": "pla",
+      "pla": "cad/bambu/process/tidybot_so101_arm_pla.json"
+    },
+    "Moving_Jaw_SO101": {
+      "default": "pla",
+      "pla": "cad/bambu/process/tidybot_so101_arm_pla.json"
+    },
+    "wrist_camera_mount": {
+      "default": "petg",
+      "petg": "cad/bambu/process/tidybot_structural_petg.json",
+      "pla": "cad/bambu/process/tidybot_structural_pla.json"
+    },
+    "camera_house": {
+      "default": "petg",
+      "petg": "cad/bambu/process/tidybot_structural_petg.json",
+      "pla": "cad/bambu/process/tidybot_structural_pla.json"
+    },
+    "camera_base": {
+      "default": "petg",
+      "petg": "cad/bambu/process/tidybot_structural_petg.json",
+      "pla": "cad/bambu/process/tidybot_structural_pla.json"
+    },
+    "ups_adapter": {
+      "default": "petg",
+      "petg": "cad/bambu/process/tidybot_structural_petg.json",
+      "pla": "cad/bambu/process/tidybot_structural_pla.json"
+    }
+  }
+}

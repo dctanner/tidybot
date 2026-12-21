@@ -5,6 +5,7 @@ from cad_custom import rear_caster_boss
 from cad_wheels import wheel_floor_relief,FOOT_Y,FOOT_X
 from cad_locks import floor_windows
 from cad_stack import pi_supports,gemini_holder
+from cad_fixings import countersink
 from cad_hat_mount import BEARING,TOP
 from cad_pi5 import PI_HOLES,PI_SEAT
 from cad_hat_mount import bottom_fixing,HEAD_POCKET_R,CLEAR_R
@@ -54,10 +55,20 @@ def backstop():
     return union(features)
 
 
+def camera_anchor():
+    """Build out from the solid +X tower corner, below the servo pocket."""
+    x,y=TOWER_ANCHOR
+    root=[(u,v,59.) for u in (15.8,17.2) for v in (-6.6,-5.7)]
+    boss=hull_points(root+[(u,v,z) for u,v in (
+        (15.,y-4.),(x+2.,y-4.),(x+4.,y-2.),(x+4.,y+2.),
+        (x+2.,y+4.),(15.,y+4.)) for z in (74.,BEARING)])
+    return boss-cyl(TAP_PILOT_R,PILOT_DEPTH+1,at=(x,y,BEARING-PILOT_DEPTH))
+
+
 def carrier_tower():
     # Short blind sockets in local reinforcing bosses. Do not drill into
     # the servo pocket. Both lower lips support the front crossbar.
-    out=tower()
+    out=tower()+camera_anchor()
     for x in KEY_X:
         # Start inside a solid vertical column, not over the open truss.
         root=[(np.sign(x)*u,v,48.) for u in (10.,13.5) for v in (19.7,20.7)]
@@ -98,15 +109,81 @@ def ups_adapter():
     return plate
 
 
+def vent_back():
+    """Rear face flush with the trim; full-depth vertical air passages.
+
+    Only the two screw lands reach the camera. Leave a common air gap
+    across the ends of the camera's own cooling ribs between the lands.
+    """
+    w=CAM_WIDTH/2+CAM_PLAY-BACK_PLAY
+    r=CAM_RADIUS+CAM_PLAY-BACK_PLAY
+    top=CROWN_Z-COWL_WALL-BACK_PLAY
+    front=POST_BACK-BACK_SKIN
+    # Trim the bottom of the rounded profile square at the lower header.
+    panel=facade(0,top-17.,2*w,34.,r,front,POST_BACK)
+    panel &= box(-50,50,front-1,POST_BACK+1,BACK_SILL,top+1)
+    # The outer margins grow from the board rails. The inner ramps leave
+    # a 26 mm bridge between the original two upright bearings.
+    outer=hull_points([(x,y,z) for y in (front,POST_BACK)
+                       for x,z in [(26.,BEARING),(32.75,BEARING),
+                                   (w,BACK_SILL),(26.,BACK_SILL)]])
+    foot=box(26.,32.75,-46.,POST_BACK,BEARING,TOP)
+    ramp=hull_points([(x,y,z) for y in (front,POST_BACK)
+                      for x,z in [(16.5,92.45),(18.,92.45),
+                                  (18.,BACK_SILL),(13.,BACK_SILL)]])
+    support=outer+foot
+    panel+=support+support.mirror(b.Plane.YZ)
+    panel+=ramp+ramp.mirror(b.Plane.YZ)
+    # True semicircles avoid tiny flats where a rounded rectangle would
+    # leave hairline faces. The 1.85 mm strips between channels are fins.
+    radius=VENT_W/2
+    z0,z1=VENT_Z-VENT_H/2+radius,VENT_Z+VENT_H/2-radius
+    for x in VENT_X:
+        slot=box(x-radius,x+radius,front-1,POST_BACK+1,z0,z1)
+        for z in (z0,z1):
+            slot+=cyl(radius,BACK_SKIN+2,'y',(x,front-1,z))
+        panel-=slot
+    return panel
+
+
+def anchor_arm():
+    # Follow the outer edge of H1, not the PCB solder tails. The entire
+    # underside prints on the same plane as the four M2.5 bearing lands.
+    x,y=TOWER_ANCHOR
+    arm=rrect_prism(28.,38.25,-45.,-37.5,2.5,BEARING,TOP)
+    arm+=rrect_prism(32.5,38.25,-44.,y+3.,2.8,BEARING,TOP)
+    arm+=rrect_prism(x-1.,38.25,y-3.,y+3.,2.8,BEARING,TOP)
+    arm+=cyl(4.,TOP-BEARING,at=(x,y,BEARING))
+    arm-=cyl(1.7,6.,at=(x,y,BEARING-1))
+    return arm-countersink(x,y,TOP,up=False)
+
+
 def camera_base():
     # Reuse the four lands, head rebates, diagonals and cross-link of the
     # original PCB-stack holder. The old tower tie and uprights cannot follow
     # the shifted stack: trim above the rails and behind the last screw.
     rails=gemini_holder() & box(-61,34,-78,-21.2,BEARING-.2,TOP)
     base=rails.translate((0,STACK_SHIFT,0))
-    for x,y in CAM_POSTS:
-        base+=rrect_prism(x-6,x+6,y-6,y+6,2.,TOP-.4,FOOT_Z)
-        base-=cyl(TAP_PILOT_R,PILOT_DEPTH+1,at=(x,y,FOOT_Z-PILOT_DEPTH))
+    # The seats, back bearings and clip guides all rise from the rails.
+    for x in CAM_SCREWS:
+        toe=SILL_END+.25
+        # Continue the heel exactly from the existing diagonal rail cut.
+        # Continue the toe wall instead of leaving a thin triangular lip
+        # where the original stack screw relief ends.
+        profile=[(-59.3,84.25),(-58.3,84.25),(-58.3,TOP),(-40.05,TOP),(POST_BACK,92.45),
+                 (POST_BACK,CAM_Z+5.5),(BACK,CAM_Z+5.5),(BACK,CAM_BOTTOM-.55),
+                 (-53.25,CAM_BOTTOM-.55),(-53.25,CAM_BOTTOM),(toe,CAM_BOTTOM),(toe,88.),(-59.3,85.)]
+        outline=b.Wire.make_polygon([(x-6.,y,z) for y,z in profile])
+        leg=b.Solid.extrude(b.Face(outline),(12.,0,0))
+        shelf=hull_points([(a,y,z) for y in (-55.,-42.) for a,z in
+                           [(28.,87.7),(31.4,91.4),(31.4,TRIM_BOTTOM-.25),(28.,TRIM_BOTTOM-.25)]])
+        relief=box(27.35,32.,-48.65,-44.,TRIM_BOTTOM-.25,96.)
+        if x<0:shelf,relief=shelf.mirror(b.Plane.YZ),relief.mirror(b.Plane.YZ)
+        base+=(leg+shelf)-relief
+    base+=vent_back()+anchor_arm()
+    for x in CAM_SCREWS:
+        base-=cyl(1.7,8.,'y',(x,BACK-1,CAM_Z))
+        base-=cyl(COUNTER_R,HEAD_RECESS+1.,'y',(x,BACK+CAM_GRIP,CAM_Z))
     # Keep the jacket clear of the left rail on its way down to the PCB.
     base+=rrect_prism(CORD_X-6,CORD_X+6,PORT_Y-6.,PORT_Y-2.,1.6,BEARING,TOP)
     base-=cyl(3.,6.,at=(CORD_X,PORT_Y,BEARING-.5))

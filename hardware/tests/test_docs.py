@@ -49,18 +49,29 @@ class Docs(unittest.TestCase):
 
     def test_guide_matches_its_sources(self):
         guide = json.loads((ROOT / "guide/data/guide.json").read_text())
-        self.assertEqual((len(guide["prints"]), len(guide["steps"])), (13, 18))
+        self.assertEqual((len(guide["prints"]), len(guide["steps"])), (14, 18))
+        study='design/explorations/ups-cowl'
+        export=json.loads((ROOT/study/'cad/generated/step-manifest.json').read_text())
+        downloads={p['id']:p for p in guide['prints']}
+        for p in export['parts']:
+            self.assertEqual(downloads[p['id']]['file'],study+'/'+p['file'])
+            self.assertEqual(downloads[p['id']]['sha256'],p['sha256'])
+        self.assertFalse({'body_front_panel','gemini_holder'} & downloads.keys())
         self.assertFalse(any(p['id'].startswith('ddsm_') for p in guide['prints']))
         for i in (4,11):
             step = guide['steps'][i-1]
             self.assertIn('F-PI-HAT',{f['code'] for f in step['fasteners']})
             self.assertTrue({'hw_pi5','hw_hat','hw_ddsm_hat','hw_brass_lower','hw_brass_upper','hw_stack_screw','hw_washer'} <= set(step['scene']['nodes']))
-            self.assertIn('gemini_holder',step['printed'])
+            self.assertIn('camera_base',step['printed'])
+            self.assertIn('hw_tower_screw',step['purchased'])
         self.assertIn('hw_pi_screw',guide['steps'][7]['purchased'])
         self.assertNotIn('hw_caster_support',guide['steps'][7]['scene']['nodes'])
         self.assertIn('hw_caster_support',guide['steps'][8]['purchased'])
         self.assertAlmostEqual(guide['parts']['hw_wheel_left']['c'][1],34.)
-        self.assertAlmostEqual(guide['parts']['hw_pack']['bb'][0][2],23.)
+        self.assertAlmostEqual(guide['parts']['ups_adapter']['bb'][0][2],61.5)
+        self.assertAlmostEqual(guide['parts']['hw_tower_screw']['c'][0],25.75)
+        self.assertAlmostEqual(guide['parts']['hw_tower_screw']['bb'][1][2],84.676)
+        self.assertEqual(guide['steps'][10]['scene']['nodes']['hw_tower_screw']['k'][0][1],[0,0,40])
         self.assertFalse(guide["release_approved"])
         for file, digest in guide["generated"]["sources"].items():
             self.assertEqual(sha(ROOT / file), digest, f"guide.json is stale for {file}: regenerate the guide")
@@ -73,7 +84,7 @@ class Docs(unittest.TestCase):
         import guide_steps
         for title, source, heading, *_ in guide_steps.STEPS:
             self.assertTrue(guide_data.section(source, heading), title)
-        codes = {h["code"] for h in guide_data.parse_bom()["hardware"]}
+        codes = {h["code"] for h in guide_data.study_bom()["hardware"]}
         self.assertEqual(codes, set(guide_steps.HARDWARE_USE))
 
     def test_kit_schedule_distinguishes_motor_and_floor_screws(self):
@@ -109,14 +120,17 @@ class Docs(unittest.TestCase):
         self.assertIn('self-tapping', rows['F-HUB']['item'])
 
     def test_buy_list_does_not_charge_for_kit_contents(self):
-        from guide_data import parse_bom
+        from guide_data import parse_bom,study_bom
         from guide_steps import HARDWARE_USE
-        bom = parse_bom()
+        bom = study_bom()
         self.assertEqual({r['code'] for r in bom['hardware'] if r['supply']=='included'},
-                         {'F-PI-HAT','F-955','F-SERVO','F-WRIST-M2'})
+                         {'F-PI-HAT','F-SERVO','F-WRIST-M2'})
         self.assertEqual(HARDWARE_USE['F-WRIST-M2'],[17])
-        self.assertEqual(HARDWARE_USE['F-M3x6'], [11,17])
-        self.assertEqual(HARDWARE_USE['F-K30'], [9,11])
+        self.assertEqual(HARDWARE_USE['F-M3x6'], [12,17])
+        self.assertEqual(HARDWARE_USE['F-K30'], [9,11,13])
+        qty={r['code']:r['qty'] for r in bom['hardware']}
+        self.assertEqual(qty['F-K30'],6)
+        self.assertEqual(qty['F-M3x14'],4)
         self.assertIn(11,HARDWARE_USE['F-SERVO'])
         self.assertEqual({code for code,steps in HARDWARE_USE.items() if 10 in steps},
                          {'F-HUB','F-M3x12','F-M3-LOCK'})
@@ -129,8 +143,8 @@ class Docs(unittest.TestCase):
                       '## Included hardware\n| F-X | Bolt | 4 | £0.00 | $0.00 | Deck | — | — | — |')
 
     def test_bom_prices(self):
-        from guide_data import parse_bom
-        bom = parse_bom()
+        from guide_data import parse_bom,study_bom
+        bom = study_bom()
         published = json.loads((ROOT / 'guide/data/guide.json').read_text())['bom']
         for group in ('purchased', 'hardware'):
             for row, shown in zip(bom[group], published[group], strict=True):
@@ -146,7 +160,8 @@ class Docs(unittest.TestCase):
             total = sum(p['offers'][market]['unit'] * p['qty'] for p in bom['purchased'] + bom['hardware']
                         if p['supply'] == 'buy' and p['offers'][market]['unit'] is not None)
             self.assertEqual(published['totals'][market], total)
-            self.assertIn(f'{symbol}{total/100:,.2f} {currency}', (ROOT / 'BOM.md').read_text().splitlines()[0])
+            original_total=parse_bom()['totals'][market]
+            self.assertIn(f'{symbol}{original_total/100:,.2f} {currency}', (ROOT / 'BOM.md').read_text().splitlines()[0])
         for invalid in ('', '$0.00', '-$1.00', '£4.50', '$1.005'):
             with self.assertRaises(ValueError):
                 parse_bom(f'## Purchased\n| Example | 1 | £2.00 | {invalid} | Test | — | — | [shop](https://example.com) |')

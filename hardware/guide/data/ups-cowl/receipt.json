@@ -1,0 +1,2984 @@
+{
+ "inputs": {
+  "cad/generated/current-model/exports/gemini-level-assembly/assembly.glb": "2367ce8913cbe9fa1002559dcd3c4a0cc6c57ecd82d4b0369906f0dbaeefe501",
+  "cad/generated/hardware/hardware.glb": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
+  "design/explorations/ups-cowl/review.py": "17e1dfdf05034285cec57933279564df74c2d2772fd9976aabe6fbdee1e37582",
+  "tools/guide_steps.py": "e7b11e67ca4e574e3769f707d61fac83dc41c8e34046f5a0cf27ac9c3b91e54b",
+  "tools/guide_study.py": "8c82b0103cabbe73d0499e257218657bee74e151dfb91b9fae164f0afc7cf0bb",
+  "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
+ },
+ "manifest_sha256": "237015327e3af8c59c53f49516cc75eee280bfc8e1a50e560113e7fa585b4557",
+ "outputs": {
+  "guide/data/ups-cowl/assembly.glb": {
+   "frame": "robot",
+   "sha256": "abc109938ffd3c317eec0492389a41a6fb2e32b5908baa15557f0bbd30855a15"
+  },
+  "guide/data/ups-cowl/body_shell.stl": {
+   "frame": "bed",
+   "sha256": "720b30664516dd6c6ce96de40e60e082a2e80a682284f09a6ed930fce640d53b",
+   "source": "d3df7b5a86f355244bef8b22a6e5362924659daafadee442174ac3046f3813e7"
+  },
+  "guide/data/ups-cowl/camera_base.stl": {
+   "frame": "bed",
+   "sha256": "7976fe0a3e0d74b9797ee79b323d7637677f764f8b501657531f3e892a5ab04d",
+   "source": "37fd183684207734ab1cd57dde4972f388e43d9cd5ebaa50c98daa50b727b151"
+  },
+  "guide/data/ups-cowl/camera_house.stl": {
+   "frame": "bed",
+   "sha256": "225d6760db3cb6912c1e2b8bb56589bec9ecf864dff797e7f7fc75d80533beb9",
+   "source": "71b787d9036acb3ef3388bfb643022e95fedf07a61e62f93cda62983c92a6aad"
+  },
+  "guide/data/ups-cowl/chassis.stl": {
+   "frame": "bed",
+   "sha256": "e9700c54321ecc39e253d84e39891b18dfe66bbb4690c562692c60e4c08bb082",
+   "source": "e00f2fa7db201dd794b46c110999d456318e90459d9d7f705b768f0355b00d83"
+  },
+  "guide/data/ups-cowl/hardware.glb": {
+   "frame": "robot",
+   "sha256": "adbc75f21e8cf49375822446a209c757df4f421360a6a9376d26a9556620347e"
+  },
+  "guide/data/ups-cowl/ups_adapter.stl": {
+   "frame": "bed",
+   "sha256": "ff3947ddf0bf2adab2717b3c026ab36599b69f808e71ca47a633b9fcbc89ca09",
+   "source": "12ba210e5372a320f68b1165eb29cab1a2763dad7c2a0be46807d780f90512b8"
+  }
+ },
+ "parts": {
+  "Motor_holder_SO101_Wrist": {
+   "approx": "",
+   "bb": [
+    [
+     -27.63983,
+     -150.47227,
+     159.10924
+    ],
+    [
+     28.7513,
+     -108.02772,
+     203.78007
+    ]
+   ],
+   "c": [
+    0.55574,
+    -129.24999,
+    181.44466
+   ],
+   "color": "chalk",
+   "explode": [
+    0,
+    0,
+    90
+   ],
+   "kind": "printed",
+   "label": "Motor_holder_SO101_Wrist",
+   "material": "PLA+",
+   "placement_status": "nominal_design",
+   "provenance": "cad/sources/so101/step/provenance.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "Moving_Jaw_SO101": {
+   "approx": "",
+   "bb": [
+    [
+     -26.90884,
+     -280.12665,
+     49.98389
+    ],
+    [
+     21.98818,
+     -208.69,
+     119.31962
+    ]
+   ],
+   "c": [
+    -2.46033,
+    -244.40832,
+    84.65175
+   ],
+   "color": "chalk",
+   "explode": [
+    0,
+    0,
+    90
+   ],
+   "kind": "printed",
+   "label": "Moving_Jaw_SO101",
+   "material": "PLA+",
+   "placement_status": "nominal_design",
+   "provenance": "cad/sources/so101/step/provenance.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "Under_arm_SO101": {
+   "approx": "",
+   "bb": [
+    [
+     -31.44065,
+     -144.36271,
+     162.4343
+    ],
+    [
+     32.95955,
+     -24.98648,
+     243.68975
+    ]
+   ],
+   "c": [
+    0.75945,
+    -84.67459,
+    203.06203
+   ],
+   "color": "chalk",
+   "explode": [
+    0,
+    0,
+    90
+   ],
+   "kind": "printed",
+   "label": "Under_arm_SO101",
+   "material": "PLA+",
+   "placement_status": "nominal_design",
+   "provenance": "cad/sources/so101/step/provenance.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "Upper_arm_SO101": {
+   "approx": "",
+   "bb": [
+    [
+     -32.94063,
+     -22.78898,
+     109.71739
+    ],
+    [
+     34.35959,
+     11.91969,
+     252.27642
+    ]
+   ],
+   "c": [
+    0.70948,
+    -5.43464,
+    180.99691
+   ],
+   "color": "chalk",
+   "explode": [
+    0,
+    0,
+    90
+   ],
+   "kind": "printed",
+   "label": "Upper_arm_SO101",
+   "material": "PLA+",
+   "placement_status": "nominal_design",
+   "provenance": "cad/sources/so101/step/provenance.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "Wrist_Roll_Follower_SO101": {
+   "approx": "",
+   "bb": [
+    [
+     -29.86485,
+     -240.55126,
+     23.58524
+    ],
+    [
+     23.16321,
+     -163.90108,
+     128.69152
+    ]
+   ],
+   "c": [
+    -3.35082,
+    -202.22617,
+    76.13838
+   ],
+   "color": "chalk",
+   "explode": [
+    0,
+    0,
+    90
+   ],
+   "kind": "printed",
+   "label": "Wrist_Roll_Follower_SO101",
+   "material": "PLA+",
+   "placement_status": "nominal_design",
+   "provenance": "cad/sources/so101/step/provenance.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "Wrist_Roll_Pitch_SO101": {
+   "approx": "",
+   "bb": [
+    [
+     -28.43963,
+     -204.95493,
+     107.99997
+    ],
+    [
+     33.86076,
+     -144.01003,
+     179.97933
+    ]
+   ],
+   "c": [
+    2.71056,
+    -174.48248,
+    143.98965
+   ],
+   "color": "chalk",
+   "explode": [
+    0,
+    0,
+    90
+   ],
+   "kind": "printed",
+   "label": "Wrist_Roll_Pitch_SO101",
+   "material": "PLA+",
+   "placement_status": "nominal_design",
+   "provenance": "cad/sources/so101/step/provenance.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "body_shell": {
+   "approx": "",
+   "bb": [
+    [
+     -84.0,
+     -82.40441,
+     18.35
+    ],
+    [
+     84.0,
+     86.0,
+     118.44111
+    ]
+   ],
+   "c": [
+    -0.0,
+    1.7978,
+    68.39556
+   ],
+   "color": "chalk",
+   "explode": [
+    0,
+    0,
+    125
+   ],
+   "kind": "printed",
+   "label": "body_shell",
+   "material": "PETG",
+   "placement_status": "nominal_design",
+   "provenance": "design/explorations/ups-cowl/cad/generated/step-manifest.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "camera_base": {
+   "approx": "",
+   "bb": [
+    [
+     -57.8,
+     -66.69907,
+     81.176
+    ],
+    [
+     45.05,
+     -1.85122,
+     119.55
+    ]
+   ],
+   "c": [
+    -6.375,
+    -34.27514,
+    100.363
+   ],
+   "color": "chalk",
+   "explode": [
+    0,
+    -4,
+    55
+   ],
+   "kind": "printed",
+   "label": "camera_base",
+   "material": "PETG",
+   "placement_status": "nominal_design",
+   "provenance": "design/explorations/ups-cowl/cad/generated/step-manifest.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "camera_house": {
+   "approx": "",
+   "bb": [
+    [
+     -47.5,
+     -70.3,
+     92.0
+    ],
+    [
+     47.5,
+     -33.95,
+     122.0
+    ]
+   ],
+   "c": [
+    0.0,
+    -52.125,
+    107.0
+   ],
+   "color": "chalk",
+   "explode": [
+    0,
+    -62,
+    0
+   ],
+   "kind": "printed",
+   "label": "camera_house",
+   "material": "PETG",
+   "placement_status": "nominal_design",
+   "provenance": "design/explorations/ups-cowl/cad/generated/step-manifest.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "chassis": {
+   "approx": "",
+   "bb": [
+    [
+     -81.1,
+     -68.45,
+     20.0
+    ],
+    [
+     81.1,
+     81.1,
+     107.54804
+    ]
+   ],
+   "c": [
+    0.0,
+    6.325,
+    63.77402
+   ],
+   "color": "chalk",
+   "explode": [
+    0,
+    0,
+    45
+   ],
+   "kind": "printed",
+   "label": "chassis",
+   "material": "PETG",
+   "placement_status": "nominal_design",
+   "provenance": "design/explorations/ups-cowl/cad/generated/step-manifest.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_arm_servo_gripper": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -22.0954,
+     -235.70488,
+     78.43356
+    ],
+    [
+     19.66685,
+     -182.60274,
+     125.23457
+    ]
+   ],
+   "bom": "Feetech STS3215",
+   "c": [
+    -1.21427,
+    -209.15381,
+    101.83406
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "STS3215 \u00b7 ID 5 \u00b7 gripper",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_arm_servo_lower_arm": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -20.93985,
+     -171.07707,
+     152.12447
+    ],
+    [
+     18.6605,
+     -119.3682,
+     196.47356
+    ]
+   ],
+   "bom": "Feetech STS3215",
+   "c": [
+    -1.13968,
+    -145.22264,
+    174.29902
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "STS3215 \u00b7 ID 3 \u00b7 lower_arm",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_arm_servo_shoulder": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -20.94052,
+     -14.10262,
+     84.8686
+    ],
+    [
+     18.65975,
+     18.40628,
+     133.96766
+    ]
+   ],
+   "bom": "Feetech STS3215",
+   "c": [
+    -1.14038,
+    2.15183,
+    109.41813
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "STS3215 \u00b7 ID 1 \u00b7 shoulder",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_arm_servo_upper_arm": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -20.9408,
+     -48.14463,
+     218.51424
+    ],
+    [
+     18.65961,
+     -0.90786,
+     246.86294
+    ]
+   ],
+   "bom": "Feetech STS3215",
+   "c": [
+    -1.1406,
+    -24.52625,
+    232.68859
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "STS3215 \u00b7 ID 2 \u00b7 upper_arm",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_arm_servo_wrist": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -11.53956,
+     -200.94987,
+     108.96162
+    ],
+    [
+     33.86085,
+     -158.39077,
+     155.67022
+    ]
+   ],
+   "bom": "Feetech STS3215",
+   "c": [
+    11.16065,
+    -179.67032,
+    132.31592
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "STS3215 \u00b7 ID 4 \u00b7 wrist",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_bolts_caster": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -4.31218,
+     -55.8,
+     23.4
+    ],
+    [
+     13.31218,
+     -39.8,
+     31.4
+    ]
+   ],
+   "bom": "F-K30",
+   "c": [
+    4.5,
+    -47.8,
+    27.4
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    -30
+   ],
+   "kind": "purchased",
+   "label": "#2692 \u00b7 three K30 \u00d7 8",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_bolts_wheel": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -49.17543,
+     16.15,
+     18.2
+    ],
+    [
+     49.17543,
+     51.85,
+     32.0
+    ]
+   ],
+   "bom": "F-M3x12",
+   "c": [
+    0.0,
+    34.0,
+    25.1
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    -30
+   ],
+   "kind": "purchased",
+   "label": "Wheel feet \u00b7 M3 \u00d7 12 and DIN 985 locknuts",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_brass_lower": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -53.3094,
+     -65.7,
+     37.776
+    ],
+    [
+     9.3094,
+     -12.7,
+     57.776
+    ]
+   ],
+   "bom": "F-PI-POST",
+   "c": [
+    -22.0,
+    -39.2,
+    47.776
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "Female\u2013female posts",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_brass_upper": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -53.3094,
+     -65.7,
+     54.376
+    ],
+    [
+     9.3094,
+     -12.7,
+     79.376
+    ]
+   ],
+   "bom": "F-HAT-POST",
+   "c": [
+    -22.0,
+    -39.2,
+    66.876
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "Male\u2013female posts",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_button": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -11.75,
+     61.7,
+     30.25
+    ],
+    [
+     11.75,
+     91.66039,
+     53.75
+    ]
+   ],
+   "bom": "Round DPST rocker",
+   "c": [
+    0.0,
+    76.6802,
+    42.0
+   ],
+   "color": "",
+   "explode": [
+    0,
+    65,
+    0
+   ],
+   "kind": "purchased",
+   "label": "S1 \u00b7 DPST rocker",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_camera_screws": {
+   "approx": "Illustrative envelope only. Check actual hardware before fitting.",
+   "bb": [
+    [
+     -25.35,
+     -41.8,
+     104.15
+    ],
+    [
+     25.35,
+     -34.15,
+     109.85
+    ]
+   ],
+   "bom": "F-M3x6",
+   "c": [
+    0.0,
+    -37.975,
+    107.0
+   ],
+   "color": "",
+   "explode": [
+    0,
+    22,
+    0
+   ],
+   "kind": "purchased",
+   "label": "Gemini \u00b7 recessed M3 \u00d7 6",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_caster_seats": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -4.56218,
+     -56.05,
+     23.4
+    ],
+    [
+     13.56218,
+     -39.55,
+     25.4
+    ]
+   ],
+   "bom": "F-SEAT",
+   "c": [
+    4.5,
+    -47.8,
+    24.4
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    -30
+   ],
+   "kind": "purchased",
+   "label": "#2692 \u00b7 trial metal cone seats",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_caster_support": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -12.5,
+     -66.55,
+     -2.0
+    ],
+    [
+     21.5,
+     -32.55,
+     27.0
+    ]
+   ],
+   "bom": "Caster #2692",
+   "c": [
+    4.5,
+    -49.55,
+    12.5
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    -30
+   ],
+   "kind": "purchased",
+   "label": "Caster #2692 \u00b7 support",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_cells": {
+   "approx": "Mechanical gauge only. Lower insulation is absent; do not install live cells or apply power.",
+   "bb": [
+    [
+     -35.825,
+     24.20183,
+     75.0
+    ],
+    [
+     35.825,
+     81.99817,
+     93.49269
+    ]
+   ],
+   "bom": "18650 dummy",
+   "c": [
+    0.0,
+    53.1,
+    84.24634
+   ],
+   "color": "",
+   "explode": [
+    0,
+    9,
+    45
+   ],
+   "kind": "purchased",
+   "label": "Three inert cell envelopes",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_cooler": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -34.5,
+     -59.2,
+     37.9
+    ],
+    [
+     11.5,
+     -17.2,
+     51.0
+    ]
+   ],
+   "bom": "Active Cooler",
+   "c": [
+    -11.5,
+    -38.2,
+    44.45
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "Active Cooler",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_ddsm_hat": {
+   "approx": "Inverted PCB with P2 allowance. Keep solder tails and DC jack clear of the anchor arm.",
+   "bb": [
+    [
+     -54.5,
+     -68.2,
+     79.376
+    ],
+    [
+     30.5,
+     -11.2,
+     86.176
+    ]
+   ],
+   "bom": "Waveshare DDSM Driver",
+   "c": [
+    -12.0,
+    -39.7,
+    82.776
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "DDSM HAT (A), components down",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_gemini": {
+   "approx": "Illustrative envelope only. Check actual hardware before fitting.",
+   "bb": [
+    [
+     -45.0,
+     -69.3,
+     94.5
+    ],
+    [
+     45.0,
+     -39.0,
+     119.5
+    ]
+   ],
+   "bom": "Orbbec Gemini",
+   "c": [
+    0.0,
+    -54.15,
+    107.0
+   ],
+   "color": "",
+   "explode": [
+    0,
+    -46,
+    0
+   ],
+   "kind": "purchased",
+   "label": "Gemini 335 \u00b7 level",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_gemini_usb": {
+   "approx": "Plug gauge and first drop only; check actual connector, bend and slack.",
+   "bb": [
+    [
+     -43.7,
+     -46.805,
+     84.0
+    ],
+    [
+     -35.2,
+     -41.205,
+     112.8
+    ]
+   ],
+   "bom": "Right-angle USB-C",
+   "c": [
+    -39.45,
+    -44.005,
+    98.4
+   ],
+   "color": "",
+   "explode": [
+    -26,
+    0,
+    0
+   ],
+   "kind": "purchased",
+   "label": "Recessed USB-C elbow",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_guard": {
+   "approx": "Mechanical gauge only. Lower insulation is absent; do not install live cells or apply power.",
+   "bb": [
+    [
+     -46.5,
+     23.1,
+     97.6
+    ],
+    [
+     46.5,
+     83.1,
+     101.0
+    ]
+   ],
+   "bom": "Waveshare UPS Module",
+   "c": [
+    0.0,
+    53.1,
+    99.3
+   ],
+   "color": "",
+   "explode": [
+    0,
+    9,
+    45
+   ],
+   "kind": "purchased",
+   "label": "Upper guard allowance",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_hat": {
+   "approx": "Board outline only. Check header seating, isolation and both gaps.",
+   "bb": [
+    [
+     -54.5,
+     -67.2,
+     57.776
+    ],
+    [
+     10.5,
+     -10.2,
+     59.376
+    ]
+   ],
+   "bom": "Waveshare Bus Servo Driver",
+   "c": [
+    -22.0,
+    -38.7,
+    58.576
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "Bus Servo Driver HAT (A)",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_hub_screws_left": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -58.0,
+     24.36658,
+     28.91081
+    ],
+    [
+     -46.0,
+     43.63342,
+     46.08919
+    ]
+   ],
+   "bom": "F-HUB",
+   "c": [
+    -52.0,
+    34.0,
+    37.5
+   ],
+   "color": "",
+   "explode": [
+    27,
+    0,
+    0
+   ],
+   "kind": "purchased",
+   "label": "Hub \u00b7 three KA2.5 \u00d7 12 \u00b7 left",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_hub_screws_right": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     46.0,
+     24.36658,
+     28.91081
+    ],
+    [
+     58.0,
+     43.63342,
+     46.08919
+    ]
+   ],
+   "bom": "F-HUB",
+   "c": [
+    52.0,
+    34.0,
+    37.5
+   ],
+   "color": "",
+   "explode": [
+    -27,
+    0,
+    0
+   ],
+   "kind": "purchased",
+   "label": "Hub \u00b7 three KA2.5 \u00d7 12 \u00b7 right",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_pi5": {
+   "approx": "Board outline only. Check header seating, isolation and both gaps.",
+   "bb": [
+    [
+     -54.5,
+     -67.2,
+     36.5
+    ],
+    [
+     30.5,
+     -11.2,
+     37.776
+    ]
+   ],
+   "bom": "Raspberry Pi 5",
+   "c": [
+    -12.0,
+    -39.2,
+    37.138
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "Raspberry Pi 5",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_pi_screw": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -53.4,
+     -66.1,
+     33.3
+    ],
+    [
+     9.4,
+     -12.3,
+     40.9
+    ]
+   ],
+   "bom": "F-M25x6",
+   "c": [
+    -22.0,
+    -39.2,
+    37.1
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    -30
+   ],
+   "kind": "purchased",
+   "label": "Pi screws from below",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_stack_screw": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -53.4,
+     -66.1,
+     76.376
+    ],
+    [
+     9.4,
+     -12.3,
+     83.976
+    ]
+   ],
+   "bom": "F-M25x6",
+   "c": [
+    -22.0,
+    -39.2,
+    80.176
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "Upper M2.5 screws",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_tower_screw": {
+   "approx": "Illustrative envelope only. Check actual hardware before fitting.",
+   "bb": [
+    [
+     23.0,
+     -8.6,
+     76.676
+    ],
+    [
+     28.5,
+     -3.1,
+     84.676
+    ]
+   ],
+   "bom": "F-K30",
+   "c": [
+    25.75,
+    -5.85,
+    80.676
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "Gemini tower anchor \u00b7 K30 \u00d7 8",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_ups": {
+   "approx": "Mechanical gauge only. Lower insulation is absent; do not install live cells or apply power.",
+   "bb": [
+    [
+     -46.5,
+     23.1,
+     66.6
+    ],
+    [
+     46.5,
+     83.1,
+     97.6
+    ]
+   ],
+   "bom": "Waveshare UPS Module",
+   "c": [
+    0.0,
+    53.1,
+    82.1
+   ],
+   "color": "",
+   "explode": [
+    0,
+    9,
+    45
+   ],
+   "kind": "purchased",
+   "label": "UPS Module 3S and upper columns",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_ups_fix": {
+   "approx": "Mechanical gauge only. Lower insulation is absent; do not install live cells or apply power.",
+   "bb": [
+    [
+     -45.84775,
+     27.25056,
+     59.7
+    ],
+    [
+     45.85,
+     78.94944,
+     75.5
+    ]
+   ],
+   "bom": "F-M3x14",
+   "c": [
+    0.00113,
+    53.1,
+    67.6
+   ],
+   "color": "",
+   "explode": [
+    0,
+    9,
+    45
+   ],
+   "kind": "purchased",
+   "label": "Four module fixings \u00b7 M3 \u00d7 14 trial",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_ups_screws": {
+   "approx": "Illustrative envelope only. Check actual hardware before fitting.",
+   "bb": [
+    [
+     -54.35,
+     71.25,
+     56.5
+    ],
+    [
+     54.35,
+     76.75,
+     64.5
+    ]
+   ],
+   "bom": "F-K30",
+   "c": [
+    0.0,
+    74.0,
+    60.5
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "Two vertical UPS service screws",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_usb_plugs": {
+   "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
+   "bb": [
+    [
+     33.5,
+     -45.2,
+     37.8
+    ],
+    [
+     66.0,
+     -13.2,
+     52.8
+    ]
+   ],
+   "bom": "Short USB-A",
+   "c": [
+    49.75,
+    -29.2,
+    45.3
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "Pi USB-A plugs",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_washer": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -53.5,
+     -66.2,
+     80.976
+    ],
+    [
+     9.5,
+     -12.2,
+     81.176
+    ]
+   ],
+   "bom": "F-SHIM",
+   "c": [
+    -22.0,
+    -39.2,
+    81.076
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "0.2 mm insulating shims",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_wheel_left": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     -78.0,
+     -3.25,
+     -2.0
+    ],
+    [
+     -53.0,
+     71.25,
+     72.5
+    ]
+   ],
+   "bom": "Waveshare DDSM210",
+   "c": [
+    -65.5,
+    34.0,
+    35.25
+   ],
+   "color": "",
+   "explode": [
+    -45,
+    0,
+    0
+   ],
+   "kind": "purchased",
+   "label": "DDSM210 \u00b7 left",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_wheel_right": {
+   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "bb": [
+    [
+     53.0,
+     -3.25,
+     -2.0
+    ],
+    [
+     78.0,
+     71.25,
+     72.5
+    ]
+   ],
+   "bom": "Waveshare DDSM210",
+   "c": [
+    65.5,
+    34.0,
+    35.25
+   ],
+   "color": "",
+   "explode": [
+    45,
+    0,
+    0
+   ],
+   "kind": "purchased",
+   "label": "DDSM210 \u00b7 right",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "lead_ddsm": {
+   "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
+   "bb": [
+    [
+     -65.0,
+     -53.2,
+     63.376
+    ],
+    [
+     -43.17,
+     -23.2,
+     74.876
+    ]
+   ],
+   "bom": "Waveshare DDSM210",
+   "c": [
+    -54.085,
+    -38.2,
+    69.126
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "Wheel ports P3/P4",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "lead_servo_arm": {
+   "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
+   "bb": [
+    [
+     -72.0,
+     -53.7,
+     65.276
+    ],
+    [
+     -43.0,
+     -47.1,
+     75.376
+    ]
+   ],
+   "bom": "Feetech STS3215",
+   "c": [
+    -57.5,
+    -50.4,
+    70.326
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "H2 \u2192 arm",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "lead_usb_hat": {
+   "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
+   "bb": [
+    [
+     10.65,
+     -66.8,
+     58.076
+    ],
+    [
+     43.0,
+     -20.2,
+     80.676
+    ]
+   ],
+   "bom": "Short USB-A",
+   "c": [
+    26.825,
+    -43.5,
+    69.376
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "kind": "purchased",
+   "label": "HAT USB ends",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "ups_adapter": {
+   "approx": "",
+   "bb": [
+    [
+     -56.1,
+     15.65,
+     61.5
+    ],
+    [
+     56.1,
+     82.0,
+     71.0
+    ]
+   ],
+   "c": [
+    -0.0,
+    48.825,
+    66.25
+   ],
+   "color": "chalk",
+   "explode": [
+    0,
+    0,
+    45
+   ],
+   "kind": "printed",
+   "label": "ups_adapter",
+   "material": "PETG",
+   "placement_status": "nominal_design",
+   "provenance": "design/explorations/ups-cowl/cad/generated/step-manifest.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "wheel_mount_left": {
+   "approx": "",
+   "bb": [
+    [
+     -55.0,
+     14.0,
+     23.0
+    ],
+    [
+     -41.0,
+     54.0,
+     48.25
+    ]
+   ],
+   "c": [
+    -48.0,
+    34.0,
+    35.625
+   ],
+   "color": "graphite",
+   "explode": [
+    -45,
+    0,
+    0
+   ],
+   "kind": "printed",
+   "label": "wheel_mount_left",
+   "material": "PETG",
+   "placement_status": "nominal_design",
+   "provenance": "cad/generated/step-manifest.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "wheel_mount_right": {
+   "approx": "",
+   "bb": [
+    [
+     41.0,
+     14.0,
+     23.0
+    ],
+    [
+     55.0,
+     54.0,
+     48.25
+    ]
+   ],
+   "c": [
+    48.0,
+    34.0,
+    35.625
+   ],
+   "color": "graphite",
+   "explode": [
+    45,
+    0,
+    0
+   ],
+   "kind": "printed",
+   "label": "wheel_mount_right",
+   "material": "PETG",
+   "placement_status": "nominal_design",
+   "provenance": "cad/generated/step-manifest.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "wrist_camera_mount": {
+   "approx": "Custom holder only; IMX335-B fit not measured.",
+   "bb": [
+    [
+     56.79811,
+     64.09353,
+     0.0
+    ],
+    [
+     123.2019,
+     115.90659,
+     26.0
+    ]
+   ],
+   "c": [
+    90.0,
+    90.00006,
+    13.0
+   ],
+   "color": "graphite",
+   "explode": [
+    0,
+    0,
+    45
+   ],
+   "kind": "printed",
+   "label": "wrist_camera_mount",
+   "material": "PETG",
+   "placement_status": "unverified_reference",
+   "provenance": "cad/generated/step-manifest.json",
+   "reference_only": true,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ }
+}

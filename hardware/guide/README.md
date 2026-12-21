@@ -1,64 +1,32 @@
-# Build guide
+# TidyBot build guide · sloped-shell branch
 
-A local web app for building TidyBot: every print with a 3D preview and download, the shopping list, and the assembly steps with a 3D view. Prototype build guide.
+This branch serves the [UPS-cowl study](../design/explorations/ups-cowl/README.md), not the level chassis. **Unpowered review only.** The Waveshare acrylic insulation is unresolved, the wrist saddle is on hold, and nothing has been physically qualified.
 
-13 print definitions: 7 custom PETG parts including the one-piece Gemini holder and optional IMX335-B mount, and 6 official SO-101 arm parts. Open **G-18 → Shell off** (`#/step/G-18/shell-off`) or **Battery side** (`#/step/G-18/battery-side`) for a cutaway.
+## Run locally
 
-## Run from `hardware/`
+From `hardware/`, run `python3 guide/serve.py` and open http://127.0.0.1:8770/. Python 3 and a WebGL 2 browser are enough. The server listens on loopback by default. It verifies the source hashes before starting and serves only selected files and bound derivatives. No private vendor STEP download is required.
 
-```sh
-python3 guide/serve.py            # http://127.0.0.1:8770/
-```
+## What to review
 
-The server listens on loopback by default; `--port` changes the port and `--host` the address. It needs no internet access: three.js is included in `guide/vendor/`. It serves only the app, the print files, the derived previews and the documents the guide quotes.
+- **Print:** 14 definitions, eight custom PETG parts including the optional wrist reference, and six official arm STL files. The study replaces the chassis and one-piece shell, adds the finned camera base, clip-on surround and UPS adapter, and drops the separate rear panel. Use the two matching tower-anchor prints together.
+- **Buy:** required and optional items, included hardware and separate UK/US estimates and payments. Unpriced items are excluded from the subtotal. The six K30 screws cover three caster screws, one tower anchor and two UPS service screws.
+- **Power & operation:** inert gauges and mechanical clearance only. See the [isolation hold](../design/explorations/ups-cowl/guide/Power.md) before handling parts. This is not a wiring or commissioning procedure.
+- **Assemble:** 18 steps. Start with [the vertical anchor](http://127.0.0.1:8770/#/step/G-11/tower-anchor), [UPS carrier](http://127.0.0.1:8770/#/step/G-13), [clip-on surround](http://127.0.0.1:8770/#/step/G-15), [shell off](http://127.0.0.1:8770/#/step/G-18/shell-off) or [backplate](http://127.0.0.1:8770/#/step/G-18/backplate). The rocker fits after the shell. Motion is illustrative; the wrist reference is never shown installed.
 
-## What it shows
+Drag to orbit, right-drag to pan, wheel to zoom. Arrows change steps, brackets change sub-steps. R replays, Space pauses, E explodes, G ghosts, V resets the view and D marks progress. Progress is browser-local. Changes to the mount revision reset affected parts and steps, not payments.
 
-| View | Content |
-|---|---|
-| Overview | Counts, progress, in-app documents, open issues |
-| Print | All 13 files with material, colour, orientation and download. Custom parts download as STEP, with a derived STL; official parts download as their original STL. |
-| Buy | One order row per item from `BOM.md`. Included kit contents are pre-checked, read-only and searchable. They disappear under “hide what I already have” and do not count toward buying progress or cost. Optional replacements are separate and do not affect required progress. Assembly steps still show whole-build quantities, including supplied hardware. |
-| Power & operation | The harness shopping list shares its items and checkboxes with Buy. Open the wiring diagram, bench and battery procedures, print checks and build documents here, or go straight to the 3D harness step. |
-| Assemble | 18 steps (G-01 to G-18) with sourced instructions and 3D models. Mount the Pi before the large caster; install the upper boards, holder and camera in that order. The harness shows endpoints, not complete routing. See [operation](../docs/OPERATION.md) for bench supply substitution. |
+## Regeneration
 
-Links such as `#/step/G-14`, `#/print/body_front_panel`, `#/buy`, `#/power`, `#/power/wiring` and `#/power/operation` open a view directly. Keys: arrows move between steps, [ and ] between sub-steps, R replay, Space pause, E explode, G ghost, V reset view, D mark done. Progress is stored in your browser only.
-
-## Limits
-
-- Purchased components use illustrative shapes. The two 20 mm brass tiers, four shims and countersunk anchors need physical verification.
-- Six hardware lines are unpriced. The subtotal excludes them and credits up to four checked surplus M3 × 6 buttons. Installation counts remain unchanged. No fit plates are offered until the gauges match the current design.
-- The [harness](../docs/ELECTRONICS.md) needs physical routing, slack and strain relief checks.
-- The wrist camera mount is shown on its own, not placed on the arm.
-- Step animations are illustrative. They are not checked insertion paths.
-- Fastener quantities shown on a step are totals for the whole build.
-
-## Regenerate
-
-The following commands require the complete engineering checkout, including separately sourced CAD inputs. They are not needed to run the published guide. `guide/data/guide.json` records the hash of every document and file it uses, so the guide must be regenerated after any change to those documents or to the CAD.
+From the engineering checkout in `hardware/`, first regenerate the study exports and checks as described in its README. Keep the original catalogue and current-consumer receipts for the shared wheels, wrist reference and official arm. Do not select the study as a simulation export.
 
 ```sh
 export PYTHONPATH="$PWD/tools"
-.venv-cad/bin/python tools/textcad.py guide generate     # after a document change
+.venv-cad/bin/python tools/textcad.py guide generate
 .venv-cad/bin/python tools/textcad.py guide verify
-systemctl --user restart tidybot-guide.service           # if running as a service
+.venv/bin/python guide/test_guide.py --shots    # Playwright + Chromium
+systemctl --user restart tidybot-guide.service # only when installed
 ```
 
-After a CAD change, follow [docs/CAD_WORKFLOW.md](../docs/CAD_WORKFLOW.md), which also refreshes the exports the guide displays.
+`tools/guide_study.py` verifies the study STEP manifest and all 13-rule reports, tessellates the five bed-oriented parts and assembles the display GLBs using the study placements. The other prints retain their selected downloads. The separate hardware layer uses illustrative shapes and connector endpoints only. `guide/data/ups-cowl/receipt.json` binds these derivatives. `tools/guide_export.py` generates `guide/data/guide.json` from those receipts, the [study guide sources](../design/explorations/ups-cowl/guide/Assembly.md), shared price rows and `tools/guide_steps.py`. `tools/guide_validate.py` verifies the generation, print inventory, 3D leaves, world bounds and documents. All guide files needed at runtime are tracked.
 
-## How it is built
-
-| File | Role |
-|---|---|
-| `tools/guide_steps.py` | The steps: which document section each quotes, which parts it shows, and which BOM lines it uses |
-| `tools/guide_data.py` | Reads `BOM.md` and renders document sections and in-app articles. There is no separate HTML export. |
-| `tools/guide_hardware.py` | Draws the purchased parts and leads into `cad/generated/hardware/hardware.glb`, with their positions and sources in `hardware.json` |
-| `tools/vendor_meshes.py` | Turns downloaded vendor STEP files into the coloured display meshes kept under `cad/vendor/<part>/` (the STEP files are too large to keep) |
-| `tools/guide_export.py` | Writes `guide/data/guide.json` from the part catalogue, the exports, the purchased-part layer and the documents |
-| `tools/guide_validate.py` | Checks the guide against its sources |
-| `guide/serve.py` | The server |
-| `guide/test_guide.py` | Browser test: `.venv/bin/python guide/test_guide.py --shots` (needs Playwright; screenshots go to `.tmp/guide-browser/`) |
-
-The 3D model is `assembly.glb` from the export folder named in `cad/current-consumers.json`, used as exported, plus `cad/generated/hardware/hardware.glb` for the purchased parts and leads. GLB is Y-up in metres; CAD data is Z-up in millimetres: `(x, y, z) CAD → (x, z, −y) / 1000`.
-
-SO-101 parts © TheRobotStudio (Apache-2.0); three.js (MIT). See [NOTICE.md](../NOTICE.md) for credits and the distinction between the public and engineering models.
+SO-101 © TheRobotStudio (Apache-2.0); three.js (MIT). See [NOTICE.md](../NOTICE.md).

@@ -12,12 +12,12 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 EVIDENCE = HERE.parent / '.tmp/guide-browser'
-SHOTS = {'home': 'overview', 'print/body_front_panel': 'front-panel-print', 'print/body_shell': 'shell-print', 'print/chassis': 'chassis-print',
+SHOTS = {'home': 'overview', 'print/camera_base': 'finned-base-print', 'print/camera_house':'trim-print', 'print/ups_adapter':'ups-adapter-print', 'print/body_shell': 'shell-print', 'print/chassis': 'chassis-print',
          'buy': 'current-bom', 'print/wrist_camera_mount': 'wrist-print', 'step/G-04': 'dry-fit', 'step/G-05': 'power-harness', 'step/G-07': 'single-servo', 'step/G-11': 'deck-and-pi', 'step/G-09': 'chassis-wheels', 'step/G-12': 'rear-controls', 'step/G-13': 'harness',
          'step/G-15': 'front-slot-assembly', 'step/G-16': 'arm-servos', 'step/G-17': 'wrist-mount-reference', 'step/G-18': 'current-print-assembly'}
 
 
-SUB_SHOTS = {('G-05',0): 'pack.png', ('G-05',1): 'rocker.png', ('G-05',2): 'splitter.png', ('G-09',2): 'anti-tip.png', ('G-18',0): 'shell-off.png'}
+SUB_SHOTS = {('G-05',0): 'ups.png', ('G-05',1): 'rocker.png', ('G-11',3): 'anchor.png', ('G-18',2): 'backplate.png', ('G-18',0): 'shell-off.png'}
 
 
 def chrome():
@@ -46,7 +46,9 @@ def main():
             pg.goto(base); pg.wait_for_function('window.__guide && window.__guide.ready', timeout=60000)
             G = pg.evaluate('({steps: __guide.steps, prints: __guide.prints})')
             doc = pg.request.get(base + 'data/guide.json').json()
-            if len(G['prints']) != 13 or len(G['steps']) != 18: fails.append('wrong current inventory/step count')
+            if len(G['prints']) != 14 or len(G['steps']) != 18: fails.append('wrong current inventory/step count')
+            for retired in ['cad/step/body_front_panel.step','cad/step/gemini_holder.step','cad/step/chassis.step']:
+                if pg.request.get(base+retired).status!=404:fails.append('obsolete download: '+retired)
             # Geometry loaded by the actual browser must preserve native hierarchy,
             # units and the optional reference correction, not just nonempty pixels.
             bounds = pg.evaluate('__guide.geometryBounds()')
@@ -71,8 +73,8 @@ def main():
                 fails.append('power: expected harness BOM rows in wiring order')
             if pg.locator('#power-list .estimate').count() != len(doc['power_items']):
                 fails.append('power: missing line prices')
-            if not pg.locator('#power-list a[href*="hobbyking.com"]').count():
-                fails.append('power: missing pack purchase link')
+            if not pg.locator('#power-list a[href*="ups-module-3s.htm"]').count():
+                fails.append('power: missing UPS link')
             if shots: pg.screenshot(path=str(EVIDENCE / 'power.png'))
             first = power.first.get_attribute('data-buy')
             power.first.check()
@@ -83,12 +85,9 @@ def main():
             nav('#/power')
             if power.first.is_checked(): fails.append('power: Buy change not reflected')
             pg.click('.power-nav a[href="#/power/wiring"]')
-            pg.wait_for_selector('#view-power pre')
-            if 'XT60' not in pg.inner_text('#view-power pre'): fails.append('power: no wiring diagram')
-            pg.click('#view-power article a[href="#/power/operation"]')
-            pg.wait_for_selector('#view-power [data-topic=operation] ol')
-            if 'instead of the battery' not in pg.inner_text('#view-power article'):
-                fails.append('power: missing bench procedure')
+            pg.wait_for_selector('#view-power [data-topic=wiring] ol')
+            if 'acrylic insulating board' not in pg.inner_text('#view-power article'):
+                fails.append('power: missing insulation hold')
             pg.select_option('#doc-select', 'print-check-findings')
             pg.wait_for_selector('#view-power [data-topic=print-check-findings] table')
             pg.click('.power-nav a[href="#/step/G-05"]')
@@ -128,7 +127,7 @@ def main():
                     offer = part['offers'][market]
                     cents = offer['unit']
                     if cents is None:
-                        prices[part['code']] = 'TBD'
+                        prices[part.get('code') or part['id']] = 'TBD'
                         continue
                     if part['supply'] == 'buy':
                         cents *= part['qty']
@@ -227,9 +226,10 @@ def main():
                             fails.append(f'G-10: missing wheel hardware link {code}')
                     if not pg.locator('#step-info table.mini a[href*="UGV_Suspension"]').count() or 'KA2.5 × 12' not in pg.inner_text('#step-info'):
                         fails.append('G-10: expected Waveshare reference and countersunk screw size')
-                if sid == 'G-12':
-                    if not {'body_front_panel','hw_pack','hw_xt60_pack'} <= set(visible):
-                        fails.append('G-12: incomplete rear service view')
+                if sid=='G-11' and not {'camera_base','hw_tower_screw','chassis'} <= set(visible):
+                    fails.append('G-11: incomplete camera tower anchor')
+                if sid=='G-13' and not {'ups_adapter','hw_ups','hw_ups_screws'} <= set(visible):
+                    fails.append('G-13: incomplete carrier assembly')
                 if b['nonBackground'] < 0.03: fails.append(f'{sid}: canvas nearly empty ({b["nonBackground"]:.3f})')
                 if b['hiPixels'] < 0.0015 * frame_px: fails.append(f'{sid}: highlighted parts cover only {b["hiPixels"]} px at the end state')
                 if a['hiPixels'] < 0.0015 * frame_px: fails.append(f'{sid}: highlighted parts cover only {a["hiPixels"]} px at the start of the animation')
@@ -243,9 +243,9 @@ def main():
                 for k in range(pg.evaluate('__guide.substeps()')):
                     pg.evaluate('k => __guide.sub(k)', k)
                     if pg.evaluate('__guide.state().sub') != k: fails.append(f'{sid}.{k+1}: sub-step not selected')
-                    if sid == 'G-18':
+                    if sid == 'G-18' and k<2:
                         open_parts = set(pg.evaluate('__guide.visible()'))
-                        if open_parts != set(visible) - {'body_shell','body_front_panel','hw_button'}:
+                        if open_parts != set(visible) - {'body_shell','camera_house','hw_button'}:
                             fails.append('G-18: incorrect shell-off model')
                     r = pg.evaluate('__guide.probe()')
                     rows.append((f'{sid}.{k+1}', r['nonBackground'], r['hiPixels'], r['inFrame']))
@@ -278,12 +278,13 @@ def main():
             if not hit or not pg.locator('#ident').is_visible(): fails.append('canvas ray selection failed')
             selected = pg.evaluate('__guide.state().sel')
             buttons = pg.locator('#step-info .part').all()
-            next(b for b in buttons if b.get_attribute('data-n') != selected).click()
+            if selected=='camera_house':pg.mouse.click(box['x']+5,box['y']+5)
+            next(b for b in buttons if b.get_attribute('data-n')=='camera_house').click()
             if not pg.evaluate('__guide.state().sel'): fails.append('clicking a part in the list selected nothing')
             if shots: pg.screenshot(path=str(EVIDENCE / 'step-G-15-identify.png'))
             pg.click('#b-isolate')
             if not pg.evaluate('__guide.state().isolate'): fails.append('isolation toggle failed')
-            if set(pg.evaluate('__guide.visible()')) != {'body_front_panel','body_shell','chassis','hw_pack'}: fails.append('isolated wrong geometry')
+            if set(pg.evaluate('__guide.visible()')) != {'camera_house'}: fails.append('isolated wrong geometry')
             pg.click('#b-isolate')
             pg.click('#b-ghost')
             # persistence + deep link
@@ -298,7 +299,7 @@ def main():
             if r['hiPixels'] < 200 or r['inFrame'] < 0.95: fails.append(f'narrow layout: highlighted parts not in frame ({r["hiPixels"]} px, {r["inFrame"]:.2f})')
             if pg.evaluate('document.documentElement.scrollWidth > innerWidth + 2'): fails.append('narrow layout: page scrolls sideways')
             if shots: pg.screenshot(path=str(EVIDENCE / 'mobile-step-G-15.png'))
-            for page in ('power', 'power/operation', 'power/wiring', 'power/print-check-findings'):
+            for page in ('power', 'power/review', 'power/wiring', 'power/print-check-findings'):
                 nav('#/' + page)
                 if pg.evaluate('document.documentElement.scrollWidth > innerWidth + 2'):
                     fails.append(page + ': narrow layout scrolls sideways')

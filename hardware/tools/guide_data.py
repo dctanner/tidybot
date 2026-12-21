@@ -2,12 +2,10 @@
 import hashlib, html, json, re, posixpath
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = ['docs/ASSEMBLY.md', 'BOM.md', 'PRINTING.md', 'docs/WRIST_CAMERA.md',
-           'docs/WHEEL_LINERS.md', 'docs/GEMINI_MOUNT.md',
-           'docs/FRONT_PANEL.md', 'docs/REAR_CONTROLS.md', 'docs/SHOULDER_INSERT.md', 'docs/STATUS.md', 'POWER.md',
-           'docs/ELECTRONICS.md', 'docs/DDSM_STACK.md', 'docs/OPERATION.md',
-           'docs/CAMERA_CALIBRATION.md', 'docs/CAD_WORKFLOW.md', 'docs/PRINT_CHECK_FINDINGS.md',
-           'design/review/Review.md']
+STUDY = 'design/explorations/ups-cowl'
+GUIDE = STUDY + '/guide'
+SOURCES = ['BOM.md', 'docs/WRIST_CAMERA.md', STUDY+'/README.md', STUDY+'/Print-findings.md',
+           GUIDE+'/Assembly.md', GUIDE+'/Printing.md', GUIDE+'/Power.md', GUIDE+'/Purchases.md']
 
 def sha(rel):
     return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
@@ -16,7 +14,8 @@ def source_hashes():
     return {s: sha(s) for s in SOURCES}
 
 def article_id(path):
-    return 'wiring' if path == 'POWER.md' else slug(Path(path).stem)
+    return {STUDY+'/README.md':'review', STUDY+'/Print-findings.md':'print-check-findings',
+            GUIDE+'/Power.md':'wiring', GUIDE+'/Profiles.md':'readme'}.get(path,slug(Path(path).stem))
 
 def inline(s):
     """Escape markup and keep links to guide sources inside the app."""
@@ -30,7 +29,8 @@ def inline(s):
         if re.match(r'https?://', url):
             return f'<a href="{html.escape(html.unescape(url))}" target="_blank" rel="noopener noreferrer">{text}</a>'
         relative = url.split('#')[0]
-        for candidate in (posixpath.normpath(relative), posixpath.normpath('docs/' + relative)):
+        for candidate in (posixpath.normpath(relative), posixpath.normpath('docs/' + relative),
+                          posixpath.normpath(GUIDE+'/'+relative), STUDY+'/'+relative):
             if candidate in SOURCES:
                 href = '#/buy' if candidate == 'BOM.md' else '#/power/' + article_id(candidate)
                 return f'<a href="{href}">{text}</a>'
@@ -121,6 +121,35 @@ def parse_bom(text=None):
                            if p['offers'][country]['unit'] is not None)
               for country in ('UK', 'US')}
     return dict(purchased=purchased, hardware=hardware, notes=notes, totals=totals)
+
+
+def study_bom():
+    """Share the original price and supplier rows, not the pack or its harness."""
+    import guide_steps as GS
+    base = parse_bom()
+    extra = parse_bom((ROOT/GUIDE/'Purchases.md').read_text())
+    purchased = [p for p in base['purchased'] if any(
+        key.lower() in p['item'].lower() for key, _ in GS.BOM_USE)]
+    hardware = [p for p in base['hardware'] if p['code'] in GS.HARDWARE_USE]
+    purchases = purchased + extra['purchased']
+    hardware += extra['hardware']
+    for p in purchases:
+        if 'Driver HAT' in p['item']:
+            p['notes_html'] = ('Inverted upper HAT. Keep the stacking header unmated.' if 'DDSM' in p['item']
+                               else 'Lower HAT on the Pi stack. Check header engagement and isolation.')
+            p['notes_html'] += ' No power connection is approved.'
+        if p['item'].startswith('Raspberry Pi 5'):
+            p['notes_html'] = '85 × 56 mm Pi 5, 4 GB. Dry assembly only; do not connect a power source.'
+        if p['item'].startswith('Short USB-A'):
+            p['notes_html'] = 'Check the USB leads supplied with both HATs first. No full cable route has been qualified.'
+    for h in hardware:
+        if h['code']=='F-K30':
+            h.update(qty=6, qty_text='6', use_html='Three for #2692, one vertical Gemini tower anchor, two UPS service screws. Ø2.5 trial pilots. Not M3.')
+        elif h['code']=='F-M3x6':
+            h['use_html']='Two slim button heads for the Gemini, two for the wrist (on hold). Check head Ø5.7 × 1.65 mm and camera projection ≤3 mm.'
+    required=[p for p in purchases+hardware if p['supply']=='buy']
+    totals={k:sum(p['qty']*(p['offers'][k]['unit'] or 0) for p in required) for k in ('UK','US')}
+    return dict(purchased=purchases,hardware=hardware,totals=totals,notes=extra['notes'])
 
 
 

@@ -4,7 +4,7 @@ import sys,json,math,itertools
 sys.path.insert(0,str(Path(__file__).resolve().parents[4]/'tools'))
 from service_params import *
 from cad_pi5 import stack_transforms, PI_HOLES, DDSM_FACE
-from cad_hat_mount import hardware,BEARING,HAT_SEAT
+from cad_hat_mount import hardware,BEARING,HAT_SEAT,TOP
 from cad_wheels import wheel_mount,rotation_reservation,purchased_wheel,dressed_lead
 from cad_shoulder import placed_vendor
 from cad_ddsm_hat import lead_allocations
@@ -148,84 +148,104 @@ def check(path,source=False):
         pairs(placed,[ob for ob in objects if ob.name in fixed])
     print('UPS and wheels complete',flush=True)
     # First secure the adapted original frame to the stack with the four
-    # existing M2.5 screws. No substitute collars or tower screw.
+    # existing M2.5 screws, then the independent vertical tower anchor.
     house=parts['camera_house'];carrier=parts['camera_base']
     for i,(x,y) in enumerate(PI_HOLES):
         y+=STACK_SHIFT
         land=cyl(2.4,HAT_SEAT-BEARING,at=(x,y,BEARING))-cyl(1.46,2.,at=(x,y,BEARING-.2))
         record(f'original PCB bearing land {i}',abs(land.volume-overlap(land,carrier))<1e-5)
         clear(f'open PCB access {i}',cyl(2.4,55.,at=(x,y,HAT_SEAT)),carrier)
-    gap('roof / PCB frame',case,carrier,1.)
-    gap('roof / installed camera house',case,house,.5)
-    for x,y in CAM_POSTS:
-        head=FOOT_Z+FOOT_H
-        tap=self_tapper(x,y,head,up=False)
-        clear(f'internal countersink {x}',tap,house)
-        gap(f'internal screw below Gemini {x}',tap,cam,.5)
-        clear(f'roof / seated screw {x}',case,tap)
-        record(f'internal countersink stops head {x}',overlap(tap.translate((0,0,-.1)),house)>.5)
-        expected=math.pi*((TAP_D/2)**2-TAP_PILOT_R**2)*(TAP_L-FOOT_H)
-        record(f'camera base pilot only {x}',abs(overlap(tap,carrier)-expected)<1e-4)
-        seat=cyl(3.9,.1,at=(x,y,FOOT_Z-.1))-cyl(1.75,.2,at=(x,y,FOOT_Z-.15))
-        record(f'camera foot bears on PCB frame {x}',abs(seat.volume-overlap(carrier,seat))<1e-5
-               and abs(seat.volume-overlap(house,seat.translate((0,0,.1))))<1e-5)
-        # Empty sleeve, before sliding the camera in. Bound a 14 mm wide
-        # right-angle head, short bit and straight return out the front.
-        driver=cyl(3.,8.,at=(x,y,head))+cyl(7.,9.,at=(x,y,head+7.9))
-        driver+=box(x-5,x+5,-110,y,head+8.,head+16.)
-        for angle in (-8.,0.,8.):
-            clear(f'ratchet {x} / {angle}',driver.rotate(b.Axis((x,y,0),(0,0,1)),angle),house)
-        clear(f'screw feed from front {x}',box(x-2.8,x+2.8,-90,y+2.8,head+1,head+10),house)
-    for h in (0.,.25,1.,3.,6.,9.,12.,15.,18.,24.,30.,40.,50.,65.):
-        # Optional housing service with the shell still in place.
-        for k in ('Gemini','camera_house'):
-            raised=static[k].translate((0,0,h))
-            clear(f'lift {k} +{h} / shell',raised,case)
-            clear(f'lift {k} +{h} / chassis',raised,base)
-            clear(f'lift {k} +{h} / PCB frame',raised,carrier)
+    x,y=TOWER_ANCHOR
+    anchor=self_tapper(x,y,TOP,up=False)
+    entry=TAP_L-(TOP-BEARING)
+    land=cyl(3.5,.1,at=(x,y,BEARING-.1))-cyl(1.75,.3,at=(x,y,BEARING-.15))
+    record('tower anchor full seat',abs(overlap(land,base)-land.volume)<1e-5 and
+           abs(overlap(land.translate((0,0,.1)),carrier)-land.volume)<1e-5)
+    record('tower pilot interference only',abs(overlap(anchor,base)-
+           math.pi*((TAP_D/2)**2-TAP_PILOT_R**2)*entry)<1e-4 and PILOT_DEPTH-entry>=1.,
+           entry_mm=entry,tip_margin_mm=PILOT_DEPTH-entry)
+    record('tower countersink stops head',overlap(anchor.translate((0,0,-.1)),carrier)>.5)
+    for name in ('camera_base','camera_house','Gemini','lift servo','body_shell','UPS','ups_adapter'):
+        clear('tower anchor / '+name,anchor,static[name])
+    driver=cyl(4.,90.,at=(x,y,TOP))
+    for name in ('chassis','camera_base','lift servo','Gemini','UPS','upper guard'):
+        clear('vertical tower driver / '+name,driver,static[name])
+    # The screw is installed before the roof; the rigid arm must clear
+    # the board connectors and the tower as it is lowered onto the stack.
+    # Start 4 mm forward to clear the tilted rim and servo, align over
+    # the holes with 8 mm still to descend, then drop vertically.
+    record('negative: straight drop clips rim',overlap(carrier.translate((0,0,20)),base)>.5)
+    record('negative: 1.5 mm offset clips servo',overlap(carrier.translate((0,-1.5,45)),servo)>.05)
+    for dy,dz in [(0,1),(0,2),(0,4),(0,6),(0,8),(-1,8),(-2,8),(-3,8)]+[(-4,z) for z in (8,10,15,18,20,22,25,35,40,45,50,55)]:
+        lifted=carrier.translate((0,dy,dz))
+        clear(f'lower camera frame {dy},{dz} / tower',lifted,base)
+        clear(f'lower camera frame {dy},{dz} / servo',lifted,servo)
+    gap('roof / PCB frame',case,carrier & box(-60,36,-70,-10,80,90),1.)
+    gap('roof aperture / rear uprights',case,carrier,.5)
+    gap('seated clip clearance',carrier,house,.15)
+    fixed_screws=b.Compound(children=[camera_button(x) for x in CAM_SCREWS])
+    # Last step: push the surround rearwards with shell, buttons, USB and
+    # camera already seated. Only the two spring noses may require flex.
+    for d in (40,36,32,28,24,20,16,15,14,12,10,8,6,4,3,2,1,.5,0):
+        trim=house.translate((0,-d,0))
+        gap(f'trim {d} / installed shell',trim,case,.5)
+        gap(f'trim {d} / Gemini',trim,cam,.4)
+        clear(f'trim {d} / rear buttons',trim,fixed_screws)
+        gap(f'trim {d} / USB',trim,elbow(),1.)
+        hit=trim & carrier
+        solids=[] if not hit else [r for r in hit.solids() if r.volume>1e-6]
+        ok=len(solids)==(2 if 0<d<16 else 0)
+        for r in solids:
+            lo,hi=bounds(r)
+            ok &= (min(abs(lo[0]),abs(hi[0]))>=LATCH_X-LATCH_THROW-.001 and
+                   max(abs(lo[0]),abs(hi[0]))<=LATCH_X+.001 and
+                   lo[1]>=-48.9-d-.001 and hi[1]<=-44.45-d+.001 and
+                   lo[2]>=TRIM_BOTTOM-.001 and hi[2]<=TRIM_BOTTOM+COWL_WALL+.001)
+        record(f'trim {d} / only intended clip flex',ok,rigid_overlap_mm3=round(sum(r.volume for r in solids),5))
     # Shell service with both fasteners, camera and housing left installed.
     # Exclude the deflecting side snaps from the rigid nose check.
     nose=base & box(-70,70,-78,-40,19,110)
     tower=base & box(-26,26,-17,24,65,125)
-    fixed_screws=b.Compound(children=[self_tapper(x,y,FOOT_Z+FOOT_H,up=False) for x,y in CAM_POSTS])
     for z in range(0,112,4):
         lifted=case.translate((0,0,z))
         if z<=40:
             gap(f'lift case +{z} / fixed housing',lifted,house,.5)
             clear(f'lift case +{z} / camera screws',lifted,fixed_screws)
+            clear(f'lift case +{z} / upright bearings',lifted,carrier)
             clear(f'lift case +{z} / fixed Gemini',lifted,cam)
             for depth in (PORT_DEPTH-.15,PORT_DEPTH,PORT_DEPTH+.15):
                 clear(f'lift case +{z} / elbow {depth}',lifted,elbow(depth))
         clear(f'lift case +{z} / nose',lifted,nose)
         if z<=48:clear(f'lift case +{z} / servo',lifted,servo)
         clear(f'lift case +{z} / tower',lifted,tower)
-    # Thread the plug edge-on through the rear with the camera out, then
-    # connect it in the recessed -X end and press only the jacket down.
+    # Connect from the side before fitting the shell. Only the cable
+    # descends into the relief in the PCB rail, not the connector.
     for depth in (PORT_DEPTH-.15,PORT_DEPTH,PORT_DEPTH+.15):
         plug=elbow(depth)
         clear(f'USB elbow and drop / {depth} mm socket',plug,case)
-        clear(f'USB elbow through sleeve / {depth}',plug,house)
-        gap(f'USB elbow running clearance / {depth} mm socket',plug,house,.1)
-    clear('edge-on rear boot feed',facade(CORD_X,CAM_Z,5.6,16.,2.6,-76.,-30.),house)
-    record('negative: wide boot hits rear opening',
-           overlap(facade(CORD_X,CAM_Z,8.,16.,2.6,-76.,-30.),house)>1.)
-    clear('jacket-only path at compressed width',box(CORD_X-2.1,CORD_X+2.1,PORT_Y,BACK+6.,85.,100.),house)
-    record('jacket detent at throat',overlap(cyl(CORD_R,16,at=(CORD_X,BACK,85.)),house)>.1)
+        gap(f'USB lead / stack rail {depth}',plug,carrier,.5)
+        gap(f'USB elbow running clearance / {depth} mm socket',plug,house,1.)
+    clear('open side boot approach',usb_profile(-72,PORT_X,PORT_Y,5.6,11.6,2.6),carrier)
+    record('negative: outward plug fouls trim',overlap(elbow().translate((-4.,0,0)),house)>1.)
     for x in CAM_SCREWS:
-        clear(f'camera bore {x}',cyl(1.65,6,'y',(x,BACK-1.,CAM_Z)),house)
-        disk=cyl(2.85,3,'y',(x,BACK,CAM_Z))-cyl(1.71,5,'y',(x,BACK-1,CAM_Z))
-        record(f'camera 3 mm full grip {x}',abs(overlap(disk,house)-disk.volume)<1e-5)
-        clear(f'screw feed on bench {x}',cyl(2.85,9.,'y',(x,BACK+3.,CAM_Z)),house)
-        head=cyl(2.85,1.8,'y',(x,BACK+3.,CAM_Z))
-        for delta in (0,5,8,10,12,15,20):
-            clear(f'camera M3 head {x} / roof lifted {delta}',head,case.translate((0,0,delta)))
-        # Access from behind after seating the housing, before the shell.
-        key=cyl(1.4,34.,at=(x,BACK+13,CAM_Z-1))+cyl(1.4,10.,'y',(x,BACK+4.8,CAM_Z))
+        clear(f'camera bore {x}',cyl(1.65,6,'y',(x,BACK-1.,CAM_Z)),carrier)
+        disk=cyl(HEAD_R,CAM_GRIP,'y',(x,BACK,CAM_Z))-cyl(1.71,5,'y',(x,BACK-1,CAM_Z))
+        record(f'full M3 grip {x}',abs(overlap(disk,carrier)-disk.volume)<1e-5)
+        tap=camera_button(x)
+        clear(f'button seat {x}',tap,carrier)
+        lo,hi=bounds(tap)
+        record(f'button recess and engagement {x}',hi[1]<=POST_BACK and 2.5<=BACK-lo[1]<=3.,
+               recessed_mm=round(POST_BACK-hi[1],3),engagement_mm=round(BACK-lo[1],3))
+        clear(f'screw feed {x}',cyl(HEAD_R,9.,'y',(x,BACK+CAM_GRIP,CAM_Z)),carrier)
+        seat=box(x-5,x+5,-61.,-54.,CAM_BOTTOM-.1,CAM_BOTTOM)
+        record(f'camera pad {x}',abs(overlap(seat,carrier)-seat.volume)<1e-5)
+        # Access from behind before fitting the shell.
+        key=cyl(1.4,34.,at=(x,BACK+13,CAM_Z-1))+cyl(1.4,9.,'y',(x,BACK+CAM_GRIP+BUTTON_H,CAM_Z))
         for n in ('camera_house','camera_base','chassis','lift servo'):
             clear(f'hex key {x} / {n}',key,static[n])
     for q in np.linspace(-.5,.8,7):
         arm=placed_vendor('Upper_arm_SO101','upper_arm_so101_v1','upper_arm_link',ref.U.fk({'shoulder_lift':q},base=ARM_BASE))
-        for key in ['body_shell','chassis','Gemini','camera_house','upper guard']:gap(f'arm {q:.3f} / {key}',arm,static[key],1.)
+        for key in ['body_shell','chassis','Gemini','camera_house','camera_base','upper guard']:gap(f'arm {q:.3f} / {key}',arm,static[key],1.)
     print('arm and shell complete',flush=True)
     fast=[item(k,v) for k,v in stack_fasteners().items()]
     for v in fast:pairs(v,objects)

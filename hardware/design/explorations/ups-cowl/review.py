@@ -6,6 +6,7 @@ sys.path.insert(0,str(HERE/'tools'))
 from validate_ups import load, stack_fasteners
 from service_params import *
 from cad_fixings import self_tapper,button
+from cad_hat_mount import TOP
 from cad_pi5 import PI_HOLES,DDSM_FACE
 from cad_wheels import wheel_mount
 from cad_custom import caster_envelopes
@@ -85,10 +86,11 @@ def design(source=False):
     add('shell','body_shell','chalk',shapes['body_shell'])
     add('sleeve','camera_house','chalk',shapes['camera_house'])
     add('cradle','camera_base','teal',shapes['camera_base'])
-    for x,y in CAM_POSTS:
-        z=FOOT_Z+FOOT_H
-        recess=block(x,y,z,3.5,.78,1.35)+block(x,y,z,.78,3.5,1.35)
-        add('cameraFix','Housing to stack frame · K30','brass',self_tapper(x,y,z,up=False)-recess)
+    x,y=TOWER_ANCHOR
+    recess=block(x,y,TOP,3.5,.78,1.35)+block(x,y,TOP,.78,3.5,1.35)
+    add('towerFix','Vertical K30 anchor','brass',self_tapper(x,y,TOP,up=False)-recess)
+    for x in CAM_SCREWS:
+        add('cameraFix','Recessed M3 x 6','brass',camera_button(x))
     add('usb','Slim right angle USB-C and lead','carbon',elbow())
     add('base','chassis','chalk',shapes['chassis'])
     add('plate','ups_adapter','teal',shapes['ups_adapter'])
@@ -109,9 +111,9 @@ def design(source=False):
             add(g,name,'brass' if name=='Lift horn' else 'carbon',(v@TILT[:3,:3].T+TILT[:3,3],f))
         elif g=='arm':
             add(g,name,'chalk' if c==0xe4e6e4 else 'carbon',(v+LIFT-ref.LIFT,f))
-        elif g=='camera':
+        elif g=='camera' and name!='M3 x 6':
             shape=camera() if name=='Gemini 335' else (v+[0,CAM_FACE+79.5,CAM_Z-99.7],f)
-            add('camera',name,'nickel' if name=='M3 x 6' else f'{c:06x}',shape)
+            add('camera',name,f'{c:06x}',shape)
         elif g=='shell' and name!='body_shell':add('switch',name,'metal' if name.startswith('blade') else 'dark',(v+[SWITCH[0]-49,TAIL-84,SWITCH[1]-106],f))
 
 

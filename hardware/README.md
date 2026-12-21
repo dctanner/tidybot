@@ -1,5 +1,7 @@
 # TidyBot V1 · Raspberry Pi 5
 
+> **Branch guide:** The [Build Guide](guide/README.md) on this branch uses the [sloped-shell, finned Gemini and UPS study](design/explorations/ups-cowl/README.md). Use the guide's matched downloads and unpowered procedures. The level chassis and wiring described below remain the separate baseline used by the simulator.
+
 The Pi 5 robot has a [removable rear battery cover and round ON/OFF rocker](docs/REAR_CONTROLS.md). The pack slides out without removing the Pi. There is no robot-mounted BMS or charger.
 
 A simple, purposeful home appliance for picking up everyday clutter.

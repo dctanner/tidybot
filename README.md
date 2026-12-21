@@ -79,9 +79,9 @@ cd software/models/astra_amp
 
 ## Plan your build
 
-The Build Guide puts instructions next to a 3D model. Drag the slider in step 15 to see how the front panel hooks into the shell.
+This branch’s Build Guide shows the [sloped-shell mechanical study](hardware/design/explorations/ups-cowl/README.md). Inspect the vertical tower anchor in step 11 and slide the camera surround on in step 15.
 
-![Build Guide paused at step 15, with the front panel and shell highlighted above the chassis and the assembly instructions alongside.](docs/img/build-guide.png)
+![The Gemini holder tab seats on the tower with one vertical K30 screw.](hardware/design/explorations/ups-cowl/07-Tower-anchor.jpg)
 
 You only need **Python 3** and a browser. From the `tidybot` folder, run:
 
@@ -91,11 +91,11 @@ python3 hardware/guide/serve.py
 
 Open the **[Build Guide](http://127.0.0.1:8770/)**. Try [step 15](http://127.0.0.1:8770/#/step/G-15) first, then use the tabs to plan your build. Your browser saves your progress.
 
-- **Print** — Preview and download all 20 parts: 14 custom parts in PETG and 6 SO-101 parts in PLA+. The design targets a Bambu A1 mini. Start with [small fit tests](hardware/PRINTING.md) before printing the shell.
-- **Buy** — Check quantities, follow supplier links, and enter your own prices. Review the [parts list](hardware/BOM.md) and [open hardware issues](hardware/docs/STATUS.md) before ordering.
-- **Assemble** — Follow 18 steps, rotate the model, and use **Explode** to see how parts fit. Start with an unpowered dry fit. The animations illustrate the [assembly instructions](hardware/docs/ASSEMBLY.md); they don't prove the parts fit.
+- **Print** — Preview 14 definitions: 8 custom PETG parts and 6 SO-101 parts. Use the [branch inventory](hardware/design/explorations/ups-cowl/guide/Printing.md).
+- **Buy** — Check the study quantities, included parts and unpriced items in the guide before ordering.
+- **Assemble** — Follow 18 steps and use **Explode** to review the [mechanical assembly](hardware/design/explorations/ups-cowl/guide/Assembly.md). Animations do not prove fit.
 
-> **Do not power the prototype.** The battery protection, power switch, and fuses still need testing. Read the [power requirements](hardware/POWER.md) before working on the wiring. Never charge the battery through the robot.
+> **Do not energise the study.** The UPS insulation and electrical design are unresolved. See the [power hold](hardware/design/explorations/ups-cowl/guide/Power.md).
 
 Open [Power & operation](http://127.0.0.1:8770/#/power) in the Build Guide for the harness shopping list, wiring diagram and [bench procedure](http://127.0.0.1:8770/#/power/operation). A regulated 12 V supply with an XT60 adapter plugs in **instead of the pack**.
 

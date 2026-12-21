@@ -28,22 +28,38 @@ SIDE_R,FRONT_R,REAR_R=18.,16.,30.
 R_PLAN=24.
 BEVEL=1.5
 SWITCH=(0.,42.)
-# The removable camera sleeve has its own 3 mm back wall and level feet.
-CAM_POSTS=((-22.5,-50.),(22.5,-50.))
+# Last-on trim clears the installed roof lip on a horizontal approach.
 HOUSING_GAP=.55        # XY offset, maintained throughout a straight roof lift
-FOOT_H=3.0
-CROWN_Z=120.9
+CROWN_Z=122.0
 CAM_FACE=-69.0
 CAM_WIDTH,CAM_HEIGHT,CAM_DEPTH,CAM_RADIUS=90.,25.,30.,5.
 CAM_PLAY=.45
 COWL_WALL=2.05
 COWL_OFFSET=CAM_PLAY+COWL_WALL
 CAM_Z=CROWN_Z-CAM_HEIGHT/2-COWL_OFFSET
-FOOT_Z=CAM_Z-CAM_HEIGHT/2-CAM_PLAY-.15-FOOT_H
+CAM_BOTTOM=CAM_Z-CAM_HEIGHT/2
+TRIM_BOTTOM=CAM_BOTTOM-COWL_OFFSET
 BACK=CAM_FACE+CAM_DEPTH
 CAM_SCREWS=(-22.5,22.5)
-CAM_GRIP=3.
+CAM_GRIP=3.2
+HEAD_RECESS=1.85
+POST_BACK=BACK+CAM_GRIP+HEAD_RECESS
+BACK_PLAY=.4     # radial seam inside trim, not an axial setback
+BACK_SKIN=2.6
+BACK_SILL=97.15
+VENT_PITCH=4.75
+VENT_X=tuple(i*VENT_PITCH for i in range(-3,4))+tuple(
+    sign*(30.5+i*VENT_PITCH) for sign in (-1,1) for i in range(3))
+VENT_W,VENT_H,VENT_Z=2.9,17.,107.9
+HEAD_R=2.85
+BUTTON_H=1.65
+COUNTER_R=3.2
 POD_NOSE=CAM_FACE-1.3
+SILL_END=-61.5
+LATCH_X=28.5
+LATCH_THROW=.45
+LATCH_ROOT=28.9
+LATCH_WIDTH=1.55
 # Orbbec V2.0: front Z=11.35 to the side receptacle centre Z=-13.645.
 # Native +Y is up; the socket is on the -X step (not the rear screw face).
 PORT_DEPTH=24.995
@@ -51,8 +67,6 @@ PORT_Y=CAM_FACE+PORT_DEPTH
 PORT_X=-35.2
 CORD_X=-40.7
 CORD_R=2.25
-NOTCH_R=2.55
-THROAT=4.25
 UPS_Y=53.1
 # Open adapter · only the two outboard screws are fitted on the robot.
 SEAT_Z=61.5
@@ -62,6 +76,8 @@ PADS_H=6.5
 UPS_Z=PLATE_TOP+PADS_H
 REAR_POINTS=((-51.6,74.),(51.6,74.))
 PILOT_DEPTH=6.4
+# Fifth mount point, clear of the shifted board edge and shoulder pocket.
+TOWER_ANCHOR=(25.75,-5.85)
 KEY_X=(-10.,10.)
 KEY_HALF=3.4
 KEY_END=15.65
@@ -101,6 +117,15 @@ def camera():
     # the inner fillet, not an imaginary floor crossing the descending lead.
     case-=box(-48.,-35.9,CAM_FACE+21.4,BACK+1,90.,CAM_Z+7.)
     return case-box(-36.,PORT_X,CAM_FACE+22.19,BACK+1,90.,CAM_Z+7.)
+
+
+def camera_button(x):
+    """M3 × 6 slim button gauge, with a nominal 2 mm hex drive."""
+    y=BACK+CAM_GRIP
+    head=cyl(HEAD_R,BUTTON_H,'y',(x,y,CAM_Z))
+    head=b.fillet([e for e in head.edges() if e.center().Y>y+BUTTON_H-.001],1.)
+    head-=cyl(2/math.sqrt(3),1.3,'y',(x,y+BUTTON_H-1.,CAM_Z),seg=6)
+    return head+cyl(1.5,6.,'y',(x,y-6.,CAM_Z))
 
 
 def usb_profile(x0,x1,y,width,height,r):

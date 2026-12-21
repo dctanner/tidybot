@@ -8,6 +8,7 @@ from service_params import *
 from cad_pi5 import PI_SEAT,SERVO_TOP,DDSM_FACE,PI_X0,PI_STACK_Y,PI_HOLES
 from cad_wheels import wheel_mount,dressed_lead
 from cad_fixings import self_tapper,button
+from cad_hat_mount import TOP
 from cad_custom import caster_envelopes
 from panel_envelopes import visual
 from textcad_catalog import STOCK
@@ -23,8 +24,7 @@ def export(dest):
     for n,s in load().items():add(n,s,'137b7e' if n in ('ups_adapter','camera_base') else white)
     for j,(x,y) in enumerate(REAR_POINTS):
         add('K30 service screw '+str(j+1),self_tapper(x,y,PLATE_TOP,up=False),gold)
-    for j,(x,y) in enumerate(CAM_POSTS):
-        add('Internal K30 housing screw '+str(j+1),self_tapper(x,y,FOOT_Z+FOOT_H,up=False),gold)
+    add('Vertical Gemini tower anchor K30',self_tapper(*TOWER_ANCHOR,TOP,up=False),gold)
     for n,s in stack_fasteners().items():add(n,s,gold if 'brass' in n else metal)
     for s,side in [(-1,'left'),(1,'right')]:
         add('wheel_mount_'+side,wheel_mount(side),dark)
@@ -41,7 +41,7 @@ def export(dest):
     add('Gemini 335',camera(),'162733')
     add('Right angle USB allowance',elbow(),dark)
     for x in CAM_SCREWS:
-        add('Gemini fixing '+str(x),cyl(1.5,6,'y',(x,BACK-3,CAM_Z))+cyl(2.8,1.7,'y',(x,BACK+3,CAM_Z)),gold)
+        add('Gemini slim button M3 x 6 '+str(x),camera_button(x),gold)
     add('UPS board only',ups_plate(UPS_Z,UPS_Z+1.6),dark)
     add('18650 holder base',box(-38.9,38.9,UPS_Y-30,UPS_Y+30,UPS_Z+1.6,UPS_Z+3.6),dark)
     for s in (-1,1):add('Cell stop '+str(s),box(s*37.6-1.25,s*37.6+1.25,UPS_Y-30,UPS_Y+30,UPS_Z+3.6,UPS_Z+23.1),dark)

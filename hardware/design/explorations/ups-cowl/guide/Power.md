@@ -1,0 +1,14 @@
+# UPS Module 3S · isolation and power hold
+
+## Power hold
+
+- **Insulation:** Use only inert gauges or an empty disconnected board. [Waveshare, Note 5](https://www.waveshare.com/wiki/UPS_Module_3S#Interface_Definition) specifies an acrylic insulating board. The lower kit pieces are not included in this mechanical model. Printed pads, air space and the upper guard are not substitutes.
+- **Switch:** The rear rocker is shown for fit only. Do not treat it as an isolator for the UPS cells or connect the terminals.
+- **Power rails:** The output topology, HAT supplies, battery protection, charging, load transients, USB backfeed, fusing, conductor sizing and cooling are not qualified. Do not parallel regulator outputs, connect a bench supply or apply power.
+
+## Before operation
+
+1. Keep all sources disconnected and remove live cells from the work area.
+2. Resolve the manufacturer's insulation requirement and check actual board clearances.
+3. Obtain a separately reviewed wiring and protection plan before connecting any source. The previous pack harness is not a UPS wiring diagram.
+4. Qualify electrical, thermal, camera, servo and stability limits separately. A check mark in this guide is not approval.

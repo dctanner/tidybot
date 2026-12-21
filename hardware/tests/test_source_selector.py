@@ -52,19 +52,22 @@ class PiHarness(unittest.TestCase):
     def test_guide_inventory_and_sources(self):
         guide = json.loads((ROOT / 'guide/data/guide.json').read_text())
         nodes = set(guide['steps'][-1]['scene']['nodes'])
-        self.assertTrue({'hw_pi5', 'hw_hat', 'hw_ddsm_hat', 'hw_pack', 'hw_keeper',
-                         'body_front_panel', 'gemini_holder', 'hw_button', 'hw_fuse',
-                         'hw_xt60_hat', 'hw_xt60_ddsm', 'hw_wheel_left', 'hw_wheel_right'} <= nodes)
+        self.assertTrue({'hw_pi5','hw_hat','hw_ddsm_hat','hw_ups','ups_adapter','hw_tower_screw',
+                         'camera_base','camera_house','hw_button','hw_ups_screws','hw_ups_fix',
+                         'hw_gemini_usb','hw_wheel_left','hw_wheel_right'} <= nodes)
+        self.assertFalse({'hw_caster_antitip','hw_pack','hw_keeper','hw_fuse','body_front_panel',
+                          'gemini_holder','hw_xt60_hat','hw_xt60_ddsm'} & nodes)
         self.assertEqual(sum(n.startswith('hw_arm_servo_') for n in nodes), 5)
         self.assertNotIn('hw_hinge_pin', guide['parts'])
         self.assertFalse(any('stainless rod' in row['item'].lower() for row in guide['bom']['purchased']))
         self.assertFalse({'battery_hatch','battery_deck','battery_stop','electronics_deck'} & nodes)
-        self.assertEqual(guide['parts']['body_front_panel']['explode'], [0,55,-12])
-        hinge = guide['steps'][14]['scene']['nodes']['body_front_panel']['hinge']
-        self.assertEqual(hinge['angle'],25.)
-        self.assertAlmostEqual(hinge['pivot'][1],84.)
-        for view in guide['steps'][-1]['substeps']:
-            self.assertEqual(set(view['nodes']), nodes-{'body_shell','body_front_panel','hw_button'})
+        self.assertEqual(guide['parts']['camera_house']['explode'],[0,-62,0])
+        self.assertEqual(guide['steps'][12]['scene']['nodes']['ups_adapter']['k'][1][1],[0,9,0])
+        self.assertEqual(guide['steps'][14]['scene']['nodes']['camera_house']['k'][0][1],[0,-62,0])
+        final=guide['steps'][-1]['substeps']
+        for view in final[:2]:
+            self.assertEqual(set(view['nodes']),nodes-{'body_shell','camera_house','hw_button'})
+        self.assertEqual(set(final[2]['nodes']),{'camera_house','camera_base','hw_gemini','hw_camera_screws','hw_gemini_usb'})
         self.assertFalse({'hw_jack', 'hw_bms', 'hw_pad', 'hw_pack_foam', 'lead_balance',
                           'lead_bms_bneg', 'lead_bms_pneg'} & nodes)
         rows = guide['bom']['purchased']
@@ -73,15 +76,14 @@ class PiHarness(unittest.TestCase):
         self.assertNotRegex(json.dumps(guide['steps']), r'\bK0\b|discharge guard')
         self.assertNotRegex(items.lower(), 'tab adapter|blade joiner|spade adapter')
         for part, count in [('Feetech STS3215', 5), ('DDSM210', 2), ('DDSM Driver HAT', 1),
-                            ('Bus Servo Driver HAT', 1), ('XT60 parallel Y', 1),
-                            (W['F1']['holder'], 1), (W['F1']['candidate'], 2), ('R13244AAAA', 1),
-                            ('XT60-M to F2', 1), ('XT60-F to F2', 1)]:
+                            ('Bus Servo Driver HAT', 1), ('Waveshare UPS Module',1),
+                            ('18650 dummy',3),('R13244AAAA',1)]:
             row, = [r for r in rows if part in r['item']]
             self.assertEqual(row['qty'], count)
             for offer in row['offers'].values():
                 self.assertIn('href="https://', offer['source_html'])
-            if part in (W['F1']['holder'], W['F1']['candidate']):
-                self.assertIn('MINI', row['item'])
+            if part in ('Waveshare UPS Module','18650 dummy'):
+                self.assertIsNone(row['offers']['UK']['unit'])
                 self.assertIn('G-05', row['steps'])
             if part == 'Feetech STS3215':
                 self.assertIn('lead_servo_arm', row['nodes'])
@@ -92,4 +94,5 @@ class PiHarness(unittest.TestCase):
             if 'Driver HAT' in part:
                 for offer in row['offers'].values():
                     self.assertIn('_(A)"', offer['source_html'])
-        self.assertIn('docs/OPERATION.md', guide['documents'])
+        self.assertIn('design/explorations/ups-cowl/guide/Power.md', guide['documents'])
+        self.assertIn('insulation',guide['open_items'][0]['html'])

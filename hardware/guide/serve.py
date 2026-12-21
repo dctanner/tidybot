@@ -17,6 +17,8 @@ import urllib.parse
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / 'guide'
+STUDY = 'design/explorations/ups-cowl'
+ASSETS = 'guide/data/ups-cowl'
 
 
 def checked_path(root, relative):
@@ -39,8 +41,31 @@ def download_allowlist(root=ROOT):
         if digest(checked_path(root, path)) != expected:
             raise ValueError('Stale guide input: ' + path + '; run textcad.py guide generate')
     catalogue = json.loads(checked_path(root, 'cad/generated/current-model/catalogue.json').read_text())
-    selected = {p['id']: p['selected'] for p in catalogue['parts']}
     by_id = {p['id']: p for p in catalogue['parts']}
+    manifest = json.loads(checked_path(root,'cad/generated/step-manifest.json').read_text())
+    if set(by_id)!={p['id'] for p in manifest['parts']} or len(by_id)!=len(manifest['parts']):
+        raise ValueError('Incomplete source inventory')
+    for old in ('body_front_panel','gemini_holder'):
+        del by_id[old]
+    changed={'chassis','body_shell','camera_base','camera_house','ups_adapter'}
+    source=STUDY+'/cad/generated/step-manifest.json'
+    inventory=json.loads(checked_path(root,source).read_text())['parts']
+    receipt=json.loads(checked_path(root,ASSETS+'/receipt.json').read_text())
+    if (len(inventory)!=len(changed) or {p['id'] for p in inventory}!=changed
+            or receipt['manifest_sha256']!=digest(checked_path(root,source))):
+        raise ValueError('Incomplete or stale UPS-cowl inventory')
+    for p in inventory:
+        name=p['id']
+        if p['file']!='cad/step/'+name+'.step':raise ValueError('Unexpected study download')
+        by_id[name]=dict(kind='custom',selected=dict(file=STUDY+'/'+p['file'],sha256=p['sha256']),
+                         provenance=source,print_check=dict(file=f'{STUDY}/cad/generated/print-check/{name}.json'))
+    selected={k:p['selected'] for k,p in by_id.items()}
+
+    def study_asset(path,basename,frame,step=None):
+        record=receipt['outputs'].get(path,{})
+        if (path!=ASSETS+'/'+basename or record.get('frame')!=frame or record.get('source')!=step
+                or record.get('sha256')!=doc['generated']['sources'].get(path)):
+            raise ValueError('Unbound UPS-cowl derivative: '+path)
 
     def derivative(path, basename, frame):
         candidate = Path(path)
@@ -50,9 +75,7 @@ def download_allowlist(root=ROOT):
         receipt = json.loads(checked_path(root, receipt_path).read_text())
         if receipt['frame'] != frame or receipt['outputs_sha256'].get(basename) != doc['generated']['sources'].get(path):
             raise ValueError('Derivative is not bound to the required native frame')
-    inventory = json.loads(checked_path(root, 'cad/generated/step-manifest.json').read_text())['parts']
-    if (not selected or len(selected) != len(inventory) or len(doc['prints']) != len(inventory)
-            or {p['id'] for p in inventory} != set(selected)
+    if (not selected or len(doc['prints']) != len(selected)
             or {p['id'] for p in doc['prints']} != set(selected)):
         raise ValueError('Expected the complete current print inventory')
     allow = {}
@@ -60,7 +83,9 @@ def download_allowlist(root=ROOT):
         if selected.get(p['id']) != dict(file=p['file'], sha256=p['sha256']):
             raise ValueError('Download differs from catalogue')
         original = by_id[p['id']]
-        if original['kind'] == 'custom':
+        if p['id'] in changed:
+            study_asset(p['preview'],p['id']+'.stl','bed',p['sha256'])
+        elif original['kind'] == 'custom':
             derivative(p['preview'], p['id']+'.stl', 'bed')
         elif p['preview'] != p['file']:
             raise ValueError('Official preview must use selected original bytes')
@@ -77,14 +102,14 @@ def download_allowlist(root=ROOT):
     for extra in [bambu.get('readme'), bambu.get('index')]:
         if extra: allow[extra] = doc['generated']['sources'][extra]
     asset = doc['generated']['assembly']
-    derivative(asset['file'], 'assembly.glb', 'robot')
+    study_asset(asset['file'], 'assembly.glb', 'robot')
     allow[asset['file']] = asset['sha256']
     hardware = doc['generated']['hardware']
-    if hardware['file'] != 'cad/generated/hardware/hardware.glb':
-        raise ValueError('Unexpected purchased-part layer')
+    study_asset(hardware['file'],'hardware.glb','robot')
     allow[hardware['file']] = hardware['sha256']
-    image = 'design/review/Chassis-review.png'
-    allow[image] = doc['generated']['sources'][image]
+    for name in ('01-One-piece-shell.jpg','02-Layout.jpg','07-Tower-anchor.jpg'):
+        image=STUDY+'/'+name
+        allow[image]=doc['generated']['sources'][image]
     # Only source documents actually bound to this guide, not private markdown.
     allow.update({p: h for p, h in doc['generated']['sources'].items() if p.endswith('.md') and
                   (p.startswith('docs/') or p in {'BOM.md', 'POWER.md', 'PRINTING.md', 'cad/bambu/README.md',

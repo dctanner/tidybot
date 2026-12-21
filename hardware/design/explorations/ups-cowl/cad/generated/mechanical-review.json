@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "e70542a895c93b7ce294c2c9e821ba5571fb35b40d05c882f8316918a9502d2b",
+  "manifest_sha256": "237015327e3af8c59c53f49516cc75eee280bfc8e1a50e560113e7fa585b4557",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -11,7 +11,7 @@
   "camera_face_mm": [
     0,
     -69.0,
-    105.9
+    107.0
   ],
   "wall_mm": 2.05,
   "radial_play_mm": 0.45,
@@ -192,12 +192,22 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "camera_house / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "camera_house / Gemini",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "camera_house / camera elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera_base / Gemini",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1074,528 +1084,781 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "roof / PCB frame",
-      "ok": true,
-      "gap_mm": 6.2745
+      "check": "tower anchor full seat",
+      "ok": true
     },
     {
-      "check": "roof / installed camera house",
+      "check": "tower pilot interference only",
+      "ok": true,
+      "entry_mm": 4.5,
+      "tip_margin_mm": 1.9000000000000004
+    },
+    {
+      "check": "tower countersink stops head",
+      "ok": true
+    },
+    {
+      "check": "tower anchor / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "tower anchor / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "tower anchor / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "tower anchor / lift servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "tower anchor / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "tower anchor / UPS",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "tower anchor / ups_adapter",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "vertical tower driver / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "vertical tower driver / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "vertical tower driver / lift servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "vertical tower driver / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "vertical tower driver / UPS",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "vertical tower driver / upper guard",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "negative: straight drop clips rim",
+      "ok": true
+    },
+    {
+      "check": "negative: 1.5 mm offset clips servo",
+      "ok": true
+    },
+    {
+      "check": "lower camera frame 0,1 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame 0,1 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame 0,2 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame 0,2 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame 0,4 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame 0,4 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame 0,6 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame 0,6 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame 0,8 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame 0,8 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -1,8 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -1,8 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -2,8 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -2,8 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -3,8 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -3,8 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,8 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,8 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,10 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,10 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,15 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,15 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,18 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,18 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,20 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,20 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,22 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,22 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,25 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,25 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,35 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,35 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,40 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,40 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,45 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,45 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,50 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,50 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,55 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower camera frame -4,55 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof / PCB frame",
+      "ok": true,
+      "gap_mm": 5.7256
+    },
+    {
+      "check": "roof aperture / rear uprights",
       "ok": true,
       "gap_mm": 0.55
     },
     {
-      "check": "internal countersink -22.5",
+      "check": "seated clip clearance",
       "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "internal screw below Gemini -22.5",
-      "ok": true,
-      "gap_mm": 0.6
-    },
-    {
-      "check": "roof / seated screw -22.5",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "internal countersink stops head -22.5",
-      "ok": true
-    },
-    {
-      "check": "camera base pilot only -22.5",
-      "ok": true
-    },
-    {
-      "check": "camera foot bears on PCB frame -22.5",
-      "ok": true
+      "gap_mm": 0.1902
     },
     {
-      "check": "ratchet -22.5 / -8.0",
+      "check": "trim 40 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 1.2014
     },
     {
-      "check": "ratchet -22.5 / 0.0",
+      "check": "trim 40 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 4.9704
     },
     {
-      "check": "ratchet -22.5 / 8.0",
+      "check": "trim 40 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "screw feed from front -22.5",
+      "check": "trim 40 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 27.2014
     },
     {
-      "check": "internal countersink 22.5",
+      "check": "trim 40 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 0
     },
     {
-      "check": "internal screw below Gemini 22.5",
+      "check": "trim 36 / installed shell",
       "ok": true,
-      "gap_mm": 0.6
+      "gap_mm": 0.6585
     },
     {
-      "check": "roof / seated screw 22.5",
+      "check": "trim 36 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "internal countersink stops head 22.5",
-      "ok": true
-    },
-    {
-      "check": "camera base pilot only 22.5",
-      "ok": true
+      "gap_mm": 1.0512
     },
     {
-      "check": "camera foot bears on PCB frame 22.5",
-      "ok": true
-    },
-    {
-      "check": "ratchet 22.5 / -8.0",
+      "check": "trim 36 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "ratchet 22.5 / 0.0",
+      "check": "trim 36 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 23.2111
     },
     {
-      "check": "ratchet 22.5 / 8.0",
+      "check": "trim 36 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 0
     },
     {
-      "check": "screw feed from front 22.5",
+      "check": "trim 32 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift Gemini +0.0 / shell",
+      "check": "trim 32 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift Gemini +0.0 / chassis",
+      "check": "trim 32 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift Gemini +0.0 / PCB frame",
+      "check": "trim 32 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 19.2248
     },
     {
-      "check": "lift camera_house +0.0 / shell",
+      "check": "trim 32 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 0
     },
     {
-      "check": "lift camera_house +0.0 / chassis",
+      "check": "trim 28 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift camera_house +0.0 / PCB frame",
+      "check": "trim 28 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift Gemini +0.25 / shell",
+      "check": "trim 28 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift Gemini +0.25 / chassis",
+      "check": "trim 28 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 15.2458
     },
     {
-      "check": "lift Gemini +0.25 / PCB frame",
+      "check": "trim 28 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 0
     },
     {
-      "check": "lift camera_house +0.25 / shell",
+      "check": "trim 24 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift camera_house +0.25 / chassis",
+      "check": "trim 24 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift camera_house +0.25 / PCB frame",
+      "check": "trim 24 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift Gemini +1.0 / shell",
+      "check": "trim 24 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 11.2816
     },
     {
-      "check": "lift Gemini +1.0 / chassis",
+      "check": "trim 24 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 0
     },
     {
-      "check": "lift Gemini +1.0 / PCB frame",
+      "check": "trim 20 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift camera_house +1.0 / shell",
+      "check": "trim 20 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift camera_house +1.0 / chassis",
+      "check": "trim 20 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift camera_house +1.0 / PCB frame",
+      "check": "trim 20 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 7.3562
     },
     {
-      "check": "lift Gemini +3.0 / shell",
+      "check": "trim 20 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 0
     },
     {
-      "check": "lift Gemini +3.0 / chassis",
+      "check": "trim 16 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift Gemini +3.0 / PCB frame",
+      "check": "trim 16 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift camera_house +3.0 / shell",
+      "check": "trim 16 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift camera_house +3.0 / chassis",
+      "check": "trim 16 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 3.5991
     },
     {
-      "check": "lift camera_house +3.0 / PCB frame",
+      "check": "trim 16 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 0
     },
     {
-      "check": "lift Gemini +6.0 / shell",
+      "check": "trim 15 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift Gemini +6.0 / chassis",
+      "check": "trim 15 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift Gemini +6.0 / PCB frame",
+      "check": "trim 15 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift camera_house +6.0 / shell",
+      "check": "trim 15 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 2.7683
     },
     {
-      "check": "lift camera_house +6.0 / chassis",
+      "check": "trim 15 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 0.22272
     },
     {
-      "check": "lift camera_house +6.0 / PCB frame",
+      "check": "trim 14 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift Gemini +9.0 / shell",
+      "check": "trim 14 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift Gemini +9.0 / chassis",
+      "check": "trim 14 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift Gemini +9.0 / PCB frame",
+      "check": "trim 14 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 2.0913
     },
     {
-      "check": "lift camera_house +9.0 / shell",
+      "check": "trim 14 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 1.63879
     },
     {
-      "check": "lift camera_house +9.0 / chassis",
+      "check": "trim 12 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift camera_house +9.0 / PCB frame",
+      "check": "trim 12 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift Gemini +12.0 / shell",
+      "check": "trim 12 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift Gemini +12.0 / chassis",
+      "check": "trim 12 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 1.75
     },
     {
-      "check": "lift Gemini +12.0 / PCB frame",
+      "check": "trim 12 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 2.98727
     },
     {
-      "check": "lift camera_house +12.0 / shell",
+      "check": "trim 10 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift camera_house +12.0 / chassis",
+      "check": "trim 10 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift camera_house +12.0 / PCB frame",
+      "check": "trim 10 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift Gemini +15.0 / shell",
+      "check": "trim 10 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 1.75
     },
     {
-      "check": "lift Gemini +15.0 / chassis",
+      "check": "trim 10 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 2.98727
     },
     {
-      "check": "lift Gemini +15.0 / PCB frame",
+      "check": "trim 8 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift camera_house +15.0 / shell",
+      "check": "trim 8 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift camera_house +15.0 / chassis",
+      "check": "trim 8 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift camera_house +15.0 / PCB frame",
+      "check": "trim 8 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 1.75
     },
     {
-      "check": "lift Gemini +18.0 / shell",
+      "check": "trim 8 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 2.98727
     },
     {
-      "check": "lift Gemini +18.0 / chassis",
+      "check": "trim 6 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift Gemini +18.0 / PCB frame",
+      "check": "trim 6 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift camera_house +18.0 / shell",
+      "check": "trim 6 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift camera_house +18.0 / chassis",
+      "check": "trim 6 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 1.75
     },
     {
-      "check": "lift camera_house +18.0 / PCB frame",
+      "check": "trim 6 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 2.90733
     },
     {
-      "check": "lift Gemini +24.0 / shell",
+      "check": "trim 4 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift Gemini +24.0 / chassis",
+      "check": "trim 4 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift Gemini +24.0 / PCB frame",
+      "check": "trim 4 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift camera_house +24.0 / shell",
+      "check": "trim 4 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 1.75
     },
     {
-      "check": "lift camera_house +24.0 / chassis",
+      "check": "trim 4 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 2.84155
     },
     {
-      "check": "lift camera_house +24.0 / PCB frame",
+      "check": "trim 3 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift Gemini +30.0 / shell",
+      "check": "trim 3 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift Gemini +30.0 / chassis",
+      "check": "trim 3 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift Gemini +30.0 / PCB frame",
+      "check": "trim 3 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 1.75
     },
     {
-      "check": "lift camera_house +30.0 / shell",
+      "check": "trim 3 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 2.84155
     },
     {
-      "check": "lift camera_house +30.0 / chassis",
+      "check": "trim 2 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift camera_house +30.0 / PCB frame",
+      "check": "trim 2 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift Gemini +40.0 / shell",
+      "check": "trim 2 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift Gemini +40.0 / chassis",
+      "check": "trim 2 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 1.75
     },
     {
-      "check": "lift Gemini +40.0 / PCB frame",
+      "check": "trim 2 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 2.2337
     },
     {
-      "check": "lift camera_house +40.0 / shell",
+      "check": "trim 1 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift camera_house +40.0 / chassis",
+      "check": "trim 1 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift camera_house +40.0 / PCB frame",
+      "check": "trim 1 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift Gemini +50.0 / shell",
+      "check": "trim 1 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 1.75
     },
     {
-      "check": "lift Gemini +50.0 / chassis",
+      "check": "trim 1 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 0.5807
     },
     {
-      "check": "lift Gemini +50.0 / PCB frame",
+      "check": "trim 0.5 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift camera_house +50.0 / shell",
+      "check": "trim 0.5 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift camera_house +50.0 / chassis",
+      "check": "trim 0.5 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift camera_house +50.0 / PCB frame",
+      "check": "trim 0.5 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 1.75
     },
     {
-      "check": "lift Gemini +65.0 / shell",
+      "check": "trim 0.5 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 0.0347
     },
     {
-      "check": "lift Gemini +65.0 / chassis",
+      "check": "trim 0 / installed shell",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.55
     },
     {
-      "check": "lift Gemini +65.0 / PCB frame",
+      "check": "trim 0 / Gemini",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.45
     },
     {
-      "check": "lift camera_house +65.0 / shell",
+      "check": "trim 0 / rear buttons",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "lift camera_house +65.0 / chassis",
+      "check": "trim 0 / USB",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 1.75
     },
     {
-      "check": "lift camera_house +65.0 / PCB frame",
+      "check": "trim 0 / only intended clip flex",
       "ok": true,
-      "overlap_mm3": 0.0
+      "rigid_overlap_mm3": 0
     },
     {
       "check": "lift case +0 / fixed housing",
@@ -1604,6 +1867,11 @@
     },
     {
       "check": "lift case +0 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0 / upright bearings",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1653,6 +1921,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +4 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +4 / fixed Gemini",
       "ok": true,
       "overlap_mm3": 0.0
@@ -1694,6 +1967,11 @@
     },
     {
       "check": "lift case +8 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +8 / upright bearings",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1743,6 +2021,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +12 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +12 / fixed Gemini",
       "ok": true,
       "overlap_mm3": 0.0
@@ -1784,6 +2067,11 @@
     },
     {
       "check": "lift case +16 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +16 / upright bearings",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1833,6 +2121,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +20 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +20 / fixed Gemini",
       "ok": true,
       "overlap_mm3": 0.0
@@ -1874,6 +2167,11 @@
     },
     {
       "check": "lift case +24 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +24 / upright bearings",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1923,6 +2221,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +28 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +28 / fixed Gemini",
       "ok": true,
       "overlap_mm3": 0.0
@@ -1968,6 +2271,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +32 / upright bearings",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +32 / fixed Gemini",
       "ok": true,
       "overlap_mm3": 0.0
@@ -2005,10 +2313,15 @@
     {
       "check": "lift case +36 / fixed housing",
       "ok": true,
-      "gap_mm": 4.0362
+      "gap_mm": 2.954
     },
     {
       "check": "lift case +36 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +36 / upright bearings",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -2050,10 +2363,15 @@
     {
       "check": "lift case +40 / fixed housing",
       "ok": true,
-      "gap_mm": 4.4621
+      "gap_mm": 4.6585
     },
     {
       "check": "lift case +40 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +40 / upright bearings",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -2278,14 +2596,14 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "USB elbow through sleeve / 24.845000000000002",
+      "check": "USB lead / stack rail 24.845000000000002",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.6
     },
     {
       "check": "USB elbow running clearance / 24.845000000000002 mm socket",
       "ok": true,
-      "gap_mm": 0.15
+      "gap_mm": 1.75
     },
     {
       "check": "USB elbow and drop / 24.995 mm socket",
@@ -2293,14 +2611,14 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "USB elbow through sleeve / 24.995",
+      "check": "USB lead / stack rail 24.995",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.75
     },
     {
       "check": "USB elbow running clearance / 24.995 mm socket",
       "ok": true,
-      "gap_mm": 0.3
+      "gap_mm": 1.75
     },
     {
       "check": "USB elbow and drop / 25.145 mm socket",
@@ -2308,31 +2626,22 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "USB elbow through sleeve / 25.145",
+      "check": "USB lead / stack rail 25.145",
       "ok": true,
-      "overlap_mm3": 0.0
+      "gap_mm": 0.75
     },
     {
       "check": "USB elbow running clearance / 25.145 mm socket",
       "ok": true,
-      "gap_mm": 0.2202
+      "gap_mm": 1.75
     },
     {
-      "check": "edge-on rear boot feed",
+      "check": "open side boot approach",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "negative: wide boot hits rear opening",
-      "ok": true
-    },
-    {
-      "check": "jacket-only path at compressed width",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "jacket detent at throat",
+      "check": "negative: outward plug fouls trim",
       "ok": true
     },
     {
@@ -2341,48 +2650,28 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "camera 3 mm full grip -22.5",
+      "check": "full M3 grip -22.5",
       "ok": true
     },
     {
-      "check": "screw feed on bench -22.5",
+      "check": "button seat -22.5",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "camera M3 head -22.5 / roof lifted 0",
+      "check": "button recess and engagement -22.5",
+      "ok": true,
+      "recessed_mm": 0.2,
+      "engagement_mm": 2.8
+    },
+    {
+      "check": "screw feed -22.5",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "camera M3 head -22.5 / roof lifted 5",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "camera M3 head -22.5 / roof lifted 8",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "camera M3 head -22.5 / roof lifted 10",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "camera M3 head -22.5 / roof lifted 12",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "camera M3 head -22.5 / roof lifted 15",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "camera M3 head -22.5 / roof lifted 20",
-      "ok": true,
-      "overlap_mm3": 0.0
+      "check": "camera pad -22.5",
+      "ok": true
     },
     {
       "check": "hex key -22.5 / camera_house",
@@ -2410,48 +2699,28 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "camera 3 mm full grip 22.5",
+      "check": "full M3 grip 22.5",
       "ok": true
     },
     {
-      "check": "screw feed on bench 22.5",
+      "check": "button seat 22.5",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "camera M3 head 22.5 / roof lifted 0",
+      "check": "button recess and engagement 22.5",
+      "ok": true,
+      "recessed_mm": 0.2,
+      "engagement_mm": 2.8
+    },
+    {
+      "check": "screw feed 22.5",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "camera M3 head 22.5 / roof lifted 5",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "camera M3 head 22.5 / roof lifted 8",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "camera M3 head 22.5 / roof lifted 10",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "camera M3 head 22.5 / roof lifted 12",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "camera M3 head 22.5 / roof lifted 15",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "camera M3 head 22.5 / roof lifted 20",
-      "ok": true,
-      "overlap_mm3": 0.0
+      "check": "camera pad 22.5",
+      "ok": true
     },
     {
       "check": "hex key 22.5 / camera_house",
@@ -2486,12 +2755,17 @@
     {
       "check": "arm -0.500 / Gemini",
       "ok": true,
-      "gap_mm": 27.0606
+      "gap_mm": 26.9826
     },
     {
       "check": "arm -0.500 / camera_house",
       "ok": true,
-      "gap_mm": 23.9288
+      "gap_mm": 21.8695
+    },
+    {
+      "check": "arm -0.500 / camera_base",
+      "ok": true,
+      "gap_mm": 21.9388
     },
     {
       "check": "arm -0.500 / upper guard",
@@ -2511,12 +2785,17 @@
     {
       "check": "arm -0.283 / Gemini",
       "ok": true,
-      "gap_mm": 27.0606
+      "gap_mm": 26.9826
     },
     {
       "check": "arm -0.283 / camera_house",
       "ok": true,
-      "gap_mm": 23.9288
+      "gap_mm": 21.8695
+    },
+    {
+      "check": "arm -0.283 / camera_base",
+      "ok": true,
+      "gap_mm": 21.9388
     },
     {
       "check": "arm -0.283 / upper guard",
@@ -2536,12 +2815,17 @@
     {
       "check": "arm -0.067 / Gemini",
       "ok": true,
-      "gap_mm": 27.0455
+      "gap_mm": 26.9216
     },
     {
       "check": "arm -0.067 / camera_house",
       "ok": true,
-      "gap_mm": 23.783
+      "gap_mm": 21.6222
+    },
+    {
+      "check": "arm -0.067 / camera_base",
+      "ok": true,
+      "gap_mm": 21.8981
     },
     {
       "check": "arm -0.067 / upper guard",
@@ -2561,12 +2845,17 @@
     {
       "check": "arm 0.150 / Gemini",
       "ok": true,
-      "gap_mm": 25.8989
+      "gap_mm": 25.5429
     },
     {
       "check": "arm 0.150 / camera_house",
       "ok": true,
-      "gap_mm": 22.2513
+      "gap_mm": 19.9556
+    },
+    {
+      "check": "arm 0.150 / camera_base",
+      "ok": true,
+      "gap_mm": 20.7484
     },
     {
       "check": "arm 0.150 / upper guard",
@@ -2586,12 +2875,17 @@
     {
       "check": "arm 0.367 / Gemini",
       "ok": true,
-      "gap_mm": 22.98
+      "gap_mm": 22.4086
     },
     {
       "check": "arm 0.367 / camera_house",
       "ok": true,
-      "gap_mm": 19.1179
+      "gap_mm": 16.7948
+    },
+    {
+      "check": "arm 0.367 / camera_base",
+      "ok": true,
+      "gap_mm": 18.0674
     },
     {
       "check": "arm 0.367 / upper guard",
@@ -2611,12 +2905,17 @@
     {
       "check": "arm 0.583 / Gemini",
       "ok": true,
-      "gap_mm": 18.4255
+      "gap_mm": 17.6654
     },
     {
       "check": "arm 0.583 / camera_house",
       "ok": true,
-      "gap_mm": 14.5294
+      "gap_mm": 12.2874
+    },
+    {
+      "check": "arm 0.583 / camera_base",
+      "ok": true,
+      "gap_mm": 13.9804
     },
     {
       "check": "arm 0.583 / upper guard",
@@ -2636,12 +2935,17 @@
     {
       "check": "arm 0.800 / Gemini",
       "ok": true,
-      "gap_mm": 12.4482
+      "gap_mm": 11.5349
     },
     {
       "check": "arm 0.800 / camera_house",
       "ok": true,
-      "gap_mm": 8.7004
+      "gap_mm": 6.6444
+    },
+    {
+      "check": "arm 0.800 / camera_base",
+      "ok": true,
+      "gap_mm": 8.6785
     },
     {
       "check": "arm 0.800 / upper guard",
