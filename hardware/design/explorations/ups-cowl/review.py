@@ -5,9 +5,8 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE/'tools'))
 from validate_ups import load, stack_fasteners
 from service_params import *
-from cad_fixings import self_tapper,button
-from cad_hat_mount import TOP
-from cad_pi5 import PI_HOLES,DDSM_FACE
+from cad_fixings import self_tapper
+from cad_leads import placed_plug, BEND_R, robot_from_vendor
 from cad_wheels import wheel_mount
 from cad_custom import caster_envelopes
 from cad_common import xf
@@ -50,6 +49,9 @@ def existing_review():
 
 def module():
     # The four module fasteners stay with the adapter during service.
+    for i,panel in enumerate(lower_panels()):
+        add('shield' if not i else f'frame{i}','Kit acrylic layer '+str(i+1),
+            'carbon' if i!=1 else 'nickel',panel)
     add('ups','UPS Module 3S board','dark',ups_plate(UPS_Z,UPS_Z+1.6))
     y=UPS_Y;seat=UPS_Z+1.6
     add('ups','Cell holder','black',block(0,y,seat+1,77.8,59.8,2))
@@ -65,8 +67,8 @@ def module():
         add('cells','Cell end','ink',pin(-28 if i==0 else 28,v,seat+11.65,9.25,2,'x'))
     for x,a in UPS_HOLES:
         add('ups','Mounting pad','brass',pin(x,a,seat+.025,2.95,.05)-pin(x,a,seat,1.55,.8))
-        add('fix','Bench fixing · M3 × 14 allowance','metal',
-            button(x,a,SEAT_Z,14)-pin(x,a,SEAT_Z-1.6,1.1,1.45,'z',6))
+        add('fix','Kit M2.5 countersunk gauge','metal',
+            kit_screw(x,a)-block(x,a,SEAT_Z,.7,3.,1.4)-block(x,a,SEAT_Z,3.,.7,1.4))
         add('upper','Top pillar · allowance','carbon',pin(x,a,seat+12.5,2.72,25,'z',6))
         add('guard','Top screw','metal',pin(x,a,LID_Z+2.7,2.75,1.4)-pin(x,a,LID_Z+3.3,1.15,1,'z',6))
     for a in (-14,-4.67,4.67,14):
@@ -76,37 +78,70 @@ def module():
     for i in (-1,1):
         for j in (-3,-1,1,3):add('ups','Header pins','brass',pin(-42.7+i*1.27,y+j*1.27,seat+4,.35,8,'z',6))
     add('guard','Top cover envelope','guard',ups_plate(LID_Z,LID_Z+ACRYLIC))
-    # Illustrative underside population. Not electronics keepout data.
+    # Indicative interior devices only, not a measurement of solder clearance.
     for x,y0,l,w,h in [(-19,-10,10,11,3.2),(26,14,14,10,4.4),(0,13,10,9,3.8),(-26,11,9,8,3.1),(16,-10,13,9,4.1)]:
+        h=min(h,3.9)
         add('ups','Underside devices · indicative','carbon',block(x,y+y0,UPS_Z-h/2,l,w,h))
+
+
+def anchor_display(axis,rear):
+    x,z=axis
+    y=UPS_FACE+PLATE_T if rear else GEM_FACE-GEM_GRIP
+    recess=block(x,y,z,3.5,1.35,.78)+block(x,y,z,.78,1.35,3.5)
+    return tower_screw(axis,rear=rear)-recess
+
+
+def guard_screw(x,y):
+    recess=block(x,y,PLATE_TOP,3.5,.78,1.35)+block(x,y,PLATE_TOP,.78,3.5,1.35)
+    return self_tapper(x,y,PLATE_TOP,up=False)-recess
+
+
+def wheel_lead_visual(side):
+    """Display a round jacket along the CAD centreline, not vendor faces."""
+    sign=1 if side=='right' else -1
+    p=(robot_from_vendor(side)@[4.775,23.25,8.27,1])[:3]
+    axis=np.array([0.,math.sin(math.radians(LEAD_RAKE)),math.cos(math.radians(LEAD_RAKE))])
+    inward=np.array([-sign,0.,0.])
+    start=p+LEAD_RUN*inward
+    path=[p]+[start+BEND_R*(math.sin(a)*inward+(1-math.cos(a))*axis)
+              for a in np.linspace(0,math.pi/2,17)]
+    path.append(path[-1]+axis*(35.-LEAD_RUN-math.pi*BEND_R/2))
+    tube=tr.util.concatenate([tr.creation.cylinder(1.5,segment=[a,b],sections=20)
+                              for a,b in zip(path,path[1:])])
+    plug=placed_plug(side,block(sign*33.1,34.,56.16,4.52,9.8,6.9))
+    return tube,plug
 
 
 def design(source=False):
     parts.clear();shapes=load(source)
+    fast=stack_fasteners()
     add('shell','body_shell','chalk',shapes['body_shell'])
     add('sleeve','camera_house','chalk',shapes['camera_house'])
     add('cradle','camera_base','teal',shapes['camera_base'])
-    x,y=TOWER_ANCHOR
-    recess=block(x,y,TOP,3.5,.78,1.35)+block(x,y,TOP,.78,3.5,1.35)
-    add('towerFix','Vertical K30 anchor','brass',self_tapper(x,y,TOP,up=False)-recess)
+    add('towerFix','Front K30 anchor','brass',anchor_display(GEM_AXIS,False))
     for x in CAM_SCREWS:
         add('cameraFix','Recessed M3 x 6','brass',camera_button(x))
     add('usb','Slim right angle USB-C and lead','carbon',elbow())
     add('base','chassis','chalk',shapes['chassis'])
     add('plate','ups_adapter','teal',shapes['ups_adapter'])
+    add('tap','Centre tower screw','brass',anchor_display(UPS_AXIS,True))
     for x,y in REAR_POINTS:
-        driver=block(x,y,PLATE_TOP,3.5,.78,1.35)+block(x,y,PLATE_TOP,.78,3.5,1.35)
-        add('tap','Countersunk thread-former','brass',self_tapper(x,y,PLATE_TOP,up=False)-driver)
+        add('guardFix','Rear guard post screw','brass',guard_screw(x,y))
+    for side in ('left','right'):
+        tube,plug=wheel_lead_visual(side)
+        add('wire','Wheel cable '+side,'ribbon',(tube.vertices,tube.faces))
+        add('wire','Wheel plug '+side,'ribbon',plug)
     module()
     for name,g,c,v,f,metal in existing_review():
-        if g in ('drive','mount','lead','casterTap'):
+        if g in ('drive','mount','casterTap'):
             if name.startswith('Caster ') and v[:,1].mean()>0:continue
             if name.startswith('Caster ') or g=='casterTap':v=v+CASTER_SHIFT
             color='tire' if c==0x192734 else 'metal' if metal else 'carbon' if g=='mount' else f'{c:06x}'
-            if g=='lead':color='ribbon'
-            add('wire' if g=='lead' else 'drive',name,color,(v,f))
+            add('drive',name,color,(v,f))
         elif g in ('boards','brass','washer','screw','bottom'):
-            add('boards',name,'brass' if g=='brass' else 'metal' if g in ('screw','bottom') else f'{c:06x}',(v+[0,STACK_SHIFT,0],f))
+            dz=-DROP if g=='boards' and v[:,2].min()>69 else 0.
+            shape=fast[name] if name in fast else (v+[0,STACK_SHIFT,dz],f)
+            add('boards',name,'brass' if g=='brass' else 'metal' if g in ('screw','bottom') else f'{c:06x}',shape)
         elif g=='motor':
             add(g,name,'brass' if name=='Lift horn' else 'carbon',(v@TILT[:3,:3].T+TILT[:3,3],f))
         elif g=='arm':

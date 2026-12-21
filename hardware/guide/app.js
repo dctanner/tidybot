@@ -86,7 +86,20 @@ $('#country').onchange = e => {
 // Recheck only the affected assemblies. Keep paid amounts, measured spare
 // counts and progress on the unchanged bolted wheels.
 const mountRevision = G.generated.revision;
-if (P.mountRevision !== mountRevision) {
+if (P.mountRevision === 'ups-wire-guards') {
+  // The camera prints move rigidly. Only the chassis and shell change shape.
+  for (const id of ['chassis','body_shell']) delete P.printed[id];
+  for (const id of ['G-01','G-04','G-07','G-08','G-11','G-12','G-14','G-15','G-16','G-18']) delete P.steps[id];
+  delete P.hardware['F-HAT-POST'];
+  P.mountRevision = mountRevision;
+} else if (P.mountRevision === 'ups-cowl-tower') {
+  for (const id of ['chassis','camera_base','ups_adapter']) delete P.printed[id];
+  for (const id of ['G-01','G-04','G-06','G-10','G-11','G-13','G-18']) delete P.steps[id];
+  delete P.hardware['F-K30'];
+  delete P.hardware['F-HAT-POST'];
+  delete P.printed.body_shell;
+  P.mountRevision = mountRevision;
+} else if (P.mountRevision !== mountRevision) {
   const sameWrist = ['level-gemini','level-chassis','snug-slots','fixed-gemini','camera-cradle','slim-shoulder','tower-lip','motor-wrap','caster-cup','close-roof'].includes(P.mountRevision);
   if (!sameWrist && P.mountRevision !== 'bolted-wheels') {
     if (P.mountRevision !== 'horn-lock') delete P.hardware[horn.code];
@@ -98,7 +111,8 @@ if (P.mountRevision !== mountRevision) {
     if (!PRINTS.some(p => p.id === id) || ['chassis','gemini_holder','body_shell','body_front_panel'].includes(id)) delete P.printed[id];
   }
   if (!sameWrist) { delete P.printed.wrist_camera_mount; delete P.steps['G-03']; delete P.steps['G-17']; }
-  delete P.hardware['F-K30']; // three caster + one tower + two UPS screws
+  delete P.hardware['F-K30']; // three caster + one Gemini + three UPS screws
+  delete P.hardware['F-HAT-POST'];
   for (const id of ['G-01','G-04','G-05','G-06','G-07','G-08','G-09','G-11','G-12','G-13','G-14','G-15','G-16','G-18']) delete P.steps[id];
 }
 P.hornSpares = Number.isInteger(P.hornSpares) ? Math.min(horn.qty,Math.max(0,P.hornSpares)) : 0;
@@ -201,7 +215,7 @@ function paint() {
     m.color.copy(n.base); m.emissive.setRGB(0, 0, 0);
     // purchased parts keep their vendor colours and glow instead of being tinted
     const own = n.meta.kind === 'purchased';
-    if (S.sub>=0 && S.step.substeps[S.sub].focus && id==='camera_base') m.color.set(0x329f9b);
+    if (S.sub>=0 && S.step.substeps[S.sub].focus && (id==='camera_base'||id==='ups_adapter')) m.color.set(0x329f9b);
     if (hi && S.step.scene.mode !== 'final') { if (!own) m.color.lerp(ACC, .5); m.emissive.copy(ACC).multiplyScalar(own ? .16 : .22); }
     if (sel) { if (!own) m.color.lerp(SEL, .55); m.emissive.copy(SEL).multiplyScalar(own ? .35 : .45); }
     const g = ghost && !sel;
@@ -254,7 +268,7 @@ function stepView() {
   const az = S.sub >= 0 && S.step.substeps[S.sub].az != null ? S.step.substeps[S.sub].az : c.az;
   const sph = box.getBoundingSphere(new THREE.Sphere());
   const detail = S.sub>=0 ? S.step.substeps[S.sub] : null;
-  if (detail?.focus) return setView(az, detail.el, sph.center, .036);
+  if (detail?.focus) return setView(az, detail.el, sph.center, Math.max(.036, 1.09*sph.radius));
   // 'hi' frames the highlighted parts over their whole insertion path (never cropped, so zoom is not applied); 'all' frames everything shown
   if (S.step.scene.mode === 'final') setView(az, c.el, sph.center, sph.radius * 1.05);
   else if (c.frame === 'hi' || S.sub >= 0) setView(az, c.el, sph.center, Math.max(sph.radius, S.sub >= 0 ? .025 : .05) * 1.45, 1);
@@ -359,9 +373,9 @@ function renderHome() {
     ${card('#/step', '3 · Assemble', sc, STEPS.length, `${G.stages.length} stages; each shown in 3D`)}
     <a class="card" href="#/step/${next.id}" style="background:var(--ink);color:#fff"><h3 style="color:#c9c9c9">${sc ? 'Continue' : 'Start'}</h3><h2>${next.id}: ${esc(next.title)}</h2><span style="opacity:.75">Stage ${next.stage}: ${esc(stageOf[next.stage].name)} →</span></a>
   </div>
-  <div class="box warn" style="margin-bottom:14px"><b class="h">Sloped-shell study · unpowered review</b>Use the matching chassis and finned Gemini mount. The UPS insulation is unresolved. Do not install live cells, charge or power up. <a href="#/power/review">Read the fit checks and limitations</a>.</div>
+  <div class="box warn" style="margin-bottom:14px"><b class="h">Sloped-shell study · unpowered review</b>Use the matching chassis and finned Gemini mount. Check the kit acrylic and screw reach. Do not install live cells, charge or power up. <a href="#/power/review">Read the fit checks and limitations</a>.</div>
   <div class="card home-power"><h2>Review the updated assembly</h2>
-    <a href="#/step/G-11/tower-anchor">Vertical tower anchor</a> · <a href="#/step/G-13">Removable UPS</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
+    <a href="#/step/G-11/stack">15 mm upper stack</a> · <a href="#/step/G-11/tower-anchor">Gemini anchor</a> · <a href="#/step/G-13/wire-guards">UPS wire guards</a> · <a href="#/step/G-06/countersinks">M2.5 countersinks</a> · <a href="#/step/G-13/rear-anchors">UPS tower screw</a> · <a href="#/step/G-13/posts">Rear posts</a> · <a href="#/step/G-10/wall">Wheel wall</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
   </div>
   <div class="card home-power">
     <h2><a href="#/power">Power &amp; operation →</a></h2>
@@ -445,7 +459,7 @@ function harnessOverview() {
   return `<div class="power-content">
     <section class="card">
       <h2>Waveshare UPS Module 3S</h2>
-      <div class="box warn"><b class="h">Unpowered fit check only</b>The required acrylic insulation is not present in this layout. Do not fit live cells or apply power. <a href="#/power/wiring">Review the isolation hold</a>.</div>
+      <div class="box warn"><b class="h">Unpowered fit check only</b>Verify the supplied acrylic panels, insulation and screw retention. Do not fit live cells or apply power. <a href="#/power/wiring">Review the isolation hold</a>.</div>
       <p>Ticks are shared with <a href="#/buy">Buy</a>. Expand a part to check its specification.</p>
       <div class="tablewrap"><table class="bom" id="power-list">
         <tr><th>Have</th><th>Qty</th><th>Part &amp; specification</th><th>Line (${currency()})</th><th>Source</th></tr>
@@ -532,7 +546,7 @@ function renderBuy() {
     <label>Verified spare M3 × 6 horn screws
       <select id="horn-spares">${Array.from({length:horn.qty+1},(_,n)=>`<option ${n===P.hornSpares?'selected':''}>${n}</option>`).join('')}</select>
     </label>
-    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 2 wrist saddle (on hold), 2 Gemini. The caster, tower and UPS use six separate K30 thread-formers, not M3 screws.</p>
+    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 2 wrist saddle (on hold), 2 Gemini. The caster, tower and UPS use seven separate K30 thread-formers, not M3 screws.</p>
     <p>Reserve the arm set first. <a href="#/power/review">Measure camera head size and screw projection</a> before counting spares.</p>
     ${partsTable(hw)}
     ${supplied.length ? `<details id="included-parts" open class="box ok"><summary>Included in kits (${supplied.length}) · already checked, no separate order</summary>
@@ -598,7 +612,12 @@ function renderStep(id) {
     ${sc.notes.map(n => `<div class="box note">${esc(n)}</div>`).join('')}
     ${['G-03', 'G-17'].includes(s.id) ? `<a href="/wrist-mount.png" target="_blank" rel="noopener"><img src="/wrist-mount.png" style="width:100%" alt="Flat IMX335-B frame with component pocket and rear slot">Enlarge the wrist mounting diagram</a>` : ''}
     ${['G-04','G-08','G-09','G-11','G-12'].includes(s.id) ? `<a href="#/power/review">Chassis dimensions, hardware and fit checks →</a>` : ''}
-    ${s.id==='G-11' ? `<a href="${study}07-Tower-anchor.jpg" target="_blank" rel="noopener"><img src="${study}07-Tower-anchor.jpg" style="width:100%" alt="Vertical screw into the tower boss">Enlarge the tower anchor detail</a>` : ''}
+    ${s.id==='G-11' ? `<a href="${study}07-Tower-anchor.jpg" target="_blank" rel="noopener"><img src="${study}07-Tower-anchor.jpg" style="width:100%" alt="Horizontal screw beside the PCB fixing">Enlarge the tower anchor detail</a>` : ''}
+    ${s.id==='G-11' ? `<a href="${study}11-Low-stack.jpg" target="_blank" rel="noopener"><img src="${study}11-Low-stack.jpg" style="width:100%" alt="20 mm lower and 15 mm upper posts">Enlarge the lower stack</a>` : ''}
+    ${s.id==='G-06' ? `<a href="${study}09-UPS-panels.jpg" target="_blank" rel="noopener"><img src="${study}09-UPS-panels.jpg" style="width:100%" alt="Acrylic base panels and underside countersunk screws">Enlarge the kit assembly</a>` : ''}
+    ${s.id==='G-10' ? `<a href="${study}08-Wheel-wall.jpg" target="_blank" rel="noopener"><img src="${study}08-Wheel-wall.jpg" style="width:100%" alt="Transverse chassis wall">Enlarge the wheel wall detail</a>` : ''}
+    ${s.id==='G-13' ? `<a href="${study}03-Adapter.jpg" target="_blank" rel="noopener"><img src="${study}03-Adapter.jpg" style="width:100%" alt="One horizontal tower screw and two rear posts">Enlarge the carrier detail</a>` : ''}
+    ${s.id==='G-13' ? `<a href="${study}10-Wire-guards.jpg" target="_blank" rel="noopener"><img src="${study}10-Wire-guards.jpg" style="width:100%" alt="Curved cable guards between the UPS and wheels">Enlarge the wire channels</a>` : ''}
     ${s.id==='G-15' ? `<a href="${study}01-One-piece-shell.jpg" target="_blank" rel="noopener"><img src="${study}01-One-piece-shell.jpg" style="width:100%" alt="Finned Gemini surround">Enlarge the finished assembly</a>` : ''}
     ${s.id === 'G-10' ? `<div class="box warn"><b>Use KA2.5 × 12 countersunk self-tappers, measured including the head.</b> Check that each seated tip projects 5 mm before fitting the hub. Use M3 × 12 bolts and DIN 985 locknuts for the floor. Check the nylon collar faces up.</div>
       <a href="/wheel-mount.png" target="_blank" rel="noopener"><img src="/wheel-mount.png" style="width:100%" alt="Two printed stops flank the stationary hub flats without touching the rotor">Enlarge the wheel mounting diagram</a>` : ''}
@@ -676,6 +695,12 @@ function route() {
     if (b === 'G-18' && view === 'battery-side') selectSub(1);
     if (b === 'G-18' && view === 'backplate') selectSub(2);
     if (b === 'G-11' && view === 'tower-anchor') selectSub(3);
+    if (b === 'G-11' && view === 'stack') selectSub(1);
+    if (b === 'G-13' && view === 'rear-anchors') selectSub(1);
+    if (b === 'G-13' && view === 'posts') selectSub(2);
+    if (b === 'G-13' && view === 'wire-guards') selectSub(3);
+    if (b === 'G-06' && view === 'countersinks') selectSub(1);
+    if (b === 'G-10' && view === 'wall') selectSub(6);
   }
   else { show('home'); renderHome(); }
   if (a !== 'step' && a !== 'print') scrollTo(0, 0);

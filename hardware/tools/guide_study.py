@@ -68,7 +68,12 @@ def profiles(write):
     shell.update(wall_generator='classic',enable_support='0')
     shell['name']=shell['print_settings_id']='TidyBot Roof Down PETG @BBL A1M'
     rows['body_shell']['petg']=OUT+'/roof_down_petg.json'
-    for path,obj in [(rows['body_shell']['petg'],shell),(OUT+'/profiles.json',index)]:
+    carrier=json.loads((ROOT/structural['petg']).read_text())
+    carrier.update(wall_generator='classic',enable_support='0')
+    carrier['name']=carrier['print_settings_id']='TidyBot UPS 45 PETG @BBL A1M'
+    rows['ups_adapter']=dict(structural,petg=OUT+'/ups_45_petg.json')
+    for path,obj in [(rows['body_shell']['petg'],shell),(rows['ups_adapter']['petg'],carrier),
+                     (OUT+'/profiles.json',index)]:
         data=(json.dumps(obj,indent=2)+'\n').encode()
         if write:publish(path,data)
         elif (ROOT/path).read_bytes()!=data:raise ValueError('Stale profile: '+path)
@@ -80,8 +85,6 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
     import build123d as b
     from validate_step import tessellate
     from guide_hardware import paint, cylinder, BRASS, DARK
-    from cad_fixings import self_tapper
-    from cad_hat_mount import TOP
     import datums
     sys.path.append(str(ROOT/STUDY/'tools'))
     sys.path.append(str(ROOT/STUDY))
@@ -127,15 +130,28 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
             if name in STOCK:mesh.apply_transform(arm_shift)
         add('assembly',name,mesh,info)
 
+    from cad_tier import stack_fasteners,cable_gauges
+    fast=stack_fasteners()
+    ports=cable_gauges()
+    local_leads={'lead_usb_hat':('servo Type_C1','DDSM ESP32 Type_C2'),
+                 'lead_ddsm':('DDSM P3 TTL','DDSM P4 TTL'),'lead_servo_arm':('servo H2 arm',)}
     for name,record in hardware['parts'].items():
         group=record['group']
         if group in ('battery','bay','camera') or name in ('lead_pack','lead_pack_pos','hw_tower_screw','hw_caster_antitip','hw_xt60_ddsm','hw_xt60_hat'):
             continue
         mesh=original_mesh(stock_hw,name)
         info=hw_meta[name].copy()
-        if group in ('pi','leads'):
-            mesh.apply_translation([0,P.STACK_SHIFT,0])
-            if name=='hw_ddsm_hat':info['approx']='Inverted PCB with P2 allowance. Keep solder tails and DC jack clear of the anchor arm.'
+        if name in local_leads:
+            mesh=paint([(s,DARK) for key in local_leads[name] for s in ports[key]])
+            info['approx']='Compact side-exit allowance only. Verify the actual leads in the 15 mm upper tier.'
+        elif name=='hw_brass_upper':
+            mesh=paint([(s,BRASS) for k,s in fast.items() if k.startswith('brass_upper_')])
+            info['label']='Upper posts · 15 mm male–female'
+        elif group in ('pi','leads'):
+            upper=name in ('hw_ddsm_hat','hw_stack_screw','hw_washer')
+            mesh.apply_translation([0,P.STACK_SHIFT,-P.DROP if upper else 0.])
+            if name=='hw_brass_lower':info['label']='Lower posts · 20 mm female–female'
+            if name=='hw_ddsm_hat':info['approx']='Inverted upper board, 15 mm posts. Verify the tight J1/TVS1 gap and lead exits.'
         elif group=='casters':mesh.apply_translation(P.CASTER_SHIFT)
         elif group=='arm':mesh.apply_transform(P.TILT if name=='hw_arm_servo_shoulder' else arm_shift)
         elif group=='controls':mesh.apply_translation([P.SWITCH[0]-49,P.TAIL-84,P.SWITCH[1]-106])
@@ -146,12 +162,17 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
         add('hardware',name,paint(pieces),dict(label=label,kind='purchased',material='',color='',
             reference_only=False,placement_status='display',explode=list(offset),provenance='tools/guide_study.py',approx=note,bom=key))
 
-    x,y=P.TOWER_ANCHOR
-    recess=review.block(x,y,TOP,3.5,.78,1.35)+review.block(x,y,TOP,.78,3.5,1.35)
-    purchased('hw_tower_screw','Gemini tower anchor · K30 × 8','F-K30',
-              [(self_tapper(x,y,TOP,up=False)-recess,BRASS)])
-    purchased('hw_ups_screws','Two vertical UPS service screws','F-K30',
-              [(self_tapper(x,y,P.PLATE_TOP,up=False),BRASS) for x,y in P.REAR_POINTS])
+    purchased('hw_tower_screw','Horizontal Gemini anchor · K30 × 8','F-K30',
+              [(review.anchor_display(P.GEM_AXIS,False),BRASS)],(0,-36,0))
+    purchased('hw_ups_screws','Centre UPS tower screw · K30 × 8','F-K30',
+              [(review.anchor_display(P.UPS_AXIS,True),BRASS)],(0,64,0))
+    purchased('hw_guard_screws','Two slim rear post screws · K30 × 8','F-K30',
+              [(review.guard_screw(x,y),BRASS) for x,y in P.REAR_POINTS],(0,0,48))
+    for side,sign in [('left',-1),('right',1)]:
+        tube,plug=review.wheel_lead_visual(side)
+        purchased('hw_lead_'+side,'Wheel lead and plug · '+side,'Waveshare DDSM210',
+                  [(tube,'#dd8745'),(plug,'#dd8745')],(45*sign,0,0),
+                  'Rearward cable pose only. Confirm actual bend, connector access and continued harness route.')
     purchased('hw_camera_screws','Gemini · recessed M3 × 6','F-M3x6',
               [(P.camera_button(x),BRASS) for x in P.CAM_SCREWS],(0,22,0))
     camera=[(P.camera(),DARK)]
@@ -168,9 +189,14 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
         ('hw_ups','UPS Module 3S and upper columns','Waveshare UPS Module',('ups','upper')),
         ('hw_cells','Three inert cell envelopes','18650 dummy',('cells',)),
         ('hw_guard','Upper guard allowance','Waveshare UPS Module',('guard',)),
-        ('hw_ups_fix','Four module fixings · M3 × 14 trial','F-M3x14',('fix',))]:
+        ('hw_ups_shield','Solid lower acrylic panel','Waveshare UPS Module',('shield',)),
+        ('hw_ups_frame1','Lower spacer frame 1','Waveshare UPS Module',('frame1',)),
+        ('hw_ups_frame2','Lower spacer frame 2','Waveshare UPS Module',('frame2',)),
+        ('hw_ups_fix','Four included M2.5 countersunk screws','F-UPS-M25',('fix',))]:
         pieces=[(tr.Trimesh(v,f,process=False),'#'+review.C.get(c,c)) for g,_,c,v,f in review.parts if g in groups]
-        purchased(name,label,key,pieces,(0,9,45),'Mechanical gauge only. Lower insulation is absent; do not install live cells or apply power.')
+        offset={'shield':10,'frame1':22,'frame2':34,'fix':-22,'ups':46,'cells':65,'guard':78}
+        purchased(name,label,key,pieces,(0,0,offset[groups[0]]),
+                  'Kit allowance only. Measure panel thickness, screw length and engagement. No live cells or power.')
     for layer,scene in scenes.items():
         path=f'{OUT}/{layer}.glb'
         publish(path,scene.export(file_type='glb'))

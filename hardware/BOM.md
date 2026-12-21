@@ -1,5 +1,7 @@
 # Bill of materials · Priced subtotal: £828.07 GBP (UK) · $968.72 USD (USA)
 
+> **Sloped-shell branch:** This table is the separate level-chassis baseline. For the [low Gemini build](design/explorations/ups-cowl/README.md) use the [Build Guide](guide/README.md) shopping list. Keep the four lower **20 mm female–female** Pi posts and use four **15 mm male–female** upper posts between the Waveshare boards. Do not order the baseline battery, rear cover or anti-tip parts for the UPS study.
+
 **Six required hardware lines have no confirmed source or price.** The subtotal excludes both standoff types, M2.5 screws, insulating shims, K30 screws and metal caster seats. Check the [stack and caster specifications](design/review/Review.md) before ordering.
 
 December 2026 estimate for one robot, including the charger and filament. **≈** marks a budget allowance or currency conversion, not a local quote. Prices assume exact quantities, exclude optional purchases and shipping, and include tax only where shown by the shop. Check stock, pack sizes and import charges before ordering.

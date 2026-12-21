@@ -5,12 +5,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parent/'tools'))
 from validate_ups import load
 from service_params import *
 from cad_cowl import nose_y
-from cad_frame import backstop
+from cad_frame import wheel_wall,guard
 from cad_fixings import self_tapper
 from cad_locks import SIDE_X, SIDE_THROW, SIDE_BOSS_Y
-from cad_wheels import wheel_mount,dressed_lead
+from cad_wheels import wheel_mount,rotation_reservation
+from cad_leads import dressed_lead
 from cad_pi5 import PI_HOLES,PI_SEAT
-from cad_hat_mount import hardware,BEARING,HAT_SEAT,TOP
+from cad_tier import stack_fasteners,board_poses
+from cad_pi5 import stack_transforms
 from release_step import bounds
 from validate_step import overlap
 
@@ -37,48 +39,106 @@ class Layout(unittest.TestCase):
         self.assertEqual(UPS_HOLES,((-43.,30.1),(-43.,76.1),(43.,30.1),(43.,76.1)))
         np.testing.assert_allclose(UPS_POSE[:3,:3]@[0,0,-1],[0,0,1])
         self.assertAlmostEqual(np.linalg.det(UPS_POSE[:3,:3]),1.)
-        self.assertLess(overlap(box(-34.,34.,29.,75.,60.,72.),self.plate),1e-5)
-        self.assertLess(self.plate.volume,7000.)
+        self.assertAlmostEqual(UPS_Z,61.)
+        # Keep the entire kit footprint flat even with the outboard fences.
+        deck=self.plate & box(-46.5,46.5,23.1,83.1,51,82)
+        self.assertAlmostEqual(bounds(deck)[1,2],55.,places=5)
+        self.assertLess(overlap(box(-34.,34.,29.,75.,50.,62.),self.plate),1e-5)
+        self.assertLess(deck.volume,7500.)
         for x,y in UPS_HOLES:
-            seat=cyl(3.2,.1,at=(x,y,70.9))-cyl(1.705,.3,at=(x,y,70.8))
+            seat=cyl(3.2,.1,at=(x,y,PLATE_TOP-.1))-cyl(1.5,.3,at=(x,y,PLATE_TOP-.2))
             self.assertAlmostEqual(overlap(self.plate,seat),seat.volume,places=4)
-            self.assertLess(overlap(self.plate,cyl(1.68,11,at=(x,y,61.))),1e-5)
-            self.assertLess(overlap(self.plate,cyl(3.,40.,at=(x,y,21.49))),1e-5)
+            self.assertLess(overlap(self.plate,cyl(1.44,4,at=(x,y,SEAT_Z-.5))),1e-5)
+            self.assertGreater(overlap(self.plate,cyl(1.5,4,at=(x,y,SEAT_Z-.5))),.4)
+            self.assertLess(overlap(self.plate,cyl(3.,40.,at=(x,y,SEAT_Z-40.01))),1e-5)
+            bolt=kit_screw(x,y)
+            self.assertAlmostEqual(bounds(bolt)[0,2],52.1,places=4)
+            self.assertLess(overlap(bolt,self.plate),1e-5)
+            self.assertGreater(overlap(bolt.translate((0,0,.15)),self.plate),.3)
+            self.assertGreater(bolt.distance_to(wheel_mount('left' if x<0 else 'right')),3.)
 
-    def test_two_flush_top_fixings(self):
-        self.assertEqual(len(REAR_POINTS),2)
+    def test_kit_base_panel_stack(self):
+        layers=lower_panels()
+        self.assertEqual(len(layers),3)
+        for i,s in enumerate(layers):
+            self.assertAlmostEqual(bounds(s)[0,2],55+2*i,places=4)
+            self.assertTrue(s.is_inside((0.,UPS_Y,56+2*i))==(i==0))
+            for x,y in UPS_HOLES:self.assertLess(overlap(kit_screw(x,y),s),1e-5)
+        self.assertGreater(layers[0].distance_to(box(-11.5,11.5,44,83.5,30.5,53.5)),1.4)
+
+    def test_wire_fences_follow_tyre_and_leave_tool_access(self):
+        for x,y in REAR_POINTS:
+            sign=1 if x>0 else -1
+            side='right' if x>0 else 'left'
+            fence=self.plate & box(*sorted((51*sign,54*sign)),26.,62.,55.01,77.)
+            self.assertEqual(len(fence.solids()),1)
+            self.assertAlmostEqual(bounds(fence)[1,0]-bounds(fence)[0,0],1.4,places=4)
+            self.assertGreater(fence.distance_to(rotation_reservation(side)),2.4)
+            self.assertGreater(fence.distance_to(cyl(4,90,at=(x,y,PLATE_TOP))),.49)
+            corridor=box(*sorted((46.6*sign,51.9*sign)),27.,61.,55.1,80.)
+            self.assertLess(overlap(self.plate,corridor),1e-5)
+            for v in (28.,34.,45.,53.,59.,60.):
+                sweep_z=35.25+math.sqrt(37.75**2-(v-34.)**2)
+                self.assertTrue(self.plate.is_inside((52.7*sign,v,sweep_z+1)))
+                self.assertFalse(self.plate.is_inside((52.7*sign,v,77.)))
+
+    def test_guard_mounts(self):
+        self.assertEqual(UPS_AXIS,(0.,47.))
+        for x,z in [UPS_AXIS]:
+            tap=tower_screw((x,z),rear=True)
+            self.assertAlmostEqual(bounds(tap)[1,1],UPS_FACE+3.,places=4)
+            self.assertLess(overlap(tap,self.plate),1e-5)
+            self.assertGreater(overlap(tap.translate((0,-.1,0)),self.plate),.1)
+            self.assertLess(overlap(self.floor,cyl(1.24,6.3,'y',(x,UPS_FACE-6.3,z))),1e-5)
+            self.assertGreater(overlap(self.floor,cyl(1.28,6.3,'y',(x,UPS_FACE-6.3,z))),.1)
+            self.assertAlmostEqual(overlap(tap,self.floor),math.pi*(1.5**2-1.25**2)*5.,places=4)
+            self.assertLess(overlap(cyl(4.,100.,'y',(x,UPS_FACE+3.,z)),self.plate),1e-5)
         for x,y in REAR_POINTS:
             tap=self_tapper(x,y,PLATE_TOP,up=False)
-            self.assertAlmostEqual(bounds(tap)[1,2],64.5,places=4)
-            self.assertLess(overlap(tap,self.plate),1e-5)
-            self.assertGreater(overlap(tap.translate((0,0,-.1)),self.plate),.1)
-            self.assertLess(overlap(self.floor,cyl(1.24,6.3,at=(x,y,55.2))),1e-5)
-            self.assertGreater(overlap(self.floor,cyl(1.28,6.3,at=(x,y,55.2))),.1)
-            self.assertGreater(abs(x)-46.5,4.)
+            self.assertLess(overlap(self.plate,tap),1e-5)
+            self.assertGreater(overlap(self.plate,tap.translate((0,0,-.1))),.5)
+            self.assertAlmostEqual(overlap(tap,self.floor),math.pi*(1.5**2-1.25**2)*5.,places=4)
+            self.assertTrue(self.floor.is_inside((x,y+3.25,50)))
+            self.assertFalse(self.floor.is_inside((x,y+3.4,50)))
 
     def test_tower_anchor_and_release(self):
-        self.assertGreater(overlap(self.plate.translate((0,0,.6)),self.floor),2.)
-        self.assertGreater(overlap(self.plate.translate((.5,0,0)),self.floor),1.)
-        for y,z in [(0,0),(4,0),(9,0),(9,10),(9,35),(9,60)]:
+        self.assertGreater(overlap(self.plate.translate((0,-.5,0)),self.floor),2.)
+        for y,z in [(0,0),(1,0),(3,0),(5,0),(5,10),(5,35),(5,60)]:
             self.assertLess(overlap(self.plate.translate((0,y,z)),self.floor),1e-5)
+
+    def test_single_wall_and_open_connector_guards(self):
+        rib=box(-41.,41.,24.8,27.8,23.,33.)
+        self.assertAlmostEqual(overlap(self.floor,rib),rib.volume,places=4)
+        for side,sign in [('left',-1),('right',1)]:
+            channel=guard() if sign>0 else guard().mirror(b.Plane.YZ)
+            self.assertGreater(overlap(channel,rib),1.)
+            self.assertEqual(len(channel.solids()),1)
+            self.assertGreater(channel.distance_to(dressed_lead(side)),1.)
+            self.assertGreater(rotation_reservation(side).distance_to(self.plate),1.)
+        self.assertGreater(wheel_wall().distance_to(self.plate),2.)
+
+    def test_adapter_print_land(self):
+        bed=b.import_step(ROOT/'cad/step/ups_adapter.step')
+        lands=[f.area for f in bed.faces() if abs(f.center().Z)<1e-5 and f.normal_at().Z<-.999]
+        self.assertGreater(sum(lands),215.)
+        self.assertEqual(len(bed.solids()),1)
 
     def test_hub_seating_and_driver_order(self):
         for side,sign in [('left',-1),('right',1)]:
             mount=wheel_mount(side)
             self.assertLess(overlap(self.floor,mount),1e-5)
             self.assertGreater(overlap(self.floor,mount.translate((-.1*sign,0,0))),1.)
-            # The unmodified motor bend descends to Z23.70047 over the
-            # Z23 floor. Test the local guides and the lower bend separately.
+            # The revised R14 bend retains the flattened hub fanout.
             lead=dressed_lead(side)
-            stop=backstop() if sign>0 else backstop().mirror(b.Plane.YZ)
-            self.assertGreater(stop.distance_to(lead),1.)
+            self.assertGreater(wheel_wall().distance_to(lead),2.95)
             self.assertGreater(self.floor.distance_to(lead.solids()[1]),1.)
             gap,chassis_point,wire_point=self.floor.distance_to_with_closest_points(lead)
             self.assertAlmostEqual(chassis_point.Z,23.,places=4)
             self.assertAlmostEqual(gap,wire_point.Z-23.,places=5)
             self.assertAlmostEqual(gap,.70047,places=4)
-            self.assertGreater(self.plate.distance_to(mount),10.)
-            self.assertGreater(self.plate.distance_to(dressed_lead(side)),2.)
+            self.assertGreater(self.plate.distance_to(mount),1.)
+            self.assertGreater((self.plate & box(-50,50,29,82,52.,62)).distance_to(mount),3.)
+            self.assertGreater(self.plate.distance_to(lead),8.)
 
     def test_roof_and_nose(self):
         self.assertAlmostEqual(math.degrees(PITCH),10.28656,places=4)
@@ -87,7 +147,7 @@ class Layout(unittest.TestCase):
         for d in (15,25,35,45,55,65):
             self.assertAlmostEqual(nose_y(d+4)-nose_y(d),4*S,places=6)
         faces=[f for f in self.shell.faces() if f.geom_type==b.GeomType.PLANE
-               and f.center().Y < -70 and f.area>6500.]
+               and f.center().Y < -70 and f.area>6400.]
         outer,inner=sorted(faces,key=lambda f:f.center().Y)
         np.testing.assert_allclose(tuple(outer.normal_at()),[0,-C,-S],atol=1e-6)
         np.testing.assert_allclose(tuple(inner.normal_at()),[0,C,S],atol=1e-6)
@@ -95,7 +155,24 @@ class Layout(unittest.TestCase):
         crown=self.floor & box(-26,26,-17,24,75,125)
         self.assertAlmostEqual(bounds(xf(crown,np.linalg.inv(move(z=MID)@PITCH_ROT)))[1,2],0.,places=4)
         self.assertGreater(self.house.distance_to(box(-47.556,3.744,-76.253+STACK_SHIFT,
-                                                      -69.653+STACK_SHIFT,81.076,86.176)),4.)
+                                                      -69.653+STACK_SHIFT,76.076,81.176)),4.)
+
+    def test_only_upper_tier_moves(self):
+        poses=board_poses()
+        for name,original in stack_transforms().items():
+            expected=move(y=9.2,z=-5. if name=='ddsm_hat' else 0.)@original
+            np.testing.assert_allclose(poses[name],expected)
+        fast=stack_fasteners()
+        for i in range(1,5):
+            lo,hi=bounds(fast[f'brass_lower_{i}'])
+            self.assertAlmostEqual(hi[2]-lo[2],20.,places=4)
+            lo,hi=bounds(fast[f'brass_upper_{i}'])
+            self.assertAlmostEqual(hi[2]-SERVO_TOP,15.,places=4)
+            self.assertAlmostEqual(SERVO_TOP-lo[2],5.,places=4)
+        self.assertAlmostEqual(BEARING,76.176)
+        self.assertAlmostEqual(CAM_Z,102.)
+        self.assertAlmostEqual(MID,99.2)
+        self.assertAlmostEqual(LIFT[2],116.71716,places=4)
 
     def test_one_piece_full_roof_on_bed(self):
         manifest=json.loads((ROOT/'cad/generated/step-manifest.json').read_text())
@@ -118,10 +195,10 @@ class Layout(unittest.TestCase):
         self.assertGreater(self.cradle.distance_to(self.shell),.5)
         self.assertEqual(len(self.cradle.solids()),1)
         self.assertAlmostEqual(self.cradle.distance_to(camera()),0.,places=5)
-        fix=hardware()
+        fix=stack_fasteners()
         for i,(x,y) in enumerate(PI_HOLES,1):
             y+=STACK_SHIFT
-            clamp=fix[f'stack_screw_{i}'].translate((0,STACK_SHIFT,0))
+            clamp=fix[f'stack_screw_{i}']
             self.assertLess(overlap(self.cradle,clamp),1e-5)
             self.assertGreater(overlap(self.cradle,clamp.translate((0,0,-.1))),.5)
             self.assertLess(overlap(self.cradle,cyl(2.4,60,at=(x,y,HAT_SEAT))),1e-5)
@@ -137,17 +214,18 @@ class Layout(unittest.TestCase):
             self.assertLess(overlap(self.cradle,cyl(3.19,2.,'y',(x,BACK+3.2,CAM_Z))),1e-5)
             self.assertGreater(overlap(self.cradle,cyl(3.3,2.,'y',(x,BACK+3.2,CAM_Z))),1.)
 
-    def test_vertical_tower_anchor(self):
-        x,y=TOWER_ANCHOR
-        screw=self_tapper(x,y,TOP,up=False)
+    def test_front_tower_anchor(self):
+        x,z=GEM_AXIS
+        screw=tower_screw(GEM_AXIS,rear=False)
         self.assertLess(overlap(screw,self.cradle),1e-5)
         self.assertAlmostEqual(overlap(screw,self.floor),math.pi*(1.5**2-1.25**2)*4.5,places=4)
-        self.assertGreater(overlap(screw.translate((0,0,-.1)),self.cradle),.5)
-        self.assertLess(overlap(cyl(1.24,6.39,at=(x,y,BEARING-6.39)),self.floor),1e-5)
-        self.assertGreater(overlap(cyl(1.24,6.6,at=(x,y,BEARING-6.6)),self.floor),.8)
-        driver=cyl(4.,90.,at=(x,y,TOP))
+        self.assertGreater(overlap(screw.translate((0,.1,0)),self.cradle),.5)
+        self.assertLess(overlap(cyl(1.24,6.39,'y',(x,GEM_FACE,z)),self.floor),1e-5)
+        self.assertGreater(overlap(cyl(1.24,6.6,'y',(x,GEM_FACE,z)),self.floor),.8)
+        driver=cyl(4.,90.,'y',(x,GEM_FACE-GEM_GRIP-90.,z))
         self.assertGreater(driver.distance_to(self.floor),1.)
         self.assertLess(overlap(self.cradle,driver),1e-5)
+        self.assertLess(overlap(self.cradle,cyl(2.4,55.,at=(7.,-14.7,HAT_SEAT))),1e-5)
         self.assertLess(overlap(self.shell,screw),1e-5)
         self.assertGreater(overlap(self.cradle.translate((0,0,20)),self.floor),.5)
         self.assertLess(overlap(self.cradle.translate((0,-4,20)),self.floor),1e-5)
@@ -166,7 +244,7 @@ class Layout(unittest.TestCase):
         for sign in (-1,1):
             for theta in np.linspace(0,math.pi/2,9):
                 for radius,occupied in ((5.,(True,False)),(5.25,(False,False)),(5.5,(False,True))):
-                    q=(sign*(40+radius*math.cos(theta)),POST_BACK-.3,114.5+radius*math.sin(theta))
+                    q=(sign*(40+radius*math.cos(theta)),POST_BACK-.3,CAM_Z+7.5+radius*math.sin(theta))
                     self.assertEqual((self.cradle.is_inside(q),self.house.is_inside(q)),occupied)
 
     def test_through_vents_and_fin_webs(self):
@@ -175,16 +253,16 @@ class Layout(unittest.TestCase):
         centres=sorted(VENT_X)
         self.assertEqual(len(centres),13)
         for x in centres:
-            clear=box(x-1.4,x+1.4,BACK+.05,POST_BACK+1,101.,114.8)
+            clear=box(x-1.4,x+1.4,BACK+.05,POST_BACK+1,VENT_Z-6.9,VENT_Z+6.9)
             self.assertLess(overlap(self.cradle,clear),1e-5)
-            for z in (100.85,114.95):
+            for z in (VENT_Z-7.05,VENT_Z+7.05):
                 self.assertLess(overlap(self.cradle,cyl(1.44,6,'y',(x,BACK+.05,z))),1e-5)
         for a,c in zip(centres,centres[1:]):
             if c-a>5:continue  # solid screw islands between the three banks
             x=(a+c)/2
-            web=box(x-.9,x+.9,POST_BACK-2.6,POST_BACK,101.,114.8)
+            web=box(x-.9,x+.9,POST_BACK-2.6,POST_BACK,VENT_Z-6.9,VENT_Z+6.9)
             self.assertAlmostEqual(overlap(web,self.cradle),web.volume,places=4)
-        gap=box(-16.,16.,BACK+.01,POST_BACK-2.61,99.,116.)
+        gap=box(-16.,16.,BACK+.01,POST_BACK-2.61,99.-DROP,116.-DROP)
         self.assertLess(overlap(gap,self.cradle),1e-5)
 
     def test_camera_wrap_and_right_angle_exit(self):
@@ -219,11 +297,11 @@ class Layout(unittest.TestCase):
                 self.assertFalse(self.house.is_inside((sign*u,v,roof(v)-.6)))
 
     def test_open_bottom_no_usb_aperture(self):
-        self.assertLess(overlap(self.house,box(-43,43,-43,-32,90.,116.)),1e-5)
+        self.assertLess(overlap(self.house,box(-43,43,-43,-32,90.-DROP,116.-DROP)),1e-5)
         for u in (-46.,46.):
-            skin=box(u-.2,u+.2,-68,-34.1,93.,112.)
+            skin=box(u-.2,u+.2,-68,-34.1,93.-DROP,112.-DROP)
             self.assertAlmostEqual(overlap(self.house,skin),skin.volume,places=4)
-        self.assertLess(overlap(cyl(2.9,23.,at=(CORD_X,PORT_Y,80.)),self.cradle),1e-5)
+        self.assertLess(overlap(cyl(2.9,23.,at=(CORD_X,PORT_Y,80.-DROP)),self.cradle),1e-5)
         self.assertGreater(elbow().distance_to(self.cradle),.7)
 
     def test_last_on_trim_and_concealed_cams(self):
@@ -263,7 +341,7 @@ class Layout(unittest.TestCase):
         # The rear rocker must not be fitted for this operation. Both boxes
         # enclose the whole vertical translation, not just the final position.
         tail=box(-46.5,46.5,UPS_Y-30,UPS_Y+30,HEM-.5,LID_Z+ACRYLIC)
-        front=box(-54.51,30.51,-77.41+STACK_SHIFT,-19.39+STACK_SHIFT,HEM-.5,86.18)
+        front=box(-54.51,30.51,-77.41+STACK_SHIFT,-19.39+STACK_SHIFT,HEM-.5,81.18)
         self.assertLess(overlap(tail,self.shell),1e-5)
         self.assertLess(overlap(front,self.shell),1e-5)
         self.assertGreater(overlap(tail,box(-11.5,11.5,44,83.5,30.5,53.5)),1.)

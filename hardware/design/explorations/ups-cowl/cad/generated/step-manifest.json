@@ -12,7 +12,7 @@
     {
       "id": "body_shell",
       "file": "cad/step/body_shell.step",
-      "sha256": "d3df7b5a86f355244bef8b22a6e5362924659daafadee442174ac3046f3813e7",
+      "sha256": "e055284f13553cb6bdf653fe93d3dff659b018f8a79d3ccdd0e1079f2ae7e392",
       "material": "petg",
       "qty": 1,
       "bed_from_source": [
@@ -26,13 +26,13 @@
           0.0,
           -0.9839269509968508,
           -0.17857142857142858,
-          107.96358315899298
+          107.07072601613584
         ],
         [
           0.0,
           0.17857142857142858,
           -0.9839269509968508,
-          102.52518839387186
+          97.6055536388876
         ],
         [
           0.0,
@@ -43,15 +43,15 @@
       ],
       "bed_extents_xyz_mm": [
         168.0000002000013,
-        169.81288080378158,
-        98.20379233107799
+        169.8128808037816,
+        93.284157576093
       ],
-      "volume_mm3": 173320.42807040765
+      "volume_mm3": 166052.39569079172
     },
     {
       "id": "chassis",
       "file": "cad/step/chassis.step",
-      "sha256": "e00f2fa7db201dd794b46c110999d456318e90459d9d7f705b768f0355b00d83",
+      "sha256": "3128870fc04ed0ee7e11ca62620f34d1e3ef280480d7fbb95e9c796c5229d5ab",
       "material": "petg",
       "qty": 1,
       "bed_from_source": [
@@ -83,14 +83,14 @@
       "bed_extents_xyz_mm": [
         162.2,
         149.55000019726984,
-        87.54803713505208
+        82.54803713505208
       ],
-      "volume_mm3": 107117.90511513945
+      "volume_mm3": 105066.82145337878
     },
     {
       "id": "camera_house",
       "file": "cad/step/camera_house.step",
-      "sha256": "71b787d9036acb3ef3388bfb643022e95fedf07a61e62f93cda62983c92a6aad",
+      "sha256": "77bf264741c05f6e615d720033c76b62a8d0cafe7f52c4f7b7ca70247d85214a",
       "material": "petg",
       "qty": 1,
       "bed_from_source": [
@@ -104,7 +104,7 @@
           0.0,
           0.0,
           -1.0,
-          197.0
+          192.0
         ],
         [
           0.0,
@@ -129,7 +129,7 @@
     {
       "id": "camera_base",
       "file": "cad/step/camera_base.step",
-      "sha256": "37fd183684207734ab1cd57dde4972f388e43d9cd5ebaa50c98daa50b727b151",
+      "sha256": "d43240aef14804a1f74b07e7c9dd57477f4911faae204ea27b5e3a18b428fdba",
       "material": "petg",
       "qty": 1,
       "bed_from_source": [
@@ -143,13 +143,13 @@
           0.0,
           1.0,
           0.0,
-          124.275
+          129.34999999999997
         ],
         [
           0.0,
           0.0,
           1.0,
-          -81.176
+          -76.176
         ],
         [
           0.0,
@@ -160,15 +160,15 @@
       ],
       "bed_extents_xyz_mm": [
         102.850000000728,
-        64.85,
+        54.69999999999999,
         38.37400000000041
       ],
-      "volume_mm3": 16950.72066188075
+      "volume_mm3": 16389.29731192452
     },
     {
       "id": "ups_adapter",
       "file": "cad/step/ups_adapter.step",
-      "sha256": "12ba210e5372a320f68b1165eb29cab1a2763dad7c2a0be46807d780f90512b8",
+      "sha256": "8fe00d4ce2bb0ae191959db98b9a3e4d86e0f53a3a34994123ba22f2ad26294f",
       "material": "petg",
       "qty": 1,
       "bed_from_source": [
@@ -180,15 +180,15 @@
         ],
         [
           0.0,
-          1.0,
-          0.0,
-          41.17499999999984
+          0.7071067811865476,
+          -0.7071067811865476,
+          97.04848234791065
         ],
         [
           0.0,
-          0.0,
-          1.0,
-          -61.5
+          0.7071067811865476,
+          0.7071067811865476,
+          -45.25483399593904
         ],
         [
           0.0,
@@ -198,18 +198,20 @@
         ]
       ],
       "bed_extents_xyz_mm": [
-        112.19999999999999,
-        66.35,
-        9.5
+        109.50000000000034,
+        53.69494444226551,
+        50.2045814642455
       ],
-      "volume_mm3": 6893.48062183309
+      "volume_mm3": 9728.358536048458
     }
   ],
   "generator_sources_sha256": {
-    "design/explorations/ups-cowl/tools/cad_cowl.py": "39a383449d08649a4124ec56aad3fb28272a94ec8af1b870531021a836ff9cec",
-    "design/explorations/ups-cowl/tools/cad_frame.py": "7270b67ddee14571fe2986031b59861a2f48e8ab62f3f17765eeb02f1b9ed57f",
-    "design/explorations/ups-cowl/tools/release_step.py": "d519422d7e55dc6021d17ce4d4ced56e3c7a444825e6530b8a187206ce53cacc",
-    "design/explorations/ups-cowl/tools/service_params.py": "5455b2410832c0a42dcfe7787b740a1f29c06fcf08a29c9f402d8956eb794ac3",
+    "design/explorations/ups-cowl/tools/cad_cowl.py": "722335ca1df1970b90d48e8389980fe2e63bfc262a4b54419588e2b25904122d",
+    "design/explorations/ups-cowl/tools/cad_frame.py": "65873dbac0c80417d9225ad95693174b1cf3e75e5480e5c1cb89b5c8a862d4ff",
+    "design/explorations/ups-cowl/tools/cad_leads.py": "39190049b4d52964d617106da34fc1b3adfa025ab25a3a79862276086adce332",
+    "design/explorations/ups-cowl/tools/cad_tier.py": "ac0f7d18d1946dbfef2c36553f8748dcbb9d8c36eae27127ba309cad1901acf3",
+    "design/explorations/ups-cowl/tools/release_step.py": "44e11498130b300bf612df0adaaaa2975e0af6c32b77f6a77454e45b88f4e601",
+    "design/explorations/ups-cowl/tools/service_params.py": "f045026aa63d580d4abeeca360b5515fb3729c834cdaeee432085bff7111e51e",
     "tools/cad_common.py": "8c498f46bbbace1d85c2e611c650bcd7e2301ab5142b9fd9fc02062d4d27d7bc",
     "tools/cad_custom.py": "9771bf74140e13d5d8eff76d906fa4d3d2ea6700a0add6505f953cb567bc45f7",
     "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",

@@ -17,7 +17,8 @@ SHOTS = {'home': 'overview', 'print/camera_base': 'finned-base-print', 'print/ca
          'step/G-15': 'front-slot-assembly', 'step/G-16': 'arm-servos', 'step/G-17': 'wrist-mount-reference', 'step/G-18': 'current-print-assembly'}
 
 
-SUB_SHOTS = {('G-05',0): 'ups.png', ('G-05',1): 'rocker.png', ('G-11',3): 'anchor.png', ('G-18',2): 'backplate.png', ('G-18',0): 'shell-off.png'}
+SUB_SHOTS = {('G-05',0): 'ups.png', ('G-05',1): 'rocker.png', ('G-11',3): 'anchor.png', ('G-18',2): 'backplate.png', ('G-18',0): 'shell-off.png',
+             ('G-06',1):'kit.png',('G-10',6):'guards.png',('G-11',1):'board-stack.png',('G-13',1):'tower-fixing.png',('G-13',2):'guard-fixings.png',('G-13',3):'wire-guards.png'}
 
 
 def chrome():
@@ -228,7 +229,7 @@ def main():
                         fails.append('G-10: expected Waveshare reference and countersunk screw size')
                 if sid=='G-11' and not {'camera_base','hw_tower_screw','chassis'} <= set(visible):
                     fails.append('G-11: incomplete camera tower anchor')
-                if sid=='G-13' and not {'ups_adapter','hw_ups','hw_ups_screws'} <= set(visible):
+                if sid=='G-13' and not {'ups_adapter','hw_ups','hw_ups_screws','hw_guard_screws'} <= set(visible):
                     fails.append('G-13: incomplete carrier assembly')
                 if b['nonBackground'] < 0.03: fails.append(f'{sid}: canvas nearly empty ({b["nonBackground"]:.3f})')
                 if b['hiPixels'] < 0.0015 * frame_px: fails.append(f'{sid}: highlighted parts cover only {b["hiPixels"]} px at the end state')

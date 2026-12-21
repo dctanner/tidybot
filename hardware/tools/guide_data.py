@@ -135,16 +135,19 @@ def study_bom():
     hardware += extra['hardware']
     for p in purchases:
         if 'Driver HAT' in p['item']:
-            p['notes_html'] = ('Inverted upper HAT. Keep the stacking header unmated.' if 'DDSM' in p['item']
-                               else 'Lower HAT on the Pi stack. Check header engagement and isolation.')
+            p['notes_html'] = ('Inverted upper HAT on four 15 mm posts. Keep the stacking header unmated.' if 'DDSM' in p['item']
+                               else 'Lower HAT on four 20 mm Pi posts. Check header engagement and isolation.')
             p['notes_html'] += ' No power connection is approved.'
         if p['item'].startswith('Raspberry Pi 5'):
             p['notes_html'] = '85 × 56 mm Pi 5, 4 GB. Dry assembly only; do not connect a power source.'
         if p['item'].startswith('Short USB-A'):
             p['notes_html'] = 'Check the USB leads supplied with both HATs first. No full cable route has been qualified.'
     for h in hardware:
+        if h['code']=='F-HAT-POST':
+            h['item']=h['item_html']='M2.5 male–female brass standoff, 15 mm'
+            h['use_html']='Four between the servo HAT and inverted DDSM HAT. 5 mm stud, 4 mm across flats, ≥6 mm usable female thread. Check actual cables.'
         if h['code']=='F-K30':
-            h.update(qty=6, qty_text='6', use_html='Three for #2692, one vertical Gemini tower anchor, two UPS service screws. Ø2.5 trial pilots. Not M3.')
+            h.update(qty=7, qty_text='7', use_html='Three for #2692, one horizontal Gemini anchor, one horizontal UPS anchor and two vertical guard-post screws. Ø2.5 trial pilots. Not M3.')
         elif h['code']=='F-M3x6':
             h['use_html']='Two slim button heads for the Gemini, two for the wrist (on hold). Check head Ø5.7 × 1.65 mm and camera projection ≤3 mm.'
     required=[p for p in purchases+hardware if p['supply']=='buy']

@@ -95,5 +95,5 @@ def shell():
                      for v in (z,z+11.+(y-TAIL+WALL)*.24)])
     body-=cyl(10.1,10,'y',(x,TAIL-6,z))+key
     for x in (-28.,-20.,-12.,-4.,4.,12.,20.,28.):
-        body-=facade(x,99.,4.6,20.,2.29,TAIL-11,TAIL+4)
+        body-=facade(x,99.-DROP,4.6,20.,2.29,TAIL-11,TAIL+4)
     return body

@@ -6,7 +6,7 @@ from cad_wheels import wheel_floor_relief,FOOT_Y,FOOT_X
 from cad_locks import floor_windows
 from cad_stack import pi_supports,gemini_holder
 from cad_fixings import countersink
-from cad_hat_mount import BEARING,TOP
+from cad_hat_mount import BEARING as ORIGINAL_BEARING,TOP as ORIGINAL_TOP
 from cad_pi5 import PI_HOLES,PI_SEAT
 from cad_hat_mount import bottom_fixing,HEAD_POCKET_R,CLEAR_R
 from cad_shoulder import (tower_to_robot,servo_screw_axes,_teardrop_x,cable_notch,
@@ -21,12 +21,12 @@ def tower():
         return xf(rrect_wire(-21.3,20.4,-11.7,19.7,HOUSING_R,z),TILT).wires()[0]
     body=b.Solid.make_loft([rrect_wire(-22,22,-9.1,23.,6.,22.6),
         rrect_wire(-22,22,-9.1,23.,6.,31.),rrect_wire(-18.55,18.55,-9.1,20.5,6.5,61.),
-        rrect_wire(-18.8,18.8,-9.1,20.5,6.,72.),level(100.),level(TOWER_RIM_Z)],ruled=True)
+        rrect_wire(-18.8,18.8,-9.1,20.5,6.,72.-DROP),level(100.),level(TOWER_RIM_Z)],ruled=True)
     core=b.Solid.make_loft([rrect_wire(-20,20,-7.1,21,4,23),
         rrect_wire(-20,20,-7.1,21,4,31),rrect_wire(-16.4,16.4,-6.9,18.,4,61),
-        rrect_wire(-16.5,16.5,-6.5,17.8,4.,84)],ruled=True)
+        rrect_wire(-16.5,16.5,-6.5,17.8,4.,84-DROP)],ruled=True)
     core &= hull_points([(x,y,z) for x in (-30,30) for y,z in
-                         [(-18,20),(-18,59),(5,82),(25,61),(25,20)]])
+                         [(-18,20),(-18,59),(5,82-DROP),(25,61),(25,20)]])
     cuts=[core]+[tower_to_robot(t) for t in truss_windows() if t.bounding_box().max.Z<73]
     left,right=-15.31,16.79
     pocket=[box(left,right,1.45,26.55,SERVO_FLOOR_Z,130.),
@@ -39,73 +39,94 @@ def tower():
     return body.cut(*cuts,*[xf(tower_to_robot(p),TILT) for p in pocket])
 
 
-def backstop():
-    """The wheel lands and plug guide are independent of the UPS carrier."""
-    features=[]
-    for y in (24.5,43.):
-        pad=box(36.4,41,y-3,y+3,34.5,47.75)
-        root=hull_points([(x,yy,z) for x,z in [(34.8,22.8),(39.7,22.8),(41,34.5),(36.4,34.5)]
-                          for yy in (y-3,y+3)])
-        features.extend([pad,root])
-        # The plug enters from outside with the hub; no threading through a hole.
-        a,d=(25.3,27.5) if y<34 else (40.,42.2)
-        features.append(hull_points([(x,yy,z) for yy in (a,d) for x,z in
-            [(36.4,43.),(39.6,43.),(39.6,56.),(28.3,58.),(28.3,52.)]]))
-    features.append(box(28.3,29.8,27.,41.,54.,58.))
-    return union(features)
+def wheel_wall():
+    """A short cross-wall joins the two open connector channels."""
+    return box(-41,41,WALL_Y-WALL_T/2,WALL_Y+WALL_T/2,22.8,23.+WALL_H)
 
 
-def camera_anchor():
-    """Build out from the solid +X tower corner, below the servo pocket."""
-    x,y=TOWER_ANCHOR
-    root=[(u,v,59.) for u in (15.8,17.2) for v in (-6.6,-5.7)]
-    boss=hull_points(root+[(u,v,z) for u,v in (
-        (15.,y-4.),(x+2.,y-4.),(x+4.,y-2.),(x+4.,y+2.),
-        (x+2.,y+4.),(15.,y+4.)) for z in (74.,BEARING)])
-    return boss-cyl(TAP_PILOT_R,PILOT_DEPTH+1,at=(x,y,BEARING-PILOT_DEPTH))
+def guard():
+    # Right guard, open overhead for connection. The low outer cheek
+    # passes under the cable during axial installation of the wheel.
+    x,y=REAR_POINTS[1]
+    inner=hull_points([(u,v,h) for u in (23.5,25.8) for v,h in
+                       [(26.,22.8),(y-3.,22.8),(y-3.,39.),(48.,39.),(26.,33.)]])
+    outer=hull_points([(u,v,h) for u in (38.6,41.) for v,h in
+                       [(41.,22.8),(y,22.8),(y,34.),(50.,28.),(41.,25.)]])
+    end=box(23.5,x,y-3.5,y-1.3,22.8,34.)
+    # The seat and slim post share the guard's rear web. Only the two
+    # screw pads and the tower flange locate the carrier.
+    end+=box(38.6,x,y-1.55,y+.65,22.8,SEAT_Z)
+    end+=cyl(POST_R,SEAT_Z-22.8,at=(x,y,22.8))
+    end-=cyl(TAP_PILOT_R,PILOT_DEPTH+1,at=(x,y,SEAT_Z-PILOT_DEPTH))
+    return inner+end+outer
+
+
+def mounting_eye(x,z,*,rear):
+    y=UPS_FACE+PLATE_T if rear else GEM_FACE-GEM_GRIP
+    through=cyl(1.7,8,at=(0,0,-7))+countersink(0,0,0,up=False)
+    return through.rotate(b.Axis.X,-90 if rear else 90).translate((x,y,z))
 
 
 def carrier_tower():
-    # Short blind sockets in local reinforcing bosses. Do not drill into
-    # the servo pocket. Both lower lips support the front crossbar.
-    out=tower()+camera_anchor()
-    for x in KEY_X:
-        # Start inside a solid vertical column, not over the open truss.
-        root=[(np.sign(x)*u,v,48.) for u in (10.,13.5) for v in (19.7,20.7)]
-        ramp=hull_points(root+[(u,v,z) for u in (x-5.7,x+5.7)
-                          for v in (13.5,27.) for z in (60.5,SEAT_Z)])
-        # Continuous back wall behind the blind slot; start the return
-        # bevel above its ceiling rather than thinning the insertion stop.
-        lip=hull_points([(u,v,z) for u in (x-5.7,x+5.7) for v,z in
-             [(13.5,61.),(21.7,61.),(21.7,67.2),(20.,69.),(16.,69.),(13.5,66.)]])
-        out+=ramp+lip
-        out-=box(x-KEY_HALF-.3,x+KEY_HALF+.3,KEY_END-.4,28.,SEAT_Z,PLATE_TOP+.3)
+    out=tower()
+    x,z=GEM_AXIS
+    # An inclined foot brings a small vertical land out to the rear PCB
+    # rail without a separate post. Stop the pilot before the servo pocket.
+    out+=hull_points([(u,v,h) for u in (x-4,x+4) for v,h in
+        [(-8.,z-9.75),(GEM_FACE,z-3.25),(GEM_FACE,z+4.),(-10.,z+4.),(-7.6,z-8.25)]])
+    out-=cyl(TAP_PILOT_R,PILOT_DEPTH+1,'y',(x,GEM_FACE-1,z))
+    # One local land at the centre of the rear truss.
+    x,z=UPS_AXIS
+    out+=hull_points([(u,v,h) for u in (-3.85,3.85) for v,h in
+                     [(20.7,34.),(UPS_FACE,41.),(UPS_FACE,53.),(15.,53.),(15.,42.)]])
+    out-=cyl(TAP_PILOT_R,PILOT_DEPTH+1,'y',(x,UPS_FACE-PILOT_DEPTH,z))
     return out
 
 
-def service_post(x,y):
-    # Blind Ø2.5 tapper pilot with 1.4 mm nominal spare depth. The lower
-    # tube is cored from the bed; a conical ceiling backs the screw.
-    post=cyl(4.4,SEAT_Z-22.8,at=(x,y,22.8))+cyl(5.65,2.4,at=(x,y,22.8),r2=4.4)
-    return post-cyl(TAP_PILOT_R,PILOT_DEPTH+1,at=(x,y,SEAT_Z-PILOT_DEPTH))
+def wire_fence():
+    """Thin wire barrier following the tyre, integral with the side rail."""
+    from params import AXLE_Y,AXLE_Z,WHEEL_R
+    # Leave a 5.5 mm corridor alongside the acrylic. End before the
+    # vertical driver path. Round both upper ends to protect the jacket.
+    inside,thickness=52.,1.4
+    end=REAR_POINTS[1][1]-4.5
+    start=UPS_FACE+4.
+    blade=box(inside,inside+thickness,start,end,PLATE_TOP,80.)
+    blade &= cyl(WHEEL_R+3.5,4.,'x',(inside-1.,AXLE_Y,AXLE_Z))
+    blade=blade.solids()[0].fillet(2.,[e for e in blade.edges().filter_by(b.Axis.X)
+                                      if e.center().Z>PLATE_TOP+1])
+    foot=hull_points([(u,v,h) for h in (SEAT_Z,PLATE_TOP) for u,v in
+                      [(46.,UPS_FACE),(47.,UPS_FACE),(inside+thickness,start),
+                       (inside+thickness,end),(46.,end)]])
+    return foot+blade
 
 
 def ups_adapter():
-    from cad_fixings import countersink
-    plate=rrect_prism(-47.,47.,22.3,82.,5.,SEAT_Z,PLATE_TOP)
-    for x,y in REAR_POINTS:
-        a,bx=sorted((x-4.5,x+4.5))
-        plate+=rrect_prism(min(a,x*.77),max(bx,x*.77),y-5,y+5,4.45,SEAT_Z,PLATE_TOP)
-        plate-=cyl(1.7,PLATE_T+2,at=(x,y,SEAT_Z-1))
-        plate-=countersink(x,y,PLATE_TOP,up=False)
-    for x in KEY_X:
-        plate+=rrect_prism(x-KEY_HALF,x+KEY_HALF,KEY_END,24.,.9,SEAT_Z,PLATE_TOP)
-    plate-=rrect_prism(-39.,39.,28.2,76.,6.,SEAT_Z-1,PLATE_TOP+1)
+    # The downturned centre flange leaves the horizontal driver below
+    # the PCB. Rear ears seat on the connector guards.
+    y=UPS_FACE
+    plate=box(-47,47,y,y+PLATE_T,SEAT_Z,PLATE_TOP)
+    plate+=hull_points([(x,v,h) for v in (y,y+PLATE_T) for x,h in
+                       [(-47,54.),(-47,52.),(-13,39.5),(13,39.5),(47,52.),(47,54.)]])
+    # A short return stiffens the foot of the flange and puts a broad
+    # flat on the bed at 45°. Both rails grow upwards.
+    plate+=hull_points([(x,v,h) for x in (-13,13) for v,h in
+                       [(y,39.5),(y,42.5),(y+3.,42.5),(y+6.,37.5),(y+6.,34.5)]])
+    plate-=hull_points([(x,v,h) for x in (-50,50) for v,h in
+                       [(y-1,42.5),(y+7,34.5),(y+7,28.),(y-1,28.)]])
+    plate-=mounting_eye(*UPS_AXIS,rear=True)
+    arm=box(38.,47.,y,80.,SEAT_Z,PLATE_TOP)+wire_fence()
+    x,v=REAR_POINTS[1]
+    arm+=hull_points([(u,t,h) for u,t in [(46.,v-12.),(x+3.5,v-3.2),
+                       (x+3.5,v+3.2),(46.,v+12.)] for h in (SEAT_Z,PLATE_TOP)])
+    arm-=cyl(1.7,6.,at=(x,v,SEAT_Z-1))
+    arm-=countersink(x,v,PLATE_TOP,up=False)
+    plate+=arm+arm.mirror(b.Plane.YZ)
     for x,y in UPS_HOLES:
-        # Stand-offs are part of the print, not loose washers. Bench
-        # bolts run straight up into the upper kit columns.
-        plate+=cyl(3.25,PADS_H,at=(x,y,PLATE_TOP))
-        plate-=cyl(1.7,UPS_Z-SEAT_Z+2,at=(x,y,SEAT_Z-1))
+        # The kit base rests directly on the flat rails. Counterbore
+        # nothing in the acrylic: only the printed underside is countersunk.
+        plate-=cyl(KIT_BORE/2,PLATE_T+2,at=(x,y,SEAT_Z-1))
+        plate-=cyl(KIT_MOUTH/2,(KIT_MOUTH-KIT_BORE)/2,at=(x,y,SEAT_Z),r2=KIT_BORE/2)
     return plate
 
 
@@ -129,7 +150,7 @@ def vent_back():
                                    (w,BACK_SILL),(26.,BACK_SILL)]])
     foot=box(26.,32.75,-46.,POST_BACK,BEARING,TOP)
     ramp=hull_points([(x,y,z) for y in (front,POST_BACK)
-                      for x,z in [(16.5,92.45),(18.,92.45),
+                      for x,z in [(16.5,BACK_SILL-4.7),(18.,BACK_SILL-4.7),
                                   (18.,BACK_SILL),(13.,BACK_SILL)]])
     support=outer+foot
     panel+=support+support.mirror(b.Plane.YZ)
@@ -147,37 +168,35 @@ def vent_back():
 
 
 def anchor_arm():
-    # Follow the outer edge of H1, not the PCB solder tails. The entire
-    # underside prints on the same plane as the four M2.5 bearing lands.
-    x,y=TOWER_ANCHOR
-    arm=rrect_prism(28.,38.25,-45.,-37.5,2.5,BEARING,TOP)
-    arm+=rrect_prism(32.5,38.25,-44.,y+3.,2.8,BEARING,TOP)
-    arm+=rrect_prism(x-1.,38.25,y-3.,y+3.,2.8,BEARING,TOP)
-    arm+=cyl(4.,TOP-BEARING,at=(x,y,BEARING))
-    arm-=cyl(1.7,6.,at=(x,y,BEARING-1))
-    return arm-countersink(x,y,TOP,up=False)
+    # Return directly from the +X rear PCB screw land. Keep the M2.5
+    # head recess and a clear vertical path for its driver.
+    x,z=GEM_AXIS
+    arm=box(x-4.,5.2,-21.,GEM_FACE,BEARING,TOP)
+    arm-=cyl(2.8,6.,at=(7.,-14.7,BEARING+1.2))
+    arm+=box(x-4.,x+4.,GEM_FACE-GEM_GRIP,GEM_FACE,BEARING,z+4.)
+    return arm-mounting_eye(x,z,rear=False)
 
 
 def camera_base():
     # Reuse the four lands, head rebates, diagonals and cross-link of the
     # original PCB-stack holder. The old tower tie and uprights cannot follow
     # the shifted stack: trim above the rails and behind the last screw.
-    rails=gemini_holder() & box(-61,34,-78,-21.2,BEARING-.2,TOP)
-    base=rails.translate((0,STACK_SHIFT,0))
+    rails=gemini_holder() & box(-61,34,-78,-21.2,ORIGINAL_BEARING-.2,ORIGINAL_TOP)
+    base=rails.translate((0,STACK_SHIFT,-DROP))
     # The seats, back bearings and clip guides all rise from the rails.
     for x in CAM_SCREWS:
         toe=SILL_END+.25
         # Continue the heel exactly from the existing diagonal rail cut.
         # Continue the toe wall instead of leaving a thin triangular lip
         # where the original stack screw relief ends.
-        profile=[(-59.3,84.25),(-58.3,84.25),(-58.3,TOP),(-40.05,TOP),(POST_BACK,92.45),
+        profile=[(-59.3,84.25-DROP),(-58.3,84.25-DROP),(-58.3,TOP),(-40.05,TOP),(POST_BACK,BACK_SILL-4.7),
                  (POST_BACK,CAM_Z+5.5),(BACK,CAM_Z+5.5),(BACK,CAM_BOTTOM-.55),
-                 (-53.25,CAM_BOTTOM-.55),(-53.25,CAM_BOTTOM),(toe,CAM_BOTTOM),(toe,88.),(-59.3,85.)]
+                 (-53.25,CAM_BOTTOM-.55),(-53.25,CAM_BOTTOM),(toe,CAM_BOTTOM),(toe,88.-DROP),(-59.3,85.-DROP)]
         outline=b.Wire.make_polygon([(x-6.,y,z) for y,z in profile])
         leg=b.Solid.extrude(b.Face(outline),(12.,0,0))
         shelf=hull_points([(a,y,z) for y in (-55.,-42.) for a,z in
-                           [(28.,87.7),(31.4,91.4),(31.4,TRIM_BOTTOM-.25),(28.,TRIM_BOTTOM-.25)]])
-        relief=box(27.35,32.,-48.65,-44.,TRIM_BOTTOM-.25,96.)
+                           [(28.,87.7-DROP),(31.4,91.4-DROP),(31.4,TRIM_BOTTOM-.25),(28.,TRIM_BOTTOM-.25)]])
+        relief=box(27.35,32.,-48.65,-44.,TRIM_BOTTOM-.25,CAM_BOTTOM+1.5)
         if x<0:shelf,relief=shelf.mirror(b.Plane.YZ),relief.mirror(b.Plane.YZ)
         base+=(leg+shelf)-relief
     base+=vent_back()+anchor_arm()
@@ -196,10 +215,9 @@ def chassis():
     # Retain main's side locks, not its cover latch cutouts.
     floor+=box(23.5,30.5,46.5,51.5,20.,23.)+box(-30.5,-23.5,46.5,51.5,20.,23.)
     caster=rear_caster_boss().translate(CASTER_SHIFT) & box(-30,30,FLOOR_Y,-24,22,36)
-    spar=backstop()
     seats=[p.translate((0,STACK_SHIFT,0)) for p in pi_supports()]
-    body=union([floor,caster,carrier_tower(),*seats,spar,spar.mirror(b.Plane.YZ),
-                *[service_post(x,y) for x,y in REAR_POINTS]])
+    rib=guard()
+    body=union([floor,caster,carrier_tower(),*seats,wheel_wall(),rib,rib.mirror(b.Plane.YZ)])
     cuts=[cyl(CASTER_RECESS_R,8,at=(CASTER_X,CASTER_Y,19.))]
     for x,y in ref.CASTER_PTS:cuts.append(cyl(TAP_PILOT_R,6.8,at=(x+CASTER_X,y+CASTER_SHIFT[1],26)))
     for x,y in PI_HOLES:
@@ -209,6 +227,4 @@ def chassis():
         cuts.append(cyl(CLEAR_R,PI_SEAT-seat+2,at=(x,y,seat-1)))
     for s in (-1,1):
         for y in FOOT_Y:cuts.append(cyl(1.7,5,at=(s*FOOT_X,y,19)))
-    for x,y in REAR_POINTS:
-        cuts.append(cyl(2.75,30.,at=(x,y,19.))+cyl(2.75,2.9,at=(x,y,49.),r2=.15))
     return body.cut(*cuts)

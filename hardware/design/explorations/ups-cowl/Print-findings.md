@@ -12,7 +12,7 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 | `chassis` | 0 | 0 | 11 |
 | `camera_house` | 0 | 0 | 0 |
 | `camera_base` | 0 | 0 | 0 |
-| `ups_adapter` | 0 | 0 | 1 |
+| `ups_adapter` | 0 | 0 | 2 |
 
 ## body_shell
 
@@ -33,7 +33,7 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 | `bed_bevel` | warn | 2.11 | [137.89, 123.69, 1.22] | 10deg face meets the build plate over 2.1mm2, which is polish on the first layer |
 | `bed_bevel` | warn | 2.11 | [137.89, 161.41, 1.18] | 4deg face meets the build plate over 2.1mm2, which is polish on the first layer |
 | `concave_cosmetic` | warn | 0.73 | [90.0, 169.4, 2.69] | 0.7mm strip sitting in a concave junction over 91.7mm2, which is polish where a structural chamfer belongs |
-| `min_wall` | warn | 0.874 | [16.31, 151.13, 74.36] | 0.87mm section, under the 1.00mm this printer lays down reliably |
+| `min_wall` | warn | 0.874 | [16.31, 150.24, 69.44] | 0.87mm section, under the 1.00mm this printer lays down reliably |
 | `sliver` | warn | 0.048 | [62.0, 8.63, 30.1] | 16 faces under 1.0mm2, 0 accounted for |
 
 ## chassis
@@ -50,10 +50,11 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 | `hole_ceiling` | warn | 2.9 | [97.0, 19.98, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
 | `min_wall` | warn | 0.623 | [108.26, 78.64, 21.0] | 0.62mm section, under the 1.00mm this printer lays down reliably |
 | `overhang` | warn | 35.2 | [94.44, 34.47, 7.0] | 35mm bridge over 935.5mm2, past the 30mm this printer spans |
-| `sliver` | warn | 0.071 | [38.4, 157.68, 31.9] | 11 faces under 1.0mm2, 0 accounted for |
+| `sliver` | warn | 0.778 | [71.4, 81.46, 40.56] | 2 faces under 1.0mm2, 0 accounted for |
 
 ## ups_adapter
 
 | Rule | Severity | Value | Location | Finding |
 |---|---|---|---|---|
-| `concave_cosmetic` | warn | 0.8 | [33.9, 115.17, 1.5] | 0.8mm strip sitting in a concave junction over 3.3mm2, which is polish where a structural chamfer belongs |
+| `bed_bevel` | warn | 52.0 | [90.0, 91.39, 0.71] | 45deg face meets the build plate over 52.0mm2, which is polish on the first layer |
+| `min_wall` | warn | 0.484 | [90.0, 80.31, 7.54] | 0.48mm section, under the 1.00mm this printer lays down reliably |

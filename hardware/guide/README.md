@@ -2,6 +2,8 @@
 
 This branch serves the [UPS-cowl study](../design/explorations/ups-cowl/README.md), not the level chassis. **Unpowered review only.** The Waveshare acrylic insulation is unresolved, the wrist saddle is on hold, and nothing has been physically qualified.
 
+Use the matching low shell and chassis. Four **15 mm** male–female upper posts carry the inverted DDSM HAT. Keep the four lower Pi posts at **20 mm**. The stack illustration, purchase schedule and G-11 include this distinction.
+
 ## Run locally
 
 From `hardware/`, run `python3 guide/serve.py` and open http://127.0.0.1:8770/. Python 3 and a WebGL 2 browser are enough. The server listens on loopback by default. It verifies the source hashes before starting and serves only selected files and bound derivatives. No private vendor STEP download is required.
@@ -9,9 +11,9 @@ From `hardware/`, run `python3 guide/serve.py` and open http://127.0.0.1:8770/. 
 ## What to review
 
 - **Print:** 14 definitions, eight custom PETG parts including the optional wrist reference, and six official arm STL files. The study replaces the chassis and one-piece shell, adds the finned camera base, clip-on surround and UPS adapter, and drops the separate rear panel. Use the two matching tower-anchor prints together.
-- **Buy:** required and optional items, included hardware and separate UK/US estimates and payments. Unpriced items are excluded from the subtotal. The six K30 screws cover three caster screws, one tower anchor and two UPS service screws.
+- **Buy:** required and optional items, included hardware and separate UK/US estimates and payments. Unpriced items are excluded from the subtotal. Seven K30 screws cover the caster (3), front and rear tower anchors (2) and rear guard posts (2).
 - **Power & operation:** inert gauges and mechanical clearance only. See the [isolation hold](../design/explorations/ups-cowl/guide/Power.md) before handling parts. This is not a wiring or commissioning procedure.
-- **Assemble:** 18 steps. Start with [the vertical anchor](http://127.0.0.1:8770/#/step/G-11/tower-anchor), [UPS carrier](http://127.0.0.1:8770/#/step/G-13), [clip-on surround](http://127.0.0.1:8770/#/step/G-15), [shell off](http://127.0.0.1:8770/#/step/G-18/shell-off) or [backplate](http://127.0.0.1:8770/#/step/G-18/backplate). The rocker fits after the shell. Motion is illustrative; the wrist reference is never shown installed.
+- **Assemble:** 18 steps. Inspect the [wheel guards](http://127.0.0.1:8770/#/step/G-10/wall), [horizontal Gemini anchor](http://127.0.0.1:8770/#/step/G-11/tower-anchor), [UPS centre screw](http://127.0.0.1:8770/#/step/G-13/rear-anchors), [two rear posts](http://127.0.0.1:8770/#/step/G-13/posts), [clip-on surround](http://127.0.0.1:8770/#/step/G-15), [shell off](http://127.0.0.1:8770/#/step/G-18/shell-off) or [backplate](http://127.0.0.1:8770/#/step/G-18/backplate). The rocker fits after the shell. Motion is illustrative; the wrist reference is never shown installed.
 
 Drag to orbit, right-drag to pan, wheel to zoom. Arrows change steps, brackets change sub-steps. R replays, Space pauses, E explodes, G ghosts, V resets the view and D marks progress. Progress is browser-local. Changes to the mount revision reset affected parts and steps, not payments.
 

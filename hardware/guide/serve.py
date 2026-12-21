@@ -107,7 +107,7 @@ def download_allowlist(root=ROOT):
     hardware = doc['generated']['hardware']
     study_asset(hardware['file'],'hardware.glb','robot')
     allow[hardware['file']] = hardware['sha256']
-    for name in ('01-One-piece-shell.jpg','02-Layout.jpg','07-Tower-anchor.jpg'):
+    for name in ('01-One-piece-shell.jpg','02-Layout.jpg','03-Adapter.jpg','07-Tower-anchor.jpg','08-Wheel-wall.jpg','09-UPS-panels.jpg','10-Wire-guards.jpg','11-Low-stack.jpg'):
         image=STUDY+'/'+name
         allow[image]=doc['generated']['sources'][image]
     # Only source documents actually bound to this guide, not private markdown.

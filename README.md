@@ -79,9 +79,9 @@ cd software/models/astra_amp
 
 ## Plan your build
 
-This branch’s Build Guide shows the [sloped-shell mechanical study](hardware/design/explorations/ups-cowl/README.md). Inspect the vertical tower anchor in step 11 and slide the camera surround on in step 15.
+This branch’s Build Guide shows the [sloped-shell mechanical study](hardware/design/explorations/ups-cowl/README.md). Inspect the horizontal Gemini tower anchor in step 11, the guarded UPS carrier in step 13 and the clip-on camera surround in step 15.
 
-![The Gemini holder tab seats on the tower with one vertical K30 screw.](hardware/design/explorations/ups-cowl/07-Tower-anchor.jpg)
+![The Gemini holder uses one horizontal K30 screw beside the PCB fixing.](hardware/design/explorations/ups-cowl/07-Tower-anchor.jpg)
 
 You only need **Python 3** and a browser. From the `tidybot` folder, run:
 

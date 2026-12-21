@@ -4,7 +4,9 @@ import math
 import numpy as np
 import build123d as b
 import datums as ref
-from params import TOWER_RIM_Z, LIFT_Y, SHELL_T
+from params import TOWER_RIM_Z, LIFT_Y, SHELL_T, HAT_FACE_SPACING
+from cad_pi5 import SERVO_TOP,PI_HOLES
+from cad_hat_mount import WASHER_H,HAT_LAND,CAP_T
 from cad_common import box, cyl, xf, rrect_prism, rrect_wire, union, hull_points
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -13,7 +15,15 @@ PARTS=('body_shell','chassis','camera_house','camera_base','ups_adapter')
 PITCH=math.asin(30/168)
 C,S=math.cos(PITCH),math.sin(PITCH)
 GRADE=S/C
-MID=104.2
+# The Pi-to-servo tier and everything grounded to the floor stay fixed.
+# Only the four upper male–female standoffs change.
+UPPER_GAP=15.
+DROP=HAT_FACE_SPACING-UPPER_GAP
+DDSM_FACE=SERVO_TOP+UPPER_GAP
+BEARING=DDSM_FACE+1.6+WASHER_H
+HAT_SEAT=BEARING+HAT_LAND
+TOP=BEARING+CAP_T
+MID=104.2-DROP
 TAIL=86.0
 NOSE=-85.55       # front plane in roof coordinates, perpendicular to the lid
 RAKE=PITCH
@@ -30,7 +40,7 @@ BEVEL=1.5
 SWITCH=(0.,42.)
 # Last-on trim clears the installed roof lip on a horizontal approach.
 HOUSING_GAP=.55        # XY offset, maintained throughout a straight roof lift
-CROWN_Z=122.0
+CROWN_Z=122.0-DROP
 CAM_FACE=-69.0
 CAM_WIDTH,CAM_HEIGHT,CAM_DEPTH,CAM_RADIUS=90.,25.,30.,5.
 CAM_PLAY=.45
@@ -46,11 +56,11 @@ HEAD_RECESS=1.85
 POST_BACK=BACK+CAM_GRIP+HEAD_RECESS
 BACK_PLAY=.4     # radial seam inside trim, not an axial setback
 BACK_SKIN=2.6
-BACK_SILL=97.15
+BACK_SILL=97.15-DROP
 VENT_PITCH=4.75
 VENT_X=tuple(i*VENT_PITCH for i in range(-3,4))+tuple(
     sign*(30.5+i*VENT_PITCH) for sign in (-1,1) for i in range(3))
-VENT_W,VENT_H,VENT_Z=2.9,17.,107.9
+VENT_W,VENT_H,VENT_Z=2.9,17.,107.9-DROP
 HEAD_R=2.85
 BUTTON_H=1.65
 COUNTER_R=3.2
@@ -68,22 +78,42 @@ PORT_X=-35.2
 CORD_X=-40.7
 CORD_R=2.25
 UPS_Y=53.1
-# Open adapter · only the two outboard screws are fitted on the robot.
-SEAT_Z=61.5
+# Lowered adapter: one horizontal front fixing and two guard-mounted rear screws.
+SEAT_Z=52.
 PLATE_T=3.
 PLATE_TOP=SEAT_Z+PLATE_T
-PADS_H=6.5
-UPS_Z=PLATE_TOP+PADS_H
-REAR_POINTS=((-51.6,74.),(51.6,74.))
+# Purchased lower shield plus two open spacer frames. Thickness and
+# supplied screw length are gauges until measured on the actual kit.
+ACRYLIC=2.
+UPS_Z=PLATE_TOP+3*ACRYLIC
+KIT_BORE=2.9
+KIT_MOUTH=5.2
+KIT_HEAD=5.
+KIT_LENGTH=12.
+KIT_RECESS=(KIT_MOUTH-KIT_HEAD)/2
 PILOT_DEPTH=6.4
-# Fifth mount point, clear of the shifted board edge and shoulder pocket.
-TOWER_ANCHOR=(25.75,-5.85)
-KEY_X=(-10.,10.)
-KEY_HALF=3.4
-KEY_END=15.65
-SLIDE=9.
-UPS_HEADROOM=UPS_Z-59.61
-ACRYLIC=2.  # optional top guard envelope only
+UPS_FACE=22.5
+UPS_AXIS=(0.,47.)
+REAR_POINTS=((-51.25,65.5),(51.25,65.5))
+POST_R=3.3
+GEM_FACE=-14.5
+GEM_GRIP=3.5
+GEM_AXIS=(-.5,91.25-DROP)
+SLIDE=5.
+WALL_Y=26.3
+WALL_H=10.
+WALL_T=3.
+LEAD_RAKE=55.
+LEAD_RUN=3.
+
+
+def tower_screw(axis,*,rear):
+    """3 × 8 K30, head facing the accessible end of the robot."""
+    from cad_fixings import self_tapper
+    x,z=axis
+    y=UPS_FACE+PLATE_T if rear else GEM_FACE-GEM_GRIP
+    return self_tapper(0,0,0,up=False).rotate(b.Axis.X,-90 if rear else 90).translate((x,y,z))
+
 LID_Z=UPS_Z+1.6+25.
 UPS_HOLES=tuple((x,UPS_Y+dy) for x in (-43.,43.) for dy in (-23.,23.))
 UPS_SHA='7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1'
@@ -115,8 +145,8 @@ def camera():
     case=facade(0,CAM_Z,CAM_WIDTH,CAM_HEIGHT,CAM_RADIUS,CAM_FACE,BACK)
     # The V2.0 step continues below the receptacle. Keep solid stock at
     # the inner fillet, not an imaginary floor crossing the descending lead.
-    case-=box(-48.,-35.9,CAM_FACE+21.4,BACK+1,90.,CAM_Z+7.)
-    return case-box(-36.,PORT_X,CAM_FACE+22.19,BACK+1,90.,CAM_Z+7.)
+    case-=box(-48.,-35.9,CAM_FACE+21.4,BACK+1,90.-DROP,CAM_Z+7.)
+    return case-box(-36.,PORT_X,CAM_FACE+22.19,BACK+1,90.-DROP,CAM_Z+7.)
 
 
 def camera_button(x):
@@ -146,3 +176,15 @@ def ups_plate(z0,z1,frame=False):
     if frame:p-=rrect_prism(-39,39,UPS_Y-27,UPS_Y+27,3.,z0-1,z1+1)
     for x,y in UPS_HOLES:p-=cyl(1.55,z1-z0+2,at=(x,y,z0-1))
     return p
+
+
+def lower_panels():
+    return tuple(ups_plate(PLATE_TOP+i*ACRYLIC,PLATE_TOP+(i+1)*ACRYLIC,frame=i>0)
+                 for i in range(3))
+
+
+def kit_screw(x,y):
+    """M2.5 overall-length gauge, flat head below, 90° included cone."""
+    z=SEAT_Z+KIT_RECESS
+    head=cyl(KIT_HEAD/2,(KIT_HEAD-2.5)/2,at=(x,y,z),r2=1.25)
+    return head+cyl(1.25,KIT_LENGTH,at=(x,y,z))

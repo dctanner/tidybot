@@ -73,8 +73,8 @@
               "solids": 1,
               "extents_mm": [
                 168.0000002000013,
-                169.81288080378158,
-                98.20379233107799
+                169.8128808037816,
+                93.284157576093
               ]
             },
             "findings": [
@@ -280,8 +280,8 @@
                 "value": 0.874,
                 "where": [
                   16.31,
-                  151.13,
-                  74.36
+                  150.24,
+                  69.44
                 ],
                 "plain": "0.87mm section, under the 1.00mm this printer lays down reliably",
                 "label": "thin wall"
@@ -310,7 +310,7 @@
           }
         ]
       },
-      "step_sha256": "d3df7b5a86f355244bef8b22a6e5362924659daafadee442174ac3046f3813e7"
+      "step_sha256": "e055284f13553cb6bdf653fe93d3dff659b018f8a79d3ccdd0e1079f2ae7e392"
     },
     {
       "id": "chassis",
@@ -384,7 +384,7 @@
               "extents_mm": [
                 162.2,
                 149.55000019726984,
-                87.54803713505208
+                82.54803713505208
               ]
             },
             "findings": [
@@ -521,14 +521,14 @@
               {
                 "rule": "sliver",
                 "severity": "warn",
-                "message": "11 faces under 1.0mm2, 0 accounted for",
-                "value": 0.071,
+                "message": "2 faces under 1.0mm2, 0 accounted for",
+                "value": 0.778,
                 "where": [
-                  38.4,
-                  157.68,
-                  31.9
+                  71.4,
+                  81.46,
+                  40.56
                 ],
-                "plain": "11 details too small to print cleanly, coming out as smears rather than shapes",
+                "plain": "2 details too small to print cleanly, coming out as smears rather than shapes",
                 "label": "tiny detail"
               }
             ],
@@ -542,7 +542,7 @@
           }
         ]
       },
-      "step_sha256": "e00f2fa7db201dd794b46c110999d456318e90459d9d7f705b768f0355b00d83"
+      "step_sha256": "3128870fc04ed0ee7e11ca62620f34d1e3ef280480d7fbb95e9c796c5229d5ab"
     },
     {
       "id": "camera_house",
@@ -630,7 +630,7 @@
           }
         ]
       },
-      "step_sha256": "71b787d9036acb3ef3388bfb643022e95fedf07a61e62f93cda62983c92a6aad"
+      "step_sha256": "77bf264741c05f6e615d720033c76b62a8d0cafe7f52c4f7b7ca70247d85214a"
     },
     {
       "id": "camera_base",
@@ -703,7 +703,7 @@
               "solids": 1,
               "extents_mm": [
                 102.850000000728,
-                64.85,
+                54.69999999999999,
                 38.37400000000041
               ]
             },
@@ -718,7 +718,7 @@
           }
         ]
       },
-      "step_sha256": "37fd183684207734ab1cd57dde4972f388e43d9cd5ebaa50c98daa50b727b151"
+      "step_sha256": "d43240aef14804a1f74b07e7c9dd57477f4911faae204ea27b5e3a18b428fdba"
     },
     {
       "id": "ups_adapter",
@@ -790,24 +790,37 @@
             "stats": {
               "solids": 1,
               "extents_mm": [
-                112.19999999999999,
-                66.35,
-                9.5
+                109.50000000000034,
+                53.69494444226551,
+                50.2045814642455
               ]
             },
             "findings": [
               {
-                "rule": "concave_cosmetic",
+                "rule": "bed_bevel",
                 "severity": "warn",
-                "message": "0.8mm strip sitting in a concave junction over 3.3mm2, which is polish where a structural chamfer belongs",
-                "value": 0.8,
+                "message": "45deg face meets the build plate over 52.0mm2, which is polish on the first layer",
+                "value": 52.0,
                 "where": [
-                  33.9,
-                  115.17,
-                  1.5
+                  90.0,
+                  91.39,
+                  0.71
                 ],
-                "plain": "a 0.8mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
-                "label": "inside corner"
+                "plain": "a chamfer along 52mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+                "label": "poor bed grip"
+              },
+              {
+                "rule": "min_wall",
+                "severity": "warn",
+                "message": "0.48mm section, under the 1.00mm this printer lays down reliably",
+                "value": 0.484,
+                "where": [
+                  90.0,
+                  80.31,
+                  7.54
+                ],
+                "plain": "0.48mm section, under the 1.00mm this printer lays down reliably",
+                "label": "thin wall"
               }
             ],
             "limitations": [
@@ -820,7 +833,7 @@
           }
         ]
       },
-      "step_sha256": "12ba210e5372a320f68b1165eb29cab1a2763dad7c2a0be46807d780f90512b8"
+      "step_sha256": "8fe00d4ce2bb0ae191959db98b9a3e4d86e0f53a3a34994123ba22f2ad26294f"
     }
   ]
 }

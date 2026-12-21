@@ -69,8 +69,8 @@
           "solids": 1,
           "extents_mm": [
             168.0000002000013,
-            169.81288080378158,
-            98.20379233107799
+            169.8128808037816,
+            93.284157576093
           ]
         },
         "findings": [
@@ -276,8 +276,8 @@
             "value": 0.874,
             "where": [
               16.31,
-              151.13,
-              74.36
+              150.24,
+              69.44
             ],
             "plain": "0.87mm section, under the 1.00mm this printer lays down reliably",
             "label": "thin wall"
@@ -306,5 +306,5 @@
       }
     ]
   },
-  "step_sha256": "d3df7b5a86f355244bef8b22a6e5362924659daafadee442174ac3046f3813e7"
+  "step_sha256": "e055284f13553cb6bdf653fe93d3dff659b018f8a79d3ccdd0e1079f2ae7e392"
 }

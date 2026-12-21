@@ -70,7 +70,7 @@
           "extents_mm": [
             162.2,
             149.55000019726984,
-            87.54803713505208
+            82.54803713505208
           ]
         },
         "findings": [
@@ -207,14 +207,14 @@
           {
             "rule": "sliver",
             "severity": "warn",
-            "message": "11 faces under 1.0mm2, 0 accounted for",
-            "value": 0.071,
+            "message": "2 faces under 1.0mm2, 0 accounted for",
+            "value": 0.778,
             "where": [
-              38.4,
-              157.68,
-              31.9
+              71.4,
+              81.46,
+              40.56
             ],
-            "plain": "11 details too small to print cleanly, coming out as smears rather than shapes",
+            "plain": "2 details too small to print cleanly, coming out as smears rather than shapes",
             "label": "tiny detail"
           }
         ],
@@ -228,5 +228,5 @@
       }
     ]
   },
-  "step_sha256": "e00f2fa7db201dd794b46c110999d456318e90459d9d7f705b768f0355b00d83"
+  "step_sha256": "3128870fc04ed0ee7e11ca62620f34d1e3ef280480d7fbb95e9c796c5229d5ab"
 }

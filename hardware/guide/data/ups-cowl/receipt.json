@@ -2,45 +2,45 @@
  "inputs": {
   "cad/generated/current-model/exports/gemini-level-assembly/assembly.glb": "2367ce8913cbe9fa1002559dcd3c4a0cc6c57ecd82d4b0369906f0dbaeefe501",
   "cad/generated/hardware/hardware.glb": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
-  "design/explorations/ups-cowl/review.py": "17e1dfdf05034285cec57933279564df74c2d2772fd9976aabe6fbdee1e37582",
-  "tools/guide_steps.py": "e7b11e67ca4e574e3769f707d61fac83dc41c8e34046f5a0cf27ac9c3b91e54b",
-  "tools/guide_study.py": "8c82b0103cabbe73d0499e257218657bee74e151dfb91b9fae164f0afc7cf0bb",
+  "design/explorations/ups-cowl/review.py": "6d7e1f8b390064c0a238f3ca729660affdd45709d05f1e3ed079b67a2d40ce05",
+  "tools/guide_steps.py": "697cfbb12699da08079ee3952ee4e9e0dc9679c0f5e4ba637a10c430fb5003a9",
+  "tools/guide_study.py": "dc906237538946bfe182feb5a00ef9833517d5ca4bcfcb5ce4d787e084cfa300",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "237015327e3af8c59c53f49516cc75eee280bfc8e1a50e560113e7fa585b4557",
+ "manifest_sha256": "9520d168b3da2c3d68e0b1c9c47f82cf2bc139644a74539525041031cf50016d",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "abc109938ffd3c317eec0492389a41a6fb2e32b5908baa15557f0bbd30855a15"
+   "sha256": "ab9531288960d5d6ef05cb24b8168db5b5d13adc0a5bd5de016cae68a11dd1e1"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
-   "sha256": "720b30664516dd6c6ce96de40e60e082a2e80a682284f09a6ed930fce640d53b",
-   "source": "d3df7b5a86f355244bef8b22a6e5362924659daafadee442174ac3046f3813e7"
+   "sha256": "fae0602422b052f435fd83a4ffbec68888324e8e6b4c5e2c581b11f05d779542",
+   "source": "e055284f13553cb6bdf653fe93d3dff659b018f8a79d3ccdd0e1079f2ae7e392"
   },
   "guide/data/ups-cowl/camera_base.stl": {
    "frame": "bed",
-   "sha256": "7976fe0a3e0d74b9797ee79b323d7637677f764f8b501657531f3e892a5ab04d",
-   "source": "37fd183684207734ab1cd57dde4972f388e43d9cd5ebaa50c98daa50b727b151"
+   "sha256": "2b2822d2cfbcbe78edf3727dc1a988bd54508db1873cd546e7cd6a775ea6580e",
+   "source": "d43240aef14804a1f74b07e7c9dd57477f4911faae204ea27b5e3a18b428fdba"
   },
   "guide/data/ups-cowl/camera_house.stl": {
    "frame": "bed",
-   "sha256": "225d6760db3cb6912c1e2b8bb56589bec9ecf864dff797e7f7fc75d80533beb9",
-   "source": "71b787d9036acb3ef3388bfb643022e95fedf07a61e62f93cda62983c92a6aad"
+   "sha256": "a7acbf57fd4b0c1024b8524b408466faee96979e01f8b06a67d314b5d824890c",
+   "source": "77bf264741c05f6e615d720033c76b62a8d0cafe7f52c4f7b7ca70247d85214a"
   },
   "guide/data/ups-cowl/chassis.stl": {
    "frame": "bed",
-   "sha256": "e9700c54321ecc39e253d84e39891b18dfe66bbb4690c562692c60e4c08bb082",
-   "source": "e00f2fa7db201dd794b46c110999d456318e90459d9d7f705b768f0355b00d83"
+   "sha256": "a0e987b9ddc63b3509e5b9543ed68bfb5524a69d8abe579dad96d1b85340e7b5",
+   "source": "3128870fc04ed0ee7e11ca62620f34d1e3ef280480d7fbb95e9c796c5229d5ab"
   },
   "guide/data/ups-cowl/hardware.glb": {
    "frame": "robot",
-   "sha256": "adbc75f21e8cf49375822446a209c757df4f421360a6a9376d26a9556620347e"
+   "sha256": "a91026e76653559a4e3c816ea340029ef7fb58f331ddc7fe4ee059bdfda6b7b4"
   },
   "guide/data/ups-cowl/ups_adapter.stl": {
    "frame": "bed",
-   "sha256": "ff3947ddf0bf2adab2717b3c026ab36599b69f808e71ca47a633b9fcbc89ca09",
-   "source": "12ba210e5372a320f68b1165eb29cab1a2763dad7c2a0be46807d780f90512b8"
+   "sha256": "035a1d5b1c4a1ca84f17a889c3812de5d42531cf6e82aeffb25ddde86add209e",
+   "source": "8fe00d4ce2bb0ae191959db98b9a3e4d86e0f53a3a34994123ba22f2ad26294f"
   }
  },
  "parts": {
@@ -50,18 +50,18 @@
     [
      -27.63983,
      -150.47227,
-     159.10924
+     154.10924
     ],
     [
      28.7513,
      -108.02772,
-     203.78007
+     198.78007
     ]
    ],
    "c": [
     0.55574,
     -129.24999,
-    181.44466
+    176.44466
    ],
    "color": "chalk",
    "explode": [
@@ -108,18 +108,18 @@
     [
      -26.90884,
      -280.12665,
-     49.98389
+     44.98389
     ],
     [
      21.98818,
      -208.69,
-     119.31962
+     114.31962
     ]
    ],
    "c": [
     -2.46033,
     -244.40832,
-    84.65175
+    79.65175
    ],
    "color": "chalk",
    "explode": [
@@ -166,18 +166,18 @@
     [
      -31.44065,
      -144.36271,
-     162.4343
+     157.4343
     ],
     [
      32.95955,
      -24.98648,
-     243.68975
+     238.68975
     ]
    ],
    "c": [
     0.75945,
     -84.67459,
-    203.06203
+    198.06203
    ],
    "color": "chalk",
    "explode": [
@@ -224,18 +224,18 @@
     [
      -32.94063,
      -22.78898,
-     109.71739
+     104.71739
     ],
     [
      34.35959,
      11.91969,
-     252.27642
+     247.27642
     ]
    ],
    "c": [
     0.70948,
     -5.43464,
-    180.99691
+    175.99691
    ],
    "color": "chalk",
    "explode": [
@@ -282,18 +282,18 @@
     [
      -29.86485,
      -240.55126,
-     23.58524
+     18.58524
     ],
     [
      23.16321,
      -163.90108,
-     128.69152
+     123.69152
     ]
    ],
    "c": [
     -3.35082,
     -202.22617,
-    76.13838
+    71.13838
    ],
    "color": "chalk",
    "explode": [
@@ -340,18 +340,18 @@
     [
      -28.43963,
      -204.95493,
-     107.99997
+     102.99997
     ],
     [
      33.86076,
      -144.01003,
-     179.97933
+     174.97933
     ]
    ],
    "c": [
     2.71056,
     -174.48248,
-    143.98965
+    138.98965
    ],
    "color": "chalk",
    "explode": [
@@ -403,13 +403,13 @@
     [
      84.0,
      86.0,
-     118.44111
+     113.44111
     ]
    ],
    "c": [
     -0.0,
     1.7978,
-    68.39556
+    65.89556
    ],
    "color": "chalk",
    "explode": [
@@ -456,18 +456,18 @@
     [
      -57.8,
      -66.69907,
-     81.176
+     76.176
     ],
     [
      45.05,
-     -1.85122,
-     119.55
+     -12.0,
+     114.55
     ]
    ],
    "c": [
     -6.375,
-    -34.27514,
-    100.363
+    -39.34953,
+    95.363
    ],
    "color": "chalk",
    "explode": [
@@ -514,18 +514,18 @@
     [
      -47.5,
      -70.3,
-     92.0
+     87.0
     ],
     [
      47.5,
      -33.95,
-     122.0
+     117.0
     ]
    ],
    "c": [
     0.0,
     -52.125,
-    107.0
+    102.0
    ],
    "color": "chalk",
    "explode": [
@@ -577,13 +577,13 @@
     [
      81.1,
      81.1,
-     107.54804
+     102.54804
     ]
    ],
    "c": [
     0.0,
     6.325,
-    63.77402
+    61.27402
    ],
    "color": "chalk",
    "explode": [
@@ -630,19 +630,19 @@
     [
      -22.0954,
      -235.70488,
-     78.43356
+     73.43356
     ],
     [
      19.66685,
      -182.60274,
-     125.23457
+     120.23457
     ]
    ],
    "bom": "Feetech STS3215",
    "c": [
     -1.21427,
     -209.15381,
-    101.83406
+    96.83406
    ],
    "color": "",
    "explode": [
@@ -689,19 +689,19 @@
     [
      -20.93985,
      -171.07707,
-     152.12447
+     147.12447
     ],
     [
      18.6605,
      -119.3682,
-     196.47356
+     191.47356
     ]
    ],
    "bom": "Feetech STS3215",
    "c": [
     -1.13968,
     -145.22264,
-    174.29902
+    169.29902
    ],
    "color": "",
    "explode": [
@@ -748,19 +748,19 @@
     [
      -20.94052,
      -14.10262,
-     84.8686
+     79.8686
     ],
     [
      18.65975,
      18.40628,
-     133.96766
+     128.96766
     ]
    ],
    "bom": "Feetech STS3215",
    "c": [
     -1.14038,
     2.15183,
-    109.41813
+    104.41813
    ],
    "color": "",
    "explode": [
@@ -807,19 +807,19 @@
     [
      -20.9408,
      -48.14463,
-     218.51424
+     213.51424
     ],
     [
      18.65961,
      -0.90786,
-     246.86294
+     241.86294
     ]
    ],
    "bom": "Feetech STS3215",
    "c": [
     -1.1406,
     -24.52625,
-    232.68859
+    227.68859
    ],
    "color": "",
    "explode": [
@@ -866,19 +866,19 @@
     [
      -11.53956,
      -200.94987,
-     108.96162
+     103.96162
     ],
     [
      33.86085,
      -158.39077,
-     155.67022
+     150.67022
     ]
    ],
    "bom": "Feetech STS3215",
    "c": [
     11.16065,
     -179.67032,
-    132.31592
+    127.31592
    ],
    "color": "",
    "explode": [
@@ -1064,7 +1064,7 @@
     40
    ],
    "kind": "purchased",
-   "label": "Female\u2013female posts",
+   "label": "Lower posts \u00b7 20 mm female\u2013female",
    "material": "",
    "placement_status": "display",
    "provenance": "tools/guide_hardware.py",
@@ -1107,14 +1107,14 @@
     [
      9.3094,
      -12.7,
-     79.376
+     74.376
     ]
    ],
    "bom": "F-HAT-POST",
    "c": [
     -22.0,
     -39.2,
-    66.876
+    64.376
    ],
    "color": "",
    "explode": [
@@ -1123,7 +1123,7 @@
     40
    ],
    "kind": "purchased",
-   "label": "Male\u2013female posts",
+   "label": "Upper posts \u00b7 15 mm male\u2013female",
    "material": "",
    "placement_status": "display",
    "provenance": "tools/guide_hardware.py",
@@ -1220,19 +1220,19 @@
     [
      -25.35,
      -41.8,
-     104.15
+     99.15
     ],
     [
      25.35,
      -34.15,
-     109.85
+     104.85
     ]
    ],
    "bom": "F-M3x6",
    "c": [
     0.0,
     -37.975,
-    107.0
+    102.0
    ],
    "color": "",
    "explode": [
@@ -1392,30 +1392,30 @@
    ]
   },
   "hw_cells": {
-   "approx": "Mechanical gauge only. Lower insulation is absent; do not install live cells or apply power.",
+   "approx": "Kit allowance only. Measure panel thickness, screw length and engagement. No live cells or power.",
    "bb": [
     [
      -35.825,
      24.20183,
-     75.0
+     65.0
     ],
     [
      35.825,
      81.99817,
-     93.49269
+     83.49269
     ]
    ],
    "bom": "18650 dummy",
    "c": [
     0.0,
     53.1,
-    84.24634
+    74.24634
    ],
    "color": "",
    "explode": [
     0,
-    9,
-    45
+    0,
+    65
    ],
    "kind": "purchased",
    "label": "Three inert cell envelopes",
@@ -1510,24 +1510,24 @@
    ]
   },
   "hw_ddsm_hat": {
-   "approx": "Inverted PCB with P2 allowance. Keep solder tails and DC jack clear of the anchor arm.",
+   "approx": "Inverted upper board, 15 mm posts. Verify the tight J1/TVS1 gap and lead exits.",
    "bb": [
     [
      -54.5,
      -68.2,
-     79.376
+     74.376
     ],
     [
      30.5,
      -11.2,
-     86.176
+     81.176
     ]
    ],
    "bom": "Waveshare DDSM Driver",
    "c": [
     -12.0,
     -39.7,
-    82.776
+    77.776
    ],
    "color": "",
    "explode": [
@@ -1574,19 +1574,19 @@
     [
      -45.0,
      -69.3,
-     94.5
+     89.5
     ],
     [
      45.0,
      -39.0,
-     119.5
+     114.5
     ]
    ],
    "bom": "Orbbec Gemini",
    "c": [
     0.0,
     -54.15,
-    107.0
+    102.0
    ],
    "color": "",
    "explode": [
@@ -1633,19 +1633,19 @@
     [
      -43.7,
      -46.805,
-     84.0
+     79.0
     ],
     [
      -35.2,
      -41.205,
-     112.8
+     107.8
     ]
    ],
    "bom": "Right-angle USB-C",
    "c": [
     -39.45,
     -44.005,
-    98.4
+    93.4
    ],
    "color": "",
    "explode": [
@@ -1687,33 +1687,92 @@
    ]
   },
   "hw_guard": {
-   "approx": "Mechanical gauge only. Lower insulation is absent; do not install live cells or apply power.",
+   "approx": "Kit allowance only. Measure panel thickness, screw length and engagement. No live cells or power.",
    "bb": [
     [
      -46.5,
      23.1,
-     97.6
+     87.6
     ],
     [
      46.5,
      83.1,
-     101.0
+     91.0
     ]
    ],
    "bom": "Waveshare UPS Module",
    "c": [
     0.0,
     53.1,
-    99.3
+    89.3
    ],
    "color": "",
    "explode": [
     0,
-    9,
-    45
+    0,
+    78
    ],
    "kind": "purchased",
    "label": "Upper guard allowance",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_guard_screws": {
+   "approx": "Illustrative envelope only. Check actual hardware before fitting.",
+   "bb": [
+    [
+     -54.0,
+     62.75,
+     47.0
+    ],
+    [
+     54.0,
+     68.25,
+     55.0
+    ]
+   ],
+   "bom": "F-K30",
+   "c": [
+    0.0,
+    65.5,
+    51.0
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    48
+   ],
+   "kind": "purchased",
+   "label": "Two slim rear post screws \u00b7 K30 \u00d7 8",
    "material": "",
    "placement_status": "display",
    "provenance": "tools/guide_study.py",
@@ -1922,6 +1981,124 @@
     ]
    ]
   },
+  "hw_lead_left": {
+   "approx": "Rearward cable pose only. Confirm actual bend, connector access and continued harness route.",
+   "bb": [
+    [
+     -47.25,
+     32.50027,
+     24.20047
+    ],
+    [
+     -27.84,
+     62.13024,
+     47.44352
+    ]
+   ],
+   "bom": "Waveshare DDSM210",
+   "c": [
+    -37.545,
+    47.31526,
+    35.82199
+   ],
+   "color": "",
+   "explode": [
+    -45,
+    0,
+    0
+   ],
+   "kind": "purchased",
+   "label": "Wheel lead and plug \u00b7 left",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_lead_right": {
+   "approx": "Rearward cable pose only. Confirm actual bend, connector access and continued harness route.",
+   "bb": [
+    [
+     27.84,
+     32.49973,
+     24.20047
+    ],
+    [
+     47.25,
+     62.13001,
+     47.44307
+    ]
+   ],
+   "bom": "Waveshare DDSM210",
+   "c": [
+    37.545,
+    47.31487,
+    35.82177
+   ],
+   "color": "",
+   "explode": [
+    45,
+    0,
+    0
+   ],
+   "kind": "purchased",
+   "label": "Wheel lead and plug \u00b7 right",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
   "hw_pi5": {
    "approx": "Board outline only. Check header seating, isolation and both gaps.",
    "bb": [
@@ -2046,19 +2223,19 @@
     [
      -53.4,
      -66.1,
-     76.376
+     71.376
     ],
     [
      9.4,
      -12.3,
-     83.976
+     78.976
     ]
    ],
    "bom": "F-M25x6",
    "c": [
     -22.0,
     -39.2,
-    80.176
+    75.176
    ],
    "color": "",
    "explode": [
@@ -2103,30 +2280,30 @@
    "approx": "Illustrative envelope only. Check actual hardware before fitting.",
    "bb": [
     [
-     23.0,
-     -8.6,
-     76.676
+     -3.25,
+     -18.0,
+     83.5
     ],
     [
-     28.5,
-     -3.1,
-     84.676
+     2.25,
+     -10.0,
+     89.0
     ]
    ],
    "bom": "F-K30",
    "c": [
-    25.75,
-    -5.85,
-    80.676
+    -0.5,
+    -14.0,
+    86.25
    ],
    "color": "",
    "explode": [
     0,
-    0,
-    40
+    -36,
+    0
    ],
    "kind": "purchased",
-   "label": "Gemini tower anchor \u00b7 K30 \u00d7 8",
+   "label": "Horizontal Gemini anchor \u00b7 K30 \u00d7 8",
    "material": "",
    "placement_status": "display",
    "provenance": "tools/guide_study.py",
@@ -2159,30 +2336,30 @@
    ]
   },
   "hw_ups": {
-   "approx": "Mechanical gauge only. Lower insulation is absent; do not install live cells or apply power.",
+   "approx": "Kit allowance only. Measure panel thickness, screw length and engagement. No live cells or power.",
    "bb": [
     [
      -46.5,
      23.1,
-     66.6
+     57.1
     ],
     [
      46.5,
      83.1,
-     97.6
+     87.6
     ]
    ],
    "bom": "Waveshare UPS Module",
    "c": [
     0.0,
     53.1,
-    82.1
+    72.35
    ],
    "color": "",
    "explode": [
     0,
-    9,
-    45
+    0,
+    46
    ],
    "kind": "purchased",
    "label": "UPS Module 3S and upper columns",
@@ -2218,33 +2395,151 @@
    ]
   },
   "hw_ups_fix": {
-   "approx": "Mechanical gauge only. Lower insulation is absent; do not install live cells or apply power.",
+   "approx": "Kit allowance only. Measure panel thickness, screw length and engagement. No live cells or power.",
    "bb": [
     [
-     -45.84775,
-     27.25056,
-     59.7
+     -45.49802,
+     27.60049,
+     52.1
     ],
     [
-     45.85,
-     78.94944,
-     75.5
+     45.5,
+     78.59951,
+     64.1
     ]
    ],
-   "bom": "F-M3x14",
+   "bom": "F-UPS-M25",
    "c": [
-    0.00113,
+    0.00099,
     53.1,
-    67.6
+    58.1
    ],
    "color": "",
    "explode": [
     0,
-    9,
-    45
+    0,
+    -22
    ],
    "kind": "purchased",
-   "label": "Four module fixings \u00b7 M3 \u00d7 14 trial",
+   "label": "Four included M2.5 countersunk screws",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_ups_frame1": {
+   "approx": "Kit allowance only. Measure panel thickness, screw length and engagement. No live cells or power.",
+   "bb": [
+    [
+     -46.5,
+     23.1,
+     57.0
+    ],
+    [
+     46.5,
+     83.1,
+     59.0
+    ]
+   ],
+   "bom": "Waveshare UPS Module",
+   "c": [
+    0.0,
+    53.1,
+    58.0
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    22
+   ],
+   "kind": "purchased",
+   "label": "Lower spacer frame 1",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_ups_frame2": {
+   "approx": "Kit allowance only. Measure panel thickness, screw length and engagement. No live cells or power.",
+   "bb": [
+    [
+     -46.5,
+     23.1,
+     59.0
+    ],
+    [
+     46.5,
+     83.1,
+     61.0
+    ]
+   ],
+   "bom": "Waveshare UPS Module",
+   "c": [
+    0.0,
+    53.1,
+    60.0
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    34
+   ],
+   "kind": "purchased",
+   "label": "Lower spacer frame 2",
    "material": "",
    "placement_status": "display",
    "provenance": "tools/guide_study.py",
@@ -2280,30 +2575,89 @@
    "approx": "Illustrative envelope only. Check actual hardware before fitting.",
    "bb": [
     [
-     -54.35,
-     71.25,
-     56.5
+     -2.75,
+     17.5,
+     44.25
     ],
     [
-     54.35,
-     76.75,
-     64.5
+     2.75,
+     25.5,
+     49.75
     ]
    ],
    "bom": "F-K30",
    "c": [
     0.0,
-    74.0,
-    60.5
+    21.5,
+    47.0
+   ],
+   "color": "",
+   "explode": [
+    0,
+    64,
+    0
+   ],
+   "kind": "purchased",
+   "label": "Centre UPS tower screw \u00b7 K30 \u00d7 8",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_ups_shield": {
+   "approx": "Kit allowance only. Measure panel thickness, screw length and engagement. No live cells or power.",
+   "bb": [
+    [
+     -46.5,
+     23.1,
+     55.0
+    ],
+    [
+     46.5,
+     83.1,
+     57.0
+    ]
+   ],
+   "bom": "Waveshare UPS Module",
+   "c": [
+    0.0,
+    53.1,
+    56.0
    ],
    "color": "",
    "explode": [
     0,
     0,
-    40
+    10
    ],
    "kind": "purchased",
-   "label": "Two vertical UPS service screws",
+   "label": "Solid lower acrylic panel",
    "material": "",
    "placement_status": "display",
    "provenance": "tools/guide_study.py",
@@ -2400,19 +2754,19 @@
     [
      -53.5,
      -66.2,
-     80.976
+     75.976
     ],
     [
      9.5,
      -12.2,
-     81.176
+     76.176
     ]
    ],
    "bom": "F-SHIM",
    "c": [
     -22.0,
     -39.2,
-    81.076
+    76.076
    ],
    "color": "",
    "explode": [
@@ -2572,24 +2926,24 @@
    ]
   },
   "lead_ddsm": {
-   "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
+   "approx": "Compact side-exit allowance only. Verify the actual leads in the 15 mm upper tier.",
    "bb": [
     [
      -65.0,
-     -53.2,
-     63.376
+     -42.8,
+     62.376
     ],
     [
-     -43.17,
-     -23.2,
-     74.876
+     -43.1,
+     -29.65,
+     69.876
     ]
    ],
    "bom": "Waveshare DDSM210",
    "c": [
-    -54.085,
-    -38.2,
-    69.126
+    -54.05,
+    -36.225,
+    66.126
    ],
    "color": "",
    "explode": [
@@ -2631,7 +2985,7 @@
    ]
   },
   "lead_servo_arm": {
-   "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
+   "approx": "Compact side-exit allowance only. Verify the actual leads in the 15 mm upper tier.",
    "bb": [
     [
      -72.0,
@@ -2641,14 +2995,14 @@
     [
      -43.0,
      -47.1,
-     75.376
+     71.376
     ]
    ],
    "bom": "Feetech STS3215",
    "c": [
     -57.5,
     -50.4,
-    70.326
+    68.326
    ],
    "color": "",
    "explode": [
@@ -2690,7 +3044,7 @@
    ]
   },
   "lead_usb_hat": {
-   "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
+   "approx": "Compact side-exit allowance only. Verify the actual leads in the 15 mm upper tier.",
    "bb": [
     [
      10.65,
@@ -2700,14 +3054,14 @@
     [
      43.0,
      -20.2,
-     80.676
+     75.676
     ]
    ],
    "bom": "Short USB-A",
    "c": [
     26.825,
     -43.5,
-    69.376
+    66.876
    ],
    "color": "",
    "explode": [
@@ -2752,20 +3106,20 @@
    "approx": "",
    "bb": [
     [
-     -56.1,
-     15.65,
-     61.5
+     -54.75,
+     22.5,
+     35.5
     ],
     [
-     56.1,
-     82.0,
-     71.0
+     54.75,
+     80.0,
+     75.99915
     ]
    ],
    "c": [
-    -0.0,
-    48.825,
-    66.25
+    0.0,
+    51.25,
+    55.74957
    ],
    "color": "chalk",
    "explode": [

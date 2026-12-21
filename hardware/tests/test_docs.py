@@ -68,10 +68,25 @@ class Docs(unittest.TestCase):
         self.assertNotIn('hw_caster_support',guide['steps'][7]['scene']['nodes'])
         self.assertIn('hw_caster_support',guide['steps'][8]['purchased'])
         self.assertAlmostEqual(guide['parts']['hw_wheel_left']['c'][1],34.)
-        self.assertAlmostEqual(guide['parts']['ups_adapter']['bb'][0][2],61.5)
-        self.assertAlmostEqual(guide['parts']['hw_tower_screw']['c'][0],25.75)
-        self.assertAlmostEqual(guide['parts']['hw_tower_screw']['bb'][1][2],84.676)
-        self.assertEqual(guide['steps'][10]['scene']['nodes']['hw_tower_screw']['k'][0][1],[0,0,40])
+        self.assertAlmostEqual(guide['parts']['ups_adapter']['bb'][1][2],76.,delta=.002)  # tessellated crown
+        for n,z in [('hw_ups_shield',55.),('hw_ups_frame1',57.),('hw_ups_frame2',59.)]:
+            self.assertIn(n,guide['steps'][5]['scene']['nodes'])
+            self.assertAlmostEqual(guide['parts'][n]['bb'][0][2],z)
+        self.assertAlmostEqual(guide['parts']['hw_ups_frame2']['bb'][1][2],61.)
+        self.assertAlmostEqual(guide['parts']['hw_tower_screw']['c'][0],-.5)
+        self.assertAlmostEqual(guide['parts']['hw_tower_screw']['c'][2],86.25)
+        self.assertAlmostEqual(guide['parts']['hw_brass_lower']['bb'][1][2],57.776)
+        self.assertAlmostEqual(guide['parts']['hw_brass_upper']['bb'][1][2],74.376)
+        self.assertAlmostEqual(guide['parts']['hw_ddsm_hat']['bb'][0][2],74.376)
+        self.assertAlmostEqual(guide['parts']['camera_house']['bb'][1][2],117.)
+        for code,length in [('F-PI-POST','20 mm'),('F-HAT-POST','15 mm')]:
+            row,=[r for r in guide['bom']['hardware'] if r['code']==code]
+            self.assertIn(length,row['item'])
+            self.assertEqual(row['qty'],4)
+        self.assertEqual(guide['steps'][10]['scene']['nodes']['hw_tower_screw']['k'][0][1],[0,-36,0])
+        self.assertEqual(guide['steps'][12]['scene']['nodes']['hw_ups_screws']['k'][0][1],[0,64,0])
+        self.assertEqual(guide['steps'][12]['scene']['nodes']['hw_guard_screws']['k'][0][1],[0,0,48])
+        self.assertAlmostEqual(guide['parts']['hw_guard_screws']['bb'][1][2],55.)
         self.assertFalse(guide["release_approved"])
         for file, digest in guide["generated"]["sources"].items():
             self.assertEqual(sha(ROOT / file), digest, f"guide.json is stale for {file}: regenerate the guide")
@@ -124,13 +139,14 @@ class Docs(unittest.TestCase):
         from guide_steps import HARDWARE_USE
         bom = study_bom()
         self.assertEqual({r['code'] for r in bom['hardware'] if r['supply']=='included'},
-                         {'F-PI-HAT','F-SERVO','F-WRIST-M2'})
+                         {'F-PI-HAT','F-SERVO','F-WRIST-M2','F-UPS-M25'})
         self.assertEqual(HARDWARE_USE['F-WRIST-M2'],[17])
         self.assertEqual(HARDWARE_USE['F-M3x6'], [12,17])
         self.assertEqual(HARDWARE_USE['F-K30'], [9,11,13])
         qty={r['code']:r['qty'] for r in bom['hardware']}
-        self.assertEqual(qty['F-K30'],6)
-        self.assertEqual(qty['F-M3x14'],4)
+        self.assertEqual(qty['F-K30'],7)
+        self.assertEqual(qty['F-UPS-M25'],4)
+        self.assertNotIn('F-M3x14',qty)
         self.assertIn(11,HARDWARE_USE['F-SERVO'])
         self.assertEqual({code for code,steps in HARDWARE_USE.items() if 10 in steps},
                          {'F-HUB','F-M3x12','F-M3-LOCK'})

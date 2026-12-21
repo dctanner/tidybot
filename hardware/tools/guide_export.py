@@ -29,8 +29,10 @@ GUIDE_INPUTS = ['cad/current-consumers.json', 'tools/textcad_paths.py', 'tools/g
                 'tools/guide_validate.py', 'guide/app.js', 'guide/index.html', 'guide/app.css', 'guide/serve.py',
                 'guide/wrist-mount.png', 'guide/wheel-mount.png','cad/bambu/profiles.json',
                 'cad/bambu/process/tidybot_shell_petg.json',study.STUDY+'/cad/generated/mechanical-review.json',
-                study.STUDY+'/01-One-piece-shell.jpg',study.STUDY+'/02-Layout.jpg',study.STUDY+'/07-Tower-anchor.jpg']
-HOLD = ('Unpowered mechanical study. The lower acrylic insulation required by Waveshare is absent. '
+                study.STUDY+'/01-One-piece-shell.jpg',study.STUDY+'/02-Layout.jpg',study.STUDY+'/07-Tower-anchor.jpg',
+                study.STUDY+'/03-Adapter.jpg',study.STUDY+'/08-Wheel-wall.jpg',study.STUDY+'/09-UPS-panels.jpg',
+                study.STUDY+'/10-Wire-guards.jpg',study.STUDY+'/11-Low-stack.jpg']
+HOLD = ('Unpowered mechanical study. Verify kit insulation, panel thickness and M2.5 engagement. '
         'No live cells, charging, power or motion. Wrist mount on hold for servo clearance. '
         'Fit, stability, thread retention and cooling still require physical checks.')
 
@@ -134,11 +136,11 @@ def print_record(p, receipt, bambu_for_part):
         note = 'STEP file in print orientation. The preview is a mesh made from it.'
         if changed:
             notes = dict(
-                chassis='Floor down. Inspect the caster bridge and the blind Ø2.5 pilot on the right side of the tower.',
+                chassis='Floor down. Inspect the caster bridge, joined wheel guards, rear posts and both horizontal Ø2.5 tower pilots.',
                 body_shell='Broad exterior roof down. One print; no separate hatch. Classic walls, 15% infill, no brim.',
-                camera_base='PCB lands down. Keep the vertical tower tab flat, both M3 recesses open and all 13 vent slots clear.',
+                camera_base='PCB lands down. Check the short front-facing tower tab, both M3 recesses and all 13 vents.',
                 camera_house='Front rim down, fingers rising vertically. This part clips on last and needs no USB hole.',
-                ups_adapter='Flat underside down. Inspect both tongues, countersinks and four 6.5 mm pads.')
+                ups_adapter='Keep the supplied 45° orientation on the chamfer below the centre anchor. Classic walls, 25% infill. Inspect both 1.4 mm wire guards, the four M2.5 countersinks on the underside, the thin-section flag and rear ears. No printed spacers.')
             note += ' '+notes[p['id']]
         elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
         elif p['id'].startswith('wheel_mount_'): note += ' Recessed inboard face down, raised stops up. Check the countersinks, both locknut slots and flat foot seats.'
@@ -220,7 +222,15 @@ def build(write=True):
             if missing: raise ValueError(f'{sid} sub-step {key}: unknown parts {missing}')
             sub = dict(title=sub_title, html=sub_html, nodes=list(shown), az=view[0] if view else None)
             if key=='**Tower anchor:**':
-                sub.update(focus='hw_tower_screw',el=58,hide_context=True)
+                sub.update(focus='hw_tower_screw',el=5,hide_context=True)
+            if key=='**Service screws:**':
+                sub.update(focus='hw_ups_screws',el=-4,hide_context=True)
+            if key=='**Bench screws:**':
+                sub.update(focus='hw_ups_fix',el=-55,hide_context=True)
+            if key=='**Rear posts:**':
+                sub.update(focus='hw_guard_screws',az=0,el=72,hide_context=True)
+            if key=='**Wire guards:**':
+                sub.update(focus='ups_adapter',el=37,hide_context=True)
             if mode == 'final': sub['hide_context'] = True
             substeps.append(sub)
         steps.append(dict(id=sid, stage=0 if i <= 3 else 1 if i <= 7 else 2, title=title,
@@ -265,7 +275,7 @@ def build(write=True):
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
                 hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
-                revision='ups-cowl-tower',arm_pose=assembly['pose']),
+                revision='ups-15mm-upper',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],
