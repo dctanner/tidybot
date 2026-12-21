@@ -94,31 +94,37 @@ class Layout(unittest.TestCase):
 
     def test_tower_anchor_and_release(self):
         self.assertGreater(overlap(self.plate.translate((0,-1.5,0)),self.floor),2.)
-        self.assertGreater(overlap(self.plate.translate((0,8,0)),self.floor),3.)
-        self.assertGreater(overlap(self.plate.translate((0,0,1)),self.floor),5.)
-        # Deliberate free play under both shoulders, no flex on insertion.
-        self.assertLess(overlap(self.plate.translate((0,0,.35)),self.floor),1e-5)
-        for y,angle,z in [(0,0,0),(3,0,0),(6,0,0),(6,5,0),(6,10,0),
-                          (9,10,0),(12,10,0),(15,10,0),(15,10,35),(15,10,65)]:
-            self.assertLess(overlap(ups_travel(self.plate,y,angle,z),self.floor),1e-5)
+        # The lips are seated already, not several millimetres inside the tower.
+        self.assertGreater(overlap(self.plate.translate((0,.01,0)),self.floor),.04)
+        self.assertGreater(overlap(self.plate.translate((0,0,.35)),self.floor),.07)
+        for y,z in [(0,0),(-.32,0),(-.32,.6),(-.32,1.5),(0,1.5),(1,1.5),
+                    (2,1.5),(3,1.5),(5,1.5),(7,1.5),(7,8),(7,35),(7,65)]:
+            self.assertLess(overlap(ups_travel(self.plate,y,z),self.floor),1e-5)
 
     def test_notch_and_lip(self):
-        self.assertTrue(self.plate.is_inside((0,12.,57.5)))
-        self.assertFalse(self.plate.is_inside((0,14.,57.5)))
-        self.assertLess(overlap(self.floor,box(-1.,1.,19.,21.3,52.,59.5)),1e-5)
+        self.assertTrue(self.plate.is_inside((0,17.,59.5)))
+        self.assertFalse(self.plate.is_inside((0,16.,55.)))
+        self.assertLess(overlap(self.floor,box(-1.,1.,19.,21.3,52.5,59.5)),1e-5)
+        self.assertLess(overlap(self.floor,box(-5.,5.,22.5,29.,43.,52.)),1e-5)
         for sign in (-1,1):
-            # Probe both inclined faces on the released solids. The two
-            # tips remain separate rather than closing a flat bridge.
-            for x in (1.1,2.,3.,3.9):
-                z=53.75+(4.-x)*1.15
-                self.assertTrue(self.floor.is_inside((sign*x,20.,z+.05)))
-                self.assertFalse(self.floor.is_inside((sign*x,20.,z-.05)))
-                self.assertTrue(self.plate.is_inside((sign*x,20.,z-.55)))
-                self.assertFalse(self.plate.is_inside((sign*x,20.,z-.45)))
-                self.assertTrue(self.plate.is_inside((sign*x,12.,z+.60)))
-            self.assertTrue(self.floor.is_inside((1.75*sign,28.,51.95)))
-            self.assertFalse(self.floor.is_inside((1.85*sign,28.,51.95)))
-        self.assertTrue(self.floor.is_inside((0,28.,51.95)))
+            for x in (1.1,2.,3.,3.9,5.):
+                low,high=51.15+x*1.05,62.9-x*1.05
+                self.assertTrue(self.floor.is_inside((sign*x,20.,low-.05)))
+                self.assertFalse(self.floor.is_inside((sign*x,20.,low+.05)))
+                self.assertTrue(self.floor.is_inside((sign*x,20.,high+.05)))
+                self.assertFalse(self.floor.is_inside((sign*x,20.,high-.05)))
+                if x<4.:
+                    self.assertTrue(self.plate.is_inside((sign*x,20.,low+.05)))
+                    self.assertFalse(self.plate.is_inside((sign*x,20.,low-.05)))
+            # At X±3, the lower edge is Z54.30 and the lip starts at
+            # Z53.35. The two solids meet at Y18.72 at Z53.8.
+            x=sign*3.
+            self.assertTrue(self.plate.is_inside((x,18.71,53.8)))
+            self.assertFalse(self.plate.is_inside((x,18.73,53.8)))
+            self.assertFalse(self.floor.is_inside((x,18.71,53.8)))
+            self.assertTrue(self.floor.is_inside((x,18.73,53.8)))
+        self.assertGreater(overlap(self.plate.translate((0,0,-.01)),
+                                   self.floor & box(-5.,5.,18.,22.,51.,56.)),.14)
         self.assertTrue(self.plate.is_inside((0,28.,52.05)))
         self.assertLess(self.plate.volume,8350.)
 

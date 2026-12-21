@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "0df4f739dff242e5d5318f54f3c6567fe5341a92f97769e4f737014a47ee3b78",
+  "manifest_sha256": "88440650d42aa0479f0ca6c74feef605dd56f94cdc44ba16a0e0e59210c0c226",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -17,7 +17,7 @@
   "wall_mm": 2.05,
   "radial_play_mm": 0.45,
   "wheel_wall_cm3": 2.5092,
-  "adapter_cm3": 8.30448327847976,
+  "adapter_cm3": 8.316067157482573,
   "main_braces_cm3": 16.807405264495536,
   "limitations": [
     "No proof of insulation, torque, cable flex, current capacity or cooling. Manufacturer requires acrylic insulating board.",
@@ -801,46 +801,57 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "front ledge bears on adapter",
-      "ok": true
-    },
-    {
-      "check": "negative: straight withdrawal catches lip",
-      "ok": true
-    },
-    {
-      "check": "negative: vertical lift catches both shoulders",
-      "ok": true
-    },
-    {
-      "check": "no crossbar between shoulder tips",
+      "check": "no support ledge under front rail",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "pitched tongue / shoulder -1",
+      "check": "negative: horizontal pull jams immediately",
+      "ok": true
+    },
+    {
+      "check": "negative: lift without first unloading lip",
+      "ok": true
+    },
+    {
+      "check": "diamond centre through wall",
       "ok": true,
-      "gap_mm": 0.3281
+      "overlap_mm3": 0.0
     },
     {
-      "check": "negative: pull catches shoulder -1",
-      "ok": true
-    },
-    {
-      "check": "negative: lift catches shoulder -1",
-      "ok": true
-    },
-    {
-      "check": "pitched tongue / shoulder 1",
+      "check": "diamond seat -1 supports tongue",
       "ok": true,
-      "gap_mm": 0.3281
+      "contact_mm2": 11.0007
     },
     {
-      "check": "negative: pull catches shoulder 1",
+      "check": "lip -1 grips inside wall at rest",
+      "ok": true,
+      "contact_mm2": 2.61416
+    },
+    {
+      "check": "negative: downward load stops on flank -1",
       "ok": true
     },
     {
-      "check": "negative: lift catches shoulder 1",
+      "check": "negative: pull catches diamond flank -1",
+      "ok": true
+    },
+    {
+      "check": "diamond seat 1 supports tongue",
+      "ok": true,
+      "contact_mm2": 11.0007
+    },
+    {
+      "check": "lip 1 grips inside wall at rest",
+      "ok": true,
+      "contact_mm2": 2.61416
+    },
+    {
+      "check": "negative: downward load stops on flank 1",
+      "ok": true
+    },
+    {
+      "check": "negative: pull catches diamond flank 1",
       "ok": true
     },
     {
@@ -956,327 +967,322 @@
       "ok": true
     },
     {
-      "check": "withdraw 0 tilt 0 lift 0 / chassis",
+      "check": "withdraw 0 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 0 tilt 0 lift 0 / lift servo",
+      "check": "withdraw 0 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 1 tilt 0 lift 0 / chassis",
+      "check": "withdraw -0.08 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 1 tilt 0 lift 0 / lift servo",
+      "check": "withdraw -0.08 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 2 tilt 0 lift 0 / chassis",
+      "check": "withdraw -0.16 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 2 tilt 0 lift 0 / lift servo",
+      "check": "withdraw -0.16 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 3 tilt 0 lift 0 / chassis",
+      "check": "withdraw -0.24 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 3 tilt 0 lift 0 / lift servo",
+      "check": "withdraw -0.24 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 4 tilt 0 lift 0 / chassis",
+      "check": "withdraw -0.32 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 4 tilt 0 lift 0 / lift servo",
+      "check": "withdraw -0.32 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 5 tilt 0 lift 0 / chassis",
+      "check": "withdraw -0.32 lift 0.15 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 5 tilt 0 lift 0 / lift servo",
+      "check": "withdraw -0.32 lift 0.15 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 0 lift 0 / chassis",
+      "check": "withdraw -0.32 lift 0.3 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 0 lift 0 / lift servo",
+      "check": "withdraw -0.32 lift 0.3 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 1 lift 0 / chassis",
+      "check": "withdraw -0.32 lift 0.45 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 1 lift 0 / lift servo",
+      "check": "withdraw -0.32 lift 0.45 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 2 lift 0 / chassis",
+      "check": "withdraw -0.32 lift 0.6 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 2 lift 0 / lift servo",
+      "check": "withdraw -0.32 lift 0.6 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 3 lift 0 / chassis",
+      "check": "withdraw -0.32 lift 0.75 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 3 lift 0 / lift servo",
+      "check": "withdraw -0.32 lift 0.75 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 4 lift 0 / chassis",
+      "check": "withdraw -0.32 lift 0.9 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 4 lift 0 / lift servo",
+      "check": "withdraw -0.32 lift 0.9 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 5 lift 0 / chassis",
+      "check": "withdraw -0.32 lift 1.05 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 5 lift 0 / lift servo",
+      "check": "withdraw -0.32 lift 1.05 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 6 lift 0 / chassis",
+      "check": "withdraw -0.32 lift 1.2 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 6 lift 0 / lift servo",
+      "check": "withdraw -0.32 lift 1.2 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 7 lift 0 / chassis",
+      "check": "withdraw -0.32 lift 1.35 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 7 lift 0 / lift servo",
+      "check": "withdraw -0.32 lift 1.35 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 8 lift 0 / chassis",
+      "check": "withdraw -0.32 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 8 lift 0 / lift servo",
+      "check": "withdraw -0.32 lift 1.5 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 9 lift 0 / chassis",
+      "check": "withdraw 0.046 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 9 lift 0 / lift servo",
+      "check": "withdraw 0.046 lift 1.5 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 10 lift 0 / chassis",
+      "check": "withdraw 0.412 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6 tilt 10 lift 0 / lift servo",
+      "check": "withdraw 0.412 lift 1.5 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6.5 tilt 10 lift 0 / chassis",
+      "check": "withdraw 0.778 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 6.5 tilt 10 lift 0 / lift servo",
+      "check": "withdraw 0.778 lift 1.5 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 7 tilt 10 lift 0 / chassis",
+      "check": "withdraw 1.144 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 7 tilt 10 lift 0 / lift servo",
+      "check": "withdraw 1.144 lift 1.5 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 7.5 tilt 10 lift 0 / chassis",
+      "check": "withdraw 1.51 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 7.5 tilt 10 lift 0 / lift servo",
+      "check": "withdraw 1.51 lift 1.5 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 8 tilt 10 lift 0 / chassis",
+      "check": "withdraw 1.876 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 8 tilt 10 lift 0 / lift servo",
+      "check": "withdraw 2.242 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 8.5 tilt 10 lift 0 / chassis",
+      "check": "withdraw 2.608 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 9 tilt 10 lift 0 / chassis",
+      "check": "withdraw 2.974 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 9.5 tilt 10 lift 0 / chassis",
+      "check": "withdraw 3.34 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 10 tilt 10 lift 0 / chassis",
+      "check": "withdraw 3.706 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 10.5 tilt 10 lift 0 / chassis",
+      "check": "withdraw 4.072 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 11 tilt 10 lift 0 / chassis",
+      "check": "withdraw 4.438 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 11.5 tilt 10 lift 0 / chassis",
+      "check": "withdraw 4.804 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 12 tilt 10 lift 0 / chassis",
+      "check": "withdraw 5.17 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 12.5 tilt 10 lift 0 / chassis",
+      "check": "withdraw 5.536 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 13 tilt 10 lift 0 / chassis",
+      "check": "withdraw 5.902 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 13.5 tilt 10 lift 0 / chassis",
+      "check": "withdraw 6.268 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 14 tilt 10 lift 0 / chassis",
+      "check": "withdraw 6.634 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 14.5 tilt 10 lift 0 / chassis",
+      "check": "withdraw 7 lift 1.5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 15 tilt 10 lift 0 / chassis",
+      "check": "withdraw 7 lift 2 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 15 tilt 10 lift 1 / chassis",
+      "check": "withdraw 7 lift 3 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 15 tilt 10 lift 3 / chassis",
+      "check": "withdraw 7 lift 5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 15 tilt 10 lift 5 / chassis",
+      "check": "withdraw 7 lift 8 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 15 tilt 10 lift 8 / chassis",
+      "check": "withdraw 7 lift 12 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 15 tilt 10 lift 12 / chassis",
+      "check": "withdraw 7 lift 18 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 15 tilt 10 lift 18 / chassis",
+      "check": "withdraw 7 lift 25 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 15 tilt 10 lift 25 / chassis",
+      "check": "withdraw 7 lift 35 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 15 tilt 10 lift 35 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 15 tilt 10 lift 50 / chassis",
+      "check": "withdraw 7 lift 50 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },

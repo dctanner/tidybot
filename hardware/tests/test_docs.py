@@ -85,7 +85,7 @@ class Docs(unittest.TestCase):
             self.assertEqual(row['qty'],4)
         self.assertEqual(guide['steps'][10]['scene']['nodes']['hw_tower_screw']['k'][0][1],[0,-36,0])
         self.assertNotIn('hw_ups_screws',guide['steps'][12]['scene']['nodes'])
-        self.assertEqual(guide['steps'][12]['scene']['nodes']['ups_adapter']['pivot'],[0,27.5,52])
+        self.assertEqual(guide['steps'][12]['substeps'][1]['title'],'Diamond lock')
         self.assertEqual(guide['steps'][12]['scene']['nodes']['hw_guard_screws']['k'][0][1],[0,0,48])
         self.assertAlmostEqual(guide['parts']['hw_guard_screws']['bb'][1][2],55.)
         clips=guide['steps'][13]['substeps'][1]

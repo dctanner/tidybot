@@ -51,11 +51,11 @@ Identify the Pi, lower servo HAT and inverted upper DDSM HAT. Mark the two board
 
 ## Carrier installation
 
-- **Engage:** With the shell off and leads disconnected, support the carrier and inert mock-up. Start about 15 mm back with the rear raised 10°. Centre the pitched tongue under both sloping catches and advance about 9 mm along the tray. Lower the rear, then slide forward the final 6 mm until the two rear holes align.
-- **Tower notch:** The two triangular catches grow from the sides of the tower and stay separate. The upturned lip goes behind both catches. Seat the rail on the 3.6 mm wide ledge below. The ledge takes the weight, not the lip. No front screw or snap action. Stop if the tongue binds or either rear ear rocks.
+- **Engage:** With the shell off and leads free, keep the tray level. Start about 7 mm back and 1.5 mm above the seats. Feed the tongue through the diamond until the lip clears the inside wall. Lower it onto the two bottom slopes and rear posts. Draw back about 0.3 mm to seat the lip and align the rear holes.
+- **Diamond lock:** The tongue sits directly on the two lower faces of the diamond. The lip hooks behind both edges against the inside wall. Check that the tray sits level and a gentle straight pull meets a stop immediately. Do not force a snap, tilt the board or draw it into place with the screws.
 - **Rear posts:** The UPS is hidden here for visibility. Fasten the two rear ears from above using one K30 3 × 8 per guard. The Ø6.6 mm posts have Ø2.5 × 6.4 mm trial pilots. Check the real head, driver, wall thickness and clearance to the wheel. Avoid repeated tightening into PETG.
 - **Wire guards:** Keep the loom inside both curved side walls on the UPS carrier. Use separate strain relief. Confirm the cable cannot escape around the ends, touch a tyre or cross either screw head. Turn both wheels by hand and check slack at full steering and arm travel with all power disconnected.
-- **Removal:** Disconnect and support the carrier. Remove both rear screws. Slide back 6 mm, raise the rear 10° and draw back another 9 mm along the inclined tray. Lift the assembly clear. Leave the wheels, panels and four kit screws in place.
+- **Removal:** Disconnect and support the carrier. Remove both rear screws. Nudge the level tray about 0.3 mm towards the tower, lift 1.5 mm to free the lip, then slide back about 7 mm and lift clear. Leave the wheels, panels and four kit screws in place.
 
 ## Shell and rocker
 

@@ -64,8 +64,8 @@ class PiHarness(unittest.TestCase):
         self.assertFalse({'battery_hatch','battery_deck','battery_stop','electronics_deck'} & nodes)
         self.assertEqual(guide['parts']['camera_house']['explode'],[0,-62,0])
         tray=guide['steps'][12]['scene']['nodes']['ups_adapter']
-        self.assertEqual(tray['k'][1][1],[0,15,0])
-        self.assertEqual(tray['tilt'],[[0,10],[2,10],[2.8,0]])
+        self.assertNotIn('tilt',tray)
+        self.assertEqual([q[1] for q in tray['k'][1:]],[[0,7,1.5],[0,-.32,1.5],[0,-.32,0],[0,0,0]])
         self.assertEqual(guide['steps'][14]['scene']['nodes']['camera_house']['k'][0][1],[0,-62,0])
         final=guide['steps'][-1]['substeps']
         for view in final[:2]:

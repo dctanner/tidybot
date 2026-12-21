@@ -14,6 +14,16 @@ from cad_shoulder import (tower_to_robot,servo_screw_axes,_teardrop_x,cable_notc
 from params import (HOUSING_R,SERVO_FLOOR_Z,CASTER_RECESS_R,TAP_PILOT_R,SERVO_LAND_T)
 
 
+def diamond():
+    """One through opening in the rear wall, not a pair of projecting tabs."""
+    mid=(DIAMOND_TOP+DIAMOND_BOTTOM)/2
+    half=(mid-DIAMOND_BOTTOM)/HOOK_SLOPE
+    profile=[(0,DIAMOND_BOTTOM),(half,mid),(0,DIAMOND_TOP),(-half,mid)]
+    face=b.Face(b.Wire.make_polygon([(x,10,z) for x,z in profile]))
+    tool=b.Solid.extrude(face,(0,23,0))
+    return tool.fillet(.65,tool.edges().filter_by(b.Axis.Y))
+
+
 def tower():
     # The lower tower stays upright. The whole pocket, its clamp lands and
     # the arm follow the same transform as the case-width opening in the roof.
@@ -27,7 +37,15 @@ def tower():
         rrect_wire(-16.5,16.5,-6.5,17.8,4.,84-DROP)],ruled=True)
     core &= hull_points([(x,y,z) for x in (-30,30) for y,z in
                          [(-18,20),(-18,59),(5,82-DROP),(25,61),(25,20)]])
-    cuts=[core]+[tower_to_robot(t) for t in truss_windows() if t.bounding_box().max.Z<73]
+    cuts=[core,diamond()]
+    replaced=0
+    for window in truss_windows():
+        if window.bounding_box().max.Z>=73:continue
+        tool=tower_to_robot(window)
+        if tool.is_inside((0,20,56.5)):
+            replaced+=1
+        else:cuts.append(tool)
+    if replaced!=1:raise ValueError('Expected one central rear truss window')
     left,right=-15.31,16.79
     pocket=[box(left,right,1.45,26.55,SERVO_FLOOR_Z,130.),
         box(16,18.3,6.5,21.5,SERVO_FLOOR_Z,130.),box(-17.4,-14.5,4.55,23.45,109.05,130.),
@@ -66,23 +84,6 @@ def mounting_eye(x,z):
     return through.rotate(b.Axis.X,90).translate((x,y,z))
 
 
-def notch():
-    # Two independent triangular shoulders grow inwards from the truss.
-    # Their undersides follow the tongue. They never meet over the slot.
-    h=HOOK_HALF+.45
-    end=PRONG_GAP/2
-    def z(x):return SEAT_Z+HOOK_SLOT+(HOOK_HALF-x)*HOOK_SLOPE
-    outline=[(h,50.),(6.6,50.),(6.6,53.4),(end,z(end)+2.55),
-             (end,z(end)),(h,z(h))]
-    wire=b.Wire.make_polygon([(x,19.2,v) for x,v in outline])
-    shoulder=b.Solid.extrude(b.Face(wire),(0,1.95,0))
-    # A narrow central rib retains the same pivot and 1.5 mm bearing land.
-    ledge=hull_points([(x,y,v) for x in (-LEDGE_WIDTH/2,LEDGE_WIDTH/2) for y,v in
-        [(20.5,42.),(21.5,42.),(HOOK_PIVOT+1.5,SEAT_Z),(HOOK_PIVOT,SEAT_Z),
-         (18.9,49.7),(18.9,48.)]])
-    return ledge,shoulder,shoulder.mirror(b.Plane.YZ)
-
-
 def carrier_tower():
     out=tower()
     x,z=GEM_AXIS
@@ -91,8 +92,6 @@ def carrier_tower():
     out+=hull_points([(u,v,h) for u in (x-4,x+4) for v,h in
         [(-8.,z-9.75),(GEM_FACE,z-3.25),(GEM_FACE,z+4.),(-10.,z+4.),(-7.6,z-8.25)]])
     out-=cyl(TAP_PILOT_R,PILOT_DEPTH+1,'y',(x,GEM_FACE-1,z))
-    # The hook enters through the existing diamond; no undercut in its sill.
-    for piece in notch():out+=piece
     return out
 
 
@@ -114,26 +113,36 @@ def wire_fence():
     return foot+blade
 
 
+def diamond_hook():
+    # The two lower lip faces seat against the taper INSIDE the wall.
+    # A continuous flat keel supports both parts of the hook on the bed.
+    def beam(bottom,end):
+        foot=(SEAT_Z-bottom)/HOOK_SLOPE
+        top=DIAMOND_TOP-HOOK_LIFT-HOOK_CLEAR
+        half=[(foot,SEAT_Z),(HOOK_HALF,bottom+HOOK_HALF*HOOK_SLOPE),
+              (HOOK_HALF,top-HOOK_HALF*HOOK_SLOPE),(HOOK_CREST,top-HOOK_CREST*HOOK_SLOPE)]
+        profile=half+[(-x,z) for x,z in reversed(half)]
+        face=b.Face(b.Wire.make_polygon([(x,HOOK_TIP,z) for x,z in profile]))
+        return b.Solid.extrude(face,(0,end-HOOK_TIP,0))
+    # Shares both lower slopes with the opening, including through the
+    # thickness of the tower. Clearance above is for the level release.
+    stem=beam(DIAMOND_BOTTOM,UPS_FACE+.2)
+    lip=beam(DIAMOND_BOTTOM-HOOK_GRIP,20.)
+    inside=hull_points([(x,y,z) for z in (50.,63.) for x in (-6.,6.)
+                        for y in (HOOK_TIP-1.,wall_inside(z))])
+    return stem+(lip & inside)
+
+
 def ups_adapter():
-    # Keep the entire underside on the bed. The tongue reaches into the
-    # existing truss opening; lifting the tail lets its tip pass below the lip.
     y=UPS_FACE
-    plate=box(-47,47,y,y+5.7,SEAT_Z,PLATE_TOP)
-    plate+=hull_points([(x,v,h) for w,v in [(5.,y+5.),(3.,HOOK_PIVOT+1.5)]
-                        for x in (-w,w) for h in (SEAT_Z,PLATE_TOP)])
-    # Truncated V in transverse section. The leading chamfer and upturn
-    # follow both pitches, leaving the entire underside flat on the bed.
-    def section(v,rise):
-        t=SEAT_Z+HOOK_WEB+rise
-        crest=t+(HOOK_HALF-HOOK_CREST)*HOOK_SLOPE
-        # Short lower bevels clear the unmodified truss on the tilted approach.
-        foot=HOOK_HALF-.45
-        return [(x,v,h) for x,h in
-            [(-foot,SEAT_Z),(foot,SEAT_Z),(HOOK_HALF,SEAT_Z+.55),(HOOK_HALF,t),
-             (HOOK_CREST,crest),(-HOOK_CREST,crest),(-HOOK_HALF,t),(-HOOK_HALF,SEAT_Z+.55)]]
-    lip=hull_points(section(HOOK_TIP,.5)+section(HOOK_TIP+.65,HOOK_RISE)+section(HOOK_TIP+2.,HOOK_RISE))
-    plate+=hull_points(section(HOOK_TIP+1.,0.)+section(y+.2,0.))+lip
+    plate=hull_points([(x,v,z) for x in (-47,47) for v,z in
+        [(y,SEAT_Z),(29.,SEAT_Z),(29.,53.1),(27.4,PLATE_TOP),(y,PLATE_TOP)]])
+    plate+=box(-3.,3.,y,29.,SEAT_Z,PLATE_TOP)
+    plate+=diamond_hook()
     arm=box(38.,47.,y,80.,SEAT_Z,PLATE_TOP)+wire_fence()
+    # Keep the frame corners on the bed without thickening the whole rail.
+    arm+=hull_points([(34.,29.,52.),(38.,33.,52.),(38.,29.,52.),
+                      (34.,29.,53.),(38.,33.,53.),(38.,29.,54.8)])
     x,v=REAR_POINTS[1]
     arm+=hull_points([(u,t,h) for u,t in [(46.,v-12.),(x+3.5,v-3.2),
                        (x+3.5,v+3.2),(46.,v+12.)] for h in (SEAT_Z,PLATE_TOP)])

@@ -93,7 +93,7 @@ PORT_X=-35.2
 CORD_X=-40.7
 CORD_R=2.25
 UPS_Y=53.1
-# Lowered adapter: one rigid upturned tongue and two guard-mounted screws.
+# The diamond tongue bears on the tower wall; two rear screws secure it.
 SEAT_Z=52.
 PLATE_T=3.
 PLATE_TOP=SEAT_Z+PLATE_T
@@ -109,18 +109,21 @@ KIT_RECESS=(KIT_MOUTH-KIT_HEAD)/2
 PILOT_DEPTH=6.4
 UPS_FACE=22.5
 HOOK_HALF=4.
-HOOK_TIP=10.5
-HOOK_RISE=1.15
-HOOK_WEB=1.25        # edge thickness of the pitched tongue
-HOOK_SLOPE=1.15      # rise per mm towards the centre
-HOOK_CREST=.8        # half width of the flat at the ridge
-HOOK_SLOT=HOOK_WEB+.5
-PRONG_GAP=2.1        # no crossbar: daylight between the two tips
-LEDGE_WIDTH=3.6
-HOOK_PIVOT=27.5
-HOOK_TILT=10.
-HOOK_STAGE=6.
-SLIDE=15.
+HOOK_TIP=16.5
+HOOK_SLOPE=1.05
+HOOK_CREST=.75
+DIAMOND_BOTTOM=51.15
+DIAMOND_TOP=62.9
+HOOK_GRIP=.95
+HOOK_CLEAR=.55
+HOOK_LIFT=1.5
+HOOK_NUDGE=.32
+SLIDE=7.
+
+
+def wall_inside(z):
+    """Inner skin of the rear tower wall: Y21 at Z31 to Y18 at Z61."""
+    return 21.-.1*(z-31.)
 REAR_POINTS=((-51.25,65.5),(51.25,65.5))
 POST_R=3.3
 GEM_FACE=-14.5
@@ -140,10 +143,9 @@ def tower_screw():
     return self_tapper(0,0,0,up=False).rotate(b.Axis.X,90).translate((x,GEM_FACE-GEM_GRIP,z))
 
 
-def ups_travel(part,slide,tilt=0.,lift=0.):
-    """Slide along the tray plane; positive X rotation lifts the rear."""
-    axis=b.Axis((0,HOOK_PIVOT,SEAT_Z),(1,0,0))
-    return part.translate((0,slide,0)).rotate(axis,tilt).translate((0,0,lift))
+def ups_travel(part,slide,lift):
+    """Keep the board level as the lip clears the sloped inner wall."""
+    return part.translate((0,slide,lift))
 
 LID_Z=UPS_Z+1.6+25.
 UPS_HOLES=tuple((x,UPS_Y+dy) for x in (-43.,43.) for dy in (-23.,23.))

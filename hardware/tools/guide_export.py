@@ -137,11 +137,11 @@ def print_record(p, receipt, bambu_for_part):
         note = 'STEP file in print orientation. The preview is a mesh made from it.'
         if changed:
             notes = dict(
-                chassis='Floor down. Clear all four shell spring slots. Inspect the caster bridge, wheel guards, rear posts, front Gemini pilot and rear tower notch.',
+                chassis='Floor down. Clear all four shell spring slots. Inspect the caster bridge, wheel guards, rear posts, front Gemini pilot and both load-bearing slopes of the rear diamond.',
                 body_shell='Broad exterior roof down. One print with two rear hooks and two side hooks. Check both rear seats and all four return edges. Classic walls, 15% infill, no brim.',
                 camera_base='PCB lands down. Check the short front-facing tower tab, both M3 recesses and all 13 vents.',
                 camera_house='Front rim down, fingers rising vertically. This part clips on last and needs no USB hole.',
-                ups_adapter='Flat underside down, pitched hook and guards up. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the tongue bevels and four M2.5 countersinks for first-layer spread. Test against both tower catches.')
+                ups_adapter='Flat underside down. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the diamond tongue and four M2.5 countersinks for first-layer spread. Check both lip faces against the inside of the tower.')
             note += ' '+notes[p['id']]
         elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
         elif p['id'].startswith('wheel_mount_'): note += ' Recessed inboard face down, raised stops up. Check the countersinks, both locknut slots and flat foot seats.'
@@ -224,9 +224,9 @@ def build(write=True):
             sub = dict(title=sub_title, html=sub_html, nodes=list(shown), az=view[0] if view else None)
             if key=='**Tower anchor:**':
                 sub.update(focus='hw_tower_screw',el=5,hide_context=True)
-            if key=='**Tower notch:**':
+            if key=='**Diamond lock:**':
                 sub.update(focus='ups_adapter',el=30,hide_context=True,
-                           detail_box=[[-5,10.5,52],[5,22.5,55.25]],at=1.1)
+                           detail_box=[[-4,16.5,52],[4,22.7,60.1]],at=1.1)
             if key=='**Bench screws:**':
                 sub.update(focus='hw_ups_fix',el=-55,hide_context=True)
             if key=='**Rear posts:**':
@@ -283,7 +283,7 @@ def build(write=True):
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
                 hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
-                revision='ups-split-catch',arm_pose=assembly['pose']),
+                revision='ups-diamond-lock',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],

@@ -207,14 +207,14 @@
           {
             "rule": "sliver",
             "severity": "warn",
-            "message": "4 faces under 1.0mm2, 0 accounted for",
-            "value": 0.206,
+            "message": "2 faces under 1.0mm2, 0 accounted for",
+            "value": 0.778,
             "where": [
-              96.6,
-              103.85,
-              33.35
+              71.4,
+              81.46,
+              40.56
             ],
-            "plain": "4 details too small to print cleanly, coming out as smears rather than shapes",
+            "plain": "2 details too small to print cleanly, coming out as smears rather than shapes",
             "label": "tiny detail"
           }
         ],
@@ -228,5 +228,5 @@
       }
     ]
   },
-  "step_sha256": "4049bf2dfaf6f70664ace059712ac740448cd461ab44b921f6cf9f717006ed41"
+  "step_sha256": "082208c469993c674abbb6acc7104cd8c019c4a0495c9f2102c1b4cff964a587"
 }

@@ -58,7 +58,7 @@ SUBSTEPS={
  11:[('**Shoulder:**',['chassis',ARM_SERVOS[0]]),('**Board stack:**',PI),
      ('**Holder:**',PI+HOLDER[:3],130),('**Tower anchor:**',['chassis','camera_base','hw_tower_screw',ARM_SERVOS[0]]+PI+['hw_stack_screw'],169)],
  12:[('**Camera:**',HOLDER+CAMERA[:2],35),('**USB drop:**',['camera_base']+CAMERA,320),('**Other leads:**',PI+LEADS)],
- 13:[('**Engage:**',['chassis']+UPS,35),('**Tower notch:**',['chassis','ups_adapter'],46),
+ 13:[('**Engage:**',['chassis']+UPS,35),('**Diamond lock:**',['chassis','ups_adapter'],28),
      ('**Rear posts:**',['chassis','ups_adapter','hw_guard_screws']+WHEEL_LEADS,28),('**Wire guards:**',['ups_adapter']+MOUNTS+HUBS+WHEEL_LEADS+['hw_guard_screws'],36),
      ('**Removal:**',['chassis']+UPS+HUBS,45)],
  14:[('**Vertical drop:**',['body_shell','camera_base']+CAMERA,220),
@@ -111,12 +111,11 @@ def motion(i,nodes):
         nodes['hw_camera_screws']['k']=[[1,[0,12,0]],[1.6,[0,0,0]]]
         nodes['hw_gemini_usb']['k']=[[1.65,[-22,0,0]],[2.35,[0,0,0]]]
     if i==13:
-        # Translation Y is in the tilted tray plane, Z is a world lift.
-        # Keep the complete panel stack together through the pivot.
+        # A level approach keeps the top of the UPS away from the tower.
+        # After lowering, take up the final 0.32 mm against the inside wall.
         for name in TRAY:
-            nodes[name].update(k=[[0,[0,15,62]],[1.1,[0,15,0]],[2,[0,6,0]],
-                                  [2.8,[0,6,0]],[3.6,[0,0,0]]],
-                               pivot=[0,27.5,52],tilt=[[0,10],[2,10],[2.8,0]])
+            nodes[name]['k']=[[0,[0,7,62]],[1.1,[0,7,1.5]],[2,[0,-.32,1.5]],
+                              [2.8,[0,-.32,0]],[3.6,[0,0,0]]]
         nodes['hw_guard_screws']['k']=[[3.7,[0,0,48]],[4.5,[0,0,0]]]
     if i==14:
         nodes['body_shell']['k']=[[0,[0,0,125]],[1.65,[0,0,0]]]

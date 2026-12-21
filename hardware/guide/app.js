@@ -95,11 +95,11 @@ if (['ups-wire-guards','ups-15mm-upper'].includes(P.mountRevision)) {
   for (const id of ['G-01','G-04','G-06','G-08','G-13','G-18']) delete P.steps[id];
   delete P.hardware['F-K30'];
 }
-if (['ups-short-receivers','ups-rear-clips','ups-front-clips','ups-flat-hook'].includes(P.mountRevision)) {
+if (['ups-split-catch','ups-short-receivers','ups-rear-clips','ups-front-clips','ups-flat-hook'].includes(P.mountRevision)) {
   for (const id of ['chassis','ups_adapter']) delete P.printed[id];
   for (const id of ['G-01','G-04','G-06','G-08','G-13','G-18']) delete P.steps[id];
 }
-if (P.mountRevision === 'ups-short-receivers') {
+if (['ups-split-catch','ups-short-receivers'].includes(P.mountRevision)) {
   P.mountRevision = mountRevision;
 } else if (P.mountRevision === 'ups-rear-clips') {
   // The spring slots changed, not the mating shell or the camera trim.
@@ -252,17 +252,6 @@ function place() {
     const n = NODES[id];
     const time = d.at ?? S.t;
     keyOffset(d.k, time, _a);
-    n.mesh.rotation.x = 0;
-    if (d.tilt) {
-      const [first, start, end] = d.tilt;
-      const u = ease(THREE.MathUtils.clamp((time - start[0]) / (end[0] - start[0]), 0, 1));
-      n.mesh.rotation.x = THREE.MathUtils.degToRad(THREE.MathUtils.lerp(first[1], end[1], u));
-      // Rotate the slide about the ledge, then apply vertical lift in world space.
-      const lift = _a.y;
-      _a.y = 0;
-      _a.sub(r2t(d.pivot, _b)).applyEuler(n.mesh.rotation).add(_b);
-      _a.y += lift;
-    }
     if (d.o) _a.add(r2t(d.o, _b));
     if (S.explode > 0) _a.addScaledVector(r2t(n.meta.explode, _b), S.explode);
     n.mesh.position.copy(_a);
@@ -415,7 +404,7 @@ function renderHome() {
   </div>
   <div class="box warn" style="margin-bottom:14px"><b class="h">Sloped-shell study · unpowered review</b>Use the matching chassis and finned Gemini mount. Check the kit acrylic and screw reach. Do not install live cells, charge or power up. <a href="#/power/review">Read the fit checks and limitations</a>.</div>
   <div class="card home-power"><h2>Review the updated assembly</h2>
-    <a href="#/step/G-11/stack">15 mm upper stack</a> · <a href="#/step/G-11/tower-anchor">Gemini anchor</a> · <a href="#/step/G-13/wire-guards">UPS wire guards</a> · <a href="#/step/G-06/countersinks">M2.5 countersinks</a> · <a href="#/step/G-13/hook">UPS tower notch</a> · <a href="#/step/G-13/posts">Rear posts</a> · <a href="#/step/G-10/wall">Wheel wall</a> · <a href="#/step/G-14/rear-clips">Rear shell clips</a> · <a href="#/step/G-14/side-clips">Side shell clips</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
+    <a href="#/step/G-11/stack">15 mm upper stack</a> · <a href="#/step/G-11/tower-anchor">Gemini anchor</a> · <a href="#/step/G-13/wire-guards">UPS wire guards</a> · <a href="#/step/G-06/countersinks">M2.5 countersinks</a> · <a href="#/step/G-13/hook">UPS diamond lock</a> · <a href="#/step/G-13/posts">Rear posts</a> · <a href="#/step/G-10/wall">Wheel wall</a> · <a href="#/step/G-14/rear-clips">Rear shell clips</a> · <a href="#/step/G-14/side-clips">Side shell clips</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
   </div>
   <div class="card home-power">
     <h2><a href="#/power">Power &amp; operation →</a></h2>
@@ -656,7 +645,7 @@ function renderStep(id) {
     ${s.id==='G-11' ? `<a href="${study}11-Low-stack.jpg" target="_blank" rel="noopener"><img src="${study}11-Low-stack.jpg" style="width:100%" alt="20 mm lower and 15 mm upper posts">Enlarge the lower stack</a>` : ''}
     ${s.id==='G-06' ? `<a href="${study}09-UPS-panels.jpg" target="_blank" rel="noopener"><img src="${study}09-UPS-panels.jpg" style="width:100%" alt="Acrylic base panels and underside countersunk screws">Enlarge the kit assembly</a>` : ''}
     ${s.id==='G-10' ? `<a href="${study}08-Wheel-wall.jpg" target="_blank" rel="noopener"><img src="${study}08-Wheel-wall.jpg" style="width:100%" alt="Transverse chassis wall">Enlarge the wheel wall detail</a>` : ''}
-    ${s.id==='G-13' ? `<a href="${study}04-Service.jpg" target="_blank" rel="noopener"><img src="${study}04-Service.jpg" style="width:100%" alt="Cutaway of the hook seated and tilted for removal">Enlarge the tower notch section</a> · <a href="${study}UPS-removal.mp4" target="_blank" rel="noopener">Watch removal</a>
+    ${s.id==='G-13' ? `<a href="${study}04-Service.jpg" target="_blank" rel="noopener"><img src="${study}04-Service.jpg" style="width:100%" alt="Cutaway of the lip seated against the inner tower wall">Enlarge the diamond lock section</a> · <a href="${study}UPS-removal.mp4" target="_blank" rel="noopener">Watch removal</a>
       <a href="${study}03-Adapter.jpg" target="_blank" rel="noopener"><img src="${study}03-Adapter.jpg" style="width:100%" alt="Flat carrier and two rear screws">Enlarge the carrier detail</a>` : ''}
     ${s.id==='G-13' ? `<a href="${study}10-Wire-guards.jpg" target="_blank" rel="noopener"><img src="${study}10-Wire-guards.jpg" style="width:100%" alt="Curved cable guards between the UPS and wheels">Enlarge the wire channels</a>` : ''}
     ${s.id==='G-14' ? `<a href="${study}12-Rear-clips.jpg" target="_blank" rel="noopener"><img src="${study}12-Rear-clips.jpg" style="width:100%" alt="Shortened side and rear floor springs">Enlarge all four receivers</a> · <a href="${study}Rear-clip.mp4" target="_blank" rel="noopener">Watch the clip engage and release</a>` : ''}

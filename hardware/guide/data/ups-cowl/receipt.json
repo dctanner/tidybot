@@ -3,15 +3,15 @@
   "cad/generated/current-model/exports/gemini-level-assembly/assembly.glb": "2367ce8913cbe9fa1002559dcd3c4a0cc6c57ecd82d4b0369906f0dbaeefe501",
   "cad/generated/hardware/hardware.glb": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
   "design/explorations/ups-cowl/review.py": "964fbe9a0c9adc24f21cd93e4b4a980859105af64abdacfb9ae6c0bd20763517",
-  "tools/guide_steps.py": "9531fe6845b02248de3b6d940836f9ef0bae1897900f44301d37200a92f1817c",
+  "tools/guide_steps.py": "b78917fd93a55dfe31e4e89b2dd1c4b7f3a1b90dd4423a05459175f473954d07",
   "tools/guide_study.py": "7ae469fc5006592e201b1c6961f0ebc6d83607b3e858cf3a19b227273888cd42",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "0df4f739dff242e5d5318f54f3c6567fe5341a92f97769e4f737014a47ee3b78",
+ "manifest_sha256": "88440650d42aa0479f0ca6c74feef605dd56f94cdc44ba16a0e0e59210c0c226",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "9d1c1450d12a906bc1b4c22a2ff3bdd792c4719436d1dcca6e1ef1c46db092ed"
+   "sha256": "6b713e865d5420d146195b017ceb87a79070329419476a7e9910e3953404bebe"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
@@ -30,8 +30,8 @@
   },
   "guide/data/ups-cowl/chassis.stl": {
    "frame": "bed",
-   "sha256": "4e4d9d931937d753dc741847dbda26ca5e4384408c6cd3a2c205262713c7683c",
-   "source": "4049bf2dfaf6f70664ace059712ac740448cd461ab44b921f6cf9f717006ed41"
+   "sha256": "34abb1d441247f1f7d76a6221f3d536fe822979e709d6684014ac8b97a94fc47",
+   "source": "082208c469993c674abbb6acc7104cd8c019c4a0495c9f2102c1b4cff964a587"
   },
   "guide/data/ups-cowl/hardware.glb": {
    "frame": "robot",
@@ -39,8 +39,8 @@
   },
   "guide/data/ups-cowl/ups_adapter.stl": {
    "frame": "bed",
-   "sha256": "e2b4a31442ce132249f193b0355c0c411c3520c9cc0484b297e0e875ea76297a",
-   "source": "b96a9f80ca7d95d4bf224986164fa7dfbf9eb86ff7539b909a92eccf64f3b913"
+   "sha256": "455d06d06a75b13847dd669ba785514700ea91c54db7a9a15658a37d00533c57",
+   "source": "a354442e8bd1946874818cbd2caefad958e8a2b1fb58a5a91813288f7a6862da"
   }
  },
  "parts": {
@@ -3048,7 +3048,7 @@
    "bb": [
     [
      -54.75,
-     10.5,
+     16.5,
      52.0
     ],
     [
@@ -3059,7 +3059,7 @@
    ],
    "c": [
     0.0,
-    45.25,
+    48.25,
     63.99957
    ],
    "color": "chalk",

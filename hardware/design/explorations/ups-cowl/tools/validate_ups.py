@@ -136,20 +136,30 @@ def check(path,source=False):
         # Check the original dressed elbow during axial engagement too.
         for shift in (0,1,2,3,4,5,6,8,10,14,18,24):
             clear(f'{side} lead insertion {shift}',lead.translate((shift*sign,0,0)),base)
-    # The narrow central ledge supports the tray. Each pitched flank must
-    # catch independently, leaving an unobstructed gap between the tips.
-    half=LEDGE_WIDTH/2-.05
-    seat=box(-half,half,HOOK_PIVOT,HOOK_PIVOT+1.4,SEAT_Z-.1,SEAT_Z)
-    record('front ledge bears on adapter',abs(overlap(seat,base)-seat.volume)<1e-5 and
-           abs(overlap(seat.translate((0,0,.1)),plate)-seat.volume)<1e-5)
-    record('negative: straight withdrawal catches lip',overlap(plate.translate((0,8.,0)),base)>3.)
-    record('negative: vertical lift catches both shoulders',overlap(plate.translate((0,0,1.)),base)>5.)
-    clear('no crossbar between shoulder tips',box(-1.,1.,18.9,21.5,52.,59.5),base)
+    # The two lower diamond faces are the actual seats. Check both the
+    # load path through the wall and the return on the inside of the wall.
+    clear('no support ledge under front rail',box(-5,5,22.5,29.,44.,52.),base)
+    record('negative: horizontal pull jams immediately',overlap(plate.translate((0,.01,0)),base)>.04)
+    record('negative: lift without first unloading lip',overlap(plate.translate((0,0,.35)),base)>.07)
+    clear('diamond centre through wall',box(-1.,1.,17.9,21.6,52.5,61.5),base)
     for sign in (-1,1):
-        shoulder=base & box(*sorted((sign,sign*4.45)),19.,21.3,53.,60.)
-        gap(f'pitched tongue / shoulder {sign}',plate,shoulder,.30)
-        for label,offset in [('pull',(0,8,0)),('lift',(0,0,1))]:
-            record(f'negative: {label} catches shoulder {sign}',overlap(plate.translate(offset),shoulder)>2.)
+        slope,=[f for f in plate.faces() if f.normal_at().Z<-.6 and
+                19.5<f.center().Y<22 and 1.<sign*f.center().X<4.]
+        seat=slope & base
+        area=seat.area if seat else 0.
+        record(f'diamond seat {sign} supports tongue',area>10.9 and
+               all(abs(v.Z-DIAMOND_BOTTOM-abs(v.X)*HOOK_SLOPE)<1e-5 for v in seat.vertices()),
+               contact_mm2=round(area,5))
+        lip,=[f for f in plate.faces() if f.normal_at().Y>.99 and
+              18.5<f.center().Y<19 and 1.<sign*f.center().X<4.]
+        contact=lip & base
+        area=contact.area if contact else 0.
+        record(f'lip {sign} grips inside wall at rest',area>2.6 and abs(area-lip.area)<1e-5 and
+               all(abs(v.Y-wall_inside(v.Z))<1e-5 for v in contact.vertices()),
+               contact_mm2=round(area,5))
+        flank=base & box(*sorted((sign*.75,sign*4.45)),18.,21.3,51.,56.)
+        record(f'negative: downward load stops on flank {sign}',overlap(plate.translate((0,0,-.01)),flank)>.07)
+        record(f'negative: pull catches diamond flank {sign}',overlap(plate.translate((0,.25,0)),flank)>.5)
     entry=TAP_L-PLATE_T
     expected=math.pi*((TAP_D/2)**2-TAP_PILOT_R**2)*entry
     for x,y in REAR_POINTS:
@@ -169,12 +179,12 @@ def check(path,source=False):
     # actual lower fasteners and frame for the governing lower clearances.
     moving=b.Compound(children=[plate,*bench,box(-46.5,46.5,UPS_Y-30,UPS_Y+30,PLATE_TOP,LID_Z+ACRYLIC+1.5)])
     fixed=['chassis','left mount','right mount','left tread sweep','right tread sweep','left hub with lead','right hub with lead','lift servo']
-    travel=([(d,0,0) for d in np.linspace(0,HOOK_STAGE,7)]+
-            [(HOOK_STAGE,a,0) for a in np.linspace(0,HOOK_TILT,11)[1:]]+
-            [(d,HOOK_TILT,0) for d in np.linspace(HOOK_STAGE,SLIDE,19)[1:]]+
-            [(SLIDE,HOOK_TILT,h) for h in (1,3,5,8,12,18,25,35,50,65,80)])
-    for dy,angle,dz in travel:
-        placed=item(f'withdraw {dy:g} tilt {angle:g} lift {dz:g}',ups_travel(moving,dy,angle,dz))
+    travel=([(d,0) for d in np.linspace(0,-HOOK_NUDGE,5)]+
+            [(-HOOK_NUDGE,h) for h in np.linspace(0,HOOK_LIFT,11)[1:]]+
+            [(d,HOOK_LIFT) for d in np.linspace(-HOOK_NUDGE,SLIDE,21)[1:]]+
+            [(SLIDE,h) for h in (2,3,5,8,12,18,25,35,50,65,80)])
+    for dy,dz in travel:
+        placed=item(f'withdraw {dy:g} lift {dz:g}',ups_travel(moving,dy,dz))
         pairs(placed,[ob for ob in objects if ob.name in fixed])
     print('UPS and wheels complete',flush=True)
     # First secure the adapted original frame to the stack with the four
