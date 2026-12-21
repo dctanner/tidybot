@@ -1,4 +1,4 @@
-"""Cut two optional 1:1 fit coupons from the released analytic STEP solids.
+"""Cut an optional 1:1 rear or side fit pair from the analytic STEP solids.
 
 From hardware/: .venv-cad/bin/python -B design/explorations/ups-cowl/tools/sample_pair.py /tmp/fit
 The samples do not replace the full-size parts or test overall stiffness.
@@ -24,24 +24,25 @@ def inspect(path):
     if report.returncode or len(result['rules_run'])!=13:raise ValueError('Fit coupon check failed')
 
 
-def export(dest):
+def export(dest,location):
     dest.mkdir(parents=True,exist_ok=True)
     parts=load()
     data=json.loads((OUT/'step-manifest.json').read_text())
-    # Include the whole root of the spring and the curved corner. Leave a
-    # common inboard cut at X28 to help align the two cropped edges by eye.
-    crop=box(28,86,71.95,90,15,110)
+    # Both crops include the whole receiver root and its original hook.
+    side=location=='side'
+    # Keep the front corner on the side sample for bed stability.
+    crop=box(66,86,-87,-37.5,15,110) if side else box(28,86,71.95,90,15,110)
     sample={};receipt={}
     for row in data['parts']:
         name=row['id']
         if name not in ('body_shell','chassis'):continue
-        filename=dest/('rear-'+name+'.step')
+        filename=dest/(location+'-'+name+'.step')
         pose=np.array(row['bed_from_source'])
         piece=xf(parts[name] & crop,pose)
         if name=='body_shell':
             # Remove the roof at an integral number of 0.2 mm layers. The
             # tapered brace and its complete attachment remain intact.
-            piece &= box(0,180,0,180,64,110)
+            piece &= box(0,180,0,180,32 if side else 64,110)
         lo,hi=bounds(piece)
         offset=np.r_[90-(lo[:2]+hi[:2])/2,-lo[2]]
         pose[:3,3]+=offset
@@ -55,14 +56,16 @@ def export(dest):
         sample[name]=xf(test,np.linalg.inv(pose))
         print(name,'XYZ',(hi-lo).round(3),'bed area',sum(f.area for f in test.faces() if abs(f.center().Z)<1e-5 and f.normal_at().Z<-.99))
         receipt[name]=dict(input_sha256=sha(ROOT/row['file']),step_sha256=sha(filename),bed_from_robot=pose.tolist())
-    for dz,contact in [(0,False),(.08,False),(.15,True),(2,True),(4,True),(5,False)]:
+    for dz,contact in [(0,False),(.08,side),(.15,True),(2,True),(4,True),(5,False)]:
         v=overlap(sample['chassis'],sample['body_shell'].translate((0,0,dz)))
         print('lift',dz,'rigid contact mm³',round(v,5))
         if (v>1e-5)!=contact:raise ValueError('Unexpected fit')
-    (dest/'fit-pair.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    (dest/(location+'-fit-pair.json')).write_text(json.dumps(receipt,indent=2)+'\n')
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path)
-    export(parser.parse_args().output.resolve())
+    parser.add_argument('--location',choices=['rear','side'],default='rear')
+    args=parser.parse_args()
+    export(args.output.resolve(),args.location)

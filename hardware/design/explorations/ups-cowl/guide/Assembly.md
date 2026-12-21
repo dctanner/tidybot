@@ -60,7 +60,8 @@ Identify the Pi, lower servo HAT and inverted upper DDSM HAT. Mark the two board
 ## Shell and rocker
 
 - **Vertical drop:** Leave the upper arm, rocker and camera surround off. Check the wire path and lower the shell straight over the fixed Gemini and shoulder. Align all four hooks with their floor openings before pressing above the catches. Do not load the camera or USB plug.
-- **Rear clips:** Check both hooks underneath the back corners and both original side clips near the front. Each rear pad must sit flat on the fixed rim without rocking. The rear hooks catch under the floor springs. For removal push the rear springs towards the back through the inboard openings from below. Release the side springs inwards. Hold all four clear for the first 5 mm of straight lift. Never pry on the rocker or use the UPS as a stop.
+- **Rear clips:** Check that both pads sit on the fixed rim without rocking and the rear hooks catch under the 19.05 mm floor springs. For release, push each spring towards the back wall through the inboard opening from below. Never pry on the rocker or use the UPS as a stop.
+- **Side clips:** Check both 15 mm floor springs near the front. Confirm that the hooks engage and both springs return fully. For release, press these springs towards the centre, not towards the back. Hold all four catches clear for the first 5 mm of straight lift. Stop if a spring binds or whitens.
 - **Rocker:** Insert the low rear rocker only after the shell is seated. Check the terminal clearance with no power. Remove the rocker before lifting the shell.
 
 ## Front surround

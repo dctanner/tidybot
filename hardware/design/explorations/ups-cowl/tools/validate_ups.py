@@ -239,8 +239,15 @@ def check(path,source=False):
     tool=rear_pair(box(53.7,55.7,BEAM_Y-1.5,BEAM_Y,10,22.5))
     clear('rear release access / shell',tool,case)
     clear('rear release access / chassis',tool,base)
-    relief=rear_pair(box(36.,61.,BEAM_Y+BEAM_W,BEAM_Y+BEAM_W+1.2,HEM,HEM+3))
+    relief=rear_pair(box(BEAM_ROOT+1.,61.,BEAM_Y+BEAM_W,BEAM_Y+BEAM_W+1.2,HEM,HEM+3))
     clear('rear springs / deflection space',relief,base)
+    # Check the complete shortened slots and the newly solid floor behind
+    # the four roots. The hooks and the bearing pads are unchanged.
+    clear('side springs / deflection space',rear_pair(box(70.2,71.9,-58.5,-44.5,20.,23.)),base)
+    for kind,patch in [('rear',box(35,42,74.9,79.5,20,23)),
+                       ('side',box(70.1,75,-61.5,-59.5,20,23))]:
+        both=rear_pair(patch)
+        record(kind+' receiver roots solid',abs(overlap(both,base)-both.volume)<1e-5)
     # Fixed seats carry downward load. Neither tyre nor battery is a stop.
     pads=rear_pair(box(56.,62.,79.7,80.9,22.9,23.))
     record('rear seats on fixed floor rim',abs(overlap(pads,base)-pads.volume)<1e-5

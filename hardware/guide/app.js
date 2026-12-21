@@ -95,7 +95,12 @@ if (['ups-wire-guards','ups-15mm-upper'].includes(P.mountRevision)) {
   for (const id of ['G-01','G-04','G-06','G-08','G-13','G-18']) delete P.steps[id];
   delete P.hardware['F-K30'];
 }
-if (['ups-front-clips','ups-flat-hook','ups-15mm-upper'].includes(P.mountRevision)) {
+if (P.mountRevision === 'ups-rear-clips') {
+  // The spring slots changed, not the mating shell or the camera trim.
+  delete P.printed.chassis;
+  for (const id of ['G-01','G-04','G-08','G-14','G-18']) delete P.steps[id];
+  P.mountRevision = mountRevision;
+} else if (['ups-front-clips','ups-flat-hook','ups-15mm-upper'].includes(P.mountRevision)) {
   P.mountRevision = mountRevision;
 } else if (P.mountRevision === 'ups-wire-guards') {
   for (const id of ['chassis','body_shell']) delete P.printed[id];
@@ -404,7 +409,7 @@ function renderHome() {
   </div>
   <div class="box warn" style="margin-bottom:14px"><b class="h">Sloped-shell study · unpowered review</b>Use the matching chassis and finned Gemini mount. Check the kit acrylic and screw reach. Do not install live cells, charge or power up. <a href="#/power/review">Read the fit checks and limitations</a>.</div>
   <div class="card home-power"><h2>Review the updated assembly</h2>
-    <a href="#/step/G-11/stack">15 mm upper stack</a> · <a href="#/step/G-11/tower-anchor">Gemini anchor</a> · <a href="#/step/G-13/wire-guards">UPS wire guards</a> · <a href="#/step/G-06/countersinks">M2.5 countersinks</a> · <a href="#/step/G-13/hook">UPS tower notch</a> · <a href="#/step/G-13/posts">Rear posts</a> · <a href="#/step/G-10/wall">Wheel wall</a> · <a href="#/step/G-14/rear-clips">Rear shell clips</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
+    <a href="#/step/G-11/stack">15 mm upper stack</a> · <a href="#/step/G-11/tower-anchor">Gemini anchor</a> · <a href="#/step/G-13/wire-guards">UPS wire guards</a> · <a href="#/step/G-06/countersinks">M2.5 countersinks</a> · <a href="#/step/G-13/hook">UPS tower notch</a> · <a href="#/step/G-13/posts">Rear posts</a> · <a href="#/step/G-10/wall">Wheel wall</a> · <a href="#/step/G-14/rear-clips">Rear shell clips</a> · <a href="#/step/G-14/side-clips">Side shell clips</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
   </div>
   <div class="card home-power">
     <h2><a href="#/power">Power &amp; operation →</a></h2>
@@ -648,7 +653,7 @@ function renderStep(id) {
     ${s.id==='G-13' ? `<a href="${study}04-Service.jpg" target="_blank" rel="noopener"><img src="${study}04-Service.jpg" style="width:100%" alt="Cutaway of the hook seated and tilted for removal">Enlarge the tower notch section</a> · <a href="${study}UPS-removal.mp4" target="_blank" rel="noopener">Watch removal</a>
       <a href="${study}03-Adapter.jpg" target="_blank" rel="noopener"><img src="${study}03-Adapter.jpg" style="width:100%" alt="Flat carrier and two rear screws">Enlarge the carrier detail</a>` : ''}
     ${s.id==='G-13' ? `<a href="${study}10-Wire-guards.jpg" target="_blank" rel="noopener"><img src="${study}10-Wire-guards.jpg" style="width:100%" alt="Curved cable guards between the UPS and wheels">Enlarge the wire channels</a>` : ''}
-    ${s.id==='G-14' ? `<a href="${study}12-Rear-clips.jpg" target="_blank" rel="noopener"><img src="${study}12-Rear-clips.jpg" style="width:100%" alt="Rear shell hooks and underside spring release">Enlarge the rear clip detail</a> · <a href="${study}Rear-clip.mp4" target="_blank" rel="noopener">Watch the clip engage and release</a>` : ''}
+    ${s.id==='G-14' ? `<a href="${study}12-Rear-clips.jpg" target="_blank" rel="noopener"><img src="${study}12-Rear-clips.jpg" style="width:100%" alt="Shortened side and rear floor springs">Enlarge all four receivers</a> · <a href="${study}Rear-clip.mp4" target="_blank" rel="noopener">Watch the clip engage and release</a>` : ''}
     ${s.id==='G-15' ? `<a href="${study}01-One-piece-shell.jpg" target="_blank" rel="noopener"><img src="${study}01-One-piece-shell.jpg" style="width:100%" alt="Finned Gemini surround">Enlarge the finished assembly</a>` : ''}
     ${s.id === 'G-10' ? `<div class="box warn"><b>Use KA2.5 × 12 countersunk self-tappers, measured including the head.</b> Check that each seated tip projects 5 mm before fitting the hub. Use M3 × 12 bolts and DIN 985 locknuts for the floor. Check the nylon collar faces up.</div>
       <a href="/wheel-mount.png" target="_blank" rel="noopener"><img src="/wheel-mount.png" style="width:100%" alt="Two printed stops flank the stationary hub flats without touching the rotor">Enlarge the wheel mounting diagram</a>` : ''}
@@ -724,6 +729,7 @@ function route() {
     show('step');
     renderStep(b && b in stepIx ? b : (P.last in stepIx ? P.last : STEPS[0].id));
     if (b === 'G-14' && view === 'rear-clips') selectSub(1);
+    if (b === 'G-14' && view === 'side-clips') selectSub(2);
     if (b === 'G-18' && view === 'shell-off') selectSub(0);
     if (b === 'G-18' && view === 'battery-side') selectSub(1);
     if (b === 'G-18' && view === 'backplate') selectSub(2);

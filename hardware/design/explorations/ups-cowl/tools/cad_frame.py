@@ -3,7 +3,7 @@ import build123d as b
 from service_params import *
 from cad_custom import rear_caster_boss
 from cad_wheels import wheel_floor_relief,FOOT_Y,FOOT_X
-from cad_locks import floor_windows
+from cad_locks import SIDE_X,SIDE_BOSS_Y
 from cad_stack import pi_supports,gemini_holder
 from cad_fixings import countersink
 from cad_hat_mount import BEARING as ORIGINAL_BEARING,TOP as ORIGINAL_TOP
@@ -212,6 +212,26 @@ def camera_base():
     return base
 
 
+def side_window():
+    """Short side spring. Keep the existing hook and its fixed stop faces."""
+    tip=3.
+    root=tip-SIDE_SPAN
+    inner=-4.1
+    # A narrow root and a short diagonal bearing face let the cam clear
+    # first near the root, retaining the full catch at the free end.
+    edge=-2.3
+    outline=[(edge,root+.65),(edge+1.3,root+.65),(edge+1.3,-3.),
+             (2.7,-3.),(2.7,tip),(-1.95,tip),(-1.95,0.),(edge,-3.)]
+    wire=b.Wire.make_polygon([(x,y,HEM-1) for x,y in outline])
+    cut=b.Solid.extrude(b.Face(wire),(0,0,5.))
+    cut+=cyl(.65,5.,at=(edge+.65,root+.65,HEM-1))
+    r=SIDE_RELIEF/2
+    cut+=box(inner-2*r,inner,root+r,tip+1.25,HEM-1,HEM+4)
+    cut+=cyl(r,5.,at=(inner-r,root+r,HEM-1))
+    cut+=box(inner-.1,1.,tip,tip+1.25,HEM-1,HEM+4)
+    return cut.translate((SIDE_X,SIDE_BOSS_Y,0))
+
+
 def rear_window():
     """Transverse floor spring, rounded at its inboard root."""
     x,y=CLIP_X,BEAM_Y
@@ -232,11 +252,9 @@ def rear_window():
 
 
 def chassis():
-    floor=floor_windows(rrect_prism(-81.1,81.1,FLOOR_Y,81.1,21.1,20.,23.)-wheel_floor_relief())
-    # Retain main's side locks, not its cover latch cutouts.
-    floor+=box(23.5,30.5,46.5,51.5,20.,23.)+box(-30.5,-23.5,46.5,51.5,20.,23.)
-    window=rear_window()
-    floor-=window+window.mirror(b.Plane.YZ)
+    floor=rrect_prism(-81.1,81.1,FLOOR_Y,81.1,21.1,20.,23.)-wheel_floor_relief()
+    for window in (side_window(),rear_window()):
+        floor-=window+window.mirror(b.Plane.YZ)
     caster=rear_caster_boss().translate(CASTER_SHIFT) & box(-30,30,FLOOR_Y,-24,22,36)
     seats=[p.translate((0,STACK_SHIFT,0)) for p in pi_supports()]
     rib=guard()

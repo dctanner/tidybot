@@ -368,7 +368,7 @@ class Layout(unittest.TestCase):
             # Independent gauges on the exported parts, in robot coordinates.
             tooth=zone(56.5,61.05,76.3,76.95,19.05,19.9)
             self.assertAlmostEqual(overlap(tooth,self.shell),tooth.volume,places=5)
-            beam=zone(34.,61.05,76.3,78.15,20.,23.)
+            beam=zone(42.,61.05,76.3,78.15,20.,23.)
             self.assertAlmostEqual(overlap(beam,self.floor),beam.volume,places=5)
             self.assertAlmostEqual(tooth.distance_to(beam),.10,places=5)
             # The pad must rest on the fixed floor, not just the moving tongue.
@@ -397,6 +397,44 @@ class Layout(unittest.TestCase):
             for delta in [(0,0,.15),(0,0,-.05),(.25,0,0),(-.25,0,0),(0,.25,0),(0,-.25,0)]:
                 self.assertGreater(overlap(clip.translate(delta),self.floor),.05,delta)
             self.assertLess(overlap(self.shell,box(x-4,x+4,-67,-56,17.,24.)),1e-5)
+
+    def test_short_receiver_spans(self):
+        for sign in (-1,1):
+            for x,y in [(71.,-62.),(74.4,-60.),(38.,75.6),(41.,78.8)]:
+                self.assertTrue(self.floor.is_inside((x*sign,y,21.5)))
+            for x,y in [(71.,-59.4),(74.35,-59.4),(42.1,75.6),(42.1,78.825)]:
+                self.assertFalse(self.floor.is_inside((x*sign,y,21.5)))
+            # Slot ends and free ends, independent of the generator constants.
+            self.assertTrue(self.floor.is_inside((sign*73.,-44.51,21.5)))
+            self.assertFalse(self.floor.is_inside((sign*73.,-44.49,21.5)))
+            self.assertTrue(self.floor.is_inside((sign*61.04,77.,21.5)))
+            self.assertFalse(self.floor.is_inside((sign*61.06,77.,21.5)))
+
+    def test_short_receiver_release_gauges(self):
+        # Curved clearance gauges, not stiffness or load predictions. Compare
+        # the moving spans with the actual stationary rim and swept teeth.
+        for rear in (False,True):
+            root,tip,travel=(42.7,61.05,1.16) if rear else (-58.6,-44.5,1.4)
+            def span(stroke):
+                def edges(d):
+                    u=(d-root)/(tip-root)
+                    shift=stroke*u*u*(3-u)/2
+                    if rear:return [(d,y+shift,20.) for y in (76.3,78.15)]
+                    bearing=73.7+.35*min(1.,max(0.,(d+50.5)/3.))
+                    return [(x-shift,d,20.) for x in (71.9,bearing)]
+                points=[edges(d) for d in sorted({*np.linspace(root,tip,15),
+                    *([56.5,59.] if rear else [-50.5,-47.5])})]
+                a,c=zip(*points)
+                wire=b.Wire.make_polygon([*a,*reversed(c)])
+                return b.Solid.extrude(b.Face(wire),(0,0,3.))
+            rest,flex=span(0),span(travel)
+            for sign in (-1,1):
+                def hand(part):return part if sign==1 else part.mirror(b.Plane.YZ)
+                self.assertAlmostEqual(overlap(self.floor,hand(rest)),rest.volume,places=4)
+                self.assertLess(overlap(self.floor-hand(rest),hand(flex)),1e-5)
+                for lift in (0.,.5,1.,2.,3.,4.):
+                    raised=self.shell.translate((0,0,lift))
+                    self.assertLess(overlap(raised,hand(flex)),1e-5)
 
     def test_only_snap_ramps_interfere_during_release(self):
         # Bound all four intentional contacts: 5 mm rear and 6 mm side cams.

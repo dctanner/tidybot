@@ -90,6 +90,9 @@ class Docs(unittest.TestCase):
         self.assertAlmostEqual(guide['parts']['hw_guard_screws']['bb'][1][2],55.)
         clips=guide['steps'][13]['substeps'][1]
         self.assertEqual(clips['title'],'Rear clips')
+        side=guide['steps'][13]['substeps'][2]
+        self.assertEqual(side['title'],'Side clips')
+        self.assertEqual(side['nodes'],clips['nodes'])
         self.assertEqual(set(clips['nodes']),{'body_shell','chassis'})
         self.assertEqual(clips['at'],guide['steps'][13]['scene']['nodes']['body_shell']['k'][-1][0])
         self.assertFalse(guide["release_approved"])

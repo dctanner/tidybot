@@ -3,15 +3,15 @@
   "cad/generated/current-model/exports/gemini-level-assembly/assembly.glb": "2367ce8913cbe9fa1002559dcd3c4a0cc6c57ecd82d4b0369906f0dbaeefe501",
   "cad/generated/hardware/hardware.glb": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
   "design/explorations/ups-cowl/review.py": "964fbe9a0c9adc24f21cd93e4b4a980859105af64abdacfb9ae6c0bd20763517",
-  "tools/guide_steps.py": "c103804d6ce252d26b7511a9ed5f0f9b66f415c5d45c34fa935b413b11427b2d",
+  "tools/guide_steps.py": "9531fe6845b02248de3b6d940836f9ef0bae1897900f44301d37200a92f1817c",
   "tools/guide_study.py": "7ae469fc5006592e201b1c6961f0ebc6d83607b3e858cf3a19b227273888cd42",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "87e7e7599c0e0ec6fb637bb30b8085bfd82618216f14253112faba4e585fe7db",
+ "manifest_sha256": "00e452c88475c18f46c16c2deb8eb4ea93eab20ae48360d033ab51155eda4f04",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "4f1cad0d05d123319f98f86b4ad9b94539c7789687fcfd25244ee6e8dea911b9"
+   "sha256": "902b30121ac6a1eb88872db268cd8b78eee4d33516ddf6a8ecdfeed5d0768793"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
@@ -30,8 +30,8 @@
   },
   "guide/data/ups-cowl/chassis.stl": {
    "frame": "bed",
-   "sha256": "196102030429aa4a9d9d4b4c86416262310685fae24e690864e9345f2710f787",
-   "source": "e767999445c946738f60a700396bb36fc888d2aa16162deff0fd641cc50e6663"
+   "sha256": "192f198f01ad81484ed86576608c1d09832fc55972b37713cf67848e39e24a37",
+   "source": "220d4a76740c56b363e870947435a17f16db4614a9c9f53d55f85f3109fbf582"
   },
   "guide/data/ups-cowl/hardware.glb": {
    "frame": "robot",
