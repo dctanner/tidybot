@@ -2,7 +2,7 @@
 
 ## Custom parts
 
-Use the matching chassis, Gemini mount and UPS adapter. Both tower pilots are horizontal; the two UPS guard-post pilots are vertical. The front surround is cosmetic. Inspect the [print checks](../Print-findings.md) and actual toolpaths first.
+Use the matching chassis, Gemini mount and UPS adapter. The tower has a horizontal Gemini pilot in front and a notch for the UPS tongue behind. The two UPS guard-post pilots are vertical. The front surround is cosmetic. Inspect the [print checks](../Print-findings.md) and actual toolpaths first.
 
 ## Official SO-101 parts
 
@@ -12,10 +12,10 @@ Use the six original PLA+ follower STL files as supplied. Start from the [offici
 
 | Part | Supplied orientation |
 |---|---|
-| `chassis` | Floor down, tower up. Inspect the caster bridge, support removal, both tower pilots, guard walls and slim rear posts. |
+| `chassis` | Floor down, tower up. Inspect the caster bridge, support removal, tower pilot and notch, guard walls and slim rear posts. |
 | `camera_base` | PCB lands down. Check the tower tab, screw recesses, vent slots and the span under the fins. |
 | `camera_house` | Front rim down. Check both clip roots and release ramps. |
-| `ups_adapter` | On the supplied 45° chamfer. Inspect both 1.4 mm curved wire guards, centre screw, rear ears and four underside M2.5 countersinks. Leave the deck flat for the acrylic. |
+| `ups_adapter` | Flat underside down, tongue and wire guards up. Check first-layer spread at all four M2.5 countersinks. Confirm the hook passes under the bridge without flexing. Leave the deck flat for the acrylic. |
 | `body_shell` | Broad roof down, pitch already cancelled. Check the 5.09 mm minimum bed margin before any brim. |
 | `wheel_mount_left` | Recessed inboard face down. |
 | `wheel_mount_right` | Recessed inboard face down. |

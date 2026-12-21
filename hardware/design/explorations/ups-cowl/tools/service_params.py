@@ -78,7 +78,7 @@ PORT_X=-35.2
 CORD_X=-40.7
 CORD_R=2.25
 UPS_Y=53.1
-# Lowered adapter: one horizontal front fixing and two guard-mounted rear screws.
+# Lowered adapter: one rigid upturned tongue and two guard-mounted screws.
 SEAT_Z=52.
 PLATE_T=3.
 PLATE_TOP=SEAT_Z+PLATE_T
@@ -93,13 +93,20 @@ KIT_LENGTH=12.
 KIT_RECESS=(KIT_MOUTH-KIT_HEAD)/2
 PILOT_DEPTH=6.4
 UPS_FACE=22.5
-UPS_AXIS=(0.,47.)
+HOOK_HALF=5.
+HOOK_TIP=10.5
+HOOK_RISE=1.15
+HOOK_WEB=2.1
+HOOK_SLOT=2.55
+HOOK_PIVOT=27.5
+HOOK_TILT=10.
+HOOK_STAGE=6.
+SLIDE=15.
 REAR_POINTS=((-51.25,65.5),(51.25,65.5))
 POST_R=3.3
 GEM_FACE=-14.5
 GEM_GRIP=3.5
 GEM_AXIS=(-.5,91.25-DROP)
-SLIDE=5.
 WALL_Y=26.3
 WALL_H=10.
 WALL_T=3.
@@ -107,12 +114,17 @@ LEAD_RAKE=55.
 LEAD_RUN=3.
 
 
-def tower_screw(axis,*,rear):
-    """3 × 8 K30, head facing the accessible end of the robot."""
+def tower_screw():
+    """Gemini 3 × 8 K30, inserted horizontally from the front."""
     from cad_fixings import self_tapper
-    x,z=axis
-    y=UPS_FACE+PLATE_T if rear else GEM_FACE-GEM_GRIP
-    return self_tapper(0,0,0,up=False).rotate(b.Axis.X,-90 if rear else 90).translate((x,y,z))
+    x,z=GEM_AXIS
+    return self_tapper(0,0,0,up=False).rotate(b.Axis.X,90).translate((x,GEM_FACE-GEM_GRIP,z))
+
+
+def ups_travel(part,slide,tilt=0.,lift=0.):
+    """Slide along the tray plane; positive X rotation lifts the rear."""
+    axis=b.Axis((0,HOOK_PIVOT,SEAT_Z),(1,0,0))
+    return part.translate((0,slide,0)).rotate(axis,tilt).translate((0,0,lift))
 
 LID_Z=UPS_Z+1.6+25.
 UPS_HOLES=tuple((x,UPS_Y+dy) for x in (-43.,43.) for dy in (-23.,23.))

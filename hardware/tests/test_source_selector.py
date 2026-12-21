@@ -53,7 +53,7 @@ class PiHarness(unittest.TestCase):
         guide = json.loads((ROOT / 'guide/data/guide.json').read_text())
         nodes = set(guide['steps'][-1]['scene']['nodes'])
         self.assertTrue({'hw_pi5','hw_hat','hw_ddsm_hat','hw_ups','ups_adapter','hw_tower_screw',
-                         'camera_base','camera_house','hw_button','hw_ups_screws','hw_ups_fix',
+                         'camera_base','camera_house','hw_button','hw_ups_fix',
                          'hw_gemini_usb','hw_wheel_left','hw_wheel_right','hw_guard_screws',
                          'hw_lead_left','hw_lead_right'} <= nodes)
         self.assertFalse({'hw_caster_antitip','hw_pack','hw_keeper','hw_fuse','body_front_panel',
@@ -63,7 +63,9 @@ class PiHarness(unittest.TestCase):
         self.assertFalse(any('stainless rod' in row['item'].lower() for row in guide['bom']['purchased']))
         self.assertFalse({'battery_hatch','battery_deck','battery_stop','electronics_deck'} & nodes)
         self.assertEqual(guide['parts']['camera_house']['explode'],[0,-62,0])
-        self.assertEqual(guide['steps'][12]['scene']['nodes']['ups_adapter']['k'][1][1],[0,5,0])
+        tray=guide['steps'][12]['scene']['nodes']['ups_adapter']
+        self.assertEqual(tray['k'][1][1],[0,15,0])
+        self.assertEqual(tray['tilt'],[[0,10],[2,10],[2.8,0]])
         self.assertEqual(guide['steps'][14]['scene']['nodes']['camera_house']['k'][0][1],[0,-62,0])
         final=guide['steps'][-1]['substeps']
         for view in final[:2]:

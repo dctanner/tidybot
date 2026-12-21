@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "9520d168b3da2c3d68e0b1c9c47f82cf2bc139644a74539525041031cf50016d",
+  "manifest_sha256": "22f285d77931b80bc3b7db9e0b4b3a05a5894058a1a62968f4a2da20c9ec4e0c",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -17,7 +17,7 @@
   "wall_mm": 2.05,
   "radial_play_mm": 0.45,
   "wheel_wall_cm3": 2.5092,
-  "adapter_cm3": 9.728358536048448,
+  "adapter_cm3": 8.39583736978418,
   "main_braces_cm3": 16.807405264495536,
   "limitations": [
     "No proof of insulation, torque, cable flex, current capacity or cooling. Manufacturer requires acrylic insulating board.",
@@ -246,26 +246,6 @@
     },
     {
       "check": "ups_adapter / S1 reserve",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "ups_adapter / left mount",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "ups_adapter / left hub with lead",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "ups_adapter / right mount",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "ups_adapter / right hub with lead",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -578,7 +558,7 @@
     {
       "check": "left motor bracket to frame",
       "ok": true,
-      "gap_mm": 1.4493
+      "gap_mm": 3.75
     },
     {
       "check": "left connector to adapter",
@@ -710,7 +690,7 @@
     {
       "check": "right motor bracket to frame",
       "ok": true,
-      "gap_mm": 1.4493
+      "gap_mm": 3.75
     },
     {
       "check": "right connector to adapter",
@@ -820,84 +800,16 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "flush countersink X0.0",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "head cannot sink 0.1 mm X0.0",
+      "check": "front ledge bears on adapter",
       "ok": true
     },
     {
-      "check": "flange bearing X0.0",
+      "check": "negative: straight withdrawal catches lip",
       "ok": true
     },
     {
-      "check": "pilot interference only X0.0",
-      "ok": true,
-      "entry_mm": 5.0,
-      "nominal_tip_margin_mm": 1.4000000000000004,
-      "overlap_mm3": 10.79922
-    },
-    {
-      "check": "rear driver X0.0 / ups_adapter",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "rear driver X0.0 / UPS",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "rear driver X0.0 / lower panels",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "rear driver X0.0 / upper guard",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "rear driver X0.0 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "rear driver X0.0 / left tread sweep",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "rear driver X0.0 / right tread sweep",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "rear driver X0.0 / lift servo",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "rear driver X0.0 / bench bolt 0",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "rear driver X0.0 / bench bolt 1",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "rear driver X0.0 / bench bolt 2",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "rear driver X0.0 / bench bolt 3",
-      "ok": true,
-      "overlap_mm3": 0.0
+      "check": "negative: vertical lift catches bridge",
+      "ok": true
     },
     {
       "check": "guard countersink -51.25",
@@ -1012,407 +924,322 @@
       "ok": true
     },
     {
-      "check": "withdraw Y0 lift Z0 / chassis",
+      "check": "withdraw 0 tilt 0 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y0 lift Z0 / left mount",
+      "check": "withdraw 0 tilt 0 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y0 lift Z0 / left hub with lead",
+      "check": "withdraw 1 tilt 0 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y0 lift Z0 / right mount",
+      "check": "withdraw 1 tilt 0 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y0 lift Z0 / right hub with lead",
+      "check": "withdraw 2 tilt 0 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y1 lift Z0 / chassis",
+      "check": "withdraw 2 tilt 0 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y1 lift Z0 / left mount",
+      "check": "withdraw 3 tilt 0 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y1 lift Z0 / left hub with lead",
+      "check": "withdraw 3 tilt 0 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y1 lift Z0 / right mount",
+      "check": "withdraw 4 tilt 0 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y1 lift Z0 / right hub with lead",
+      "check": "withdraw 4 tilt 0 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y1 lift Z0 / chassis",
+      "check": "withdraw 5 tilt 0 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y1 lift Z0 / left mount",
+      "check": "withdraw 5 tilt 0 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y1 lift Z0 / left hub with lead",
+      "check": "withdraw 6 tilt 0 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y1 lift Z0 / right mount",
+      "check": "withdraw 6 tilt 0 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y1 lift Z0 / right hub with lead",
+      "check": "withdraw 6 tilt 1 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y2 lift Z0 / chassis",
+      "check": "withdraw 6 tilt 1 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y2 lift Z0 / left mount",
+      "check": "withdraw 6 tilt 2 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y2 lift Z0 / left hub with lead",
+      "check": "withdraw 6 tilt 2 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y2 lift Z0 / right mount",
+      "check": "withdraw 6 tilt 3 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y2 lift Z0 / right hub with lead",
+      "check": "withdraw 6 tilt 3 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y2 lift Z0 / chassis",
+      "check": "withdraw 6 tilt 4 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y2 lift Z0 / left mount",
+      "check": "withdraw 6 tilt 4 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y2 lift Z0 / left hub with lead",
+      "check": "withdraw 6 tilt 5 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y2 lift Z0 / right mount",
+      "check": "withdraw 6 tilt 5 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y2 lift Z0 / right hub with lead",
+      "check": "withdraw 6 tilt 6 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y3 lift Z0 / chassis",
+      "check": "withdraw 6 tilt 6 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y3 lift Z0 / left mount",
+      "check": "withdraw 6 tilt 7 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y3 lift Z0 / left hub with lead",
+      "check": "withdraw 6 tilt 7 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y3 lift Z0 / right mount",
+      "check": "withdraw 6 tilt 8 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y3 lift Z0 / right hub with lead",
+      "check": "withdraw 6 tilt 8 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y3 lift Z0 / chassis",
+      "check": "withdraw 6 tilt 9 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y3 lift Z0 / left mount",
+      "check": "withdraw 6 tilt 9 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y3 lift Z0 / left hub with lead",
+      "check": "withdraw 6 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y3 lift Z0 / right mount",
+      "check": "withdraw 6 tilt 10 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y3 lift Z0 / right hub with lead",
+      "check": "withdraw 6.5 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y4 lift Z0 / chassis",
+      "check": "withdraw 6.5 tilt 10 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y4 lift Z0 / left mount",
+      "check": "withdraw 7 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y4 lift Z0 / left hub with lead",
+      "check": "withdraw 7 tilt 10 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y4 lift Z0 / right mount",
+      "check": "withdraw 7.5 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y4 lift Z0 / right hub with lead",
+      "check": "withdraw 7.5 tilt 10 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y4 lift Z0 / chassis",
+      "check": "withdraw 8 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y4 lift Z0 / left mount",
+      "check": "withdraw 8.5 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y4 lift Z0 / left hub with lead",
+      "check": "withdraw 9 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y4 lift Z0 / right mount",
+      "check": "withdraw 9.5 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y4 lift Z0 / right hub with lead",
+      "check": "withdraw 10 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z0 / chassis",
+      "check": "withdraw 10.5 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z0 / left mount",
+      "check": "withdraw 11 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z0 / left hub with lead",
+      "check": "withdraw 11.5 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z0 / right mount",
+      "check": "withdraw 12 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z0 / right hub with lead",
+      "check": "withdraw 12.5 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z1 / chassis",
+      "check": "withdraw 13 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z1 / left mount",
+      "check": "withdraw 13.5 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z1 / left hub with lead",
+      "check": "withdraw 14 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z1 / right mount",
+      "check": "withdraw 14.5 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z1 / right hub with lead",
+      "check": "withdraw 15 tilt 10 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z3 / chassis",
+      "check": "withdraw 15 tilt 10 lift 1 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z3 / left mount",
+      "check": "withdraw 15 tilt 10 lift 3 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z3 / left hub with lead",
+      "check": "withdraw 15 tilt 10 lift 5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z3 / right mount",
+      "check": "withdraw 15 tilt 10 lift 8 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z3 / right hub with lead",
+      "check": "withdraw 15 tilt 10 lift 12 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z5 / chassis",
+      "check": "withdraw 15 tilt 10 lift 18 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z5 / left mount",
+      "check": "withdraw 15 tilt 10 lift 25 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z5 / left hub with lead",
+      "check": "withdraw 15 tilt 10 lift 35 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw Y5 lift Z5 / right mount",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z5 / right hub with lead",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z7 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z7 / left mount",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z7 / left hub with lead",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z7 / right mount",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z7 / right hub with lead",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z10 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z10 / left mount",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z10 / left hub with lead",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z10 / right mount",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z10 / right hub with lead",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z13 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z17 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z22 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z30 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z40 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw Y5 lift Z55 / chassis",
+      "check": "withdraw 15 tilt 10 lift 50 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },

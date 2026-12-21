@@ -86,8 +86,14 @@ $('#country').onchange = e => {
 // Recheck only the affected assemblies. Keep paid amounts, measured spare
 // counts and progress on the unchanged bolted wheels.
 const mountRevision = G.generated.revision;
-if (P.mountRevision === 'ups-wire-guards') {
-  // The camera prints move rigidly. Only the chassis and shell change shape.
+if (['ups-wire-guards','ups-15mm-upper'].includes(P.mountRevision)) {
+  for (const id of ['chassis','ups_adapter']) delete P.printed[id];
+  for (const id of ['G-01','G-04','G-06','G-08','G-13','G-18']) delete P.steps[id];
+  delete P.hardware['F-K30'];
+}
+if (P.mountRevision === 'ups-15mm-upper') {
+  P.mountRevision = mountRevision;
+} else if (P.mountRevision === 'ups-wire-guards') {
   for (const id of ['chassis','body_shell']) delete P.printed[id];
   for (const id of ['G-01','G-04','G-07','G-08','G-11','G-12','G-14','G-15','G-16','G-18']) delete P.steps[id];
   delete P.hardware['F-HAT-POST'];
@@ -111,7 +117,7 @@ if (P.mountRevision === 'ups-wire-guards') {
     if (!PRINTS.some(p => p.id === id) || ['chassis','gemini_holder','body_shell','body_front_panel'].includes(id)) delete P.printed[id];
   }
   if (!sameWrist) { delete P.printed.wrist_camera_mount; delete P.steps['G-03']; delete P.steps['G-17']; }
-  delete P.hardware['F-K30']; // three caster + one Gemini + three UPS screws
+  delete P.hardware['F-K30']; // three caster + one Gemini + two UPS screws
   delete P.hardware['F-HAT-POST'];
   for (const id of ['G-01','G-04','G-05','G-06','G-07','G-08','G-09','G-11','G-12','G-13','G-14','G-15','G-16','G-18']) delete P.steps[id];
 }
@@ -229,7 +235,19 @@ function place() {
   let lo = Infinity;
   for (const [id, d] of Object.entries(sc)) {
     const n = NODES[id];
-    keyOffset(d.k, S.t, _a);
+    const time = d.at ?? S.t;
+    keyOffset(d.k, time, _a);
+    n.mesh.rotation.x = 0;
+    if (d.tilt) {
+      const [first, start, end] = d.tilt;
+      const u = ease(THREE.MathUtils.clamp((time - start[0]) / (end[0] - start[0]), 0, 1));
+      n.mesh.rotation.x = THREE.MathUtils.degToRad(THREE.MathUtils.lerp(first[1], end[1], u));
+      // Rotate the slide about the ledge, then apply vertical lift in world space.
+      const lift = _a.y;
+      _a.y = 0;
+      _a.sub(r2t(d.pivot, _b)).applyEuler(n.mesh.rotation).add(_b);
+      _a.y += lift;
+    }
     if (d.o) _a.add(r2t(d.o, _b));
     if (S.explode > 0) _a.addScaledVector(r2t(n.meta.explode, _b), S.explode);
     n.mesh.position.copy(_a);
@@ -244,7 +262,14 @@ function frameBox(sc, which) {
     const hi = isHi(d);
     if (which === 'hi' && !hi) continue;
     if (which === 'all' && d.s === 'ghost' && !S.step.scene.preview) continue;
-    const bb = NODES[id].meta.bb, offs = [[0, 0, 0]];
+    const bb = d.detail_box ?? NODES[id].meta.bb, offs = [[0, 0, 0]];
+    if (d.detail_box) {
+      // Close-up of a feature in a single pose, not the entire moving part.
+      const mesh = NODES[id].mesh;
+      mesh.updateMatrix();
+      box.union(new THREE.Box3().setFromPoints(bb.map(p => r2t(p))).applyMatrix4(mesh.matrix));
+      continue;
+    }
     if (d.k) for (const k of d.k) offs.push(k[1]);
     for (const o of offs) for (const cx of [0, 1]) for (const cy of [0, 1]) for (const cz of [0, 1]) {
       const p = [bb[cx][0] + o[0] + (d.o ? d.o[0] : 0), bb[cy][1] + o[1] + (d.o ? d.o[1] : 0), bb[cz][2] + o[2] + (d.o ? d.o[2] : 0)];
@@ -375,7 +400,7 @@ function renderHome() {
   </div>
   <div class="box warn" style="margin-bottom:14px"><b class="h">Sloped-shell study · unpowered review</b>Use the matching chassis and finned Gemini mount. Check the kit acrylic and screw reach. Do not install live cells, charge or power up. <a href="#/power/review">Read the fit checks and limitations</a>.</div>
   <div class="card home-power"><h2>Review the updated assembly</h2>
-    <a href="#/step/G-11/stack">15 mm upper stack</a> · <a href="#/step/G-11/tower-anchor">Gemini anchor</a> · <a href="#/step/G-13/wire-guards">UPS wire guards</a> · <a href="#/step/G-06/countersinks">M2.5 countersinks</a> · <a href="#/step/G-13/rear-anchors">UPS tower screw</a> · <a href="#/step/G-13/posts">Rear posts</a> · <a href="#/step/G-10/wall">Wheel wall</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
+    <a href="#/step/G-11/stack">15 mm upper stack</a> · <a href="#/step/G-11/tower-anchor">Gemini anchor</a> · <a href="#/step/G-13/wire-guards">UPS wire guards</a> · <a href="#/step/G-06/countersinks">M2.5 countersinks</a> · <a href="#/step/G-13/hook">UPS tower notch</a> · <a href="#/step/G-13/posts">Rear posts</a> · <a href="#/step/G-10/wall">Wheel wall</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
   </div>
   <div class="card home-power">
     <h2><a href="#/power">Power &amp; operation →</a></h2>
@@ -546,7 +571,7 @@ function renderBuy() {
     <label>Verified spare M3 × 6 horn screws
       <select id="horn-spares">${Array.from({length:horn.qty+1},(_,n)=>`<option ${n===P.hornSpares?'selected':''}>${n}</option>`).join('')}</select>
     </label>
-    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 2 wrist saddle (on hold), 2 Gemini. The caster, tower and UPS use seven separate K30 thread-formers, not M3 screws.</p>
+    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 2 wrist saddle (on hold), 2 Gemini. The caster, tower and UPS use six separate K30 thread-formers, not M3 screws.</p>
     <p>Reserve the arm set first. <a href="#/power/review">Measure camera head size and screw projection</a> before counting spares.</p>
     ${partsTable(hw)}
     ${supplied.length ? `<details id="included-parts" open class="box ok"><summary>Included in kits (${supplied.length}) · already checked, no separate order</summary>
@@ -616,7 +641,8 @@ function renderStep(id) {
     ${s.id==='G-11' ? `<a href="${study}11-Low-stack.jpg" target="_blank" rel="noopener"><img src="${study}11-Low-stack.jpg" style="width:100%" alt="20 mm lower and 15 mm upper posts">Enlarge the lower stack</a>` : ''}
     ${s.id==='G-06' ? `<a href="${study}09-UPS-panels.jpg" target="_blank" rel="noopener"><img src="${study}09-UPS-panels.jpg" style="width:100%" alt="Acrylic base panels and underside countersunk screws">Enlarge the kit assembly</a>` : ''}
     ${s.id==='G-10' ? `<a href="${study}08-Wheel-wall.jpg" target="_blank" rel="noopener"><img src="${study}08-Wheel-wall.jpg" style="width:100%" alt="Transverse chassis wall">Enlarge the wheel wall detail</a>` : ''}
-    ${s.id==='G-13' ? `<a href="${study}03-Adapter.jpg" target="_blank" rel="noopener"><img src="${study}03-Adapter.jpg" style="width:100%" alt="One horizontal tower screw and two rear posts">Enlarge the carrier detail</a>` : ''}
+    ${s.id==='G-13' ? `<a href="${study}04-Service.jpg" target="_blank" rel="noopener"><img src="${study}04-Service.jpg" style="width:100%" alt="Cutaway of the hook seated and tilted for removal">Enlarge the tower notch section</a> · <a href="${study}UPS-removal.mp4" target="_blank" rel="noopener">Watch removal</a>
+      <a href="${study}03-Adapter.jpg" target="_blank" rel="noopener"><img src="${study}03-Adapter.jpg" style="width:100%" alt="Flat carrier and two rear screws">Enlarge the carrier detail</a>` : ''}
     ${s.id==='G-13' ? `<a href="${study}10-Wire-guards.jpg" target="_blank" rel="noopener"><img src="${study}10-Wire-guards.jpg" style="width:100%" alt="Curved cable guards between the UPS and wheels">Enlarge the wire channels</a>` : ''}
     ${s.id==='G-15' ? `<a href="${study}01-One-piece-shell.jpg" target="_blank" rel="noopener"><img src="${study}01-One-piece-shell.jpg" style="width:100%" alt="Finned Gemini surround">Enlarge the finished assembly</a>` : ''}
     ${s.id === 'G-10' ? `<div class="box warn"><b>Use KA2.5 × 12 countersunk self-tappers, measured including the head.</b> Check that each seated tip projects 5 mm before fitting the hub. Use M3 × 12 bolts and DIN 985 locknuts for the floor. Check the nylon collar faces up.</div>
@@ -656,6 +682,7 @@ function selectSub(k) {
     // context: the step's printed parts, ghosted; other purchased parts and leads are hidden
     if (!u.hide_context) for (const n of Object.keys(s.scene.nodes)) if (PARTS[n].kind !== 'purchased') nodes[n] = { s: 'ghost' };
     for (const n of u.nodes) nodes[n] = { s: !u.focus || n===u.focus ? 'focus' : 'old' };
+    if (u.at != null) Object.assign(nodes[u.focus], s.scene.nodes[u.focus], { s: 'focus', at: u.at, detail_box: u.detail_box });
     S.subNodes = nodes; S.playing = false; S.t = S.dur; S.explode = S.explodeTo = 0;
     $('#subcap').innerHTML = `<b>${s.id.slice(2)}.${k + 1} · ${esc(u.title)}</b><span>${u.html}</span>`;
   }
@@ -696,7 +723,7 @@ function route() {
     if (b === 'G-18' && view === 'backplate') selectSub(2);
     if (b === 'G-11' && view === 'tower-anchor') selectSub(3);
     if (b === 'G-11' && view === 'stack') selectSub(1);
-    if (b === 'G-13' && view === 'rear-anchors') selectSub(1);
+    if (b === 'G-13' && ['hook','rear-anchors'].includes(view)) selectSub(1);
     if (b === 'G-13' && view === 'posts') selectSub(2);
     if (b === 'G-13' && view === 'wire-guards') selectSub(3);
     if (b === 'G-06' && view === 'countersinks') selectSub(1);
@@ -811,9 +838,9 @@ Object.assign(window.__guide, {
     ids.forEach((id, k) => {
       if (!isHi(sc[id])) return;
       out.hi[id] = cnt[k + 1] || 0; out.hiPixels += out.hi[id];
-      const bb = NODES[id].meta.bb, off = NODES[id].mesh.position;
+      const bb = sc[id].detail_box ?? NODES[id].meta.bb, mesh = NODES[id].mesh;
       for (const cx of [0, 1]) for (const cy of [0, 1]) for (const cz of [0, 1]) {
-        const p = r2t([bb[cx][0], bb[cy][1], bb[cz][2]], new THREE.Vector3()).add(off).project(camera);
+        const p = r2t([bb[cx][0], bb[cy][1], bb[cz][2]]).applyMatrix4(mesh.matrixWorld).project(camera);
         tot++; if (Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1 && p.z > -1 && p.z < 1) inside++;
       }
     });

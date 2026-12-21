@@ -20,7 +20,7 @@ LEADS=['hw_usb_plugs','lead_usb_hat','lead_servo_arm','lead_ddsm']
 PANELS=['hw_ups_shield','hw_ups_frame1','hw_ups_frame2']
 MODULE=PANELS+['hw_ups','hw_cells','hw_guard','hw_ups_fix']
 TRAY=['ups_adapter']+MODULE
-UPS=TRAY+['hw_ups_screws','hw_guard_screws']
+UPS=TRAY+['hw_guard_screws']
 OPEN=['chassis']+PI+HOLDER+CAMERA+CASTERS+MOUNTS+WHEELS+UPS+LEADS+ARM+ARM_SERVOS
 ASSEMBLY=GUIDE+'/Assembly.md'
 PRINTING=GUIDE+'/Printing.md'
@@ -58,7 +58,7 @@ SUBSTEPS={
  11:[('**Shoulder:**',['chassis',ARM_SERVOS[0]]),('**Board stack:**',PI),
      ('**Holder:**',PI+HOLDER[:3],130),('**Tower anchor:**',['chassis','camera_base','hw_tower_screw',ARM_SERVOS[0]]+PI+['hw_stack_screw'],169)],
  12:[('**Camera:**',HOLDER+CAMERA[:2],35),('**USB drop:**',['camera_base']+CAMERA,320),('**Other leads:**',PI+LEADS)],
- 13:[('**Engage:**',['chassis']+UPS,35),('**Service screws:**',['chassis']+UPS,8),
+ 13:[('**Engage:**',['chassis']+UPS,35),('**Tower notch:**',['chassis','ups_adapter'],46),
      ('**Rear posts:**',['chassis','ups_adapter','hw_guard_screws']+WHEEL_LEADS,28),('**Wire guards:**',['ups_adapter']+MOUNTS+HUBS+WHEEL_LEADS+['hw_guard_screws'],36),
      ('**Removal:**',['chassis']+UPS+HUBS,45)],
  14:[('**Vertical drop:**',['body_shell','camera_base']+CAMERA,220),('**Rocker:**',['body_shell','hw_button'],30)],
@@ -109,9 +109,13 @@ def motion(i,nodes):
         nodes['hw_camera_screws']['k']=[[1,[0,12,0]],[1.6,[0,0,0]]]
         nodes['hw_gemini_usb']['k']=[[1.65,[-22,0,0]],[2.35,[0,0,0]]]
     if i==13:
-        for name in TRAY:nodes[name]['k']=[[0,[0,5,62]],[1.1,[0,5,0]],[1.65,[0,0,0]]]
-        nodes['hw_ups_screws']['k']=[[1.7,[0,64,0]],[2.55,[0,0,0]]]
-        nodes['hw_guard_screws']['k']=[[2.6,[0,0,48]],[3.35,[0,0,0]]]
+        # Translation Y is in the tilted tray plane, Z is a world lift.
+        # Keep the complete panel stack together through the pivot.
+        for name in TRAY:
+            nodes[name].update(k=[[0,[0,15,62]],[1.1,[0,15,0]],[2,[0,6,0]],
+                                  [2.8,[0,6,0]],[3.6,[0,0,0]]],
+                               pivot=[0,27.5,52],tilt=[[0,10],[2,10],[2.8,0]])
+        nodes['hw_guard_screws']['k']=[[3.7,[0,0,48]],[4.5,[0,0,0]]]
     if i==14:
         nodes['body_shell']['k']=[[0,[0,0,125]],[1.65,[0,0,0]]]
         nodes['hw_button']['k']=[[1.75,[0,45,0]],[2.55,[0,0,0]]]

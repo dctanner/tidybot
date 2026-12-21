@@ -83,16 +83,7 @@ class Layout(unittest.TestCase):
                 self.assertFalse(self.plate.is_inside((52.7*sign,v,77.)))
 
     def test_guard_mounts(self):
-        self.assertEqual(UPS_AXIS,(0.,47.))
-        for x,z in [UPS_AXIS]:
-            tap=tower_screw((x,z),rear=True)
-            self.assertAlmostEqual(bounds(tap)[1,1],UPS_FACE+3.,places=4)
-            self.assertLess(overlap(tap,self.plate),1e-5)
-            self.assertGreater(overlap(tap.translate((0,-.1,0)),self.plate),.1)
-            self.assertLess(overlap(self.floor,cyl(1.24,6.3,'y',(x,UPS_FACE-6.3,z))),1e-5)
-            self.assertGreater(overlap(self.floor,cyl(1.28,6.3,'y',(x,UPS_FACE-6.3,z))),.1)
-            self.assertAlmostEqual(overlap(tap,self.floor),math.pi*(1.5**2-1.25**2)*5.,places=4)
-            self.assertLess(overlap(cyl(4.,100.,'y',(x,UPS_FACE+3.,z)),self.plate),1e-5)
+        self.assertEqual(len(REAR_POINTS),2)
         for x,y in REAR_POINTS:
             tap=self_tapper(x,y,PLATE_TOP,up=False)
             self.assertLess(overlap(self.plate,tap),1e-5)
@@ -102,9 +93,23 @@ class Layout(unittest.TestCase):
             self.assertFalse(self.floor.is_inside((x,y+3.4,50)))
 
     def test_tower_anchor_and_release(self):
-        self.assertGreater(overlap(self.plate.translate((0,-.5,0)),self.floor),2.)
-        for y,z in [(0,0),(1,0),(3,0),(5,0),(5,10),(5,35),(5,60)]:
-            self.assertLess(overlap(self.plate.translate((0,y,z)),self.floor),1e-5)
+        self.assertGreater(overlap(self.plate.translate((0,-1.5,0)),self.floor),2.)
+        self.assertGreater(overlap(self.plate.translate((0,8,0)),self.floor),3.)
+        self.assertGreater(overlap(self.plate.translate((0,0,1)),self.floor),5.)
+        # Deliberate free play under the bridge, no flex on insertion.
+        self.assertLess(overlap(self.plate.translate((0,0,.35)),self.floor),1e-5)
+        for y,angle,z in [(0,0,0),(3,0,0),(6,0,0),(6,5,0),(6,10,0),
+                          (9,10,0),(12,10,0),(15,10,0),(15,10,35),(15,10,65)]:
+            self.assertLess(overlap(ups_travel(self.plate,y,angle,z),self.floor),1e-5)
+
+    def test_notch_and_lip(self):
+        self.assertTrue(self.plate.is_inside((0,12.,55.2)))
+        self.assertFalse(self.plate.is_inside((0,14.,55.2)))
+        self.assertTrue(self.floor.is_inside((0,20.,54.6)))
+        self.assertFalse(self.floor.is_inside((0,20.,54.35)))
+        self.assertTrue(self.floor.is_inside((0,28.,51.95)))
+        self.assertTrue(self.plate.is_inside((0,28.,52.05)))
+        self.assertLess(self.plate.volume,8500.)
 
     def test_single_wall_and_open_connector_guards(self):
         rib=box(-41.,41.,24.8,27.8,23.,33.)
@@ -120,7 +125,9 @@ class Layout(unittest.TestCase):
     def test_adapter_print_land(self):
         bed=b.import_step(ROOT/'cad/step/ups_adapter.step')
         lands=[f.area for f in bed.faces() if abs(f.center().Z)<1e-5 and f.normal_at().Z<-.999]
-        self.assertGreater(sum(lands),215.)
+        self.assertGreater(sum(lands),2100.)
+        self.assertAlmostEqual(bounds(bed)[1,2],24.,places=4)
+        self.assertAlmostEqual(bounds(self.plate)[0,2],SEAT_Z,places=4)
         self.assertEqual(len(bed.solids()),1)
 
     def test_hub_seating_and_driver_order(self):
@@ -216,7 +223,7 @@ class Layout(unittest.TestCase):
 
     def test_front_tower_anchor(self):
         x,z=GEM_AXIS
-        screw=tower_screw(GEM_AXIS,rear=False)
+        screw=tower_screw()
         self.assertLess(overlap(screw,self.cradle),1e-5)
         self.assertAlmostEqual(overlap(screw,self.floor),math.pi*(1.5**2-1.25**2)*4.5,places=4)
         self.assertGreater(overlap(screw.translate((0,.1,0)),self.cradle),.5)

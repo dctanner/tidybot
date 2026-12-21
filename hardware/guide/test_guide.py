@@ -229,7 +229,7 @@ def main():
                         fails.append('G-10: expected Waveshare reference and countersunk screw size')
                 if sid=='G-11' and not {'camera_base','hw_tower_screw','chassis'} <= set(visible):
                     fails.append('G-11: incomplete camera tower anchor')
-                if sid=='G-13' and not {'ups_adapter','hw_ups','hw_ups_screws','hw_guard_screws'} <= set(visible):
+                if sid=='G-13' and not {'ups_adapter','hw_ups','hw_guard_screws'} <= set(visible):
                     fails.append('G-13: incomplete carrier assembly')
                 if b['nonBackground'] < 0.03: fails.append(f'{sid}: canvas nearly empty ({b["nonBackground"]:.3f})')
                 if b['hiPixels'] < 0.0015 * frame_px: fails.append(f'{sid}: highlighted parts cover only {b["hiPixels"]} px at the end state')

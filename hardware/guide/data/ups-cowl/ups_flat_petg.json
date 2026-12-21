@@ -1,7 +1,7 @@
 {
   "type": "process",
-  "name": "TidyBot UPS 45 PETG @BBL A1M",
-  "print_settings_id": "TidyBot UPS 45 PETG @BBL A1M",
+  "name": "TidyBot Flat UPS PETG @BBL A1M",
+  "print_settings_id": "TidyBot Flat UPS PETG @BBL A1M",
   "inherits": "0.20mm Standard @BBL A1M",
   "from": "User",
   "version": "1.10.0.89",

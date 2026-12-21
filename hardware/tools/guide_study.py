@@ -70,8 +70,8 @@ def profiles(write):
     rows['body_shell']['petg']=OUT+'/roof_down_petg.json'
     carrier=json.loads((ROOT/structural['petg']).read_text())
     carrier.update(wall_generator='classic',enable_support='0')
-    carrier['name']=carrier['print_settings_id']='TidyBot UPS 45 PETG @BBL A1M'
-    rows['ups_adapter']=dict(structural,petg=OUT+'/ups_45_petg.json')
+    carrier['name']=carrier['print_settings_id']='TidyBot Flat UPS PETG @BBL A1M'
+    rows['ups_adapter']=dict(structural,petg=OUT+'/ups_flat_petg.json')
     for path,obj in [(rows['body_shell']['petg'],shell),(rows['ups_adapter']['petg'],carrier),
                      (OUT+'/profiles.json',index)]:
         data=(json.dumps(obj,indent=2)+'\n').encode()
@@ -163,9 +163,7 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
             reference_only=False,placement_status='display',explode=list(offset),provenance='tools/guide_study.py',approx=note,bom=key))
 
     purchased('hw_tower_screw','Horizontal Gemini anchor · K30 × 8','F-K30',
-              [(review.anchor_display(P.GEM_AXIS,False),BRASS)],(0,-36,0))
-    purchased('hw_ups_screws','Centre UPS tower screw · K30 × 8','F-K30',
-              [(review.anchor_display(P.UPS_AXIS,True),BRASS)],(0,64,0))
+              [(review.anchor_display(),BRASS)],(0,-36,0))
     purchased('hw_guard_screws','Two slim rear post screws · K30 × 8','F-K30',
               [(review.guard_screw(x,y),BRASS) for x,y in P.REAR_POINTS],(0,0,48))
     for side,sign in [('left',-1),('right',1)]:

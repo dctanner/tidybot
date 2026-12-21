@@ -29,9 +29,8 @@ def build(name):
 def orient(name,shape):
     from service_params import PITCH_ROT
     # Undo the roof pitch before inversion so the full top sits on Z0.
-    c=2**-.5
     rot={'body_shell':np.diag([1.,-1.,-1.])@PITCH_ROT[:3,:3].T,
-         'camera_house':native.RX90,'ups_adapter':np.array([[1,0,0],[0,c,-c],[0,c,c]])}.get(name,np.eye(3))
+         'camera_house':native.RX90}.get(name,np.eye(3))
     t=np.eye(4);t[:3,:3]=rot
     lo,hi=native.bounds(xf(shape,t))
     t[:3,3]=[90-(lo[0]+hi[0])/2,90-(lo[1]+hi[1])/2,-lo[2]]

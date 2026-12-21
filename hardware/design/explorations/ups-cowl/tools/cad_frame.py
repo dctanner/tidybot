@@ -53,18 +53,27 @@ def guard():
     outer=hull_points([(u,v,h) for u in (38.6,41.) for v,h in
                        [(41.,22.8),(y,22.8),(y,34.),(50.,28.),(41.,25.)]])
     end=box(23.5,x,y-3.5,y-1.3,22.8,34.)
-    # The seat and slim post share the guard's rear web. Only the two
-    # screw pads and the tower flange locate the carrier.
+    # The seat and slim post share the guard's rear web.
     end+=box(38.6,x,y-1.55,y+.65,22.8,SEAT_Z)
     end+=cyl(POST_R,SEAT_Z-22.8,at=(x,y,22.8))
     end-=cyl(TAP_PILOT_R,PILOT_DEPTH+1,at=(x,y,SEAT_Z-PILOT_DEPTH))
     return inner+end+outer
 
 
-def mounting_eye(x,z,*,rear):
-    y=UPS_FACE+PLATE_T if rear else GEM_FACE-GEM_GRIP
+def mounting_eye(x,z):
+    y=GEM_FACE-GEM_GRIP
     through=cyl(1.7,8,at=(0,0,-7))+countersink(0,0,0,up=False)
-    return through.rotate(b.Axis.X,-90 if rear else 90).translate((x,y,z))
+    return through.rotate(b.Axis.X,90).translate((x,y,z))
+
+
+def notch():
+    # Bridge the existing rear truss opening, not a solid screw boss.
+    h=HOOK_HALF+.4
+    cap=box(-10.,10.,19.1,20.85,SEAT_Z+HOOK_SLOT,SEAT_Z+HOOK_SLOT+2.3)
+    root=[(x,y,42.) for x in (-1.5,1.5) for y in (20.5,21.5)]
+    ledge=hull_points(root+[(x,y,z) for x in (-h,h) for y,z in
+        [(HOOK_PIVOT+1.5,SEAT_Z),(HOOK_PIVOT,SEAT_Z),(18.9,49.7),(18.9,48.)]])
+    return cap,ledge
 
 
 def carrier_tower():
@@ -75,11 +84,9 @@ def carrier_tower():
     out+=hull_points([(u,v,h) for u in (x-4,x+4) for v,h in
         [(-8.,z-9.75),(GEM_FACE,z-3.25),(GEM_FACE,z+4.),(-10.,z+4.),(-7.6,z-8.25)]])
     out-=cyl(TAP_PILOT_R,PILOT_DEPTH+1,'y',(x,GEM_FACE-1,z))
-    # One local land at the centre of the rear truss.
-    x,z=UPS_AXIS
-    out+=hull_points([(u,v,h) for u in (-3.85,3.85) for v,h in
-                     [(20.7,34.),(UPS_FACE,41.),(UPS_FACE,53.),(15.,53.),(15.,42.)]])
-    out-=cyl(TAP_PILOT_R,PILOT_DEPTH+1,'y',(x,UPS_FACE-PILOT_DEPTH,z))
+    h=HOOK_HALF+.4
+    out-=box(-h,h,16.,23.,49.7,SEAT_Z+HOOK_SLOT)
+    for piece in notch():out+=piece
     return out
 
 
@@ -102,19 +109,14 @@ def wire_fence():
 
 
 def ups_adapter():
-    # The downturned centre flange leaves the horizontal driver below
-    # the PCB. Rear ears seat on the connector guards.
+    # Keep the entire underside on the bed. The tongue reaches into the
+    # existing truss opening; lifting the tail lets its tip pass below the lip.
     y=UPS_FACE
-    plate=box(-47,47,y,y+PLATE_T,SEAT_Z,PLATE_TOP)
-    plate+=hull_points([(x,v,h) for v in (y,y+PLATE_T) for x,h in
-                       [(-47,54.),(-47,52.),(-13,39.5),(13,39.5),(47,52.),(47,54.)]])
-    # A short return stiffens the foot of the flange and puts a broad
-    # flat on the bed at 45°. Both rails grow upwards.
-    plate+=hull_points([(x,v,h) for x in (-13,13) for v,h in
-                       [(y,39.5),(y,42.5),(y+3.,42.5),(y+6.,37.5),(y+6.,34.5)]])
-    plate-=hull_points([(x,v,h) for x in (-50,50) for v,h in
-                       [(y-1,42.5),(y+7,34.5),(y+7,28.),(y-1,28.)]])
-    plate-=mounting_eye(*UPS_AXIS,rear=True)
+    plate=box(-47,47,y,y+6.5,SEAT_Z,PLATE_TOP)
+    t=SEAT_Z+HOOK_WEB
+    section=[(HOOK_TIP,SEAT_Z),(y+.2,SEAT_Z),(y+.2,t),(HOOK_TIP+2.,t),
+             (HOOK_TIP+2.,t+HOOK_RISE),(HOOK_TIP+.65,t+HOOK_RISE),(HOOK_TIP,t+.5)]
+    plate+=b.Solid.extrude(b.Face(b.Wire.make_polygon([(-HOOK_HALF,v,z) for v,z in section])),(2*HOOK_HALF,0,0))
     arm=box(38.,47.,y,80.,SEAT_Z,PLATE_TOP)+wire_fence()
     x,v=REAR_POINTS[1]
     arm+=hull_points([(u,t,h) for u,t in [(46.,v-12.),(x+3.5,v-3.2),
@@ -174,7 +176,7 @@ def anchor_arm():
     arm=box(x-4.,5.2,-21.,GEM_FACE,BEARING,TOP)
     arm-=cyl(2.8,6.,at=(7.,-14.7,BEARING+1.2))
     arm+=box(x-4.,x+4.,GEM_FACE-GEM_GRIP,GEM_FACE,BEARING,z+4.)
-    return arm-mounting_eye(x,z,rear=False)
+    return arm-mounting_eye(x,z)
 
 
 def camera_base():

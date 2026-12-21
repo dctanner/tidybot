@@ -2,16 +2,16 @@
  "inputs": {
   "cad/generated/current-model/exports/gemini-level-assembly/assembly.glb": "2367ce8913cbe9fa1002559dcd3c4a0cc6c57ecd82d4b0369906f0dbaeefe501",
   "cad/generated/hardware/hardware.glb": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
-  "design/explorations/ups-cowl/review.py": "6d7e1f8b390064c0a238f3ca729660affdd45709d05f1e3ed079b67a2d40ce05",
-  "tools/guide_steps.py": "697cfbb12699da08079ee3952ee4e9e0dc9679c0f5e4ba637a10c430fb5003a9",
-  "tools/guide_study.py": "dc906237538946bfe182feb5a00ef9833517d5ca4bcfcb5ce4d787e084cfa300",
+  "design/explorations/ups-cowl/review.py": "964fbe9a0c9adc24f21cd93e4b4a980859105af64abdacfb9ae6c0bd20763517",
+  "tools/guide_steps.py": "1bf1c18967775b7ad29ef0179d28cc3d7242fb7db737a23df08213980de7348b",
+  "tools/guide_study.py": "7ae469fc5006592e201b1c6961f0ebc6d83607b3e858cf3a19b227273888cd42",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "9520d168b3da2c3d68e0b1c9c47f82cf2bc139644a74539525041031cf50016d",
+ "manifest_sha256": "22f285d77931b80bc3b7db9e0b4b3a05a5894058a1a62968f4a2da20c9ec4e0c",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "ab9531288960d5d6ef05cb24b8168db5b5d13adc0a5bd5de016cae68a11dd1e1"
+   "sha256": "4bba19b6f917501ad9e1904e16b9cdcdd54d22c525bd40b549f053af763e4c4e"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
@@ -30,17 +30,17 @@
   },
   "guide/data/ups-cowl/chassis.stl": {
    "frame": "bed",
-   "sha256": "a0e987b9ddc63b3509e5b9543ed68bfb5524a69d8abe579dad96d1b85340e7b5",
-   "source": "3128870fc04ed0ee7e11ca62620f34d1e3ef280480d7fbb95e9c796c5229d5ab"
+   "sha256": "119556600477da4126772dd90ed364823512537b14e2092601a3c201298a090d",
+   "source": "cafcbe19ee93298d10b0464ea36bc65f06bbb0b0d84a225af37cc3bfe4bb557b"
   },
   "guide/data/ups-cowl/hardware.glb": {
    "frame": "robot",
-   "sha256": "a91026e76653559a4e3c816ea340029ef7fb58f331ddc7fe4ee059bdfda6b7b4"
+   "sha256": "76b3882f77406f6930e6647876da16ce0dde902a61c4fe21e1d654dfc4dc6eeb"
   },
   "guide/data/ups-cowl/ups_adapter.stl": {
    "frame": "bed",
-   "sha256": "035a1d5b1c4a1ca84f17a889c3812de5d42531cf6e82aeffb25ddde86add209e",
-   "source": "8fe00d4ce2bb0ae191959db98b9a3e4d86e0f53a3a34994123ba22f2ad26294f"
+   "sha256": "354e121d4e3afd6435bcb6c323f0b68829170595a31a719b6f104924d2a844be",
+   "source": "c6c36e0bb3f75c2544cf83a6b7260204f52ac5cec59bd3f0b4d6eb4694c41c3e"
   }
  },
  "parts": {
@@ -2571,65 +2571,6 @@
     ]
    ]
   },
-  "hw_ups_screws": {
-   "approx": "Illustrative envelope only. Check actual hardware before fitting.",
-   "bb": [
-    [
-     -2.75,
-     17.5,
-     44.25
-    ],
-    [
-     2.75,
-     25.5,
-     49.75
-    ]
-   ],
-   "bom": "F-K30",
-   "c": [
-    0.0,
-    21.5,
-    47.0
-   ],
-   "color": "",
-   "explode": [
-    0,
-    64,
-    0
-   ],
-   "kind": "purchased",
-   "label": "Centre UPS tower screw \u00b7 K30 \u00d7 8",
-   "material": "",
-   "placement_status": "display",
-   "provenance": "tools/guide_study.py",
-   "reference_only": false,
-   "view_correction": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
   "hw_ups_shield": {
    "approx": "Kit allowance only. Measure panel thickness, screw length and engagement. No live cells or power.",
    "bb": [
@@ -3107,8 +3048,8 @@
    "bb": [
     [
      -54.75,
-     22.5,
-     35.5
+     10.5,
+     52.0
     ],
     [
      54.75,
@@ -3118,8 +3059,8 @@
    ],
    "c": [
     0.0,
-    51.25,
-    55.74957
+    45.25,
+    63.99957
    ],
    "color": "chalk",
    "explode": [

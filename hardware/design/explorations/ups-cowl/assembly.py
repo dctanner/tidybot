@@ -22,10 +22,9 @@ def export(dest):
         children.append(shape)
     white='eeeae2';metal='b1b8be';dark='28333c';gold='cb9b55'
     for n,s in load().items():add(n,s,'137b7e' if n in ('ups_adapter','camera_base') else white)
-    add('Horizontal UPS anchor',tower_screw(UPS_AXIS,rear=True),gold)
     for j,(x,y) in enumerate(REAR_POINTS):
         add('Guard screw '+str(j+1),self_tapper(x,y,PLATE_TOP,up=False),gold)
-    add('Horizontal Gemini tower anchor',tower_screw(GEM_AXIS,rear=False),gold)
+    add('Horizontal Gemini tower anchor',tower_screw(),gold)
     for n,s in stack_fasteners().items():add(n,s,gold if 'brass' in n else metal)
     for s,side in [(-1,'left'),(1,'right')]:
         add('wheel_mount_'+side,wheel_mount(side),dark)

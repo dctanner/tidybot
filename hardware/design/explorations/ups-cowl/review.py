@@ -84,11 +84,11 @@ def module():
         add('ups','Underside devices · indicative','carbon',block(x,y+y0,UPS_Z-h/2,l,w,h))
 
 
-def anchor_display(axis,rear):
-    x,z=axis
-    y=UPS_FACE+PLATE_T if rear else GEM_FACE-GEM_GRIP
+def anchor_display():
+    x,z=GEM_AXIS
+    y=GEM_FACE-GEM_GRIP
     recess=block(x,y,z,3.5,1.35,.78)+block(x,y,z,.78,1.35,3.5)
-    return tower_screw(axis,rear=rear)-recess
+    return tower_screw()-recess
 
 
 def guard_screw(x,y):
@@ -118,13 +118,12 @@ def design(source=False):
     add('shell','body_shell','chalk',shapes['body_shell'])
     add('sleeve','camera_house','chalk',shapes['camera_house'])
     add('cradle','camera_base','teal',shapes['camera_base'])
-    add('towerFix','Front K30 anchor','brass',anchor_display(GEM_AXIS,False))
+    add('towerFix','Front K30 anchor','brass',anchor_display())
     for x in CAM_SCREWS:
         add('cameraFix','Recessed M3 x 6','brass',camera_button(x))
     add('usb','Slim right angle USB-C and lead','carbon',elbow())
     add('base','chassis','chalk',shapes['chassis'])
     add('plate','ups_adapter','teal',shapes['ups_adapter'])
-    add('tap','Centre tower screw','brass',anchor_display(UPS_AXIS,True))
     for x,y in REAR_POINTS:
         add('guardFix','Rear guard post screw','brass',guard_screw(x,y))
     for side in ('left','right'):

@@ -136,24 +136,15 @@ def check(path,source=False):
         # Check the original dressed elbow during axial engagement too.
         for shift in (0,1,2,3,4,5,6,8,10,14,18,24):
             clear(f'{side} lead insertion {shift}',lead.translate((shift*sign,0,0)),base)
-    # Three-point mounting: one horizontal tower screw and two vertical
-    # screws through the rear ears into slim posts integral to the guards.
-    for x,z in [UPS_AXIS]:
-        tap=tower_screw((x,z),rear=True)
-        clear(f'flush countersink X{x}',tap,plate)
-        record(f'head cannot sink 0.1 mm X{x}',overlap(tap.translate((0,-.1,0)),plate)>.5)
-        seat=cyl(3.5,.1,'y',(x,UPS_FACE-.1,z))-cyl(1.75,.3,'y',(x,UPS_FACE-.15,z))
-        record(f'flange bearing X{x}',abs(overlap(seat,base)-seat.volume)<1e-5 and
-               abs(overlap(seat.translate((0,.1,0)),plate)-seat.volume)<1e-5)
-        entry=TAP_L-PLATE_T
-        expected=math.pi*((TAP_D/2)**2-TAP_PILOT_R**2)*entry
-        actual=overlap(tap,base)
-        record(f'pilot interference only X{x}',abs(actual-expected)<1e-4 and PILOT_DEPTH-entry>=1.,
-               entry_mm=entry,nominal_tip_margin_mm=PILOT_DEPTH-entry,overlap_mm3=round(actual,5))
-        driver=cyl(4.,100.,'y',(x,UPS_FACE+PLATE_T,z))
-        for n in ('ups_adapter','UPS','lower panels','upper guard','chassis','left tread sweep','right tread sweep','lift servo'):
-            clear(f'rear driver X{x} / {n}',driver,static[n])
-        for i,bolt in enumerate(bench):clear(f'rear driver X{x} / bench bolt {i}',driver,bolt)
+    # A single rigid tongue passes under the tower bridge and hooks up.
+    # The two guard screws prevent the pitch needed to disengage it.
+    seat=box(-4.95,4.95,HOOK_PIVOT,HOOK_PIVOT+1.4,SEAT_Z-.1,SEAT_Z)
+    record('front ledge bears on adapter',abs(overlap(seat,base)-seat.volume)<1e-5 and
+           abs(overlap(seat.translate((0,0,.1)),plate)-seat.volume)<1e-5)
+    record('negative: straight withdrawal catches lip',overlap(plate.translate((0,8.,0)),base)>3.)
+    record('negative: vertical lift catches bridge',overlap(plate.translate((0,0,1.)),base)>5.)
+    entry=TAP_L-PLATE_T
+    expected=math.pi*((TAP_D/2)**2-TAP_PILOT_R**2)*entry
     for x,y in REAR_POINTS:
         tap=self_tapper(x,y,PLATE_TOP,up=False)
         clear(f'guard countersink {x}',tap,plate)
@@ -166,13 +157,17 @@ def check(path,source=False):
         driver=cyl(4.,90.,at=(x,y,PLATE_TOP))
         for n in ('UPS','lower panels','upper guard','chassis','left tread sweep','right tread sweep','lift servo'):
             clear(f'guard driver {x} / {n}',driver,static[n])
-    record('negative: tower stops over-insertion',overlap(plate.translate((0,-1,0)),base)>1.)
+    record('negative: tower stops over-insertion',overlap(plate.translate((0,-1.5,0)),base)>1.)
     # Bound the board, guard, cells and pillars by their envelope. Keep
     # actual lower fasteners and frame for the governing lower clearances.
     moving=b.Compound(children=[plate,*bench,box(-46.5,46.5,UPS_Y-30,UPS_Y+30,PLATE_TOP,LID_Z+ACRYLIC+1.5)])
     fixed=['chassis','left mount','right mount','left tread sweep','right tread sweep','left hub with lead','right hub with lead','lift servo']
-    for dy,dz in [(q,0) for q in np.linspace(0,SLIDE,10)]+[(SLIDE,q) for q in [1,3,5,7,10,13,17,22,30,40,55,70]]:
-        placed=item(f'withdraw Y{dy:.0f} lift Z{dz}',moving.translate((0,dy,dz)))
+    travel=([(d,0,0) for d in np.linspace(0,HOOK_STAGE,7)]+
+            [(HOOK_STAGE,a,0) for a in np.linspace(0,HOOK_TILT,11)[1:]]+
+            [(d,HOOK_TILT,0) for d in np.linspace(HOOK_STAGE,SLIDE,19)[1:]]+
+            [(SLIDE,HOOK_TILT,h) for h in (1,3,5,8,12,18,25,35,50,65,80)])
+    for dy,angle,dz in travel:
+        placed=item(f'withdraw {dy:g} tilt {angle:g} lift {dz:g}',ups_travel(moving,dy,angle,dz))
         pairs(placed,[ob for ob in objects if ob.name in fixed])
     print('UPS and wheels complete',flush=True)
     # First secure the adapted original frame to the stack with the four
@@ -184,7 +179,7 @@ def check(path,source=False):
         record(f'original PCB bearing land {i}',abs(land.volume-overlap(land,carrier))<1e-5)
         clear(f'open PCB access {i}',cyl(2.4,55.,at=(x,y,HAT_SEAT)),carrier)
     x,z=GEM_AXIS
-    anchor=tower_screw(GEM_AXIS,rear=False)
+    anchor=tower_screw()
     entry=TAP_L-GEM_GRIP
     land=cyl(3.15,.1,'y',(x,GEM_FACE,z))-cyl(1.75,.3,'y',(x,GEM_FACE-.05,z))
     record('tower anchor full seat',abs(overlap(land,base)-land.volume)<1e-5 and

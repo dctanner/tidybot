@@ -12,7 +12,7 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 | `chassis` | 0 | 0 | 11 |
 | `camera_house` | 0 | 0 | 0 |
 | `camera_base` | 0 | 0 | 0 |
-| `ups_adapter` | 0 | 0 | 2 |
+| `ups_adapter` | 0 | 0 | 4 |
 
 ## body_shell
 
@@ -50,11 +50,13 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 | `hole_ceiling` | warn | 2.9 | [97.0, 19.98, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
 | `min_wall` | warn | 0.623 | [108.26, 78.64, 21.0] | 0.62mm section, under the 1.00mm this printer lays down reliably |
 | `overhang` | warn | 35.2 | [94.44, 34.47, 7.0] | 35mm bridge over 935.5mm2, past the 30mm this printer spans |
-| `sliver` | warn | 0.778 | [71.4, 81.46, 40.56] | 2 faces under 1.0mm2, 0 accounted for |
+| `sliver` | warn | 0.0 | [80.0, 104.52, 36.83] | 12 faces under 1.0mm2, 0 accounted for |
 
 ## ups_adapter
 
 | Rule | Severity | Value | Location | Finding |
 |---|---|---|---|---|
-| `bed_bevel` | warn | 52.0 | [90.0, 91.39, 0.71] | 45deg face meets the build plate over 52.0mm2, which is polish on the first layer |
-| `min_wall` | warn | 0.484 | [90.0, 80.31, 7.54] | 0.48mm section, under the 1.00mm this printer lays down reliably |
+| `bed_bevel` | warn | 20.69 | [44.97, 74.85, 0.58] | 45deg face meets the build plate over 20.7mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 20.69 | [130.97, 74.85, 0.58] | 45deg face meets the build plate over 20.7mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 20.69 | [44.97, 120.85, 0.58] | 45deg face meets the build plate over 20.7mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 20.69 | [130.97, 120.85, 0.58] | 45deg face meets the build plate over 20.7mm2, which is polish on the first layer |

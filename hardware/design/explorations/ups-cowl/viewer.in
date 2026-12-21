@@ -13,8 +13,8 @@ const views=[
  ['Nose profile','A straight inclined front','A planar nose slopes inward toward the floor. Only the top perimeter is rounded. The shoulder follows the sloped roof; the camera stays level.','10.3° rake · R18 sides · R16 nose · R30 tail',[1,-.04,.065],[0,0,71],200],
  ['Gemini','No visible mounting tabs','Square lower corners meet the sloped roof. The rounded top stays level. The narrow seam allows the shell to lift over the sleeve.','95 × 30 mm front · 0.55 mm nominal gap',[-.39,-1,.25],[0,-54,101],119],
  ['Bench setup','Lower electronics stack','Four 20 mm posts support the servo HAT above the Pi. Four 15 mm male–female posts carry the inverted DDSM HAT. The camera, roof and shoulder move down together.','20 mm lower · 15 mm upper · Gemini Z102',[-1.15,-1,.92],[0,0,68],241],
- ['UPS removal','Three-point carrier','With the shell off and leads disconnected, support the carrier. Remove both guard screws and the centre tower screw. Move 5 mm back for clearance and lift. The wheels stay fitted.','Board underside Z61 · assumed kit stack',[.48,1,.35],[0,42,74],191],
- ['Tower face','One horizontal fixing','The front flange bears on the middle of the rear tower wall. The countersunk screw goes in from behind, below the board. No clips.','Ø8 mm driver path · 5 mm entry',[.26,1,-.13],[0,31,47],74],
+ ['UPS removal','Two screws and a hook','With the shell off and leads disconnected, support the carrier. Remove both rear screws. Slide back 6 mm, tilt the rear up 10°, draw back another 9 mm along the tray and lift.','Keep the kit panels and wheels fitted',[.48,1,.35],[0,42,74],204],
+ ['Tower notch','One upturned tongue','The front of the carrier rests on a small ledge. Its rigid tip hooks behind the bridge. Drag the slider to see the tongue pass under it. Do not bend or force the tip.','10 mm wide · 1.15 mm upturn · no tower screw',[.7,1,.65],[0,23,53],54],
  ['Rear posts','Access beside the UPS','The open wheel guards carry the two slim posts. Each takes a vertical K30 screw through a carrier ear. Confirm driver access and retention on a sample.','Ø6.6 mm posts · Ø2.5 mm pilots',[.68,1,1.4],[43,62,53],71],
  ['Rear wall','Single vent bank','The low rocker sits below the UPS, with a single row of slots above. There is no rear hatch or small anti-tip caster. Connector reach, access, cooling and stability remain open.','Front support caster only',[.66,1,.45],[0,0,70],222],
  ['Wheel guards','Joined connector channels','One low wall links the wheel brackets and both connector guards. The orange leads bend rearward. The two thinner rear posts grow from the guards. No UPS load goes through a plug.','82 × 3 × 10 mm wall above the floor',[.39,1,1.12],[0,34,42],211],
@@ -38,33 +38,40 @@ bedGrid.rotation.x=Math.PI/2;bedGrid.visible=false;scene.add(bedGrid);
 function layout(){
  bedGrid.visible=view===9;
  const exposed=[3,4,5,6,8,10,11,14].includes(view);
- const motion=+$('rise').value,u=view>=15?0:motion,slide=Math.min(5,Math.max(0,(u-25)*.2)),lift=Math.max(0,(u-50)*.9);
+ const motion=+$('rise').value,u=view>=15?0:motion;
+ const stage=start=>Math.min(1,Math.max(0,(u-start)/20));
+ const slide=6*stage(20)+9*stage(60),tilt=10*stage(40),lift=55*stage(80);
  for(const o of pieces){
   const g=o.userData.g,carrier=['ups','cells','upper','guard','plate','fix','shield','frame1','frame2'].includes(g);
   o.visible=($('arm').checked||g!=='arm')&&!(exposed&&['shell','switch'].includes(g))&&($('guard').checked||g!=='guard');
-  if(view===5)o.visible=['base','plate','tap'].includes(g);
+  if(view===5)o.visible=['base','plate'].includes(g);
   if(view===8)o.visible=['base','drive','wire'].includes(g);
   if(view===9)o.visible=g==='shell';
   if(view===12||view===17)o.visible=['cradle','cameraFix','camera','usb'].includes(g);
   if(view===18)o.visible=['cradle','cameraFix','camera','usb','sleeve'].includes(g);
-  if(view===19)o.visible=carrier||['base','drive','wire','guardFix','tap'].includes(g);
+  if(view===19)o.visible=carrier||['base','drive','wire','guardFix'].includes(g);
   if(view===13)o.visible=g==='sleeve';
   if(view===14)o.visible=['boards','cradle','towerFix','base','motor'].includes(g);
   if((view===3||view===16)&&g==='sleeve')o.visible=false;
   if(view===10)o.visible=g==='plate';
   if(view===11)o.visible=carrier&&g!=='guard';
-  if((g==='tap'||g==='guardFix')&&u>=25)o.visible=false;
-  o.position.set(0,carrier?slide:g==='tap'?u*2.8:0,carrier?lift:g==='guardFix'?u*1.8:0);
+  if(g==='guardFix'&&u>=20)o.visible=false;
+  o.position.set(0,0,g==='guardFix'?u*2.4:0);
   if(view===16&&g==='shell')o.position.z=motion*1.25;
   if(view===16&&g==='switch')o.visible=false;
   o.rotation.set(0,0,0);
+  if(carrier&&u){
+   o.rotation.x=tilt*Math.PI/180;
+   o.position.set(0,slide-27.5,-52).applyEuler(o.rotation);
+   o.position.y+=27.5;o.position.z+=52+lift;
+  }
   o.material.color.set(view===18&&g==='cradle'?0xeeeae2:view===12&&g==='usb'?0xe48234:o.userData.col);
   if(view===15&&g==='sleeve')o.position.y=-motion*.6;
   if(view===9&&g==='shell')o.applyMatrix4(bedPose);
   if(view===11)o.position.z=({fix:-17,plate:0,shield:10,frame1:21,frame2:32})[g]??43;
  }
  $('travel').querySelector('label').textContent=view===16?'Lift shell':view===15?'Pull forward':'Remove carrier';
- $('mm').textContent=view===16?`${(motion*1.25).toFixed(1)} mm`:view===15?`${(motion*.6).toFixed(1)} mm`:u===0?'Seated':u<25?'Screws out':u<=50?'Back '+slide.toFixed(1)+' mm':'Up '+lift.toFixed(0)+' mm';render()
+ $('mm').textContent=view===16?`${(motion*1.25).toFixed(1)} mm`:view===15?`${(motion*.6).toFixed(1)} mm`:u===0?'Seated':u<=20?'Screws out':u<=40?'Back '+slide.toFixed(1)+' mm':u<=60?'Tilt '+tilt.toFixed(1)+'°':u<=80?'Back '+(slide-6).toFixed(1)+' mm more':'Up '+lift.toFixed(0)+' mm';render()
 }
 function choose(i){view=i;const v=views[i];$('count').textContent=`${String(i+1).padStart(2,'0')} / ${views.length}  ·  ${v[0]}`;$('title').textContent=v[1];$('desc').textContent=v[2];$('fact').textContent=v[3];Array.from($('views').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('armRow').hidden=![0,1,2,3,7].includes(i);$('arm').checked=i===0;$('guardRow').hidden=![3,4,6].includes(i);$('guard').checked=$('guardRow').hidden;$('travel').hidden=![4,5,6,15,16].includes(i);$('rise').value=i===5?50:i===6?16:i===15||i===16?100:0;layout();reset()}
 async function init(){renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(2,window.devicePixelRatio));scene.add(new T.HemisphereLight(0xffffff,0xcbdde5,1.41));for(const [x,y,z,c,p] of [[-4,-6,9,0xfff6e9,1.92],[5,-2,4,0xdcecff,1.1],[2,5,4,0xe6f4ff,1.25]]){const l=new T.DirectionalLight(c,p);l.position.set(x,y,z);scene.add(l)}
