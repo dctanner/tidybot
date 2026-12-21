@@ -136,13 +136,20 @@ def check(path,source=False):
         # Check the original dressed elbow during axial engagement too.
         for shift in (0,1,2,3,4,5,6,8,10,14,18,24):
             clear(f'{side} lead insertion {shift}',lead.translate((shift*sign,0,0)),base)
-    # A single rigid tongue passes under the tower bridge and hooks up.
-    # The two guard screws prevent the pitch needed to disengage it.
-    seat=box(-4.95,4.95,HOOK_PIVOT,HOOK_PIVOT+1.4,SEAT_Z-.1,SEAT_Z)
+    # The narrow central ledge supports the tray. Each pitched flank must
+    # catch independently, leaving an unobstructed gap between the tips.
+    half=LEDGE_WIDTH/2-.05
+    seat=box(-half,half,HOOK_PIVOT,HOOK_PIVOT+1.4,SEAT_Z-.1,SEAT_Z)
     record('front ledge bears on adapter',abs(overlap(seat,base)-seat.volume)<1e-5 and
            abs(overlap(seat.translate((0,0,.1)),plate)-seat.volume)<1e-5)
     record('negative: straight withdrawal catches lip',overlap(plate.translate((0,8.,0)),base)>3.)
-    record('negative: vertical lift catches bridge',overlap(plate.translate((0,0,1.)),base)>5.)
+    record('negative: vertical lift catches both shoulders',overlap(plate.translate((0,0,1.)),base)>5.)
+    clear('no crossbar between shoulder tips',box(-1.,1.,18.9,21.5,52.,59.5),base)
+    for sign in (-1,1):
+        shoulder=base & box(*sorted((sign,sign*4.45)),19.,21.3,53.,60.)
+        gap(f'pitched tongue / shoulder {sign}',plate,shoulder,.30)
+        for label,offset in [('pull',(0,8,0)),('lift',(0,0,1))]:
+            record(f'negative: {label} catches shoulder {sign}',overlap(plate.translate(offset),shoulder)>2.)
     entry=TAP_L-PLATE_T
     expected=math.pi*((TAP_D/2)**2-TAP_PILOT_R**2)*entry
     for x,y in REAR_POINTS:

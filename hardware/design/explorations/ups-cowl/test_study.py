@@ -96,20 +96,31 @@ class Layout(unittest.TestCase):
         self.assertGreater(overlap(self.plate.translate((0,-1.5,0)),self.floor),2.)
         self.assertGreater(overlap(self.plate.translate((0,8,0)),self.floor),3.)
         self.assertGreater(overlap(self.plate.translate((0,0,1)),self.floor),5.)
-        # Deliberate free play under the bridge, no flex on insertion.
+        # Deliberate free play under both shoulders, no flex on insertion.
         self.assertLess(overlap(self.plate.translate((0,0,.35)),self.floor),1e-5)
         for y,angle,z in [(0,0,0),(3,0,0),(6,0,0),(6,5,0),(6,10,0),
                           (9,10,0),(12,10,0),(15,10,0),(15,10,35),(15,10,65)]:
             self.assertLess(overlap(ups_travel(self.plate,y,angle,z),self.floor),1e-5)
 
     def test_notch_and_lip(self):
-        self.assertTrue(self.plate.is_inside((0,12.,55.2)))
-        self.assertFalse(self.plate.is_inside((0,14.,55.2)))
-        self.assertTrue(self.floor.is_inside((0,20.,54.6)))
-        self.assertFalse(self.floor.is_inside((0,20.,54.35)))
+        self.assertTrue(self.plate.is_inside((0,12.,57.5)))
+        self.assertFalse(self.plate.is_inside((0,14.,57.5)))
+        self.assertLess(overlap(self.floor,box(-1.,1.,19.,21.3,52.,59.5)),1e-5)
+        for sign in (-1,1):
+            # Probe both inclined faces on the released solids. The two
+            # tips remain separate rather than closing a flat bridge.
+            for x in (1.1,2.,3.,3.9):
+                z=53.75+(4.-x)*1.15
+                self.assertTrue(self.floor.is_inside((sign*x,20.,z+.05)))
+                self.assertFalse(self.floor.is_inside((sign*x,20.,z-.05)))
+                self.assertTrue(self.plate.is_inside((sign*x,20.,z-.55)))
+                self.assertFalse(self.plate.is_inside((sign*x,20.,z-.45)))
+                self.assertTrue(self.plate.is_inside((sign*x,12.,z+.60)))
+            self.assertTrue(self.floor.is_inside((1.75*sign,28.,51.95)))
+            self.assertFalse(self.floor.is_inside((1.85*sign,28.,51.95)))
         self.assertTrue(self.floor.is_inside((0,28.,51.95)))
         self.assertTrue(self.plate.is_inside((0,28.,52.05)))
-        self.assertLess(self.plate.volume,8500.)
+        self.assertLess(self.plate.volume,8350.)
 
     def test_single_wall_and_open_connector_guards(self):
         rib=box(-41.,41.,24.8,27.8,23.,33.)

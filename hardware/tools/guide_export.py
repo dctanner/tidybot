@@ -141,7 +141,7 @@ def print_record(p, receipt, bambu_for_part):
                 body_shell='Broad exterior roof down. One print with two rear hooks and two side hooks. Check both rear seats and all four return edges. Classic walls, 15% infill, no brim.',
                 camera_base='PCB lands down. Check the short front-facing tower tab, both M3 recesses and all 13 vents.',
                 camera_house='Front rim down, fingers rising vertically. This part clips on last and needs no USB hole.',
-                ups_adapter='Flat underside down, hook and guards up. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the four M2.5 countersinks for first-layer spread. Test the rigid hook in the matching tower notch.')
+                ups_adapter='Flat underside down, pitched hook and guards up. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the tongue bevels and four M2.5 countersinks for first-layer spread. Test against both tower catches.')
             note += ' '+notes[p['id']]
         elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
         elif p['id'].startswith('wheel_mount_'): note += ' Recessed inboard face down, raised stops up. Check the countersinks, both locknut slots and flat foot seats.'
@@ -283,7 +283,7 @@ def build(write=True):
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
                 hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
-                revision='ups-short-receivers',arm_pose=assembly['pose']),
+                revision='ups-split-catch',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],

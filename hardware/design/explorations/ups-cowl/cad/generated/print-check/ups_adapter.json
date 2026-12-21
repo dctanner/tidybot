@@ -77,6 +77,32 @@
           {
             "rule": "bed_bevel",
             "severity": "warn",
+            "message": "39deg face meets the build plate over 8.5mm2, which is polish on the first layer",
+            "value": 8.53,
+            "where": [
+              86.22,
+              61.25,
+              0.27
+            ],
+            "plain": "a chamfer along 9mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "39deg face meets the build plate over 8.5mm2, which is polish on the first layer",
+            "value": 8.53,
+            "where": [
+              93.78,
+              61.25,
+              0.27
+            ],
+            "plain": "a chamfer along 9mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
             "message": "45deg face meets the build plate over 20.7mm2, which is polish on the first layer",
             "value": 20.69,
             "where": [
@@ -137,5 +163,5 @@
       }
     ]
   },
-  "step_sha256": "c6c36e0bb3f75c2544cf83a6b7260204f52ac5cec59bd3f0b4d6eb4694c41c3e"
+  "step_sha256": "b96a9f80ca7d95d4bf224986164fa7dfbf9eb86ff7539b909a92eccf64f3b913"
 }

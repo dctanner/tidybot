@@ -1,4 +1,4 @@
-# TidyBot · Four-clip shell, flat UPS adapter and 15 mm upper tier
+# TidyBot · Split tower catch, flat UPS adapter and four-clip shell
 
 **Mechanical review only. Not cleared for printing, charging or power-up.** The owner reports that the populated top board fits on 15 mm standoffs. This is a board fit check, not a complete robot or harness test.
 
@@ -8,7 +8,7 @@ Open `Cowl-and-UPS.html` in a WebGL 2 browser. Choose **Rear clips** or **Side c
 
 ## Low UPS carrier
 
-The [UPS board](03-Adapter.jpg) is nominally 10 mm lower than the high-carrier study. The 93 × 60 mm PCB sits horizontally at Y53.1. The printed rails are flat at Z55, with no printed stand-offs. The rails, short tongue, guards and side ears print as one piece on a flat underside. The former hanging flange, return and horizontal UPS screw are gone.
+The UPS board is nominally 10 mm lower than the high-carrier study. The 93 × 60 mm PCB sits horizontally at Y53.1. The printed rails are flat at Z55, with no printed stand-offs. The rails, short tongue, guards and side ears print as one piece on a flat underside. The former hanging flange, return and horizontal UPS screw are gone.
 
 ### Wire protection
 
@@ -26,17 +26,19 @@ The 35 mm flexible lead allowance keeps 3 mm straight, then follows an R14 bend 
 
 ### Two service screws and a rigid hook
 
-The [centre section](04-Service.jpg) shows the 10 mm wide tongue projecting 12 mm from the front rail. Its 2.1 mm web passes beneath a crossbar in the existing truss opening. The last 2 mm turns up 1.15 mm. Nominal vertical play under the bar is 0.45 mm, leaving 0.70 mm of hook overlap. The rail bears on a small ledge, not on the hook tip. The rear screws locate the assembly and prevent tilting. The hook alone does not clamp the carrier.
+The [two triangular catches](03-Adapter.jpg) grow inwards from the existing truss at about 49° above horizontal. They stop 2.10 mm apart. There is **no crossbar**. The matching 8 mm wide tongue projects 12 mm from the front rail. Its 1.15 mm upturn engages behind both slopes. The [sections](04-Service.jpg) show the 0.50 mm vertical clearance (0.33 mm normal to each slope) and 0.65 mm nominal hook overlap. The carrier and chassis must be used as a pair.
+
+The lower rib is 3.6 mm wide instead of 10.8 mm, with a 3.6 × 1.5 mm flat seat. The rail narrows to 5.7 mm except at the centre pad. The two rear screws locate the carrier and prevent tilting; the hook alone does not clamp it. Check the smaller bearing surface for flex, indentation and creep on a print. Compared with `007b13c`, solid volume fell by 185 mm³ on the chassis and 91 mm³ on the holder. Combined PETG estimates fell from 108.57 g to 108.28 g.
 
 | Interface | Nominal design |
 |---|---|
-| Tower | No screw. Centre notch at X0. Ledge Z52, bridge underside Z54.55. Check the bridge underside for sag or support remnants. |
+| Tower | No screw. Ledge Z52. Keep the gap between the two independent catches open. Check both sloping faces and both edges of the lip. |
 | Rear ears | Two vertical K30s at X±51.25, Y65.5 into the guard posts. Bearing height Z52. |
 | Both rear screws | 3 × 8 mm countersunk plastic thread-formers, length including head. Proposed Ø5.5 mm, 90° head, Ø3.4 clearance and Ø2.5 × 6.4 blind pilots. Nominal entry 5 mm, spare 1.4 mm. Not M3 machine screws. |
 | Module | Four included M2.5 countersunk screws from the underside of the printed rails into the kit assembly. These stay with the module during removal. |
 
 1. Use a dummy module or an empty, disconnected board. Check panel alignment, solder clearance and guard space. Attach the board to the loose adapter on the bench. Do not modify the purchased PCB.
-2. With power isolated, shell off and leads free, approach about 15 mm back with the rear raised 10°. Advance about 9 mm along the tray, guiding the lip under the bridge. Lower the rear and slide the last 6 mm forward. Do not flex the tongue. Both rear ears should rest on the posts with the holes aligned.
+2. With power isolated, shell off and leads free, approach about 15 mm back with the rear raised 10°. Advance about 9 mm along the tray, guiding the lip under both sloping catches. Lower the rear and slide the last 6 mm forward. Do not flex the tongue. Both rear ears should rest on the posts with the holes aligned.
 3. Support the carrier. Fit the two rear screws from above. Use a printed coupon first. Check pilot depth, retention and creep. Stop if a post cracks, turns white, flexes or lets a screw spin.
 4. For [removal](UPS-removal.mp4), disconnect the leads and support the carrier. Remove both screws, slide back 6 mm, tilt the rear up 10° about the ledge, draw back another 9 mm along the tray and lift. A straight pull catches the lip. The wheels and four kit fixings stay in place.
 
@@ -83,10 +85,10 @@ The [roof-down shell](05-Inverted-shell.jpg) has approximately 19,935 mm² of pl
 | `body_shell` | 168.00 × 169.81 × 93.58 | 187.86 g · 7 h 34 min | Off |
 | `camera_house` | 95.00 × 30.00 × 36.35 | 15.08 g · 43 min | Off |
 | `camera_base` | 102.85 × 54.70 × 38.37 | 16.08 g · 1 h 04 min | Off |
-| `chassis` | 162.20 × 149.55 × 82.55 | 99.68 g · 4 h 24 min | On |
-| `ups_adapter` | 109.50 × 69.50 × 24.00 | 8.89 g · 38 min | Off |
+| `chassis` | 162.20 × 149.55 × 82.55 | 99.48 g · 4 h 24 min | On |
+| `ups_adapter` | 109.50 × 69.50 × 24.00 | 8.80 g · 38 min | Off |
 
-Bambu Studio, A1 mini, textured PEI, 0.4 mm nozzle, 0.2 mm layers. Keep the shell roof down, the mount lands down and the surround front rim down. Print the UPS adapter **flat underside down**, hook and guard walls up. Nominal planar bed contact is 2,191 mm². The support-free trial used four Classic walls, 25% infill and no brim. The previous angled adapter was 11.57 g and 56 minutes. Inspect the hook, countersinks, guard tips and layer bonding. A single isolated pixel at Z2.2 in the coarse raster did not recur at 0.05 mm resolution. All 120 layers in the finer screen had connected support from the bed or previous layer. This does not assess overhang quality, sag or adhesion.
+Bambu Studio, A1 mini, textured PEI, 0.4 mm nozzle, 0.2 mm layers. Keep the shell roof down, the mount lands down and the surround front rim down. Print the UPS adapter **flat underside down**, hook and guard walls up. Nominal planar bed contact is 2,101 mm². The support-free trial used four Classic walls, 25% infill and no brim. The previous angled adapter was 11.57 g and 56 minutes. Inspect the hook, countersinks, guard tips and layer bonding. The adapter showed no disconnected regions in 120 layers at 0.0625 mm raster resolution. The chassis still requires supports elsewhere. The trial toolpaths around the two catches and ledge showed no bridge or support paths and no floating islands. This does not assess overhang quality, sag or adhesion.
 
 ## Holds and evidence
 
@@ -96,7 +98,7 @@ Bambu Studio, A1 mini, textured PEI, 0.4 mm nozzle, 0.2 mm layers. Keep the shel
 
 The [mechanical screen](cad/generated/mechanical-review.json) records nominal clearance and fastener checks. See the individual checks and 30 study tests, including fixed pad contact, lateral restraint, rear retention, spring spans and release gauges. The withdrawal screen samples 46 positions with the panel and board envelope and four kit screws, not a continuous sweep or a harness test. Model gaps include 0.70 mm under the lead, 0.79 mm from lead to bracket, 1.10 mm between carrier ear and reserved wheel sweep, 3.75 mm to the stationary bracket, 14.09 mm from connector to PCB and 0.50 mm to the rear shell. Check actual plugs, wire routing and tolerances. These are geometry checks, not validation of flex, torque, shock, fatigue, cooling, insulation, stability or operation.
 
-The [13-rule print report](Print-findings.md) records zero failures and 32 warnings. The shell has 17 including first-layer bevels and a 0.87 mm local section. The chassis has 11 including hole ceilings, a 35 mm bridge and a 0.62 mm section. All four adapter warnings concern the underside M2.5 countersink bevels at the bed. Check for first-layer spread and confirm the heads seat flush. The Gemini base and surround have no reported findings. Nothing has been physically printed or qualified.
+The [13-rule print report](Print-findings.md) records zero failures and 34 warnings. The shell has 17 including first-layer bevels and a 0.87 mm local section. The chassis has 11 including hole ceilings, a 35 mm bridge and a 0.62 mm section. The tower catch junction has small faces (sliver warning). The adapter has six bed-bevel warnings: the two functional tongue bevels for the tilted approach and four underside M2.5 countersinks. Check for first-layer spread and confirm the heads seat flush. The Gemini base and surround have no reported findings. Nothing has been physically printed or qualified.
 
 ## Reproduction
 
@@ -108,7 +110,7 @@ D=design/explorations/ups-cowl
 .venv-cad/bin/python -B "$D/tools/check_step.py"
 .venv-cad/bin/python -B "$D/tools/validate_ups.py" /path/to/UPS_Module_3S.step
 .venv-cad/bin/python -B "$D/test_study.py" -v
-.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-Short-Clips.step
+.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-Split-Catch.step
 .venv-cad/bin/python -B "$D/tools/sample_pair.py" /tmp/clip-fit --location rear
 .venv-cad/bin/python -B "$D/tools/sample_pair.py" /tmp/clip-fit --location side
 PYTHONPATH=.tmp/viewlibs .venv-cad/bin/python -B "$D/review.py"

@@ -51,8 +51,8 @@ Identify the Pi, lower servo HAT and inverted upper DDSM HAT. Mark the two board
 
 ## Carrier installation
 
-- **Engage:** With the shell off and leads disconnected, support the carrier and inert mock-up. Start about 15 mm back with the rear raised 10°. Guide the tip under the bridge, advancing about 9 mm along the tray. Lower the rear, then slide forward the final 6 mm until the two rear holes align.
-- **Tower notch:** The view shows the approach with the board hidden. The upturned tip goes inside the tower, not on top of the bridge. Seat the rail on the small ledge. No front screw or snap action. Stop if the tongue needs to bend or either ear rocks.
+- **Engage:** With the shell off and leads disconnected, support the carrier and inert mock-up. Start about 15 mm back with the rear raised 10°. Centre the pitched tongue under both sloping catches and advance about 9 mm along the tray. Lower the rear, then slide forward the final 6 mm until the two rear holes align.
+- **Tower notch:** The two triangular catches grow from the sides of the tower and stay separate. The upturned lip goes behind both catches. Seat the rail on the 3.6 mm wide ledge below. The ledge takes the weight, not the lip. No front screw or snap action. Stop if the tongue binds or either rear ear rocks.
 - **Rear posts:** The UPS is hidden here for visibility. Fasten the two rear ears from above using one K30 3 × 8 per guard. The Ø6.6 mm posts have Ø2.5 × 6.4 mm trial pilots. Check the real head, driver, wall thickness and clearance to the wheel. Avoid repeated tightening into PETG.
 - **Wire guards:** Keep the loom inside both curved side walls on the UPS carrier. Use separate strain relief. Confirm the cable cannot escape around the ends, touch a tyre or cross either screw head. Turn both wheels by hand and check slack at full steering and arm travel with all power disconnected.
 - **Removal:** Disconnect and support the carrier. Remove both rear screws. Slide back 6 mm, raise the rear 10° and draw back another 9 mm along the inclined tray. Lift the assembly clear. Leave the wheels, panels and four kit screws in place.

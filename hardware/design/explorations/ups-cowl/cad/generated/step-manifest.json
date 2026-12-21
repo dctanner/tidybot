@@ -51,7 +51,7 @@
     {
       "id": "chassis",
       "file": "cad/step/chassis.step",
-      "sha256": "220d4a76740c56b363e870947435a17f16db4614a9c9f53d55f85f3109fbf582",
+      "sha256": "4049bf2dfaf6f70664ace059712ac740448cd461ab44b921f6cf9f717006ed41",
       "material": "petg",
       "qty": 1,
       "bed_from_source": [
@@ -85,7 +85,7 @@
         149.55000019726984,
         82.54803713505208
       ],
-      "volume_mm3": 104321.74132357369
+      "volume_mm3": 104136.48704040928
     },
     {
       "id": "camera_house",
@@ -168,7 +168,7 @@
     {
       "id": "ups_adapter",
       "file": "cad/step/ups_adapter.step",
-      "sha256": "c6c36e0bb3f75c2544cf83a6b7260204f52ac5cec59bd3f0b4d6eb4694c41c3e",
+      "sha256": "b96a9f80ca7d95d4bf224986164fa7dfbf9eb86ff7539b909a92eccf64f3b913",
       "material": "petg",
       "qty": 1,
       "bed_from_source": [
@@ -202,16 +202,16 @@
         69.5,
         24.0
       ],
-      "volume_mm3": 8395.837369784185
+      "volume_mm3": 8304.483278479762
     }
   ],
   "generator_sources_sha256": {
     "design/explorations/ups-cowl/tools/cad_cowl.py": "9d9454a53f4c3614825a1ef23021b9b5b5643d0e93b24b9786e090a309ed2ce7",
-    "design/explorations/ups-cowl/tools/cad_frame.py": "522a7688cb3e0bcd4c0985edb028b9ed9326130733abf87d39b942656f312b61",
+    "design/explorations/ups-cowl/tools/cad_frame.py": "610fa26fc48d8076cf2a92b8813f5f36cc1ee6b5852153c126e6625da73122c3",
     "design/explorations/ups-cowl/tools/cad_leads.py": "39190049b4d52964d617106da34fc1b3adfa025ab25a3a79862276086adce332",
     "design/explorations/ups-cowl/tools/cad_tier.py": "ac0f7d18d1946dbfef2c36553f8748dcbb9d8c36eae27127ba309cad1901acf3",
     "design/explorations/ups-cowl/tools/release_step.py": "d519422d7e55dc6021d17ce4d4ced56e3c7a444825e6530b8a187206ce53cacc",
-    "design/explorations/ups-cowl/tools/service_params.py": "c8dfd3a715d0c321597820f61b4e3627ff465d48b3f3935990266cfb3c5817aa",
+    "design/explorations/ups-cowl/tools/service_params.py": "c95988237e9a7fecdcd9307f31960c6faebe2881539658dc1b02a0a02a20a9e2",
     "tools/cad_common.py": "8c498f46bbbace1d85c2e611c650bcd7e2301ab5142b9fd9fc02062d4d27d7bc",
     "tools/cad_custom.py": "9771bf74140e13d5d8eff76d906fa4d3d2ea6700a0add6505f953cb567bc45f7",
     "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",

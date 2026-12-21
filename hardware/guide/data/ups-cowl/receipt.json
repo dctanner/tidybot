@@ -7,11 +7,11 @@
   "tools/guide_study.py": "7ae469fc5006592e201b1c6961f0ebc6d83607b3e858cf3a19b227273888cd42",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "00e452c88475c18f46c16c2deb8eb4ea93eab20ae48360d033ab51155eda4f04",
+ "manifest_sha256": "0df4f739dff242e5d5318f54f3c6567fe5341a92f97769e4f737014a47ee3b78",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "902b30121ac6a1eb88872db268cd8b78eee4d33516ddf6a8ecdfeed5d0768793"
+   "sha256": "9d1c1450d12a906bc1b4c22a2ff3bdd792c4719436d1dcca6e1ef1c46db092ed"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
@@ -30,8 +30,8 @@
   },
   "guide/data/ups-cowl/chassis.stl": {
    "frame": "bed",
-   "sha256": "192f198f01ad81484ed86576608c1d09832fc55972b37713cf67848e39e24a37",
-   "source": "220d4a76740c56b363e870947435a17f16db4614a9c9f53d55f85f3109fbf582"
+   "sha256": "4e4d9d931937d753dc741847dbda26ca5e4384408c6cd3a2c205262713c7683c",
+   "source": "4049bf2dfaf6f70664ace059712ac740448cd461ab44b921f6cf9f717006ed41"
   },
   "guide/data/ups-cowl/hardware.glb": {
    "frame": "robot",
@@ -39,8 +39,8 @@
   },
   "guide/data/ups-cowl/ups_adapter.stl": {
    "frame": "bed",
-   "sha256": "354e121d4e3afd6435bcb6c323f0b68829170595a31a719b6f104924d2a844be",
-   "source": "c6c36e0bb3f75c2544cf83a6b7260204f52ac5cec59bd3f0b4d6eb4694c41c3e"
+   "sha256": "e2b4a31442ce132249f193b0355c0c411c3520c9cc0484b297e0e875ea76297a",
+   "source": "b96a9f80ca7d95d4bf224986164fa7dfbf9eb86ff7539b909a92eccf64f3b913"
   }
  },
  "parts": {

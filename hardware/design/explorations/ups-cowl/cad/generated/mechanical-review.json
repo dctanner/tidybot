@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "00e452c88475c18f46c16c2deb8eb4ea93eab20ae48360d033ab51155eda4f04",
+  "manifest_sha256": "0df4f739dff242e5d5318f54f3c6567fe5341a92f97769e4f737014a47ee3b78",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -17,7 +17,7 @@
   "wall_mm": 2.05,
   "radial_play_mm": 0.45,
   "wheel_wall_cm3": 2.5092,
-  "adapter_cm3": 8.39583736978418,
+  "adapter_cm3": 8.30448327847976,
   "main_braces_cm3": 16.807405264495536,
   "limitations": [
     "No proof of insulation, torque, cable flex, current capacity or cooling. Manufacturer requires acrylic insulating board.",
@@ -809,7 +809,38 @@
       "ok": true
     },
     {
-      "check": "negative: vertical lift catches bridge",
+      "check": "negative: vertical lift catches both shoulders",
+      "ok": true
+    },
+    {
+      "check": "no crossbar between shoulder tips",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pitched tongue / shoulder -1",
+      "ok": true,
+      "gap_mm": 0.3281
+    },
+    {
+      "check": "negative: pull catches shoulder -1",
+      "ok": true
+    },
+    {
+      "check": "negative: lift catches shoulder -1",
+      "ok": true
+    },
+    {
+      "check": "pitched tongue / shoulder 1",
+      "ok": true,
+      "gap_mm": 0.3281
+    },
+    {
+      "check": "negative: pull catches shoulder 1",
+      "ok": true
+    },
+    {
+      "check": "negative: lift catches shoulder 1",
       "ok": true
     },
     {
@@ -1126,6 +1157,11 @@
     },
     {
       "check": "withdraw 8 tilt 10 lift 0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw 8 tilt 10 lift 0 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },

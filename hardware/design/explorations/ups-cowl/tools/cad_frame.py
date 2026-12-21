@@ -67,13 +67,20 @@ def mounting_eye(x,z):
 
 
 def notch():
-    # Bridge the existing rear truss opening, not a solid screw boss.
-    h=HOOK_HALF+.4
-    cap=box(-10.,10.,19.1,20.85,SEAT_Z+HOOK_SLOT,SEAT_Z+HOOK_SLOT+2.3)
-    root=[(x,y,42.) for x in (-1.5,1.5) for y in (20.5,21.5)]
-    ledge=hull_points(root+[(x,y,z) for x in (-h,h) for y,z in
-        [(HOOK_PIVOT+1.5,SEAT_Z),(HOOK_PIVOT,SEAT_Z),(18.9,49.7),(18.9,48.)]])
-    return cap,ledge
+    # Two independent triangular shoulders grow inwards from the truss.
+    # Their undersides follow the tongue. They never meet over the slot.
+    h=HOOK_HALF+.45
+    end=PRONG_GAP/2
+    def z(x):return SEAT_Z+HOOK_SLOT+(HOOK_HALF-x)*HOOK_SLOPE
+    outline=[(h,50.),(6.6,50.),(6.6,53.4),(end,z(end)+2.55),
+             (end,z(end)),(h,z(h))]
+    wire=b.Wire.make_polygon([(x,19.2,v) for x,v in outline])
+    shoulder=b.Solid.extrude(b.Face(wire),(0,1.95,0))
+    # A narrow central rib retains the same pivot and 1.5 mm bearing land.
+    ledge=hull_points([(x,y,v) for x in (-LEDGE_WIDTH/2,LEDGE_WIDTH/2) for y,v in
+        [(20.5,42.),(21.5,42.),(HOOK_PIVOT+1.5,SEAT_Z),(HOOK_PIVOT,SEAT_Z),
+         (18.9,49.7),(18.9,48.)]])
+    return ledge,shoulder,shoulder.mirror(b.Plane.YZ)
 
 
 def carrier_tower():
@@ -84,8 +91,7 @@ def carrier_tower():
     out+=hull_points([(u,v,h) for u in (x-4,x+4) for v,h in
         [(-8.,z-9.75),(GEM_FACE,z-3.25),(GEM_FACE,z+4.),(-10.,z+4.),(-7.6,z-8.25)]])
     out-=cyl(TAP_PILOT_R,PILOT_DEPTH+1,'y',(x,GEM_FACE-1,z))
-    h=HOOK_HALF+.4
-    out-=box(-h,h,16.,23.,49.7,SEAT_Z+HOOK_SLOT)
+    # The hook enters through the existing diamond; no undercut in its sill.
     for piece in notch():out+=piece
     return out
 
@@ -112,11 +118,21 @@ def ups_adapter():
     # Keep the entire underside on the bed. The tongue reaches into the
     # existing truss opening; lifting the tail lets its tip pass below the lip.
     y=UPS_FACE
-    plate=box(-47,47,y,y+6.5,SEAT_Z,PLATE_TOP)
-    t=SEAT_Z+HOOK_WEB
-    section=[(HOOK_TIP,SEAT_Z),(y+.2,SEAT_Z),(y+.2,t),(HOOK_TIP+2.,t),
-             (HOOK_TIP+2.,t+HOOK_RISE),(HOOK_TIP+.65,t+HOOK_RISE),(HOOK_TIP,t+.5)]
-    plate+=b.Solid.extrude(b.Face(b.Wire.make_polygon([(-HOOK_HALF,v,z) for v,z in section])),(2*HOOK_HALF,0,0))
+    plate=box(-47,47,y,y+5.7,SEAT_Z,PLATE_TOP)
+    plate+=hull_points([(x,v,h) for w,v in [(5.,y+5.),(3.,HOOK_PIVOT+1.5)]
+                        for x in (-w,w) for h in (SEAT_Z,PLATE_TOP)])
+    # Truncated V in transverse section. The leading chamfer and upturn
+    # follow both pitches, leaving the entire underside flat on the bed.
+    def section(v,rise):
+        t=SEAT_Z+HOOK_WEB+rise
+        crest=t+(HOOK_HALF-HOOK_CREST)*HOOK_SLOPE
+        # Short lower bevels clear the unmodified truss on the tilted approach.
+        foot=HOOK_HALF-.45
+        return [(x,v,h) for x,h in
+            [(-foot,SEAT_Z),(foot,SEAT_Z),(HOOK_HALF,SEAT_Z+.55),(HOOK_HALF,t),
+             (HOOK_CREST,crest),(-HOOK_CREST,crest),(-HOOK_HALF,t),(-HOOK_HALF,SEAT_Z+.55)]]
+    lip=hull_points(section(HOOK_TIP,.5)+section(HOOK_TIP+.65,HOOK_RISE)+section(HOOK_TIP+2.,HOOK_RISE))
+    plate+=hull_points(section(HOOK_TIP+1.,0.)+section(y+.2,0.))+lip
     arm=box(38.,47.,y,80.,SEAT_Z,PLATE_TOP)+wire_fence()
     x,v=REAR_POINTS[1]
     arm+=hull_points([(u,t,h) for u,t in [(46.,v-12.),(x+3.5,v-3.2),

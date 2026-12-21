@@ -95,7 +95,13 @@ if (['ups-wire-guards','ups-15mm-upper'].includes(P.mountRevision)) {
   for (const id of ['G-01','G-04','G-06','G-08','G-13','G-18']) delete P.steps[id];
   delete P.hardware['F-K30'];
 }
-if (P.mountRevision === 'ups-rear-clips') {
+if (['ups-short-receivers','ups-rear-clips','ups-front-clips','ups-flat-hook'].includes(P.mountRevision)) {
+  for (const id of ['chassis','ups_adapter']) delete P.printed[id];
+  for (const id of ['G-01','G-04','G-06','G-08','G-13','G-18']) delete P.steps[id];
+}
+if (P.mountRevision === 'ups-short-receivers') {
+  P.mountRevision = mountRevision;
+} else if (P.mountRevision === 'ups-rear-clips') {
   // The spring slots changed, not the mating shell or the camera trim.
   delete P.printed.chassis;
   for (const id of ['G-01','G-04','G-08','G-14','G-18']) delete P.steps[id];
