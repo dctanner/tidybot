@@ -83,26 +83,35 @@ def module():
 def design(source=False):
     parts.clear();shapes=load(source)
     add('shell','body_shell','chalk',shapes['body_shell'])
+    add('sleeve','camera_house','chalk',shapes['camera_house'])
+    add('cradle','camera_base','teal',shapes['camera_base'])
+    for x,y in CAM_POSTS:
+        z=FOOT_Z+FOOT_H
+        recess=block(x,y,z,3.5,.78,1.35)+block(x,y,z,.78,3.5,1.35)
+        add('cameraFix','Housing to stack frame · K30','brass',self_tapper(x,y,z,up=False)-recess)
+    add('usb','Slim right angle USB-C and lead','carbon',elbow())
     add('base','chassis','chalk',shapes['chassis'])
     add('plate','ups_adapter','teal',shapes['ups_adapter'])
     for x,y in REAR_POINTS:
         driver=block(x,y,PLATE_TOP,3.5,.78,1.35)+block(x,y,PLATE_TOP,.78,3.5,1.35)
         add('tap','Countersunk thread-former','brass',self_tapper(x,y,PLATE_TOP,up=False)-driver)
     module()
-    for x,y in PI_HOLES:add('boards','M2.5 upper collar','ink',pin(x,y,DDSM_FACE+2.4,2.5,1.2))
     for name,g,c,v,f,metal in existing_review():
         if g in ('drive','mount','lead','casterTap'):
             if name.startswith('Caster ') and v[:,1].mean()>0:continue
+            if name.startswith('Caster ') or g=='casterTap':v=v+CASTER_SHIFT
             color='tire' if c==0x192734 else 'metal' if metal else 'carbon' if g=='mount' else f'{c:06x}'
             if g=='lead':color='ribbon'
             add('wire' if g=='lead' else 'drive',name,color,(v,f))
         elif g in ('boards','brass','washer','screw','bottom'):
-            add('boards',name,'brass' if g=='brass' else 'metal' if g in ('screw','bottom') else f'{c:06x}',(v,f))
+            add('boards',name,'brass' if g=='brass' else 'metal' if g in ('screw','bottom') else f'{c:06x}',(v+[0,STACK_SHIFT,0],f))
         elif g=='motor':
             add(g,name,'brass' if name=='Lift horn' else 'carbon',(v@TILT[:3,:3].T+TILT[:3,3],f))
         elif g=='arm':
             add(g,name,'chalk' if c==0xe4e6e4 else 'carbon',(v+LIFT-ref.LIFT,f))
-        elif g=='camera':add('camera',name,f'{c:06x}',(v+[0,CAM_FACE+79.5,CAM_Z-99.7],f))
+        elif g=='camera':
+            shape=camera() if name=='Gemini 335' else (v+[0,CAM_FACE+79.5,CAM_Z-99.7],f)
+            add('camera',name,'nickel' if name=='M3 x 6' else f'{c:06x}',shape)
         elif g=='shell' and name!='body_shell':add('switch',name,'metal' if name.startswith('blade') else 'dark',(v+[SWITCH[0]-49,TAIL-84,SWITCH[1]-106],f))
 
 
@@ -127,6 +136,11 @@ def package():
     keys=','.join(':'.join(reversed(s.split(' as '))) for s in exports.split('}')[0].split(','))
     lib='/*'+(HW/'guide/vendor/LICENSE-three.txt').read_text()+'*/\n'+src+';return {'+keys+'};'
     page=(HERE/'viewer.in').read_text().replace('__THREE__',lib).replace('__META__',json.dumps(meta))
+    manifest=json.loads((ROOT/'cad/generated/step-manifest.json').read_text())
+    pose=next(p['bed_from_source'] for p in manifest['parts'] if p['id']=='body_shell')
+    # The scene uses mm with the origin at the centre of the print plate.
+    bed=move(-90,-90)@np.array(pose)
+    page=page.replace('__BED__',json.dumps(bed.flatten().tolist()))
     page=page.replace('__DATA__',base64.b64encode(zlib.compress(payload,9)).decode())
     (HERE/'Cowl-and-UPS.html').write_text(page)
 

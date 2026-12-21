@@ -20,14 +20,17 @@ MANIFEST=ROOT/'cad/generated/step-manifest.json'
 
 
 def build(name):
-    from cad_cowl import shell
-    from cad_frame import chassis,ups_adapter
-    return {'body_shell':shell, 'chassis':chassis,'ups_adapter':ups_adapter}[name]()
+    from cad_cowl import shell,camera_house
+    from cad_frame import chassis,ups_adapter,camera_base
+    return {'body_shell':shell,'camera_house':camera_house,'camera_base':camera_base,
+            'chassis':chassis,'ups_adapter':ups_adapter}[name]()
 
 
 def orient(name,shape):
-    # Rest the shell on its rear wall, away from the curved camera hood.
-    rot=native.RXM90 if name=='body_shell' else np.eye(3)
+    from service_params import PITCH_ROT
+    # Undo the roof pitch before inversion so the full top sits on Z0.
+    rot={'body_shell':np.diag([1.,-1.,-1.])@PITCH_ROT[:3,:3].T,
+         'camera_house':native.RXM90}.get(name,np.eye(3))
     t=np.eye(4);t[:3,:3]=rot
     lo,hi=native.bounds(xf(shape,t))
     t[:3,3]=[90-(lo[0]+hi[0])/2,90-(lo[1]+hi[1])/2,-lo[2]]

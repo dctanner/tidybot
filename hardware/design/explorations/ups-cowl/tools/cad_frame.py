@@ -4,7 +4,8 @@ from service_params import *
 from cad_custom import rear_caster_boss
 from cad_wheels import wheel_floor_relief,FOOT_Y,FOOT_X
 from cad_locks import floor_windows
-from cad_stack import pi_supports
+from cad_stack import pi_supports,gemini_holder
+from cad_hat_mount import BEARING,TOP
 from cad_pi5 import PI_HOLES,PI_SEAT
 from cad_hat_mount import bottom_fixing,HEAD_POCKET_R,CLEAR_R
 from cad_shoulder import (tower_to_robot,servo_screw_axes,_teardrop_x,cable_notch,
@@ -17,12 +18,12 @@ def tower():
     # the arm follow the same transform as the case-width opening in the roof.
     def level(z):
         return xf(rrect_wire(-21.3,20.4,-11.7,19.7,HOUSING_R,z),TILT).wires()[0]
-    body=b.Solid.make_loft([rrect_wire(-22,22,-14.5,23.,6.,22.6),
-        rrect_wire(-22,22,-14.5,23.,6.,31.),rrect_wire(-18.55,18.55,-12.4,20.5,6.5,61.),
-        rrect_wire(-18.8,18.8,-11.5,20.5,6.,72.),level(100.),level(TOWER_RIM_Z)],ruled=True)
-    core=b.Solid.make_loft([rrect_wire(-20,20,-12.5,21,4,23),
-        rrect_wire(-20,20,-12.5,21,4,31),rrect_wire(-16.4,16.4,-10.,18.,4,61),
-        rrect_wire(-16.5,16.5,-8.,17.8,4.,84)],ruled=True)
+    body=b.Solid.make_loft([rrect_wire(-22,22,-9.1,23.,6.,22.6),
+        rrect_wire(-22,22,-9.1,23.,6.,31.),rrect_wire(-18.55,18.55,-9.1,20.5,6.5,61.),
+        rrect_wire(-18.8,18.8,-9.1,20.5,6.,72.),level(100.),level(TOWER_RIM_Z)],ruled=True)
+    core=b.Solid.make_loft([rrect_wire(-20,20,-7.1,21,4,23),
+        rrect_wire(-20,20,-7.1,21,4,31),rrect_wire(-16.4,16.4,-6.9,18.,4,61),
+        rrect_wire(-16.5,16.5,-6.5,17.8,4.,84)],ruled=True)
     core &= hull_points([(x,y,z) for x in (-30,30) for y,z in
                          [(-18,20),(-18,59),(5,82),(25,61),(25,20)]])
     cuts=[core]+[tower_to_robot(t) for t in truss_windows() if t.bounding_box().max.Z<73]
@@ -97,19 +98,37 @@ def ups_adapter():
     return plate
 
 
+def camera_base():
+    # Reuse the four lands, head rebates, diagonals and cross-link of the
+    # original PCB-stack holder. The old tower tie and uprights cannot follow
+    # the shifted stack: trim above the rails and behind the last screw.
+    rails=gemini_holder() & box(-61,34,-78,-21.2,BEARING-.2,TOP)
+    base=rails.translate((0,STACK_SHIFT,0))
+    for x,y in CAM_POSTS:
+        base+=rrect_prism(x-6,x+6,y-6,y+6,2.,TOP-.4,FOOT_Z)
+        base-=cyl(TAP_PILOT_R,PILOT_DEPTH+1,at=(x,y,FOOT_Z-PILOT_DEPTH))
+    # Keep the jacket clear of the left rail on its way down to the PCB.
+    base+=rrect_prism(CORD_X-6,CORD_X+6,PORT_Y-6.,PORT_Y-2.,1.6,BEARING,TOP)
+    base-=cyl(3.,6.,at=(CORD_X,PORT_Y,BEARING-.5))
+    base-=box(CORD_X-3,CORD_X+3,PORT_Y,PORT_Y+4.,BEARING-.5,TOP+.5)
+    return base
+
+
 def chassis():
-    floor=floor_windows(rrect_prism(-81.1,81.1,-80.8,81.1,21.1,20.,23.)-wheel_floor_relief())
+    floor=floor_windows(rrect_prism(-81.1,81.1,FLOOR_Y,81.1,21.1,20.,23.)-wheel_floor_relief())
     # Retain main's side locks, not its cover latch cutouts.
     floor+=box(23.5,30.5,46.5,51.5,20.,23.)+box(-30.5,-23.5,46.5,51.5,20.,23.)
-    caster=rear_caster_boss() & box(-30,30,-80.6,-35,22,36)
+    caster=rear_caster_boss().translate(CASTER_SHIFT) & box(-30,30,FLOOR_Y,-24,22,36)
     spar=backstop()
-    body=union([floor,caster,carrier_tower(),*pi_supports(),spar,spar.mirror(b.Plane.YZ),
+    seats=[p.translate((0,STACK_SHIFT,0)) for p in pi_supports()]
+    body=union([floor,caster,carrier_tower(),*seats,spar,spar.mirror(b.Plane.YZ),
                 *[service_post(x,y) for x,y in REAR_POINTS]])
-    cuts=[cyl(CASTER_RECESS_R,8,at=(0,-62,19.))]
-    for x,y in ref.CASTER_PTS:cuts.append(cyl(TAP_PILOT_R,6.8,at=(x,y,26)))
+    cuts=[cyl(CASTER_RECESS_R,8,at=(CASTER_X,CASTER_Y,19.))]
+    for x,y in ref.CASTER_PTS:cuts.append(cyl(TAP_PILOT_R,6.8,at=(x+CASTER_X,y+CASTER_SHIFT[1],26)))
     for x,y in PI_HOLES:
         underside,seat,_=bottom_fixing(x,y)
-        cuts.append(cyl(HEAD_POCKET_R,seat-underside+1,at=(x,y,underside-1)))
+        y+=STACK_SHIFT
+        cuts.append(cyl(HEAD_POCKET_R,seat-19.,at=(x,y,19.)))
         cuts.append(cyl(CLEAR_R,PI_SEAT-seat+2,at=(x,y,seat-1)))
     for s in (-1,1):
         for y in FOOT_Y:cuts.append(cyl(1.7,5,at=(s*FOOT_X,y,19)))

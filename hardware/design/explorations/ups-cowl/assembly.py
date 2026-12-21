@@ -20,23 +20,26 @@ def export(dest):
         shape.color=b.Color(*[int(color[i:i+2],16)/255 for i in (0,2,4)])
         children.append(shape)
     white='eeeae2';metal='b1b8be';dark='28333c';gold='cb9b55'
-    for n,s in load().items():add(n,s,'137b7e' if n=='ups_adapter' else white)
+    for n,s in load().items():add(n,s,'137b7e' if n in ('ups_adapter','camera_base') else white)
     for j,(x,y) in enumerate(REAR_POINTS):
         add('K30 service screw '+str(j+1),self_tapper(x,y,PLATE_TOP,up=False),gold)
+    for j,(x,y) in enumerate(CAM_POSTS):
+        add('Internal K30 housing screw '+str(j+1),self_tapper(x,y,FOOT_Z+FOOT_H,up=False),gold)
     for n,s in stack_fasteners().items():add(n,s,gold if 'brass' in n else metal)
     for s,side in [(-1,'left'),(1,'right')]:
         add('wheel_mount_'+side,wheel_mount(side),dark)
         add('Motor wheel '+side,cyl(37.25,20,'x',(s*67.5-10,34,35.25)),'1a2331')
         add('Wheel cable '+side,dressed_lead(side).solids()[0],'df8629')
         add('Wheel connector '+side,box(*((30.84,35.36) if s>0 else (-35.36,-30.84)),29.1,38.9,52.71,59.61),'df8629')
-    add('Front caster',next(iter(caster_envelopes().values())),metal)
+    add('Front caster',next(iter(caster_envelopes().values())).translate(CASTER_SHIFT),metal)
     for n,(s,c) in visual().items():add(n,s.translate((SWITCH[0]-49,TAIL-84,SWITCH[1]-106)),dark)
     for name,w,y0,y1,z,h,c in [('Pi_5',85,-78,-22,PI_SEAT,1.276,'257a59'),('Servo_HAT',65,-78,-21,SERVO_TOP-1.6,1.6,'235c85'),('DDSM_HAT',85,-79,-22,DDSM_FACE,1.6,'225575')]:
         pcb=rrect_prism(PI_X0,PI_X0+w,y0+PI_STACK_Y,y1+PI_STACK_Y,2.6,z,z+h)
         for x,y in PI_HOLES:pcb-=cyl(1.45,4,at=(x,y,z-1))
-        add(name+' outline',pcb,c)
-    add('P2 allowance',box(-47.556,3.744,-76.253,-69.653,81.076,86.176),dark)
+        add(name+' outline',pcb.translate((0,STACK_SHIFT,0)),c)
+    add('P2 allowance',box(-47.556,3.744,-76.253,-69.653,81.076,86.176).translate((0,STACK_SHIFT,0)),dark)
     add('Gemini 335',camera(),'162733')
+    add('Right angle USB allowance',elbow(),dark)
     for x in CAM_SCREWS:
         add('Gemini fixing '+str(x),cyl(1.5,6,'y',(x,BACK-3,CAM_Z))+cyl(2.8,1.7,'y',(x,BACK+3,CAM_Z)),gold)
     add('UPS board only',ups_plate(UPS_Z,UPS_Z+1.6),dark)

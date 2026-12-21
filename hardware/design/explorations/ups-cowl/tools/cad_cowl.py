@@ -1,64 +1,46 @@
-"""Continuous PETG body with a raked nose and integral camera brow."""
+"""One-piece roof-down shell, straight sloping front and an independent sleeve."""
 from functools import lru_cache
 from service_params import *
-from cad_common import trim_above
 from cad_shell import _boss
 from cad_locks import shell_hooks
 from cad_shoulder import tower_to_robot
+from cad_fixings import countersink
 from params import HOUSING_X,HOUSING_Y,HOUSING_R
+
+LEAD=math.radians(38.)
 
 
 def inset(r,w,t):
-    h=BEVEL+r/math.sqrt(2)
+    h=BEVEL+r*math.sin(LEAD)
     if w>=h:return t
-    if w<=BEVEL+t/math.sqrt(2):return BEVEL+r*(1-1/math.sqrt(2))+t*math.sqrt(2)-w
+    if w<=BEVEL+t*math.sin(LEAD):
+        return r*(1-math.cos(LEAD))+(BEVEL-w)*math.tan(LEAD)+t/math.cos(LEAD)
     return r-math.sqrt(max(0.,(r-t)**2-(h-w)**2))
 
 
 def nose_y(w,t=0.):
-    # Original front normal is perpendicular to the roof. Roll smoothly
-    # into a vertical foot rather than cutting through the caster socket.
-    f=NOSE+C*inset(RADII[1],w,t)+w*S
-    stop=LOW_NOSE+t
-    d=f-stop;blend=1.6
-    if abs(d)>=blend:return min(f,stop)
-    return stop-(blend-d)**2/(4*blend)
+    # Constant roof-frame coordinate after the R16 blend: the entire
+    # face below it is planar, not a spline or a second skirt.
+    return C*(NOSE+inset(FRONT_R,w,t))+S*w
 
 
 def ring(w,t):
-    side,front,rear=[inset(r,w,t) for r in RADII]
-    a=(nose_y(w,t)-S*w)/C
+    side,rear=[inset(r,w,t) for r in (SIDE_R,REAR_R)]
+    a=NOSE+inset(FRONT_R,w,t)
     end=(TAIL-rear-S*w)/C
-    return rrect_wire(-84+side,84-side,a,end,R_PLAN-max(side,front,rear),-w)
+    return rrect_wire(-84+side,84-side,a,end,R_PLAN-max(side,rear),-w)
 
 
 @lru_cache(None)
 def skin(t):
-    middle=(LOW_NOSE+t-NOSE-C*t)/S
-    stations=sorted({t,BEVEL+t/math.sqrt(2.),*[BEVEL+r/math.sqrt(2.) for r in RADII],middle-1.6/S,middle+1.6/S,142.})
+    stations=sorted({t,BEVEL+t*math.sin(LEAD),142.,
+                     *[BEVEL+r*math.sin(LEAD) for r in (FRONT_R,SIDE_R,REAR_R)]})
     sections=[]
     for a,c in zip(stations,stations[1:]):
-        linear=a==stations[0] or c==stations[-1] or (a>22 and c<=middle-1.6/S)
+        linear=a==stations[0] or c==stations[-1]
         heights=[a,c] if linear else np.linspace(a,c,8)
         sections.append(b.Solid.make_loft([ring(w,t) for w in heights],ruled=linear))
     return xf(union(sections),move(z=MID)@PITCH_ROT)
-
-
-def bonnet_ring(y,w,top,r,t):
-    # Transverse sections. The low portion is swallowed by the shell cavity.
-    return rrect_wire(-w+t,w-t,68.,top-t,r-t,-y).rotate(b.Axis.X,90)
-
-
-def bonnet(t):
-    # A soft leading lip, then a large roll down behind the level sensor.
-    # Keep a full-height straight zone around its side USB connection.
-    stations=[(POD_NOSE+t,55.8+t*.6,119.1+t*.35,11.),(-84.65,58.,120.2,12.),
-              (-80.,59.6,120.65,13.),(-69.,60.4,120.7,12.5),(-55.,60.2,120.55,12.5),
-              (-48.,58.6,119.9,13.),(-42.,57.5,118.,12.),(-36.,55.,113.7,11.),
-              (-31.,51.,106.,10.),(-27.5,46.,96.,9.),(-25.5,40.,86.,8.)]
-    # Terminate inside the curved nose: below this junction an extended
-    # loft would emerge again as a small ledge on the inward-raked face.
-    return trim_above(b.Solid.make_loft([bonnet_ring(*station,t) for station in stations]),77.5)
 
 
 def shoulder_cut():
@@ -68,24 +50,54 @@ def shoulder_cut():
     return xf(hole+notch,TILT)
 
 
-def camera_ears():
+def jacket(offset,start,end):
+    return facade(0,CAM_Z,CAM_WIDTH+2*offset,CAM_HEIGHT+2*offset,CAM_RADIUS+offset,start,end)
+
+
+def camera_house():
+    # Square lower outside corners extend just below the roof. Keep both
+    # upper rounds and the four internal radii of the camera fit unchanged.
+    w=CAM_WIDTH/2+COWL_OFFSET
+    bottom=CAM_Z-CAM_HEIGHT/2-COWL_OFFSET
+    outer=jacket(COWL_OFFSET,POD_NOSE,BACK+CAM_GRIP)
+    outer+=box(-w,w,POD_NOSE,BACK+CAM_GRIP,bottom,CAM_Z)
+    body=outer
+    for x,y in CAM_POSTS:
+        body+=box(x-6,x+6,y-6,BACK+CAM_GRIP,FOOT_Z,bottom+.3)
+    body-=jacket(CAM_PLAY,POD_NOSE-1,BACK)
     for x in CAM_SCREWS:
-        ear=facade(x,109,13,21,3.,BACK,BACK+3.)
-        ear-=cyl(1.7,6,'y',(x,BACK-1,CAM_Z))
-        yield ear
+        body-=cyl(1.7,6,'y',(x,BACK-1,CAM_Z))
+    for x,y in CAM_POSTS:
+        # Fit through the empty sleeve with a right-angle ratchet. The
+        # countersunk heads sit .15 below the floor, out of the camera path.
+        body-=cyl(3.15,3.,at=(x,y,FOOT_Z+FOOT_H))
+        body-=cyl(1.7,5,at=(x,y,FOOT_Z-1))
+        body-=countersink(x,y,FOOT_Z+FOOT_H,up=False)
+    # Feed the compact elbow edge-on through the rear before placing the
+    # Gemini. Its recessed side socket leaves both outside cheeks intact.
+    body-=facade(CORD_X,CAM_Z,6.8,18.6,3.2,BACK-2,BACK+4)
+    lead=cyl(NOTCH_R,20.,at=(CORD_X,PORT_Y,84.))
+    lead+=box(CORD_X-THROAT/2,CORD_X+THROAT/2,PORT_Y,BACK+4.,84.,104.)
+    body-=lead
+    return body
 
 
 def shell():
-    outside=skin(0.)+bonnet(0.)
-    inside=skin(WALL)+bonnet(WALL)
-    body=trim_above(outside-inside,HEM)
+    body=(skin(0.)-skin(WALL))&box(-90,90,-95,90,HEM,130)
+    # The stack mount and its four screw heads stay below the roof.
+    play=HOUSING_GAP
+    w=CAM_WIDTH/2+COWL_OFFSET+play
+    opening=rrect_prism(-w,w,POD_NOSE-play,BACK+CAM_GRIP+play,play,76.,128.)
+    # Local relief only for the two rear M3 heads as the roof lifts.
+    for x in CAM_SCREWS:
+        opening+=rrect_prism(x-3.45,x+3.45,BACK,BACK+CAM_GRIP+2.4,.6,76.,128.)
+    body-=opening
     body+=shell_hooks(union(_boss('x',-47.5,-s,23)[0] for s in (-1,1)))
     body-=shoulder_cut()
-    # A single open window; no glazing, separate front panel or pod cover.
-    body-=facade(0,CAM_Z,94.,27.,6.9,-96.,-80.)
-    for ear in camera_ears():body+=ear & outside
     x,z=SWITCH
-    body-=cyl(10.1,10,'y',(x,TAIL-6,z))+box(x-1.1,x+1.1,TAIL-6,TAIL+4,z,z+11)
+    key=hull_points([(u,y,v) for u in (x-1.1,x+1.1) for y in (TAIL-5,TAIL+1)
+                     for v in (z,z+11.+(y-TAIL+WALL)*.24)])
+    body-=cyl(10.1,10,'y',(x,TAIL-6,z))+key
     for x in (-28.,-20.,-12.,-4.,4.,12.,20.,28.):
         body-=facade(x,99.,4.6,20.,2.29,TAIL-11,TAIL+4)
     return body

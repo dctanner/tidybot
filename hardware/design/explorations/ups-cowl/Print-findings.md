@@ -8,112 +8,57 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 
 | Part | Exit | Fail | Warn |
 |---|---:|---:|---:|
-| `body_shell` | 1 | 65 | 16 |
-| `chassis` | 0 | 0 | 12 |
+| `body_shell` | 0 | 0 | 25 |
+| `chassis` | 0 | 0 | 11 |
+| `camera_house` | 0 | 0 | 0 |
+| `camera_base` | 0 | 0 | 0 |
 | `ups_adapter` | 0 | 0 | 1 |
 
 ## body_shell
 
 | Rule | Severity | Value | Location | Finding |
 |---|---|---|---|---|
-| `floating` | fail | 88.5 | [110.95, 122.0, 88.49] | a region's first layer sits on air, 88.5mm up with nothing below |
-| `floating` | fail | 67.6 | [71.9, 125.8, 67.58] | a region's first layer sits on air, 67.6mm up with nothing below |
-| `floating` | fail | 67.6 | [107.2, 125.8, 67.58] | a region's first layer sits on air, 67.6mm up with nothing below |
-| `floating` | fail | 68.8 | [113.8, 125.58, 68.81] | a region's first layer sits on air, 68.8mm up with nothing below |
-| `floating` | fail | 114.4 | [51.58, 117.3, 114.39] | a region's first layer sits on air, 114.4mm up with nothing below |
-| `floating` | fail | 114.4 | [128.42, 117.3, 114.39] | a region's first layer sits on air, 114.4mm up with nothing below |
-| `floating` | fail | 171.4 | [49.9, 111.89, 171.4] | a region's first layer sits on air, 171.4mm up with nothing below |
-| `floating` | fail | 171.4 | [130.1, 111.89, 171.4] | a region's first layer sits on air, 171.4mm up with nothing below |
-| `floating` | fail | 136.8 | [106.0, 137.19, 136.8] | a region's first layer sits on air, 136.8mm up with nothing below |
-| `floating` | fail | 136.8 | [106.0, 122.19, 136.8] | a region's first layer sits on air, 136.8mm up with nothing below |
-| `floating` | fail | 136.8 | [109.0, 119.19, 136.8] | a region's first layer sits on air, 136.8mm up with nothing below |
-| `floating` | fail | 136.8 | [116.0, 119.19, 136.8] | a region's first layer sits on air, 136.8mm up with nothing below |
-| `floating` | fail | 136.8 | [119.0, 122.19, 136.8] | a region's first layer sits on air, 136.8mm up with nothing below |
-| `floating` | fail | 136.8 | [119.0, 137.19, 136.8] | a region's first layer sits on air, 136.8mm up with nothing below |
-| `floating` | fail | 136.8 | [61.0, 137.19, 136.8] | a region's first layer sits on air, 136.8mm up with nothing below |
-| `floating` | fail | 136.8 | [61.0, 122.19, 136.8] | a region's first layer sits on air, 136.8mm up with nothing below |
-| `floating` | fail | 136.8 | [64.0, 119.19, 136.8] | a region's first layer sits on air, 136.8mm up with nothing below |
-| `floating` | fail | 136.8 | [71.0, 119.19, 136.8] | a region's first layer sits on air, 136.8mm up with nothing below |
-| `floating` | fail | 136.8 | [74.0, 122.19, 136.8] | a region's first layer sits on air, 136.8mm up with nothing below |
-| `floating` | fail | 136.8 | [74.0, 137.19, 136.8] | a region's first layer sits on air, 136.8mm up with nothing below |
-| `floating` | fail | 128.5 | [163.5, 43.7, 128.5] | a region's first layer sits on air, 128.5mm up with nothing below |
-| `floating` | fail | 128.5 | [163.5, 57.7, 128.5] | a region's first layer sits on air, 128.5mm up with nothing below |
-| `floating` | fail | 128.5 | [16.5, 43.7, 128.5] | a region's first layer sits on air, 128.5mm up with nothing below |
-| `floating` | fail | 128.5 | [16.5, 57.7, 128.5] | a region's first layer sits on air, 128.5mm up with nothing below |
-| `floating` | fail | 130.5 | [168.7, 39.05, 130.5] | a region's first layer sits on air, 130.5mm up with nothing below |
-| `floating` | fail | 130.5 | [164.35, 39.05, 130.5] | a region's first layer sits on air, 130.5mm up with nothing below |
-| `floating` | fail | 130.5 | [163.32, 40.24, 130.5] | a region's first layer sits on air, 130.5mm up with nothing below |
-| `floating` | fail | 130.5 | [163.32, 40.7, 130.5] | a region's first layer sits on air, 130.5mm up with nothing below |
-| `floating` | fail | 130.5 | [11.3, 39.05, 130.5] | a region's first layer sits on air, 130.5mm up with nothing below |
-| `floating` | fail | 130.5 | [15.65, 39.05, 130.5] | a region's first layer sits on air, 130.5mm up with nothing below |
-| `floating` | fail | 130.5 | [16.68, 40.24, 130.5] | a region's first layer sits on air, 130.5mm up with nothing below |
-| `floating` | fail | 130.5 | [16.68, 40.7, 130.5] | a region's first layer sits on air, 130.5mm up with nothing below |
-| `overhang` | fail | 73.9 | [33.53, 137.56, 140.68] | 74deg unsupported over 1259.6mm2, limit 45deg |
-| `overhang` | fail | 72.5 | [90.0, 141.23, 140.68] | 73deg unsupported over 6401.8mm2, limit 45deg |
-| `overhang` | fail | 73.9 | [146.47, 137.56, 140.68] | 74deg unsupported over 1259.6mm2, limit 45deg |
-| `overhang` | fail | 79.7 | [112.38, 123.18, 88.71] | 80deg unsupported over 6.8mm2, limit 45deg |
-| `overhang` | fail | 69.9 | [13.31, 131.81, 10.2] | 70deg unsupported over 376.0mm2, limit 45deg |
-| `overhang` | fail | 69.9 | [90.0, 132.82, 4.61] | 70deg unsupported over 1500.2mm2, limit 45deg |
-| `overhang` | fail | 69.9 | [166.69, 131.81, 10.2] | 70deg unsupported over 376.0mm2, limit 45deg |
-| `overhang` | fail | 52.0 | [35.53, 135.78, 139.33] | 52deg unsupported over 978.8mm2, limit 45deg |
-| `overhang` | fail | 52.0 | [144.47, 135.78, 139.33] | 52deg unsupported over 978.8mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [12.94, 120.44, 7.13] | 90deg unsupported over 315.4mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [13.03, 113.62, 6.92] | 90deg unsupported over 190.3mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [13.03, 101.95, 6.92] | 90deg unsupported over 681.1mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [13.03, 65.1, 6.92] | 90deg unsupported over 2018.4mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [167.06, 120.44, 7.13] | 90deg unsupported over 315.4mm2, limit 45deg |
-| `overhang` | fail | 89.1 | [14.87, 102.48, 166.68] | 89deg unsupported over 282.5mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [112.5, 129.15, 136.8] | 90deg unsupported over 238.7mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [67.5, 129.15, 136.8] | 90deg unsupported over 238.7mm2, limit 45deg |
-| `overhang` | fail | 89.1 | [165.13, 102.48, 166.68] | 89deg unsupported over 282.5mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [166.97, 65.1, 6.92] | 90deg unsupported over 2018.4mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [165.27, 50.26, 161.18] | 90deg unsupported over 885.7mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [14.73, 50.26, 161.18] | 90deg unsupported over 885.7mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [166.97, 101.95, 6.92] | 90deg unsupported over 681.1mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [166.97, 113.62, 6.92] | 90deg unsupported over 190.3mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [165.27, 73.66, 161.57] | 90deg unsupported over 609.7mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [168.03, 54.98, 128.5] | 90deg unsupported over 175.6mm2, limit 45deg |
-| `overhang` | fail | 79.7 | [14.63, 91.88, 164.56] | 80deg unsupported over 282.4mm2, limit 45deg |
-| `overhang` | fail | 79.7 | [14.73, 85.14, 163.24] | 80deg unsupported over 177.2mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [14.73, 73.66, 161.57] | 90deg unsupported over 609.7mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [11.97, 54.98, 128.5] | 90deg unsupported over 175.6mm2, limit 45deg |
-| `overhang` | fail | 79.7 | [165.37, 91.88, 164.56] | 80deg unsupported over 282.4mm2, limit 45deg |
-| `overhang` | fail | 79.7 | [165.27, 85.14, 163.24] | 80deg unsupported over 177.2mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [166.31, 41.34, 130.5] | 90deg unsupported over 22.2mm2, limit 45deg |
-| `overhang` | fail | 90.0 | [13.69, 41.34, 130.5] | 90deg unsupported over 22.2mm2, limit 45deg |
-| `bed_bevel` | warn | 256.54 | [135.07, 121.68, 0.3] | 73deg face meets the build plate over 256.5mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 28.97 | [113.9, 121.68, 0.3] | 73deg face meets the build plate over 29.0mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 28.97 | [105.94, 121.68, 0.3] | 73deg face meets the build plate over 29.0mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 28.97 | [97.98, 121.68, 0.3] | 73deg face meets the build plate over 29.0mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 28.97 | [90.0, 121.68, 0.3] | 73deg face meets the build plate over 29.0mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 28.97 | [82.02, 121.68, 0.3] | 73deg face meets the build plate over 29.0mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 28.97 | [74.06, 121.68, 0.3] | 73deg face meets the build plate over 29.0mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 28.97 | [66.1, 121.68, 0.3] | 73deg face meets the build plate over 29.0mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 256.54 | [44.93, 121.68, 0.3] | 73deg face meets the build plate over 256.5mm2, which is polish on the first layer |
-| `hole_ceiling` | warn | 3.4 | [112.5, 125.39, 136.8] | a 3.4mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 3.4 | [67.5, 125.39, 136.8] | a 3.4mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `min_wall` | warn | 0.036 | [38.29, 137.75, 129.68] | 0.04mm section, under the 1.00mm this printer lays down reliably |
-| `overhang` | warn | 35.3 | [89.55, 120.76, 102.04] | 35mm bridge over 84.7mm2, past the 30mm this printer spans |
-| `overhang` | warn | 109.7 | [90.0, 112.01, 171.4] | 110mm bridge over 1449.6mm2, past the 30mm this printer spans |
-| `overhang` | warn | 120.0 | [90.0, 51.06, 167.4] | 120mm bridge over 2990.6mm2, past the 30mm this printer spans |
-| `sliver` | warn | 0.048 | [78.0, 109.69, 1.2] | 16 faces under 1.0mm2, 0 accounted for |
+| `bed_bevel` | warn | 243.03 | [10.4, 90.04, 0.75] | 38deg face meets the build plate over 243.0mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 50.99 | [15.4, 165.93, 0.75] | 38deg face meets the build plate over 51.0mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 48.49 | [15.4, 14.14, 0.75] | 31deg face meets the build plate over 48.5mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 238.11 | [90.0, 170.93, 0.75] | 38deg face meets the build plate over 238.1mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 220.04 | [90.0, 9.15, 0.75] | 31deg face meets the build plate over 220.0mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 50.99 | [164.6, 165.93, 0.75] | 38deg face meets the build plate over 51.0mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 48.49 | [164.6, 14.14, 0.75] | 38deg face meets the build plate over 48.5mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 243.03 | [169.6, 90.04, 0.75] | 38deg face meets the build plate over 243.0mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 2.11 | [42.11, 125.77, 1.22] | 4deg face meets the build plate over 2.1mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 2.11 | [42.11, 161.41, 1.18] | 10deg face meets the build plate over 2.1mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 52.56 | [53.27, 125.6, 1.2] | 10deg face meets the build plate over 52.6mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 231.72 | [90.0, 161.58, 1.2] | 10deg face meets the build plate over 231.7mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 2.11 | [137.89, 161.41, 1.18] | 4deg face meets the build plate over 2.1mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 2.3 | [64.23, 123.91, 1.22] | 4deg face meets the build plate over 2.3mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 13.9 | [67.5, 123.72, 1.2] | 10deg face meets the build plate over 13.9mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 2.11 | [137.89, 125.77, 1.22] | 10deg face meets the build plate over 2.1mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 2.3 | [70.77, 123.91, 1.22] | 10deg face meets the build plate over 2.3mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 52.56 | [126.73, 125.6, 1.2] | 10deg face meets the build plate over 52.6mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 92.93 | [90.0, 125.6, 1.2] | 10deg face meets the build plate over 92.9mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 2.3 | [115.77, 123.91, 1.22] | 10deg face meets the build plate over 2.3mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 13.9 | [112.5, 123.72, 1.2] | 10deg face meets the build plate over 13.9mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 2.3 | [109.23, 123.91, 1.22] | 4deg face meets the build plate over 2.3mm2, which is polish on the first layer |
+| `concave_cosmetic` | warn | 0.73 | [90.0, 169.4, 2.69] | 0.7mm strip sitting in a concave junction over 91.7mm2, which is polish where a structural chamfer belongs |
+| `min_wall` | warn | 0.874 | [16.31, 151.13, 74.36] | 0.87mm section, under the 1.00mm this printer lays down reliably |
+| `sliver` | warn | 0.048 | [62.0, 8.63, 30.1] | 16 faces under 1.0mm2, 0 accounted for |
 
 ## chassis
 
 | Rule | Severity | Value | Location | Finding |
 |---|---|---|---|---|
-| `hole_ceiling` | warn | 2.9 | [39.0, 16.95, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 2.9 | [39.0, 65.95, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 2.5 | [83.94, 24.35, 7.0] | a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 5.4 | [97.0, 16.95, 7.0] | a 5.4mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 2.5 | [96.06, 24.35, 7.0] | a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 2.5 | [90.0, 34.85, 7.0] | a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 2.9 | [97.0, 65.95, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 2.9 | [97.0, 16.95, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `min_wall` | warn | 0.86 | [145.54, 160.46, 2.8] | 0.86mm section, under the 1.00mm this printer lays down reliably |
-| `overhang` | warn | 35.2 | [89.83, 28.12, 7.0] | 35mm bridge over 935.5mm2, past the 30mm this printer spans |
-| `sliver` | warn | 0.071 | [38.4, 163.85, 31.9] | 8 faces under 1.0mm2, 0 accounted for |
-| `warp_risk` | warn | 4 | [168.29, 160.36, 0.0] | 4 sharp corners on a 20856mm2 first layer; contraction peels them as the print cools. Round plan corners past 8mm, rib the floor instead of a solid slab, and print with a brim |
+| `hole_ceiling` | warn | 2.9 | [39.0, 19.98, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.9 | [39.0, 68.98, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 5.4 | [97.0, 19.98, 7.0] | a 5.4mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.5 | [88.44, 30.63, 7.0] | a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.5 | [100.56, 30.63, 7.0] | a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.5 | [94.5, 41.13, 7.0] | a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.9 | [97.0, 68.98, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.9 | [97.0, 19.98, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `min_wall` | warn | 0.623 | [108.26, 78.64, 21.0] | 0.62mm section, under the 1.00mm this printer lays down reliably |
+| `overhang` | warn | 35.2 | [94.44, 34.47, 7.0] | 35mm bridge over 935.5mm2, past the 30mm this printer spans |
+| `sliver` | warn | 0.071 | [38.4, 157.68, 31.9] | 10 faces under 1.0mm2, 0 accounted for |
 
 ## ups_adapter
 

@@ -1,18 +1,26 @@
 {
   "physical_release": false,
-  "manifest_sha256": "7fcf0878ae8f62909bbe155c8941e97ec8ae34dd167c2f3f0b785985feab9500",
+  "manifest_sha256": "e70542a895c93b7ce294c2c9e821ba5571fb35b40d05c882f8316918a9502d2b",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
-    -1.0803488442205875,
-    121.53567118360387
+    -0.08034884422058752,
+    121.71715968576403
   ],
   "roof_pitch_deg": 10.28656061147494,
+  "camera_face_mm": [
+    0,
+    -69.0,
+    105.9
+  ],
+  "wall_mm": 2.05,
+  "radial_play_mm": 0.45,
   "backstops_cm3": 3.884837345132748,
   "adapter_cm3": 6.893480621833088,
   "main_braces_cm3": 16.807405264495536,
   "limitations": [
     "No proof of insulation, torque, cable flex, current capacity or cooling. Manufacturer requires acrylic insulating board.",
+    "USB-C boot and cable are gauges. Check connector reach, jacket compression, flex and retention on real parts.",
     "Official module STEP omits underside component detail and plate hardware. 6.5 mm underside allowance is a design target, not a measurement of the actual components.",
     "Upper arm samples are not a motion plan. No self-collision or optical or full harness qualification."
   ],
@@ -20,6 +28,16 @@
   "checks": [
     {
       "check": "body_shell / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / camera_base",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -59,6 +77,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "body_shell / caster",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "body_shell / left tread sweep",
       "ok": true,
       "overlap_mm3": 0.0
@@ -85,6 +108,16 @@
     },
     {
       "check": "body_shell / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / camera_base",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -124,6 +157,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "chassis / caster",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "chassis / left tread sweep",
       "ok": true,
       "overlap_mm3": 0.0
@@ -154,12 +192,37 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "camera_house / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera_house / camera elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera_base / lift servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera_base / camera elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "ups_adapter / left tread sweep",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "ups_adapter / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Gemini / camera elbow",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -373,7 +436,7 @@
     {
       "check": "guard clearance",
       "ok": true,
-      "gap_mm": 0.3005
+      "gap_mm": 0.4951
     },
     {
       "check": "left connector to chassis guide",
@@ -745,6 +808,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "withdraw Y2 lift Z0 / lift servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "withdraw Y2 lift Z0 / left tread sweep",
       "ok": true,
       "overlap_mm3": 0.0
@@ -970,12 +1038,642 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "original PCB bearing land 0",
+      "ok": true
+    },
+    {
+      "check": "open PCB access 0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "original PCB bearing land 1",
+      "ok": true
+    },
+    {
+      "check": "open PCB access 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "original PCB bearing land 2",
+      "ok": true
+    },
+    {
+      "check": "open PCB access 2",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "original PCB bearing land 3",
+      "ok": true
+    },
+    {
+      "check": "open PCB access 3",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "roof / PCB frame",
+      "ok": true,
+      "gap_mm": 6.2745
+    },
+    {
+      "check": "roof / installed camera house",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "internal countersink -22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal screw below Gemini -22.5",
+      "ok": true,
+      "gap_mm": 0.6
+    },
+    {
+      "check": "roof / seated screw -22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal countersink stops head -22.5",
+      "ok": true
+    },
+    {
+      "check": "camera base pilot only -22.5",
+      "ok": true
+    },
+    {
+      "check": "camera foot bears on PCB frame -22.5",
+      "ok": true
+    },
+    {
+      "check": "ratchet -22.5 / -8.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ratchet -22.5 / 0.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ratchet -22.5 / 8.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "screw feed from front -22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal countersink 22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal screw below Gemini 22.5",
+      "ok": true,
+      "gap_mm": 0.6
+    },
+    {
+      "check": "roof / seated screw 22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal countersink stops head 22.5",
+      "ok": true
+    },
+    {
+      "check": "camera base pilot only 22.5",
+      "ok": true
+    },
+    {
+      "check": "camera foot bears on PCB frame 22.5",
+      "ok": true
+    },
+    {
+      "check": "ratchet 22.5 / -8.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ratchet 22.5 / 0.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ratchet 22.5 / 8.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "screw feed from front 22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +0.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +0.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +0.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +0.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +0.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +0.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +0.25 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +0.25 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +0.25 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +0.25 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +0.25 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +0.25 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +1.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +1.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +1.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +1.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +1.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +1.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +3.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +3.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +3.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +3.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +3.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +3.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +6.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +6.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +6.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +6.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +6.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +6.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +9.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +9.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +9.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +9.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +9.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +9.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +12.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +12.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +12.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +12.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +12.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +12.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +15.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +15.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +15.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +15.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +15.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +15.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +18.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +18.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +18.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +18.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +18.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +18.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +24.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +24.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +24.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +24.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +24.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +24.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +30.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +30.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +30.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +30.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +30.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +30.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +40.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +40.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +40.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +40.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +40.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +40.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +50.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +50.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +50.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +50.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +50.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +50.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +65.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +65.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift Gemini +65.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +65.0 / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +65.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift camera_house +65.0 / PCB frame",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +0 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +0 / servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "lift case +0 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +4 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4 / nose",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -990,12 +1688,82 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +8 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +8 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +8 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +8 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +8 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +8 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +8 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +8 / servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "lift case +8 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +12 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +12 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +12 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +12 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +12 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +12 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +12 / nose",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1010,12 +1778,82 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +16 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +16 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +16 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +16 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +16 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +16 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +16 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +16 / servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "lift case +16 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +20 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +20 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +20 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +20 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +20 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +20 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +20 / nose",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1030,12 +1868,82 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +24 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +24 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +24 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +24 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +24 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +24 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +24 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +24 / servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "lift case +24 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +28 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +28 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +28 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +28 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +28 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +28 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +28 / nose",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1050,12 +1958,82 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +32 / fixed housing",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "lift case +32 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +32 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +32 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +32 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +32 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +32 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +32 / servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "lift case +32 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +36 / fixed housing",
+      "ok": true,
+      "gap_mm": 4.0362
+    },
+    {
+      "check": "lift case +36 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +36 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +36 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +36 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +36 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +36 / nose",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1070,12 +2048,52 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +40 / fixed housing",
+      "ok": true,
+      "gap_mm": 4.4621
+    },
+    {
+      "check": "lift case +40 / camera screws",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +40 / fixed Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +40 / elbow 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +40 / elbow 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +40 / elbow 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +40 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +40 / servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
       "check": "lift case +40 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +44 / nose",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1090,6 +2108,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +48 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +48 / servo",
       "ok": true,
       "overlap_mm3": 0.0
@@ -1100,7 +2123,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +52 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +52 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +56 / nose",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1110,7 +2143,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +60 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +60 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +64 / nose",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1120,7 +2163,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +68 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +68 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +72 / nose",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1130,7 +2183,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +76 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +76 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +80 / nose",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1140,7 +2203,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +84 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +84 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +88 / nose",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1150,7 +2223,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +92 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +92 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +96 / nose",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1160,7 +2243,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +100 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +100 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +104 / nose",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1170,9 +2263,77 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "lift case +108 / nose",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "lift case +108 / tower",
       "ok": true,
       "overlap_mm3": 0.0
+    },
+    {
+      "check": "USB elbow and drop / 24.845000000000002 mm socket",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "USB elbow through sleeve / 24.845000000000002",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "USB elbow running clearance / 24.845000000000002 mm socket",
+      "ok": true,
+      "gap_mm": 0.15
+    },
+    {
+      "check": "USB elbow and drop / 24.995 mm socket",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "USB elbow through sleeve / 24.995",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "USB elbow running clearance / 24.995 mm socket",
+      "ok": true,
+      "gap_mm": 0.3
+    },
+    {
+      "check": "USB elbow and drop / 25.145 mm socket",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "USB elbow through sleeve / 25.145",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "USB elbow running clearance / 25.145 mm socket",
+      "ok": true,
+      "gap_mm": 0.2202
+    },
+    {
+      "check": "edge-on rear boot feed",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "negative: wide boot hits rear opening",
+      "ok": true
+    },
+    {
+      "check": "jacket-only path at compressed width",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "jacket detent at throat",
+      "ok": true
     },
     {
       "check": "camera bore -22.5",
@@ -1184,12 +2345,62 @@
       "ok": true
     },
     {
-      "check": "screw feed -22.5",
+      "check": "screw feed on bench -22.5",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "hex return -22.5",
+      "check": "camera M3 head -22.5 / roof lifted 0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera M3 head -22.5 / roof lifted 5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera M3 head -22.5 / roof lifted 8",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera M3 head -22.5 / roof lifted 10",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera M3 head -22.5 / roof lifted 12",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera M3 head -22.5 / roof lifted 15",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera M3 head -22.5 / roof lifted 20",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hex key -22.5 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hex key -22.5 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hex key -22.5 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hex key -22.5 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1203,12 +2414,62 @@
       "ok": true
     },
     {
-      "check": "screw feed 22.5",
+      "check": "screw feed on bench 22.5",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "hex return 22.5",
+      "check": "camera M3 head 22.5 / roof lifted 0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera M3 head 22.5 / roof lifted 5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera M3 head 22.5 / roof lifted 8",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera M3 head 22.5 / roof lifted 10",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera M3 head 22.5 / roof lifted 12",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera M3 head 22.5 / roof lifted 15",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera M3 head 22.5 / roof lifted 20",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hex key 22.5 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hex key 22.5 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hex key 22.5 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hex key 22.5 / lift servo",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1225,12 +2486,17 @@
     {
       "check": "arm -0.500 / Gemini",
       "ok": true,
-      "gap_mm": 40.8975
+      "gap_mm": 27.0606
+    },
+    {
+      "check": "arm -0.500 / camera_house",
+      "ok": true,
+      "gap_mm": 23.9288
     },
     {
       "check": "arm -0.500 / upper guard",
       "ok": true,
-      "gap_mm": 20.6474
+      "gap_mm": 20.0389
     },
     {
       "check": "arm -0.283 / body_shell",
@@ -1245,12 +2511,17 @@
     {
       "check": "arm -0.283 / Gemini",
       "ok": true,
-      "gap_mm": 40.8975
+      "gap_mm": 27.0606
+    },
+    {
+      "check": "arm -0.283 / camera_house",
+      "ok": true,
+      "gap_mm": 23.9288
     },
     {
       "check": "arm -0.283 / upper guard",
       "ok": true,
-      "gap_mm": 20.6474
+      "gap_mm": 20.0389
     },
     {
       "check": "arm -0.067 / body_shell",
@@ -1265,12 +2536,17 @@
     {
       "check": "arm -0.067 / Gemini",
       "ok": true,
-      "gap_mm": 40.8724
+      "gap_mm": 27.0455
+    },
+    {
+      "check": "arm -0.067 / camera_house",
+      "ok": true,
+      "gap_mm": 23.783
     },
     {
       "check": "arm -0.067 / upper guard",
       "ok": true,
-      "gap_mm": 20.6474
+      "gap_mm": 20.0389
     },
     {
       "check": "arm 0.150 / body_shell",
@@ -1285,12 +2561,17 @@
     {
       "check": "arm 0.150 / Gemini",
       "ok": true,
-      "gap_mm": 39.2859
+      "gap_mm": 25.8989
+    },
+    {
+      "check": "arm 0.150 / camera_house",
+      "ok": true,
+      "gap_mm": 22.2513
     },
     {
       "check": "arm 0.150 / upper guard",
       "ok": true,
-      "gap_mm": 20.6475
+      "gap_mm": 20.0389
     },
     {
       "check": "arm 0.367 / body_shell",
@@ -1305,12 +2586,17 @@
     {
       "check": "arm 0.367 / Gemini",
       "ok": true,
-      "gap_mm": 35.3013
+      "gap_mm": 22.98
+    },
+    {
+      "check": "arm 0.367 / camera_house",
+      "ok": true,
+      "gap_mm": 19.1179
     },
     {
       "check": "arm 0.367 / upper guard",
       "ok": true,
-      "gap_mm": 20.6475
+      "gap_mm": 20.0389
     },
     {
       "check": "arm 0.583 / body_shell",
@@ -1325,12 +2611,17 @@
     {
       "check": "arm 0.583 / Gemini",
       "ok": true,
-      "gap_mm": 29.1047
+      "gap_mm": 18.4255
+    },
+    {
+      "check": "arm 0.583 / camera_house",
+      "ok": true,
+      "gap_mm": 14.5294
     },
     {
       "check": "arm 0.583 / upper guard",
       "ok": true,
-      "gap_mm": 20.6475
+      "gap_mm": 20.0389
     },
     {
       "check": "arm 0.800 / body_shell",
@@ -1345,12 +2636,17 @@
     {
       "check": "arm 0.800 / Gemini",
       "ok": true,
-      "gap_mm": 20.9861
+      "gap_mm": 12.4482
+    },
+    {
+      "check": "arm 0.800 / camera_house",
+      "ok": true,
+      "gap_mm": 8.7004
     },
     {
       "check": "arm 0.800 / upper guard",
       "ok": true,
-      "gap_mm": 20.6475
+      "gap_mm": 20.0389
     },
     {
       "check": "brass_lower_1 / body_shell",
@@ -1399,6 +2695,11 @@
     },
     {
       "check": "stack_screw_1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "stack_screw_1 / camera_base",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1453,6 +2754,11 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "stack_screw_2 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "brass_lower_3 / body_shell",
       "ok": true,
       "overlap_mm3": 0.0
@@ -1499,6 +2805,11 @@
     },
     {
       "check": "stack_screw_3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "stack_screw_3 / camera_base",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -1553,42 +2864,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "upper collar 0 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "upper collar 0 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "upper collar 1 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "upper collar 1 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "upper collar 2 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "upper collar 2 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "upper collar 3 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "upper collar 3 / chassis",
+      "check": "stack_screw_4 / camera_base",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -4197,6 +5473,10 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "continuous shell drop / pi5",
+      "ok": true
+    },
+    {
       "check": "servo_hat envelope clear of body_shell",
       "ok": true
     },
@@ -4225,11 +5505,19 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "continuous shell drop / servo_hat",
+      "ok": true
+    },
+    {
       "check": "ddsm_hat envelope clear of body_shell",
       "ok": true
     },
     {
       "check": "ddsm_hat envelope clear of chassis",
+      "ok": true
+    },
+    {
+      "check": "ddsm_hat envelope clear of lift servo",
       "ok": true
     },
     {
@@ -4253,11 +5541,90 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "main cable servo H2 arm0 envelope clear of body_shell",
+      "check": "ddsm_hat/J5 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/J4 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/P10 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/P9 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/P8 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/P7 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/P6 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/P5 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/P4 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/P3 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/J3 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/J2 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/P2 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/H1 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/DC1 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "continuous shell drop / ddsm_hat",
       "ok": true
     },
     {
-      "check": "main cable servo H2 arm0 envelope clear of chassis",
+      "check": "front cable servo H2 arm0 envelope clear of body_shell",
+      "ok": true
+    },
+    {
+      "check": "front cable servo H2 arm0 envelope clear of chassis",
       "ok": true
     },
     {
@@ -4266,6 +5633,14 @@
     },
     {
       "check": "chassis closed tessellation",
+      "ok": true
+    },
+    {
+      "check": "camera_house closed tessellation",
+      "ok": true
+    },
+    {
+      "check": "camera_base closed tessellation",
       "ok": true
     },
     {

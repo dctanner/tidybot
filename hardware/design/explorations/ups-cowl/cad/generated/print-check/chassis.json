@@ -69,8 +69,8 @@
           "solids": 1,
           "extents_mm": [
             162.2,
-            161.900000096628,
-            87.36654863289208
+            149.55000019726984,
+            87.54803713505208
           ]
         },
         "findings": [
@@ -81,7 +81,7 @@
             "value": 2.9,
             "where": [
               39.0,
-              16.95,
+              19.98,
               14.9
             ],
             "plain": "the top of a 2.9mm hole starts in mid-air, with the pocket open underneath it",
@@ -94,23 +94,10 @@
             "value": 2.9,
             "where": [
               39.0,
-              65.95,
+              68.98,
               14.9
             ],
             "plain": "the top of a 2.9mm hole starts in mid-air, with the pocket open underneath it",
-            "label": "hole on air"
-          },
-          {
-            "rule": "hole_ceiling",
-            "severity": "warn",
-            "message": "a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
-            "value": 2.5,
-            "where": [
-              83.94,
-              24.35,
-              7.0
-            ],
-            "plain": "the top of a 2.5mm hole starts in mid-air, with the pocket open underneath it",
             "label": "hole on air"
           },
           {
@@ -120,7 +107,7 @@
             "value": 5.4,
             "where": [
               97.0,
-              16.95,
+              19.98,
               7.0
             ],
             "plain": "the top of a 5.4mm hole starts in mid-air, with the pocket open underneath it",
@@ -132,8 +119,8 @@
             "message": "a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
             "value": 2.5,
             "where": [
-              96.06,
-              24.35,
+              88.44,
+              30.63,
               7.0
             ],
             "plain": "the top of a 2.5mm hole starts in mid-air, with the pocket open underneath it",
@@ -145,8 +132,21 @@
             "message": "a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
             "value": 2.5,
             "where": [
-              90.0,
-              34.85,
+              100.56,
+              30.63,
+              7.0
+            ],
+            "plain": "the top of a 2.5mm hole starts in mid-air, with the pocket open underneath it",
+            "label": "hole on air"
+          },
+          {
+            "rule": "hole_ceiling",
+            "severity": "warn",
+            "message": "a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 2.5,
+            "where": [
+              94.5,
+              41.13,
               7.0
             ],
             "plain": "the top of a 2.5mm hole starts in mid-air, with the pocket open underneath it",
@@ -159,7 +159,7 @@
             "value": 2.9,
             "where": [
               97.0,
-              65.95,
+              68.98,
               14.9
             ],
             "plain": "the top of a 2.9mm hole starts in mid-air, with the pocket open underneath it",
@@ -172,7 +172,7 @@
             "value": 2.9,
             "where": [
               97.0,
-              16.95,
+              19.98,
               14.9
             ],
             "plain": "the top of a 2.9mm hole starts in mid-air, with the pocket open underneath it",
@@ -181,14 +181,14 @@
           {
             "rule": "min_wall",
             "severity": "warn",
-            "message": "0.86mm section, under the 1.00mm this printer lays down reliably",
-            "value": 0.86,
+            "message": "0.62mm section, under the 1.00mm this printer lays down reliably",
+            "value": 0.623,
             "where": [
-              145.54,
-              160.46,
-              2.8
+              108.26,
+              78.64,
+              21.0
             ],
-            "plain": "0.86mm section, under the 1.00mm this printer lays down reliably",
+            "plain": "0.62mm section, under the 1.00mm this printer lays down reliably",
             "label": "thin wall"
           },
           {
@@ -197,8 +197,8 @@
             "message": "35mm bridge over 935.5mm2, past the 30mm this printer spans",
             "value": 35.2,
             "where": [
-              89.83,
-              28.12,
+              94.44,
+              34.47,
               7.0
             ],
             "plain": "a 35mm gap to cross in mid-air; this printer holds a span up to 30mm",
@@ -207,28 +207,15 @@
           {
             "rule": "sliver",
             "severity": "warn",
-            "message": "8 faces under 1.0mm2, 0 accounted for",
+            "message": "10 faces under 1.0mm2, 0 accounted for",
             "value": 0.071,
             "where": [
               38.4,
-              163.85,
+              157.68,
               31.9
             ],
-            "plain": "8 details too small to print cleanly, coming out as smears rather than shapes",
+            "plain": "10 details too small to print cleanly, coming out as smears rather than shapes",
             "label": "tiny detail"
-          },
-          {
-            "rule": "warp_risk",
-            "severity": "warn",
-            "message": "4 sharp corners on a 20856mm2 first layer; contraction peels them as the print cools. Round plan corners past 8mm, rib the floor instead of a solid slab, and print with a brim",
-            "value": 4,
-            "where": [
-              168.29,
-              160.36,
-              0.0
-            ],
-            "plain": "a big flat base with sharp corners. The plastic shrinks as it cools and curls them off the bed; rounded corners and a brim keep it down",
-            "label": "corners lift"
           }
         ],
         "limitations": [
@@ -241,5 +228,5 @@
       }
     ]
   },
-  "step_sha256": "1332cb84689d5f86101a46fc83a8f954ea3310c686d7b5fbbe8edd032fd4b8f8"
+  "step_sha256": "462bd34e63503d1ab630f49a696648fee8c48ab7fe68fe37303e352450c93777"
 }

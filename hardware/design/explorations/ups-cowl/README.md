@@ -1,8 +1,48 @@
-# TidyBot · removable UPS carrier
+# TidyBot · stack-mounted Gemini and one-piece shell
 
-**Mechanical study only. Not cleared for printing, charging or power-up.** Open `Cowl-and-UPS.html` in a WebGL 2 browser, choose **UPS removal** and drag the slider. `UPS-removal.mp4` shows the same service sequence. Teal marks the removable adapter. Gold highlights the two service screws, not a material specification. Purchased components are simplified in the review views.
+**Mechanical study only. Not cleared for printing, charging or power-up.** The [exterior](01-One-piece-shell.jpg) is one solid from the sloped roof down to the front edge. There is no front panel, chassis apron, hinge or hatch. Use the matching chassis: the floor, electronics, caster and shoulder positions differ from main. The [camera housing](06-Camera-house.jpg) now bolts to an adapted version of the original PCB-stack holder. There are no external arms or tall camera posts. Only the housing projects through the camera opening.
 
-## Two screws on the robot
+Open `Cowl-and-UPS.html` in a WebGL 2 browser. Choose **Shell lift** and drag the slider to raise the enclosure around the fixed camera, or watch `Shell-lift.mp4`. See also **Roof on bed**, **Bench setup**, **Bare sleeve**, **Stack mount**, **Internal screws** and **Exploded**. The **UPS removal** slider and `UPS-removal.mp4` show the carrier sequence. Teal highlights the adapter and camera base; gold identifies service screws. Purchased components are simplified.
+
+## Hidden stack mount
+
+The [adapted frame](02-Layout.jpg) reuses the geometry of the original Gemini holder’s four PCB lands, head recesses, rails and cross-link. **The old print is not a drop-in part.** Its rear tower tie intersects the shifted shoulder and its uprights overlap the camera and new sleeve. `camera_base.step` replaces the tie and uprights with two low seats and leaves a cable relief in the left rail. The shell no longer needs clearance for external mounting tabs.
+
+The camera stays level, looking along −Y. The 95 × 30 mm front has two square lower corners. The camera face is recessed 1.3 mm.
+
+| Section | Width × height | Corner radius |
+|---|---:|---:|
+| Gemini housing allowance | 90 × 25 | 5 |
+| Inner surface | 90.90 × 25.90 | 5.45 |
+| Outer front | 95 × 30 | 7.50 upper, square lower |
+
+The nominal radial clearance is 0.45 mm. The wrap is 2.05 mm thick except at the lower corners, two thickened screw lands and 3 mm back wall. Check the actual case and printed tolerances first.
+
+### Proposed assembly, power isolated
+
+1. Seat `camera_base` on the four original 0.2 mm insulating shims above the inverted DDSM HAT. Use the original four M2.5 × 6 stack screws, 58 × 49 mm pattern. Do not add collars or the former tower screw. The frame bears on the shims at the standoffs, not on solder tails. Check for board deflection, retention and vibration before use.
+2. Set the **empty** `camera_house` on the two raised seats. Fit two K30 3 × 8 mm countersunk plastic thread-formers from inside, 45 mm apart. Each enters its Ø2.5 pilot by 5 mm. The heads sit 0.15 mm below the floor. Check with a short right-angle ratchet through the front: the model allows a Ø14 × 9 mm head, short bit and a ±8° swing. Verify the actual tool; do not force the print or flex the PCB.
+3. Feed the slim 90° USB-C plug edge-on through the 6.8 × 18.6 mm rounded rear opening with the sleeve empty. Connect the camera outside the front. Guide the slack back while sliding the camera in. Seat only the jacket through the open rear notch into the Ø5.1 mm seat. The 4.25 mm throat assumes a flexible Ø4.5 mm jacket. Confirm compression on a coupon; stop if the jacket marks, kinks or strains the socket. The notch is not strain relief.
+4. Secure the camera from behind with two M3 × 6 button heads on 45 mm centres. **3 mm maximum projection** into the camera; measure both tips through the actual back wall. Verify the cable clears the frame before fitting the shell.
+5. Lower the shell vertically. The 0.55 mm nominal perimeter gap allows it to lift off while the Gemini and PCB mount stay in place. Two local rear reliefs clear the M3 heads. A 1 mm sideways shift can jam it.
+
+The [Orbbec V2.0 CAD](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip) has a recessed **side-facing** receptacle about 25 mm behind the front. The rear opening is for feeding the lead, not a relocated receptacle. The elbow gauge allows only 8.5 mm from the socket face to its outer end, with a 5.6 × 11.6 mm rounded section. The 5.6 × 16 mm edge-on feed check is separate from the installed envelope. No particular cable, rotation during routing or bend radius has been qualified.
+
+## Upside-down print
+
+The shell STEP cancels the roof pitch and inverts the part. **Keep the broad exterior roof on the bed.** The planar contact area is approximately 20,109 mm². The roof, all four walls and side hooks are one print. The separate housing prints on its back wall. See [roof-down view and actual first-layer toolpaths](05-Inverted-shell.jpg).
+
+| Part | Bed-oriented bounds, mm | PETG trial slice | Supports |
+|---|---|---|---|
+| `body_shell` | 168.00 × 169.81 × 98.20 | 195.61 g · 7 h 47 min | Off |
+| `camera_house` | 95.00 × 31.10 × 34.30 | 26.45 g · 1 h 08 min | Off |
+| `camera_base` | 86.30 × 54.70 × 8.62 | 5.99 g · 22 min | Off |
+| `chassis` | 162.20 × 149.55 × 87.55 | 100.33 g · 4 h 26 min | On |
+| `ups_adapter` | 112.20 × 66.35 × 9.50 | Unchanged, not resliced | — |
+
+The shell has just 0.19 mm spare within the 170 mm design limit. Its nearest edge is 5.09 mm inside the 180 mm A1 mini bed, before any brim. Check actual bed exclusions, plate alignment, first layer, warping and bridge paths. The side snaps need 0.725 mm of deflection. In the sampled rigid lift at 1–4 mm, both interference volumes are confined to the intended 6 mm wide cams. This does not establish the actual release force or spring life.
+
+## Two service screws for the UPS
 
 The UPS and its adapter come out together. No fastener passes up through the chassis to hold the UPS. The wheel connectors and brackets carry no UPS loads. Two integral tongues at the front of the adapter locate in the back of the shoulder tower. Two accessible tabs screw down onto outboard rear posts.
 
@@ -23,11 +63,11 @@ The UPS and its adapter come out together. No fastener passes up through the cha
 
 ## Packaging
 
-Coordinates in mm, forward −Y, ground Z−2. The front PCB stack uses the transforms from `main` at `5eeb77c`: Pi 5 underside Z36.5, two 20 mm tiers, servo HAT below the inverted DDSM HAT. Four 1.2 mm insulating collars above the 0.2 mm shims take the place of the camera bracket lands. Fit the underside Pi fasteners before the retained front #2692 caster. There is no small rear caster. Verify actual balance and tipping stability.
+Coordinates in mm, forward −Y, ground Z−2. The front PCB stack shifts 9.2 mm rearward from `main` at `5eeb77c`, keeping the mounting pattern and heights: Pi 5 underside Z36.5, two 20 mm tiers, servo HAT below the inverted DDSM HAT. The bracket retains the 1.2 mm lands above the four 0.2 mm shims. Fit the underside Pi fasteners before the retained front #2692 caster. There is no small rear caster. Verify actual balance and tipping stability.
 
-The roof and shoulder rim share a 10.2866° pitch. The upper nose slopes inward and rolls into a vertical skirt around the caster. R16 nose, R18 sides and R30 tail use the original sloped design’s bevel profile. At Y0 the roof plane is Z104.2. Its projected underside clears the highest header at Y−76.25 by about 1.75 mm, with more space inside the camera cowl. The lift axis runs along X at Y−1.08, Z121.53. Recalibrate before any operation.
+The roof and shoulder rim share a 10.2866° pitch. The nose is one plane perpendicular to the roof below the R16 roll, leaning inward towards the floor. The R18 sides and R30 tail use the same 38° print lead-in. At Y0 the roof is Z104.2. The floor starts at Y−68.45; the front caster moves 12.45 mm rearward and 4.5 mm right to keep the recessed Pi screw accessible before the caster is installed. Recheck balance and arm reach. The lift axis runs along X at Y−0.08, Z121.72. Recalibrate before any operation.
 
-The level Gemini sits at (0, −83.8, 104.7) in the one-piece shell. The 94 × 27 mm aperture opens through the cowl. Measure the tips of the two M3 × 6 screws through the 3 mm mounting ears: **3 mm maximum** projection. Check the USB elbow, lead slack and optical coverage. Support and remove the upper arm for shell service. Free the low rocker and camera harness before lifting the shell past the UPS; fit the rocker after lowering the shell. Cable service, charging access and cooling still require review.
+The Gemini housing face centre is (0, −69, 105.9) mm, not a measured optical centre. Support and remove the upper arm for shell service. Remove the low rocker, keep the camera lead clear, release the side hooks and lift vertically over the UPS and camera. Fit the rocker after lowering the shell. Check cable service, optical coverage, charging access and cooling.
 
 ## UPS and insulation hold
 
@@ -37,21 +77,27 @@ The [Waveshare UPS Module 3S](https://www.waveshare.com/ups-module-3s.htm) sits 
 
 ## Evidence and reproduction
 
-The [mechanical screen](cad/generated/mechanical-review.json) recorded 856 successful nominal checks. Both countersinks cleared the straight driver envelope. Nominal adapter-to-wheel-connector distance was 2.445 mm; plug-to-PCB distance was 11.391 mm. The original motor cable bend remains only 0.70 mm above the floor. The UPS rear clearance is 0.50 mm, and the provisional upper guard has only 0.30 mm to the shell. Check the actual guard, leads, cells and spacers before committing to this height.
+The [mechanical screen](cad/generated/mechanical-review.json) passed 1,133 nominal geometry checks. All 16 study tests and 15 selected production regression tests passed. Both UPS countersinks cleared the straight driver envelope. Nominal adapter-to-wheel-connector distance was 2.445 mm; plug-to-PCB distance was 11.391 mm. The original motor cable bend remains only 0.70 mm above the floor. The UPS rear clearance is 0.50 mm, and the provisional upper guard has only 0.495 mm to the shell. Check the actual guard, leads, cells and spacers before committing to this height.
 
-The screen covers the sampled slide and lift with the shell off, individual nominal fastener envelopes, an Ø8 straight driver, tower retention, wheel leads and clearances, main-stack vendor components and upper-arm poses. It excludes full harness routing, stress, screw torque, durability, heat, optical calibration, electrical safety and dynamic stability. The assembly STEP is for review, not a print plate. `cad/step` has the three new prints; use the matching chassis and adapter together. Existing wheel mounts and official arm prints are not replaced.
+A separate spot check against Orbbec’s V2.0 STEP (SHA-256 `961a73e2a50331cdc291be19b2b395589f501903e730805591b2d34c1d1e0f81`) found no overlap between the housing and the 12 imported camera solids. The installed elbow gauge cleared the recessed end; the two internal heads had about 0.67 mm clearance to the vendor case. This does not qualify any actual cable or fastener.
 
-The [print-check report](Print-findings.md) records the complete 13-rule A1 mini PETG +Z checks. The adapter has no failures and one inside-corner warning. Bambu Studio's 0.4 mm nozzle, 0.2 mm layer test slice estimates 7.48 g and 26 minutes without supports. The chassis slice estimates 106.92 g with supports; 12 warnings include a 0.86 mm thin-wall flag and caster bridge. **The one-piece shell has 65 fail-level findings** (32 floating regions, 33 overhangs). Bambu Studio completed two exploratory support slices: normal supports 582.54 g, tree supports 352.58 g. The tree slice logged floating-fill diagnostics. OpenGL thumbnails were unavailable. Check the layers manually; neither estimate qualifies a print. No physical assembly has been verified.
+The screen covers sampled shell lifts around the installed camera, carrier slide and lift with the shell off, individual nominal fastener envelopes, an Ø8 straight driver, tower retention, wheel leads and clearances, main-stack vendor components and upper-arm poses. It excludes full harness routing, stress, screw torque, durability, heat, optical calibration, electrical safety and dynamic stability. The assembly STEP is for review, not a print plate. `cad/step` contains the five individual prints; use the matching set together. Existing wheel mounts and official arm prints are not replaced.
+
+The [13-rule print-check report](Print-findings.md) records no failures and 37 warnings. Of the 25 on the shell, 22 concern bevels near the bed. Check the local 0.87 mm section near a side snap, an inside junction and small faces. The chassis has 11 warnings including hole ceilings, a 35 mm caster bridge and a 0.62 mm thin section. The camera base and sleeve have no reported findings. The adapter retains one inside-corner warning.
+
+Bambu Studio, A1 mini, 0.4 mm nozzle, 0.2 mm layers, PETG on textured PEI. For the shell trial, use the project shell profile with **Classic walls, three loops, 15% infill, supports off, no brim**. The 491-layer slice includes bridge and floating vertical shell paths around Z1.4–1.6 and Z69.6–70.8 mm. Inspect the openings, perimeter and side hooks in preview. The headless run omitted OpenGL thumbnails.
+
+The camera base and housing use four Arachne walls and 25% infill. A raster check of the three support-free trial slices at 0.10 mm per pixel found no disconnected layer regions without contact on the preceding layer. This checks connectivity, not individual path order, local overhang quality, adhesion or bridge sag. Nothing has been printed or physically verified.
 
 From `hardware/` with the engineering checkout and downloaded vendor STEP outside the repo:
 
 ```sh
 D=design/explorations/ups-cowl
-.venv-cad/bin/python -B "$D/tools/release_step.py" --parts chassis ups_adapter body_shell
+.venv-cad/bin/python -B "$D/tools/release_step.py" --parts chassis ups_adapter body_shell camera_house camera_base
 .venv-cad/bin/python -B "$D/tools/check_step.py"
 .venv-cad/bin/python -B "$D/tools/validate_ups.py" /path/to/UPS_Module_3S.step
 .venv-cad/bin/python -B "$D/test_study.py" -v
-.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-UPS-adapter.step
+.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-Gemini-study.step
 PYTHONPATH=.tmp/viewlibs .venv-cad/bin/python -B "$D/review.py"
 ```
 
