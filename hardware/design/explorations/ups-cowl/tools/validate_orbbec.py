@@ -14,7 +14,10 @@ from OCP.TopAbs import TopAbs_SHELL, TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
 from validate_ups import OUT, bounds, load, overlap, sha
 from service_params import (BACK, CAM_FACE, CAM_Z, CAM_SCREWS, PORT_X, PORT_Y,
-                            ROOT, b, box, camera_button, cyl, elbow, facade, move, np, xf)
+                            ROOT, b, box, camera_button, cyl, elbow, move, np, xf)
+from cad_gemini_fit import opening,STATIONS
+from OCP.IntCurvesFace import IntCurvesFace_ShapeIntersector
+from OCP.gp import gp_Pnt,gp_Lin,gp_Dir
 
 URL='https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip'
 STEP_SHA='961a73e2a50331cdc291be19b2b395589f501903e730805591b2d34c1d1e0f81'
@@ -72,17 +75,46 @@ def report(path):
         for k,part in [('camera_base',base),('camera_house',trim),('USB elbow gauge',plug)]:
             clear(f'solid {i} / {k}',s,part)
     print('All 12 solids checked in installed pose',flush=True)
-    # A through prism swept along Y bounds the entire straight slide. Prove
-    # the vendor solids stay inside and every part of the printed trim outside.
-    opening=facade(0,CAM_Z,90.90,25.90,5.45,-120.,-25.)
-    inset=facade(0,CAM_Z,90.10,25.10,5.05,-120.,-25.)
-    clear('uninterrupted trim opening',opening,trim)
+    # The tapered opening widens towards the back. Over each ruled
+    # interval the upper arcs move out and up; their radius may drop by
+    # at most the smaller centre shift. This nests the sections, so a
+    # forward translation of the sleeve only increases aperture clearance.
+    # Below the open sill the clip fingers are checked independently.
+    for (y,h,t),(y1,h1,t1) in zip(STATIONS,STATIONS[1:]):
+        travel=t1-t
+        add(f'nested opening Y{y} to {y1}',y1>y and h1>=h and travel>=0 and
+            h1-h+3.16*travel-3.05*travel>=0)
+    clear('uninterrupted V2 trim opening',opening() & box(-60,60,-80,-30,89.06,130),trim)
+    add('fingers below camera',lo[2]-89.06>.4,gap_mm=round(lo[2]-89.06,5))
+    inset=opening(.05)
     for i,s in enumerate(solids):
         excess=s-inset
         vol=sum(abs(q.volume) for q in excess.solids()) if excess else 0.
         add(f'solid {i} / continuous surround slide',vol<1e-5,excess_mm3=round(vol,7))
     distance=case.distance_to(trim)
     add('housing to surround',distance>=.40,gap_mm=round(distance,5))
+    # Independent V2 section samples: a non-colliding box would fail the
+    # maximum gap here. Measure the STEP surfaces, not source parameters.
+    def scanner(part):
+        probe=IntCurvesFace_ShapeIntersector()
+        probe.Load(part.wrapped,1e-6)
+        return probe
+    sensor,rim=scanner(case),scanner(trim)
+    def trace(probe,point,direction):
+        probe.Perform(gp_Lin(gp_Pnt(*point),gp_Dir(*direction)),0,24)
+        return [probe.WParameter(i) for i in range(1,probe.NbPnt()+1)]
+    for y in (-68.7,-67.,-65.,-63.,-62.,-60.,-58.,-55.,-52.,-50.):
+        gaps=[]
+        for sign in (-1,1):
+            for theta in np.linspace(-1.5 if y<-61.5 else 0.,1.5,17):
+                axis=(sign*np.cos(theta),0.,np.sin(theta))
+                start=(32.3*sign,y,CAM_Z)
+                gaps.append(min(trace(rim,start,axis))-max(trace(sensor,start,axis)))
+        for x in (-25.,0.,25.):
+            start=(x,y,CAM_Z)
+            gaps.append(min(trace(rim,start,(0,0,1)))-max(trace(sensor,start,(0,0,1))))
+        add(f'contour Y{y}',min(gaps)>.4 and max(gaps)<.65,
+            rays=len(gaps),min_mm=round(min(gaps),4),max_mm=round(max(gaps),4))
     # Interior surfaces of the USB receptacle and the supplied field-of-view
     # sheets are checked as surfaces, not as closed or threaded solids.
     optical=0
@@ -108,10 +140,20 @@ def report(path):
         contact=mount & base
         area=contact.area if contact else 0.
         add(f'back plane X{x}',area>70.,contact_mm2=round(area,4))
-        seat,=[f for f in base.faces() if f.geom_type==b.GeomType.PLANE and
-               abs(f.center().X-x)<.01 and abs(f.center().Y+57.25)<.01 and f.normal_at().Z>.99]
+        seat,=[f for f in base.faces() if f.geom_type!=b.GeomType.PLANE and
+               abs(f.center().X-x)<.01 and abs(f.center().Y+53.375)<.1 and f.normal_at().Z>.99]
         gap,a,_=seat.distance_to_with_closest_points(case)
-        add(f'rigid seat X{x}',gap<.001 and -61.25<a.Y<-53.25,gap_mm=round(gap,6),at_mm=list(a))
+        add(f'rigid seat X{x}',gap<.001 and -61.25<a.Y<-45.5,gap_mm=round(gap,6),at_mm=list(a))
+        cradle=scanner(seat)
+        gaps=[]
+        # Stay on the load-bearing width. Beyond |X|=27.35 the outer
+        # corner has a deliberate interruption for the moving clip nose.
+        for dx in (-4.4,0.,4.4):
+            for y in np.linspace(-61.23,-45.52,41):
+                start=(x+dx,y,85.)
+                gaps.append(min(trace(sensor,start,(0,0,1)))-min(trace(cradle,start,(0,0,1))))
+        add(f'saddle sweep X{x}',min(gaps)>=-1.e-5 and max(gaps)<.01,
+            rays=len(gaps),min_mm=round(min(gaps),6),max_mm=round(max(gaps),6))
         hits=[f for f in bores if abs(f.radius-1.325)<1e-4 and abs(f.axis_of_rotation.direction.Y)>.999 and
               abs(f.axis_of_rotation.position.X-x)<1e-4 and abs(f.axis_of_rotation.position.Z-CAM_Z)<1e-4]
         add(f'actual M3 axis X{x}',len(hits)>=2,x_mm=x,z_mm=CAM_Z)

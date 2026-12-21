@@ -2,7 +2,7 @@
 
 **Mechanical review only. Not cleared for printing, charging or power-up.** The owner reports that the populated top board fits on 15 mm standoffs. This is a board fit check, not a complete robot or harness test.
 
-Use the [lower stack](11-Low-stack.jpg) with the matching chassis and shell. The Pi and servo HAT stay on the original **20 mm lower** tier. Replace only the four upper posts with **15 mm M2.5 male–female** parts. The DDSM board, shims, camera mount, Gemini, trim, roof, tower socket and arm pivot all move down 5 mm. Use the V2-specific `camera_base` with the unchanged `camera_house`. The front Gemini screw stays horizontal. The rear tower now takes a tongue instead of a screw. Use the matching new chassis and carrier together. The caster, wheels and UPS stay at their original heights.
+Use the [lower stack](11-Low-stack.jpg) with the matching chassis and shell. The Pi and servo HAT stay on the original **20 mm lower** tier. Replace only the four upper posts with **15 mm M2.5 male–female** parts. The DDSM board, shims, camera mount, Gemini, trim, roof, tower socket and arm pivot all move down 5 mm. Use the matching contoured `camera_base` and `camera_house` for the V2.0 housing. The front Gemini screw stays horizontal. The rear tower now takes a tongue instead of a screw. Use the matching new chassis and carrier together. The caster, wheels and UPS stay at their original heights.
 
 Open `Cowl-and-UPS.html` in a WebGL 2 browser. Choose **Rear clips** or **Side clips** for an underside view of each receiver. **Wheel guards**, **Diamond lock**, **Rear posts** and **Stack mount** show the other interfaces. The **UPS removal** and **Fit surround** sliders illustrate service motion; they do not simulate clip deformation or wire flex. The [assembly guide](guide/Assembly.md) covers the sequence.
 
@@ -48,8 +48,9 @@ The tray stays level during installation and release so the module does not tilt
 
 Use only the **Gemini 335 V2.0 without front rubber feet**. The [manufacturer CAD index](https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Download%20CAD%20Files%20%28Gemini%20330%20Series%29) identifies the [V2.0 ZIP](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip). `tools/validate_orbbec.py` accepts that ZIP or its unmodified 2024-11-07 STEP, verifies the STEP digest and checks the assembled print solids against all 12 camera solids, not the public display mesh. [Fit report](cad/generated/orbbec-fit.json).
 
-- The camera underside curves up towards the front. Flat seats left 0.29–0.85 mm of space. The new 12 × 8 mm seats follow a local tangent at Y−57. Each comes within 0.001 mm of the nominal rigid case. This is a line of support, not full-area contact. The back mounting flats and optical height are unchanged.
-- Minimum nominal case-to-surround clearance is 0.438 mm. A continuous 0.40 mm clearance gauge covers the straight slide. The six optical reference surfaces clear the trim. This is not an optical-performance test.
+- The two 12 mm wide saddles follow the curved underside for 15.75 mm. A cubic profile rises 0.825 mm towards the optics. At 123 samples per saddle the nominal separation is under 0.004 mm. That describes the CAD, not printer accuracy. Check for rocking before fitting screws.
+- The surround follows the V2 nose, rounded ends and widening body using a series of paired tangent arcs. Measured radial gaps at 370 points on the brow and rounded ends were 0.431–0.517 mm. Closest surface clearance is 0.420 mm. A 0.40 mm inset gauge and nested sections check the slide. All six optical reference surfaces clear the trim; this is not an optical-performance test.
+- **Fit the camera first.** Do not feed the wider back through the narrow front opening. Fit the surround from the front only after connecting the cable and seating the shell. Never force the trim over the optics.
 - The two M3 axes are at X±22.5, Z102. The STEP has tapped-hole core geometry, not a model of screw threads. Check the actual screw projection, connector reach, cable and printed fit. The elbow is only a boot gauge.
 
 The public viewer and downloadable review assembly use an authored camera envelope. For an exact local assembly, use `assembly.py --gemini` as below. Keep the result outside this repository. Source models are not included in the downloads.
@@ -60,15 +61,15 @@ The [finned holder](02-Layout.jpg) uses four original M2.5 PCB lands. A short up
 
 1. Start the frame 4 mm towards the nose to clear the shoulder servo. At 8 mm above its seats, move back 4 mm and lower onto four 0.2 mm insulating shims above the inverted DDSM HAT. Use four M2.5 × 6 stack screws at 58 × 49 mm centres. Check for flat seating without board deflection.
 2. Before installing the camera, drive a 3 × 8 mm K30 horizontally from the front through the opening under the fins, at X−0.5, Z86.25. The 3.5 mm lug gives 4.5 mm nominal entry in a Ø2.5 × 6.4 mm pilot. Never draw a misaligned lug into place with the screw.
-3. With the shell and trim off, lower the camera vertically onto both sloped pads, level with the rear mounting holes. Use two slim M3 × 6 buttons from behind on 45 mm centres. Ø3.4 through bores have Ø6.4 × 1.85 mm counterbores. A Ø5.7 × 1.65 mm head sits 0.20 mm below the face. The 3.2 mm grip gives 2.8 mm nominal entry. Measure both tips through the print: **3 mm maximum projection**.
+3. With the shell and trim off, lower the camera vertically onto both curved saddles, level with the rear mounting holes. Use two slim M3 × 6 buttons from behind on 45 mm centres. Ø3.4 through bores have Ø6.4 × 1.85 mm counterbores. A Ø5.7 × 1.65 mm head sits 0.20 mm below the face. The 3.2 mm grip gives 2.8 mm nominal entry. Measure both tips through the print: **3 mm maximum projection**.
 4. The [Orbbec V2.0 drawing](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip) places the recessed side socket about 25 mm behind the front. Connect a compact USB-C elbow. The gauge projects 8.5 mm, with a 5.6 × 11.6 mm section and Ø4.5 lead. Route the lead down the 6 mm rail relief, clear of the tilt servo and clips. Verify the actual connector and bend.
 5. After the carrier checks, lower the shell vertically over the camera. The roof opening is nominally 0.55 mm clear. Fit the low rocker after the shell. Slide the surround straight back from the front, open end first, without pressing on the glass. Stop if it jams. Pull evenly forward for service.
 
 ### Fins and surround
 
-The [backplate](01-One-piece-shell.jpg) and surround end at Y−33.95 with a 0.40 mm seam. The 90.10 mm backplate has R5.05 upper corners. The 2.6 mm web contains 13 through-slots in three banks (3 + 7 + 3). Each is 2.9 × 17 mm with semicircular ends. The fins are 1.85 mm thick on 4.75 mm centres. Open area is about 617 mm². The web stands 2.45 mm clear of the camera. Airflow and thermal performance are not measured.
+The [backplate](01-One-piece-shell.jpg) and surround end at Y−33.95 with a 0.40 mm seam. The 90.10 mm backplate follows the new shoulder curves and R9.05 end arcs. The 2.6 mm web contains 13 through-slots in three banks (3 + 7 + 3). Each is 2.9 × 17 mm with semicircular ends. The fins are 1.85 mm thick on 4.75 mm centres. Open area is about 617 mm². The web stands 2.45 mm clear of the camera. Airflow and thermal performance are not measured.
 
-The Gemini stays level looking along −Y. Its housing face centre is (0, −69, 102) mm, not a calibrated optical centre. The 95 × 30 mm front has square lower corners and R7.5 upper corners. The 90 × 25 mm gauge fits the 90.9 × 25.9 opening with 0.45 mm radial play and a 1.3 mm face recess. The 2.05 mm wrap has intact top and sides and an open underside and rear. Two concealed 1.55 mm fingers have 0.6 mm root fillets. Nominal outward travel is 0.45 mm per finger. Test insertion force, layer strength and removal on a sample.
+The Gemini stays level looking along −Y. Its housing face centre is (0, −69, 102) mm, not a calibrated optical centre. The 95 × 30 mm maximum envelope retains the square lower landing corners. The front opening is now 86.60 × 21.82 mm with a 1.3 mm face recess. The crown and ends widen towards the rear, where the sleeve makes room for the USB elbow and meets the backplate. The moulded profile has a nominal 2.05 mm upper wall and a thicker sill below the face. The underside behind the sill and the rear are open. Two concealed 1.55 mm fingers have 0.6 mm root fillets. Nominal outward travel is 0.45 mm per finger. Test insertion force, layer strength and removal on a sample.
 
 ## Packaging and print trials
 
@@ -95,8 +96,8 @@ The [roof-down shell](05-Inverted-shell.jpg) has approximately 19,935 mm² of pl
 | Part | Bed-oriented bounds, mm | PETG estimate | Supports |
 |---|---|---|---|
 | `body_shell` | 168.00 × 169.81 × 93.58 | 187.86 g · 7 h 34 min | Off |
-| `camera_house` | 95.00 × 30.00 × 36.35 | 15.08 g · 43 min | Off |
-| `camera_base` | 102.85 × 54.70 × 38.37 | 16.15 g · 1 h 04 min | Off |
+| `camera_house` | 95.00 × 30.00 × 36.35 | 16.18 g · 46 min | Off |
+| `camera_base` | 102.85 × 54.70 × 38.37 | 16.12 g · 1 h 05 min | Off |
 | `chassis` | 162.20 × 149.55 × 82.55 | 99.63 g · 4 h 23 min | On |
 | `ups_adapter` | 109.50 × 63.50 × 24.00 | 8.87 g · 38 min | Off |
 
@@ -123,9 +124,9 @@ D=design/explorations/ups-cowl
 .venv-cad/bin/python -B "$D/tools/validate_ups.py" /path/to/UPS_Module_3S.step
 .venv-cad/bin/python -B "$D/tools/validate_orbbec.py" /path/to/Orbbec-V2.zip
 .venv-cad/bin/python -B "$D/test_study.py" -v
-.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-Gemini.step
+.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-Contour.step
 # Optional, private only:
-.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-Gemini-V2.step --gemini /path/to/Orbbec-V2.zip
+.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-V2-Contour.step --gemini /path/to/Orbbec-V2.zip
 .venv-cad/bin/python -B "$D/tools/sample_pair.py" /tmp/clip-fit --location rear
 .venv-cad/bin/python -B "$D/tools/sample_pair.py" /tmp/clip-fit --location side
 .venv-cad/bin/python -B "$D/tools/sample_pair.py" /tmp/clip-fit --location tower

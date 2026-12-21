@@ -1,6 +1,7 @@
 """Front stack, flush shoulder and independent removable UPS carrier."""
 import build123d as b
 from service_params import *
+from cad_gemini_fit import back_panel
 from cad_custom import rear_caster_boss
 from cad_wheels import wheel_floor_relief,FOOT_Y,FOOT_X
 from cad_locks import SIDE_X,SIDE_BOSS_Y
@@ -164,11 +165,10 @@ def vent_back():
     across the ends of the camera's own cooling ribs between the lands.
     """
     w=CAM_WIDTH/2+CAM_PLAY-BACK_PLAY
-    r=CAM_RADIUS+CAM_PLAY-BACK_PLAY
     top=CROWN_Z-COWL_WALL-BACK_PLAY
     front=POST_BACK-BACK_SKIN
     # Trim the bottom of the rounded profile square at the lower header.
-    panel=facade(0,top-17.,2*w,34.,r,front,POST_BACK)
+    panel=back_panel(front,POST_BACK)
     panel &= box(-50,50,front-1,POST_BACK+1,BACK_SILL,top+1)
     # The outer margins grow from the board rails. The inner ramps leave
     # a 26 mm bridge between the original two upright bearings.
@@ -218,9 +218,13 @@ def camera_base():
         # where the original stack screw relief ends.
         profile=[(-59.3,84.25-DROP),(-58.3,84.25-DROP),(-58.3,TOP),(-40.05,TOP),(POST_BACK,BACK_SILL-4.7),
                  (POST_BACK,CAM_Z+5.5),(BACK,CAM_Z+5.5),(BACK,CAM_BOTTOM-.55),
-                 (PAD_END,CAM_BOTTOM-.55),(PAD_END,pad_top(PAD_END)),(toe,pad_top(toe)),
-                 (toe,88.-DROP),(-59.3,85.-DROP)]
-        outline=b.Wire.make_polygon([(x-6.,y,z) for y,z in profile])
+                 (PAD_END,CAM_BOTTOM-.55),(PAD_END,pad_top(PAD_END))]
+        points=[(x-6.,y,z) for y,z in profile+[(toe,pad_top(toe)),(toe,88.-DROP),(-59.3,85.-DROP)]]
+        # One smooth concave seat per side rather than a short tangent.
+        saddle=b.Edge.make_bezier(*[(x-6.,y,z) for y,z in
+                                    zip(np.linspace(toe,PAD_END,4),SEAT_HEIGHTS)])
+        outline=b.Wire.combine([saddle]+[b.Edge.make_line(a,c) for i,(a,c) in
+            enumerate(zip(points,points[1:]+points[:1])) if i!=len(profile)-1])[0]
         leg=b.Solid.extrude(b.Face(outline),(12.,0,0))
         shelf=hull_points([(a,y,z) for y in (-55.,-42.) for a,z in
                            [(28.,87.7-DROP),(31.4,91.4-DROP),(31.4,TRIM_BOTTOM-.25),(28.,TRIM_BOTTOM-.25)]])

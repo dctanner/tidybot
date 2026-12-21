@@ -1,6 +1,7 @@
 """One-piece roof-down shell, straight sloping front and an independent sleeve."""
 from functools import lru_cache
 from service_params import *
+from cad_gemini_fit import STATIONS,loft,opening
 from cad_shell import _boss
 from cad_locks import shell_hooks
 from cad_shoulder import tower_to_robot
@@ -49,10 +50,6 @@ def shoulder_cut():
     return xf(hole+notch,TILT)
 
 
-def jacket(offset,start,end):
-    return facade(0,CAM_Z,CAM_WIDTH+2*offset,CAM_HEIGHT+2*offset,CAM_RADIUS+offset,start,end)
-
-
 def snap_finger():
     # Long insertion ramp, short pull-off ramp. The free end spreads
     # outwards under the camera and seats in the concealed cheek recess.
@@ -67,12 +64,7 @@ def snap_finger():
 def camera_house():
     # A short front sill and open underside clear the preconnected USB
     # lead. Neither the top nor the sides need clip or cable openings.
-    w=CAM_WIDTH/2+COWL_OFFSET
-    body=jacket(COWL_OFFSET,POD_NOSE,POST_BACK)
-    body+=box(-w,w,POD_NOSE,POST_BACK,TRIM_BOTTOM,CAM_Z)
-    body-=jacket(CAM_PLAY,POD_NOSE-1,POST_BACK+1)
-    inner=w-COWL_WALL
-    body-=box(-inner,inner,SILL_END,POST_BACK+1,TRIM_BOTTOM-1,CAM_Z)
+    body=loft(STATIONS,COWL_OFFSET,'outer')-opening()
     finger=snap_finger()
     body+=finger+finger.mirror(b.Plane.YZ)
     roots=[e for e in body.edges().filter_by(b.Axis.Z)

@@ -140,8 +140,8 @@ def print_record(p, receipt, bambu_for_part):
             notes = dict(
                 chassis='Floor down. Clear all four shell spring slots. Inspect the caster bridge, wheel guards, rear posts, front Gemini pilot and both load-bearing slopes of the rear diamond.',
                 body_shell='Broad exterior roof down. One print with two rear hooks and two side hooks. Check both rear seats and all four return edges. Classic walls, 15% infill, no brim.',
-                camera_base='PCB lands down. Gemini 335 V2.0 only. Keep the two seats sloped to match the curved underside. Check the front tower tab, M3 recesses and all 13 vents.',
-                camera_house='Front rim down, fingers rising vertically. Fits over the installed V2.0 housing with 0.44 mm minimum nominal clearance. Check both clips and the rim.',
+                camera_base='PCB lands down. V2.0 only. Keep both curved saddles intact. Check the rounded backplate, M3 recesses and all 13 vents.',
+                camera_house='Front rim down, fingers rising vertically. Fits over the installed V2.0 camera with 0.42 mm minimum nominal clearance. Check the tapered opening and both clips.',
                 ups_adapter='Flat underside down. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the diamond tongue and four M2.5 countersinks for first-layer spread. Check both lip faces against the inside of the tower.')
             note += ' '+notes[p['id']]
         elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
@@ -284,7 +284,7 @@ def build(write=True):
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
                 hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
-                revision='gemini-335-v2-seats',arm_pose=assembly['pose']),
+                revision='gemini-335-v2-contour',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],

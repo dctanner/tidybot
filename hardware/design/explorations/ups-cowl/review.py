@@ -112,6 +112,15 @@ def wheel_lead_visual(side):
     return tube,plug
 
 
+def camera_visuals():
+    """Authored V2 display. Do not reuse the rectangular baseline glass."""
+    yield 'Gemini 335','253343',camera()
+    yield 'Face glass','101b2c',facade(0,CAM_Z,83.4,18.7,9.34,CAM_FACE-.04,CAM_FACE+.04)
+    for x,r in ((-25.,7.),(0.,3.5),(11.,4.5),(25.,7.)):
+        for j,(scale,color) in enumerate(((1.,'4b5f79'),(.88,'081222'),(.62,'1b405d'),(.42,'0c1728'))):
+            yield 'Optics (illustrative)',color,cyl(scale*r,.06,'y',(x,CAM_FACE-.10-.05*j,CAM_Z))
+
+
 def design(source=False):
     parts.clear();shapes=load(source)
     fast=stack_fasteners()
@@ -131,6 +140,7 @@ def design(source=False):
         add('wire','Wheel cable '+side,'ribbon',(tube.vertices,tube.faces))
         add('wire','Wheel plug '+side,'ribbon',plug)
     module()
+    for name,color,part in camera_visuals():add('camera',name,color,part)
     for name,g,c,v,f,metal in existing_review():
         if g in ('drive','mount','casterTap'):
             if name.startswith('Caster ') and v[:,1].mean()>0:continue
@@ -145,9 +155,6 @@ def design(source=False):
             add(g,name,'brass' if name=='Lift horn' else 'carbon',(v@TILT[:3,:3].T+TILT[:3,3],f))
         elif g=='arm':
             add(g,name,'chalk' if c==0xe4e6e4 else 'carbon',(v+LIFT-ref.LIFT,f))
-        elif g=='camera' and name!='M3 x 6':
-            shape=camera() if name=='Gemini 335' else (v+[0,CAM_FACE+79.5,CAM_Z-99.7],f)
-            add('camera',name,f'{c:06x}',shape)
         elif g=='shell' and name!='body_shell':add('switch',name,'metal' if name.startswith('blade') else 'dark',(v+[SWITCH[0]-49,TAIL-84,SWITCH[1]-106],f))
 
 

@@ -45,7 +45,7 @@ Identify the Pi, lower servo HAT and inverted upper DDSM HAT. Mark the two board
 
 ## Gemini and USB
 
-- **Camera:** Use the Gemini 335 V2.0 housing without rubber feet. With the shell and surround off, lower it vertically onto the two sloped pads. Seat both rear flats against the uprights. Fit two slim M3 × 6 buttons from behind on 45 mm centres. Check projection through the print first: 2.8 mm nominal, **3 mm maximum**. Do not tighten to close a gap or tilt the camera.
+- **Camera:** Use the Gemini 335 V2.0 housing without rubber feet. With the shell and surround off, lower it vertically onto both curved saddles. The wider back cannot pass through the smaller front opening. Seat both rear flats against the uprights. Fit two slim M3 × 6 buttons from behind on 45 mm centres. Check projection through the print first: 2.8 mm nominal, **3 mm maximum**. Do not tighten to close a gap or tilt the camera.
 - **USB drop:** Connect a compact right-angle USB-C plug in the recessed side socket. Route the jacket down through the rail relief. The design gauge projects 8.5 mm from the socket; no specific cable is qualified. Check strain relief and keep the clip guides clear.
 - **Other leads:** The former 16 mm cable drops do not fit the 15 mm tier. Check compact side exits at P3/P4 and H2, the servo USB boot and outboard power lead away from DC1. The model is not a complete loom. Stop for pinching or inadequate bend radius; keep slack clear of the tower, UPS and wheels. No live connection.
 
@@ -67,7 +67,7 @@ Identify the Pi, lower servo HAT and inverted upper DDSM HAT. Mark the two board
 ## Front surround
 
 - **Clip guides:** The two slim fingers under `camera_house` mate with the saddle pockets. Test layer strength, flex and release on a sample. The trim does not hold the camera.
-- **Fit last:** With the camera secured and USB already connected, slide the open end of the surround straight back from the front. Keep it level. Check the 0.40 mm backplate seam, open fins and full seating of both hidden clips. Do not press on the glass. Pull evenly forward for service.
+- **Fit last:** With the camera secured and USB already connected, slide the wide open end over the camera from the front. Keep it level. The tapered opening should clear both rounded ends without rubbing. Check the 0.40 mm backplate seam, open fins and seating of both hidden clips. Do not press on the glass. Pull evenly forward for service.
 
 ## Arm
 

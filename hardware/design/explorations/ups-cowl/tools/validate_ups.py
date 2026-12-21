@@ -310,10 +310,12 @@ def check(path,source=False):
         record(f'button recess and engagement {x}',hi[1]<=POST_BACK and 2.5<=BACK-lo[1]<=3.,
                recessed_mm=round(POST_BACK-hi[1],3),engagement_mm=round(BACK-lo[1],3))
         clear(f'screw feed {x}',cyl(HEAD_R,9.,'y',(x,BACK+CAM_GRIP,CAM_Z)),carrier)
-        seat=hull_points([(x+u,y,pad_top(y)+h) for u in (-5.,5.)
-                          for y in (-61.,-54.) for h in (-.1,0.)])
-        record(f'camera pad {x}',abs(overlap(seat,carrier)-seat.volume)<1e-5
-               and overlap(seat.translate((0,0,.1)),carrier)<1e-5)
+        for y in (-61.,-57.,-53.,-49.,-46.):
+            # Check the changing height of the whole saddle rather than
+            # measuring a chord which would pass through the curved face.
+            seat=box(x-4.5,x+4.5,y-.05,y+.05,pad_top(y)-.11,pad_top(y)-.01)
+            record(f'camera saddle X{x} Y{y}',abs(overlap(seat,carrier)-seat.volume)<1e-5
+                   and overlap(seat.translate((0,0,.12)),carrier)<1e-5)
         # Access from behind before fitting the shell.
         key=cyl(1.4,34.,at=(x,BACK+13,CAM_Z-1))+cyl(1.4,9.,'y',(x,BACK+CAM_GRIP+BUTTON_H,CAM_Z))
         for n in ('camera_house','camera_base','chassis','lift servo'):

@@ -63,14 +63,15 @@ COWL_WALL=2.05
 COWL_OFFSET=CAM_PLAY+COWL_WALL
 CAM_Z=CROWN_Z-CAM_HEIGHT/2-COWL_OFFSET
 CAM_BOTTOM=CAM_Z-CAM_HEIGHT/2
-# The V2 housing curves up towards the front optics. Both supports use
-# the same tangent across the full 12 mm width of each original pad.
-PAD_END=-53.25
+# Cubic fit to the V2 curved underside over the load-bearing region.
+PAD_END=-45.5
+SEAT_HEIGHTS=(90.34255,89.81016,89.68339,89.51706)
 
 
 def pad_top(y):
-    """Local tangent to the rigid housing at Y -57, not a flat box bottom."""
-    return CAM_BOTTOM+.49195-.0654*(y+57.)
+    toe=SILL_END+.25
+    t=(y-toe)/(PAD_END-toe)
+    return sum(math.comb(3,i)*t**i*(1-t)**(3-i)*z for i,z in enumerate(SEAT_HEIGHTS))
 
 
 TRIM_BOTTOM=CAM_BOTTOM-COWL_OFFSET
@@ -184,17 +185,8 @@ def facade(x,z,w,h,r,y0,y1):
 
 
 def camera():
-    # Authored public display and broad-phase gauge. validate_orbbec.py
-    # checks the complete Gemini 335 V2 housing against the two print STEPs.
-    case=facade(0,CAM_Z,CAM_WIDTH,CAM_HEIGHT,CAM_RADIUS,CAM_FACE,BACK)
-    # A supporting plane under the centre extrusion conservatively bounds
-    # the curved underside at the new seating strips.
-    case-=hull_points([(x,y,z) for x in (-29.,29.) for y in (CAM_FACE-1.,-49.)
-                       for z in (CAM_BOTTOM-1.,pad_top(y))])
-    # The V2.0 step continues below the receptacle. Keep solid stock at
-    # the inner fillet, not an imaginary floor crossing the descending lead.
-    case-=box(-48.,-35.9,CAM_FACE+21.4,BACK+1,90.-DROP,CAM_Z+7.)
-    return case-box(-36.,PORT_X,CAM_FACE+22.19,BACK+1,90.-DROP,CAM_Z+7.)
+    from cad_gemini_fit import display_camera
+    return display_camera()
 
 
 def camera_button(x):

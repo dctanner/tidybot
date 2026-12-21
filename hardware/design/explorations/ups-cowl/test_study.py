@@ -215,13 +215,15 @@ class Layout(unittest.TestCase):
     def test_v2_saddle_surfaces(self):
         for x in (-22.5,22.5):
             pad,=[f for f in self.cradle.faces() if abs(f.center().X-x)<.01
-                  and abs(f.center().Y+57.25)<.01 and f.normal_at().Z>.99]
+                  and abs(f.center().Y+53.375)<.1 and f.normal_at().Z>.99]
             lo,hi=bounds(pad)
             self.assertAlmostEqual(hi[0]-lo[0],12.,places=4)
-            self.assertAlmostEqual(hi[1]-lo[1],8.,places=4)
-            self.assertAlmostEqual(hi[2]-lo[2],.5232,places=4)
-            self.assertGreater(pad.normal_at().Y,.06)
-            self.assertAlmostEqual(pad.center().Z,90.0083,places=4)
+            self.assertAlmostEqual(hi[1]-lo[1],15.75,places=4)
+            self.assertAlmostEqual(hi[2]-lo[2],.82549,places=4)
+            self.assertNotEqual(pad.geom_type,b.GeomType.PLANE)
+            for y,z in [(-61.,90.320),(-58.,90.061),(-54.,89.824),(-49.,89.627),(-46.,89.539)]:
+                self.assertTrue(self.cradle.is_inside((x,y,z-.01)))
+                self.assertFalse(self.cradle.is_inside((x,y,z+.01)))
 
     def test_stack_mount_and_recessed_buttons(self):
         self.assertGreater(self.house.distance_to(self.shell),.5)
@@ -269,7 +271,7 @@ class Layout(unittest.TestCase):
         # Compare the actual STEP rear faces, not the assembly datums.
         def rear_face(part):
             return max((f for f in part.faces() if f.geom_type==b.GeomType.PLANE
-                        and f.normal_at().Y>.9999),key=lambda f:f.area)
+                        and f.normal_at().Y>.9999 and f.center().Y>-35.),key=lambda f:f.area)
         panel,rim=map(rear_face,(self.cradle,self.house))
         self.assertAlmostEqual(panel.center().Y,rim.center().Y,places=5)
         self.assertAlmostEqual(panel.center().Y,POST_BACK,places=5)
@@ -277,9 +279,9 @@ class Layout(unittest.TestCase):
         # The upper corners share the surround's arc centre. Sample the
         # curved reveal, including the tangent onto the vertical sides.
         for sign in (-1,1):
-            for theta in np.linspace(0,math.pi/2,9):
-                for radius,occupied in ((5.,(True,False)),(5.25,(False,False)),(5.5,(False,True))):
-                    q=(sign*(40+radius*math.cos(theta)),POST_BACK-.3,CAM_Z+7.5+radius*math.sin(theta))
+            for theta in np.linspace(0,math.pi/3,9):
+                for radius,occupied in ((9.,(True,False)),(9.25,(False,False)),(9.5,(False,True))):
+                    q=(sign*(36+radius*math.cos(theta)),POST_BACK-.3,CAM_Z+3.05+radius*math.sin(theta))
                     self.assertEqual((self.cradle.is_inside(q),self.house.is_inside(q)),occupied)
 
     def test_through_vents_and_fin_webs(self):
@@ -301,19 +303,19 @@ class Layout(unittest.TestCase):
         self.assertLess(overlap(gap,self.cradle),1e-5)
 
     def test_camera_wrap_and_right_angle_exit(self):
-        # Sample on a full cross-section forward of the port, clear of the roof.
-        y=-68.
-        high=self.house & box(-65,65,y-.05,y+.05,CAM_Z-5,CAM_Z+17)
-        lo,hi=bounds(high)
-        self.assertAlmostEqual(hi[0]-lo[0],95.,places=4)
-        self.assertAlmostEqual(hi[2]-CAM_Z,15.,places=4)
+        # Both the brow and rounded ends grow with the V2 body.
         self.assertAlmostEqual(CAM_FACE-POD_NOSE,1.3,places=4)
-        for point in ((45.,0.),(0.,12.5),(40.,7.5)):
-            x,z=point
-            direction=np.array((1.,0.)) if x==45 else np.array((0.,1.)) if x==0 else np.ones(2)/math.sqrt(2)
+        for y,h in [(-69.,10.46),(-66.,11.04),(-62.,11.61),(-57.,12.05),(-52.,12.30),(-49.,12.40)]:
             for offset,material in [(.40,False),(.50,True),(2.45,True),(2.55,False)]:
-                a,h=np.array(point)+direction*(offset+(5 if x==40 else 0))
-                self.assertEqual(self.house.is_inside((a,y,CAM_Z+h)),material)
+                self.assertEqual(self.house.is_inside((0.,y,CAM_Z+h+offset)),material)
+                for sign in (-1,1):
+                    for theta in ([0.,.65,-.65] if y<-61.5 else [0.,.65]):
+                        radius=h-.45+offset
+                        # The inner arc wraps low down; the outside stays
+                        # square at the bottom where it lands on the roof.
+                        expected=material or (theta<0 and offset>2.5)
+                        self.assertEqual(self.house.is_inside((sign*(32.84+radius*math.cos(theta)),
+                            y,CAM_Z+radius*math.sin(theta))),expected)
         for d in (PORT_DEPTH-.15,PORT_DEPTH,PORT_DEPTH+.15):
             self.assertLess(overlap(self.shell,elbow(d)),1e-5)
             self.assertLess(overlap(self.house,elbow(d)),1e-5)
@@ -334,7 +336,7 @@ class Layout(unittest.TestCase):
     def test_open_bottom_no_usb_aperture(self):
         self.assertLess(overlap(self.house,box(-43,43,-43,-32,90.-DROP,116.-DROP)),1e-5)
         for u in (-46.,46.):
-            skin=box(u-.2,u+.2,-68,-34.1,93.-DROP,112.-DROP)
+            skin=box(u-.2,u+.2,-48,-34.1,93.-DROP,112.-DROP)
             self.assertAlmostEqual(overlap(self.house,skin),skin.volume,places=4)
         self.assertLess(overlap(cyl(2.9,23.,at=(CORD_X,PORT_Y,80.-DROP)),self.cradle),1e-5)
         self.assertGreater(elbow().distance_to(self.cradle),.7)
@@ -368,9 +370,14 @@ class Layout(unittest.TestCase):
                 self.assertGreater(overlap(self.shell,box(x-1,x+1,-92,-64,z-1,z+1)),8.)
 
     def test_camera_insertion_without_cable(self):
-        # Pull the housing straight forward from the two rear screw seats.
+        # Fit the camera from above, then slide the tapered surround over
+        # the stationary camera. The opposite order should now be blocked.
+        cam=camera()
+        for lift in (0,.2,1,3,7,15,25,35):
+            self.assertLess(overlap(cam.translate((0,0,lift)),self.cradle),1e-5,lift)
         for offset in (0,.2,1,2,4,5,7,10,15,20,25,30,32,34,36,40):
-            self.assertLess(overlap(self.house,camera().translate((0,-offset,0))),1e-5,offset)
+            self.assertLess(overlap(self.house.translate((0,-offset,0)),cam),1e-5,offset)
+        self.assertGreater(overlap(self.house,cam.translate((0,-4.,0))),1.)
 
     def test_case_descent_switch_removed(self):
         # The rear rocker must not be fitted for this operation. Both boxes

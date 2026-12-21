@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "5b2d4b0142f75a73469fca90a5c80e93e13d2bf750d9a4b1d9c0e656ee123545",
+  "manifest_sha256": "764f4ed5e547901270fb8bb6d87e298ae4ae040c595d1c3a1ceafb6bb670e185",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -1727,7 +1727,7 @@
     {
       "check": "trim 40 / Gemini",
       "ok": true,
-      "gap_mm": 4.9704
+      "gap_mm": 5.5751
     },
     {
       "check": "trim 40 / rear buttons",
@@ -1737,7 +1737,7 @@
     {
       "check": "trim 40 / USB",
       "ok": true,
-      "gap_mm": 27.2014
+      "gap_mm": 27.2013
     },
     {
       "check": "trim 40 / only intended clip flex",
@@ -1752,7 +1752,7 @@
     {
       "check": "trim 36 / Gemini",
       "ok": true,
-      "gap_mm": 1.0512
+      "gap_mm": 2.7353
     },
     {
       "check": "trim 36 / rear buttons",
@@ -1762,7 +1762,7 @@
     {
       "check": "trim 36 / USB",
       "ok": true,
-      "gap_mm": 23.2111
+      "gap_mm": 23.211
     },
     {
       "check": "trim 36 / only intended clip flex",
@@ -1777,7 +1777,7 @@
     {
       "check": "trim 32 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 1.9582
     },
     {
       "check": "trim 32 / rear buttons",
@@ -1787,7 +1787,7 @@
     {
       "check": "trim 32 / USB",
       "ok": true,
-      "gap_mm": 19.2248
+      "gap_mm": 19.2247
     },
     {
       "check": "trim 32 / only intended clip flex",
@@ -1802,7 +1802,7 @@
     {
       "check": "trim 28 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 1.395
     },
     {
       "check": "trim 28 / rear buttons",
@@ -1812,7 +1812,7 @@
     {
       "check": "trim 28 / USB",
       "ok": true,
-      "gap_mm": 15.2458
+      "gap_mm": 15.2456
     },
     {
       "check": "trim 28 / only intended clip flex",
@@ -1827,7 +1827,7 @@
     {
       "check": "trim 24 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 1.0496
     },
     {
       "check": "trim 24 / rear buttons",
@@ -1837,7 +1837,7 @@
     {
       "check": "trim 24 / USB",
       "ok": true,
-      "gap_mm": 11.2816
+      "gap_mm": 11.2813
     },
     {
       "check": "trim 24 / only intended clip flex",
@@ -1852,7 +1852,7 @@
     {
       "check": "trim 20 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.8215
     },
     {
       "check": "trim 20 / rear buttons",
@@ -1862,7 +1862,7 @@
     {
       "check": "trim 20 / USB",
       "ok": true,
-      "gap_mm": 7.3562
+      "gap_mm": 7.3558
     },
     {
       "check": "trim 20 / only intended clip flex",
@@ -1877,7 +1877,7 @@
     {
       "check": "trim 16 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.6563
     },
     {
       "check": "trim 16 / rear buttons",
@@ -1887,7 +1887,7 @@
     {
       "check": "trim 16 / USB",
       "ok": true,
-      "gap_mm": 3.5991
+      "gap_mm": 3.5982
     },
     {
       "check": "trim 16 / only intended clip flex",
@@ -1902,7 +1902,7 @@
     {
       "check": "trim 15 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.6236
     },
     {
       "check": "trim 15 / rear buttons",
@@ -1912,7 +1912,7 @@
     {
       "check": "trim 15 / USB",
       "ok": true,
-      "gap_mm": 2.7683
+      "gap_mm": 2.767
     },
     {
       "check": "trim 15 / only intended clip flex",
@@ -1927,7 +1927,7 @@
     {
       "check": "trim 14 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.57
     },
     {
       "check": "trim 14 / rear buttons",
@@ -1937,7 +1937,7 @@
     {
       "check": "trim 14 / USB",
       "ok": true,
-      "gap_mm": 2.0913
+      "gap_mm": 2.0888
     },
     {
       "check": "trim 14 / only intended clip flex",
@@ -1952,7 +1952,7 @@
     {
       "check": "trim 12 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.57
     },
     {
       "check": "trim 12 / rear buttons",
@@ -1962,7 +1962,7 @@
     {
       "check": "trim 12 / USB",
       "ok": true,
-      "gap_mm": 1.75
+      "gap_mm": 1.4419
     },
     {
       "check": "trim 12 / only intended clip flex",
@@ -1977,7 +1977,7 @@
     {
       "check": "trim 10 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.57
     },
     {
       "check": "trim 10 / rear buttons",
@@ -1987,7 +1987,7 @@
     {
       "check": "trim 10 / USB",
       "ok": true,
-      "gap_mm": 1.75
+      "gap_mm": 1.2737
     },
     {
       "check": "trim 10 / only intended clip flex",
@@ -2002,7 +2002,7 @@
     {
       "check": "trim 8 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.57
     },
     {
       "check": "trim 8 / rear buttons",
@@ -2012,7 +2012,7 @@
     {
       "check": "trim 8 / USB",
       "ok": true,
-      "gap_mm": 1.75
+      "gap_mm": 1.2737
     },
     {
       "check": "trim 8 / only intended clip flex",
@@ -2027,7 +2027,7 @@
     {
       "check": "trim 6 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.57
     },
     {
       "check": "trim 6 / rear buttons",
@@ -2037,12 +2037,12 @@
     {
       "check": "trim 6 / USB",
       "ok": true,
-      "gap_mm": 1.75
+      "gap_mm": 1.2737
     },
     {
       "check": "trim 6 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 2.90733
+      "rigid_overlap_mm3": 2.98727
     },
     {
       "check": "trim 4 / installed shell",
@@ -2052,7 +2052,7 @@
     {
       "check": "trim 4 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.57
     },
     {
       "check": "trim 4 / rear buttons",
@@ -2062,12 +2062,12 @@
     {
       "check": "trim 4 / USB",
       "ok": true,
-      "gap_mm": 1.75
+      "gap_mm": 1.2737
     },
     {
       "check": "trim 4 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 2.84155
+      "rigid_overlap_mm3": 2.98727
     },
     {
       "check": "trim 3 / installed shell",
@@ -2077,7 +2077,7 @@
     {
       "check": "trim 3 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.57
     },
     {
       "check": "trim 3 / rear buttons",
@@ -2087,12 +2087,12 @@
     {
       "check": "trim 3 / USB",
       "ok": true,
-      "gap_mm": 1.75
+      "gap_mm": 1.2737
     },
     {
       "check": "trim 3 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 2.84155
+      "rigid_overlap_mm3": 2.98727
     },
     {
       "check": "trim 2 / installed shell",
@@ -2102,7 +2102,7 @@
     {
       "check": "trim 2 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.5629
     },
     {
       "check": "trim 2 / rear buttons",
@@ -2112,12 +2112,12 @@
     {
       "check": "trim 2 / USB",
       "ok": true,
-      "gap_mm": 1.75
+      "gap_mm": 1.2737
     },
     {
       "check": "trim 2 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 2.2337
+      "rigid_overlap_mm3": 2.34825
     },
     {
       "check": "trim 1 / installed shell",
@@ -2127,7 +2127,7 @@
     {
       "check": "trim 1 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.5032
     },
     {
       "check": "trim 1 / rear buttons",
@@ -2137,12 +2137,12 @@
     {
       "check": "trim 1 / USB",
       "ok": true,
-      "gap_mm": 1.75
+      "gap_mm": 1.2737
     },
     {
       "check": "trim 1 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 0.5807
+      "rigid_overlap_mm3": 0.61048
     },
     {
       "check": "trim 0.5 / installed shell",
@@ -2152,7 +2152,7 @@
     {
       "check": "trim 0.5 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.4584
     },
     {
       "check": "trim 0.5 / rear buttons",
@@ -2162,12 +2162,12 @@
     {
       "check": "trim 0.5 / USB",
       "ok": true,
-      "gap_mm": 1.75
+      "gap_mm": 1.2737
     },
     {
       "check": "trim 0.5 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 0.0347
+      "rigid_overlap_mm3": 0.03648
     },
     {
       "check": "trim 0 / installed shell",
@@ -2177,7 +2177,7 @@
     {
       "check": "trim 0 / Gemini",
       "ok": true,
-      "gap_mm": 0.45
+      "gap_mm": 0.4048
     },
     {
       "check": "trim 0 / rear buttons",
@@ -2187,7 +2187,7 @@
     {
       "check": "trim 0 / USB",
       "ok": true,
-      "gap_mm": 1.75
+      "gap_mm": 1.2737
     },
     {
       "check": "trim 0 / only intended clip flex",
@@ -3194,7 +3194,7 @@
     {
       "check": "lift case +32 / fixed housing",
       "ok": true,
-      "gap_mm": 0.55
+      "gap_mm": 1.0911
     },
     {
       "check": "lift case +32 / camera screws",
@@ -3249,7 +3249,7 @@
     {
       "check": "lift case +36 / fixed housing",
       "ok": true,
-      "gap_mm": 2.954
+      "gap_mm": 4.9611
     },
     {
       "check": "lift case +36 / camera screws",
@@ -3634,7 +3634,7 @@
     {
       "check": "USB elbow running clearance / 24.845000000000002 mm socket",
       "ok": true,
-      "gap_mm": 1.75
+      "gap_mm": 1.2737
     },
     {
       "check": "USB elbow and drop / 24.995 mm socket",
@@ -3649,7 +3649,7 @@
     {
       "check": "USB elbow running clearance / 24.995 mm socket",
       "ok": true,
-      "gap_mm": 1.75
+      "gap_mm": 1.2737
     },
     {
       "check": "USB elbow and drop / 25.145 mm socket",
@@ -3664,7 +3664,7 @@
     {
       "check": "USB elbow running clearance / 25.145 mm socket",
       "ok": true,
-      "gap_mm": 1.75
+      "gap_mm": 1.2737
     },
     {
       "check": "open side boot approach",
@@ -3701,7 +3701,23 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "camera pad -22.5",
+      "check": "camera saddle X-22.5 Y-61.0",
+      "ok": true
+    },
+    {
+      "check": "camera saddle X-22.5 Y-57.0",
+      "ok": true
+    },
+    {
+      "check": "camera saddle X-22.5 Y-53.0",
+      "ok": true
+    },
+    {
+      "check": "camera saddle X-22.5 Y-49.0",
+      "ok": true
+    },
+    {
+      "check": "camera saddle X-22.5 Y-46.0",
       "ok": true
     },
     {
@@ -3750,7 +3766,23 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "camera pad 22.5",
+      "check": "camera saddle X22.5 Y-61.0",
+      "ok": true
+    },
+    {
+      "check": "camera saddle X22.5 Y-57.0",
+      "ok": true
+    },
+    {
+      "check": "camera saddle X22.5 Y-53.0",
+      "ok": true
+    },
+    {
+      "check": "camera saddle X22.5 Y-49.0",
+      "ok": true
+    },
+    {
+      "check": "camera saddle X22.5 Y-46.0",
       "ok": true
     },
     {
@@ -3786,7 +3818,7 @@
     {
       "check": "arm -0.500 / Gemini",
       "ok": true,
-      "gap_mm": 26.9826
+      "gap_mm": 26.9896
     },
     {
       "check": "arm -0.500 / camera_house",
@@ -3816,7 +3848,7 @@
     {
       "check": "arm -0.283 / Gemini",
       "ok": true,
-      "gap_mm": 26.9826
+      "gap_mm": 26.9896
     },
     {
       "check": "arm -0.283 / camera_house",
@@ -3846,7 +3878,7 @@
     {
       "check": "arm -0.067 / Gemini",
       "ok": true,
-      "gap_mm": 26.9216
+      "gap_mm": 26.9351
     },
     {
       "check": "arm -0.067 / camera_house",
@@ -3876,7 +3908,7 @@
     {
       "check": "arm 0.150 / Gemini",
       "ok": true,
-      "gap_mm": 25.5429
+      "gap_mm": 25.5817
     },
     {
       "check": "arm 0.150 / camera_house",
@@ -3906,7 +3938,7 @@
     {
       "check": "arm 0.367 / Gemini",
       "ok": true,
-      "gap_mm": 22.4086
+      "gap_mm": 22.471
     },
     {
       "check": "arm 0.367 / camera_house",
@@ -3936,7 +3968,7 @@
     {
       "check": "arm 0.583 / Gemini",
       "ok": true,
-      "gap_mm": 17.6654
+      "gap_mm": 17.7483
     },
     {
       "check": "arm 0.583 / camera_house",
@@ -3966,7 +3998,7 @@
     {
       "check": "arm 0.800 / Gemini",
       "ok": true,
-      "gap_mm": 11.5349
+      "gap_mm": 11.6346
     },
     {
       "check": "arm 0.800 / camera_house",

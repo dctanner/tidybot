@@ -88,6 +88,7 @@ $('#country').onchange = e => {
 const mountRevision = G.generated.revision;
 if (P.mountRevision !== mountRevision) {
   delete P.printed.camera_base;
+  delete P.printed.camera_house;
   for (const id of ['G-01','G-04','G-11','G-12','G-14','G-15','G-18']) delete P.steps[id];
 }
 if (['ups-front-clips','ups-flat-hook','ups-wire-guards','ups-15mm-upper','ups-cowl-tower'].includes(P.mountRevision)) {
@@ -103,7 +104,7 @@ if (['ups-split-catch','ups-short-receivers','ups-rear-clips','ups-front-clips',
   for (const id of ['chassis','ups_adapter']) delete P.printed[id];
   for (const id of ['G-01','G-04','G-06','G-08','G-13','G-18']) delete P.steps[id];
 }
-if (['ups-diamond-lock','ups-split-catch','ups-short-receivers'].includes(P.mountRevision)) {
+if (['gemini-335-v2-seats','ups-diamond-lock','ups-split-catch','ups-short-receivers'].includes(P.mountRevision)) {
   P.mountRevision = mountRevision;
 } else if (P.mountRevision === 'ups-rear-clips') {
   // The spring slots changed, not the mating shell or the camera trim.
