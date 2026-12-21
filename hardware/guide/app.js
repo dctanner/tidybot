@@ -86,6 +86,10 @@ $('#country').onchange = e => {
 // Recheck only the affected assemblies. Keep paid amounts, measured spare
 // counts and progress on the unchanged bolted wheels.
 const mountRevision = G.generated.revision;
+if (P.mountRevision !== mountRevision) {
+  delete P.printed.camera_base;
+  for (const id of ['G-01','G-04','G-11','G-12','G-14','G-15','G-18']) delete P.steps[id];
+}
 if (['ups-front-clips','ups-flat-hook','ups-wire-guards','ups-15mm-upper','ups-cowl-tower'].includes(P.mountRevision)) {
   for (const id of ['chassis','body_shell']) delete P.printed[id];
   for (const id of ['G-01','G-04','G-08','G-14','G-18']) delete P.steps[id];
@@ -99,7 +103,7 @@ if (['ups-split-catch','ups-short-receivers','ups-rear-clips','ups-front-clips',
   for (const id of ['chassis','ups_adapter']) delete P.printed[id];
   for (const id of ['G-01','G-04','G-06','G-08','G-13','G-18']) delete P.steps[id];
 }
-if (['ups-split-catch','ups-short-receivers'].includes(P.mountRevision)) {
+if (['ups-diamond-lock','ups-split-catch','ups-short-receivers'].includes(P.mountRevision)) {
   P.mountRevision = mountRevision;
 } else if (P.mountRevision === 'ups-rear-clips') {
   // The spring slots changed, not the mating shell or the camera trim.
@@ -641,6 +645,7 @@ function renderStep(id) {
     ${sc.notes.map(n => `<div class="box note">${esc(n)}</div>`).join('')}
     ${['G-03', 'G-17'].includes(s.id) ? `<a href="/wrist-mount.png" target="_blank" rel="noopener"><img src="/wrist-mount.png" style="width:100%" alt="Flat IMX335-B frame with component pocket and rear slot">Enlarge the wrist mounting diagram</a>` : ''}
     ${['G-04','G-08','G-09','G-11','G-12'].includes(s.id) ? `<a href="#/power/review">Chassis dimensions, hardware and fit checks →</a>` : ''}
+    ${['G-11','G-12','G-15'].includes(s.id) ? `<div class="box note"><b>Gemini 335 V2.0 only</b><p>The display uses a simplified camera. Fit was checked against all 12 solids in Orbbec’s STEP. Verify the printed seats, cable and fasteners in person.</p><a href="${study}cad/generated/orbbec-fit.json" target="_blank" rel="noopener">Fit measurements</a> · <a href="https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip">Orbbec CAD</a></div>` : ''}
     ${s.id==='G-11' ? `<a href="${study}07-Tower-anchor.jpg" target="_blank" rel="noopener"><img src="${study}07-Tower-anchor.jpg" style="width:100%" alt="Horizontal screw beside the PCB fixing">Enlarge the tower anchor detail</a>` : ''}
     ${s.id==='G-11' ? `<a href="${study}11-Low-stack.jpg" target="_blank" rel="noopener"><img src="${study}11-Low-stack.jpg" style="width:100%" alt="20 mm lower and 15 mm upper posts">Enlarge the lower stack</a>` : ''}
     ${s.id==='G-06' ? `<a href="${study}09-UPS-panels.jpg" target="_blank" rel="noopener"><img src="${study}09-UPS-panels.jpg" style="width:100%" alt="Acrylic base panels and underside countersunk screws">Enlarge the kit assembly</a>` : ''}

@@ -32,7 +32,8 @@ GUIDE_INPUTS = ['cad/current-consumers.json', 'tools/textcad_paths.py', 'tools/g
                 study.STUDY+'/01-One-piece-shell.jpg',study.STUDY+'/02-Layout.jpg',study.STUDY+'/07-Tower-anchor.jpg',
                 study.STUDY+'/03-Adapter.jpg',study.STUDY+'/04-Service.jpg',study.STUDY+'/08-Wheel-wall.jpg',study.STUDY+'/09-UPS-panels.jpg',
                 study.STUDY+'/10-Wire-guards.jpg',study.STUDY+'/11-Low-stack.jpg',study.STUDY+'/UPS-removal.mp4',
-                study.STUDY+'/12-Rear-clips.jpg',study.STUDY+'/Rear-clip.mp4']
+                study.STUDY+'/12-Rear-clips.jpg',study.STUDY+'/Rear-clip.mp4',
+                study.STUDY+'/tools/validate_orbbec.py',study.STUDY+'/cad/generated/orbbec-fit.json']
 HOLD = ('Unpowered mechanical study. Verify kit insulation, panel thickness and M2.5 engagement. '
         'No live cells, charging, power or motion. Wrist mount on hold for servo clearance. '
         'Fit, stability, thread retention and cooling still require physical checks.')
@@ -139,8 +140,8 @@ def print_record(p, receipt, bambu_for_part):
             notes = dict(
                 chassis='Floor down. Clear all four shell spring slots. Inspect the caster bridge, wheel guards, rear posts, front Gemini pilot and both load-bearing slopes of the rear diamond.',
                 body_shell='Broad exterior roof down. One print with two rear hooks and two side hooks. Check both rear seats and all four return edges. Classic walls, 15% infill, no brim.',
-                camera_base='PCB lands down. Check the short front-facing tower tab, both M3 recesses and all 13 vents.',
-                camera_house='Front rim down, fingers rising vertically. This part clips on last and needs no USB hole.',
+                camera_base='PCB lands down. Gemini 335 V2.0 only. Keep the two seats sloped to match the curved underside. Check the front tower tab, M3 recesses and all 13 vents.',
+                camera_house='Front rim down, fingers rising vertically. Fits over the installed V2.0 housing with 0.44 mm minimum nominal clearance. Check both clips and the rim.',
                 ups_adapter='Flat underside down. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the diamond tongue and four M2.5 countersinks for first-layer spread. Check both lip faces against the inside of the tower.')
             note += ' '+notes[p['id']]
         elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
@@ -283,7 +284,7 @@ def build(write=True):
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
                 hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
-                revision='ups-diamond-lock',arm_pose=assembly['pose']),
+                revision='gemini-335-v2-seats',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],

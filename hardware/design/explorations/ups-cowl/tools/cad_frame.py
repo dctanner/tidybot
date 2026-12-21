@@ -218,7 +218,8 @@ def camera_base():
         # where the original stack screw relief ends.
         profile=[(-59.3,84.25-DROP),(-58.3,84.25-DROP),(-58.3,TOP),(-40.05,TOP),(POST_BACK,BACK_SILL-4.7),
                  (POST_BACK,CAM_Z+5.5),(BACK,CAM_Z+5.5),(BACK,CAM_BOTTOM-.55),
-                 (-53.25,CAM_BOTTOM-.55),(-53.25,CAM_BOTTOM),(toe,CAM_BOTTOM),(toe,88.-DROP),(-59.3,85.-DROP)]
+                 (PAD_END,CAM_BOTTOM-.55),(PAD_END,pad_top(PAD_END)),(toe,pad_top(toe)),
+                 (toe,88.-DROP),(-59.3,85.-DROP)]
         outline=b.Wire.make_polygon([(x-6.,y,z) for y,z in profile])
         leg=b.Solid.extrude(b.Face(outline),(12.,0,0))
         shelf=hull_points([(a,y,z) for y in (-55.,-42.) for a,z in

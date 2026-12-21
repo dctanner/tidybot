@@ -1,4 +1,4 @@
-"""Authored review envelopes and the study STEP solids. No vendor part exports."""
+"""Authored review envelopes by default; optional private V2 fit assembly."""
 import argparse, json
 from pathlib import Path
 import sys
@@ -14,7 +14,7 @@ from panel_envelopes import visual
 from textcad_catalog import STOCK
 
 
-def export(dest):
+def export(dest,gemini=None):
     children=[]
     def add(name,shape,color):
         shape.label=name
@@ -39,7 +39,15 @@ def export(dest):
         for x,y in PI_HOLES:pcb-=cyl(1.45,4,at=(x,y,z-1))
         add(name+' outline',pcb.translate((0,STACK_SHIFT,0)),c)
     add('P2 allowance',box(-47.556,3.744,-76.253,-69.653,81.076,86.176).translate((0,STACK_SHIFT,-DROP)),dark)
-    add('Gemini 335',camera(),'162733')
+    if gemini is None:
+        add('Gemini 335 V2 - display envelope only',camera(),'162733')
+    else:
+        if dest.resolve().is_relative_to(HW.parent.resolve()):
+            raise ValueError('Keep the manufacturer model outside the repository')
+        from validate_orbbec import vendor
+        model=vendor(gemini)
+        for i,part in enumerate(model.solids()):
+            add(f'Orbbec 335 V2 - solid {i+1}',part,'162733' if i<2 else metal)
     add('Right angle USB allowance',elbow(),dark)
     for x in CAM_SCREWS:
         add('Gemini slim button M3 x 6 '+str(x),camera_button(x),gold)
@@ -68,4 +76,8 @@ def export(dest):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('output',type=Path);export(p.parse_args().output)
+    p=argparse.ArgumentParser()
+    p.add_argument('output',type=Path)
+    p.add_argument('--gemini',type=Path,help='Private assembly only: original Gemini 335 V2 ZIP or STEP')
+    args=p.parse_args()
+    export(args.output,args.gemini)

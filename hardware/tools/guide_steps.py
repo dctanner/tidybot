@@ -108,6 +108,7 @@ def motion(i,nodes):
         nodes['hw_stack_screw']['k']=[[2.5,[0,0,40]],[3.25,[0,0,0]]]
         nodes['hw_tower_screw']['k']=[[3.3,[0,-36,0]],[4.05,[0,0,0]]]
     if i==12:
+        nodes['hw_gemini']['k']=[[0,[0,0,35]],[.95,[0,0,0]]]
         nodes['hw_camera_screws']['k']=[[1,[0,12,0]],[1.6,[0,0,0]]]
         nodes['hw_gemini_usb']['k']=[[1.65,[-22,0,0]],[2.35,[0,0,0]]]
     if i==13:

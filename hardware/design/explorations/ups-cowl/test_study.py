@@ -212,6 +212,17 @@ class Layout(unittest.TestCase):
         lands=[f for f in raw.faces() if abs(f.center().Z)<1e-5 and f.normal_at().Z<-.999]
         self.assertGreater(max(f.area for f in lands),18000.)
 
+    def test_v2_saddle_surfaces(self):
+        for x in (-22.5,22.5):
+            pad,=[f for f in self.cradle.faces() if abs(f.center().X-x)<.01
+                  and abs(f.center().Y+57.25)<.01 and f.normal_at().Z>.99]
+            lo,hi=bounds(pad)
+            self.assertAlmostEqual(hi[0]-lo[0],12.,places=4)
+            self.assertAlmostEqual(hi[1]-lo[1],8.,places=4)
+            self.assertAlmostEqual(hi[2]-lo[2],.5232,places=4)
+            self.assertGreater(pad.normal_at().Y,.06)
+            self.assertAlmostEqual(pad.center().Z,90.0083,places=4)
+
     def test_stack_mount_and_recessed_buttons(self):
         self.assertGreater(self.house.distance_to(self.shell),.5)
         self.assertGreater(self.house.distance_to(self.cradle),.15)

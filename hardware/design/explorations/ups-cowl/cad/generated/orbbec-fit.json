@@ -1,0 +1,898 @@
+{
+  "model": "Orbbec Gemini 335 V2.0",
+  "source": "https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip",
+  "member": "[3D][STP]Gemini 2 Gemini 335 Asm with FOV_V2.0_20241107.stp",
+  "step_sha256": "961a73e2a50331cdc291be19b2b395589f501903e730805591b2d34c1d1e0f81",
+  "manifest_sha256": "5b2d4b0142f75a73469fca90a5c80e93e13d2bf750d9a4b1d9c0e656ee123545",
+  "validator_sha256": "e03c2cc03d82a629cfd7d3b23cfb418be9bb039d43e144c795b7c598587a763e",
+  "pose_mm": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      -57.65
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      102.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "solid_count": 12,
+  "physical_release": false,
+  "limitations": [
+    "V2.0 nominal CAD only. No tolerance, fastener preload, clip force or thermal qualification.",
+    "Unthreaded core and screw projection only. Check actual screws: maximum 3 mm into the camera.",
+    "USB boot is an allowance, not the plug tongue, mating depth or a checked cable.",
+    "Optical reference surfaces do not prove image quality or full operating field of view."
+  ],
+  "checks": [
+    {
+      "check": "unscaled housing datums",
+      "ok": true,
+      "bounds_mm": [
+        [
+          -44.72988,
+          -69.0,
+          89.48765
+        ],
+        [
+          44.72988,
+          -38.99999,
+          114.51235
+        ]
+      ]
+    },
+    {
+      "check": "solid 0 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 0 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 0 / USB elbow gauge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 1 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 1 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 1 / USB elbow gauge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 2 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 2 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 2 / USB elbow gauge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 3 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 3 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 3 / USB elbow gauge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 4 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 4 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 4 / USB elbow gauge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 5 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 5 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 5 / USB elbow gauge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 6 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 6 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 6 / USB elbow gauge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 7 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 7 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 7 / USB elbow gauge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 8 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 8 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 8 / USB elbow gauge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 9 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 9 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 9 / USB elbow gauge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 10 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 10 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 10 / USB elbow gauge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 11 / camera_base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 11 / camera_house",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 11 / USB elbow gauge",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "uninterrupted trim opening",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "solid 0 / continuous surround slide",
+      "ok": true,
+      "excess_mm3": 0.0
+    },
+    {
+      "check": "solid 1 / continuous surround slide",
+      "ok": true,
+      "excess_mm3": 0.0
+    },
+    {
+      "check": "solid 2 / continuous surround slide",
+      "ok": true,
+      "excess_mm3": 0.0
+    },
+    {
+      "check": "solid 3 / continuous surround slide",
+      "ok": true,
+      "excess_mm3": 0.0
+    },
+    {
+      "check": "solid 4 / continuous surround slide",
+      "ok": true,
+      "excess_mm3": 0.0
+    },
+    {
+      "check": "solid 5 / continuous surround slide",
+      "ok": true,
+      "excess_mm3": 0.0
+    },
+    {
+      "check": "solid 6 / continuous surround slide",
+      "ok": true,
+      "excess_mm3": 0.0
+    },
+    {
+      "check": "solid 7 / continuous surround slide",
+      "ok": true,
+      "excess_mm3": 0.0
+    },
+    {
+      "check": "solid 8 / continuous surround slide",
+      "ok": true,
+      "excess_mm3": 0.0
+    },
+    {
+      "check": "solid 9 / continuous surround slide",
+      "ok": true,
+      "excess_mm3": 0.0
+    },
+    {
+      "check": "solid 10 / continuous surround slide",
+      "ok": true,
+      "excess_mm3": 0.0
+    },
+    {
+      "check": "solid 11 / continuous surround slide",
+      "ok": true,
+      "excess_mm3": 0.0
+    },
+    {
+      "check": "housing to surround",
+      "ok": true,
+      "gap_mm": 0.43765
+    },
+    {
+      "check": "optical reference 0 / trim",
+      "ok": true,
+      "gap_mm": 10.638
+    },
+    {
+      "check": "optical reference 1 / trim",
+      "ok": true,
+      "gap_mm": 10.626
+    },
+    {
+      "check": "optical reference 2 / trim",
+      "ok": true,
+      "gap_mm": 2.8775
+    },
+    {
+      "check": "optical reference 3 / trim",
+      "ok": true,
+      "gap_mm": 2.8775
+    },
+    {
+      "check": "optical reference 4 / trim",
+      "ok": true,
+      "gap_mm": 4.9285
+    },
+    {
+      "check": "optical reference 5 / trim",
+      "ok": true,
+      "gap_mm": 6.1613
+    },
+    {
+      "check": "internal surface bounds 6 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 6 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 6 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 7 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 7 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 7 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 8 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 8 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 8 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 9 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 9 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 9 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 10 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 10 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 10 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 11 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 11 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 11 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 12 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 12 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 12 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 13 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 13 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 13 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 14 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 14 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 14 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 15 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 15 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 15 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 16 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 16 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 16 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 17 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 17 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 17 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 18 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 18 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 18 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 19 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 19 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 19 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 20 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 20 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 20 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 21 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 21 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 21 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 22 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 22 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 22 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 23 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 23 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 23 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 24 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 24 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 24 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 25 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 25 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 25 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 26 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 26 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 26 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 27 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 27 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 27 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 28 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 28 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 28 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 29 / base",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 29 / surround",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "internal surface bounds 29 / elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "all open shells classified",
+      "ok": true,
+      "open_shells": 30,
+      "optical": 6
+    },
+    {
+      "check": "back plane X-22.5",
+      "ok": true,
+      "contact_mm2": 73.1641
+    },
+    {
+      "check": "rigid seat X-22.5",
+      "ok": true,
+      "gap_mm": 2.1e-05,
+      "at_mm": [
+        -18.430669935860106,
+        -57.00431867193975,
+        89.9922324411448
+      ]
+    },
+    {
+      "check": "actual M3 axis X-22.5",
+      "ok": true,
+      "x_mm": -22.5,
+      "z_mm": 102.0
+    },
+    {
+      "check": "M3 projection X-22.5",
+      "ok": true,
+      "projection_mm": 2.8,
+      "maximum_mm": 3.0
+    },
+    {
+      "check": "button / base X-22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "free M3 core X-22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "printed M3 clearance X-22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "USB flank datum Z94.5",
+      "ok": true,
+      "y_mm": -44.004999999999995
+    },
+    {
+      "check": "back plane X22.5",
+      "ok": true,
+      "contact_mm2": 73.5952
+    },
+    {
+      "check": "rigid seat X22.5",
+      "ok": true,
+      "gap_mm": 2.1e-05,
+      "at_mm": [
+        18.430670063830988,
+        -57.0043189272614,
+        89.99223245784283
+      ]
+    },
+    {
+      "check": "actual M3 axis X22.5",
+      "ok": true,
+      "x_mm": 22.5,
+      "z_mm": 102.0
+    },
+    {
+      "check": "M3 projection X22.5",
+      "ok": true,
+      "projection_mm": 2.8,
+      "maximum_mm": 3.0
+    },
+    {
+      "check": "button / base X22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "free M3 core X22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "printed M3 clearance X22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "USB flank datum Z109.5",
+      "ok": true,
+      "y_mm": -44.004999999999995
+    },
+    {
+      "check": "lower Gemini +0.1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower Gemini +0.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower Gemini +1.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower Gemini +2.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower Gemini +4.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower Gemini +8.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower Gemini +16.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower Gemini +25.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lower Gemini +35.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "side boot approach 0.1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "side boot approach 0.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "side boot approach 1.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "side boot approach 3.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "side boot approach 6.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "side boot approach 12.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "side boot approach 20.0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "boot seats on recessed side",
+      "ok": true
+    },
+    {
+      "check": "shell clears full camera sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "negative: misaligned back stop",
+      "ok": true
+    },
+    {
+      "check": "negative: displaced roof",
+      "ok": true
+    }
+  ],
+  "failures": []
+}

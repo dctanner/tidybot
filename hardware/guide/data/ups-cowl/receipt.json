@@ -3,15 +3,15 @@
   "cad/generated/current-model/exports/gemini-level-assembly/assembly.glb": "2367ce8913cbe9fa1002559dcd3c4a0cc6c57ecd82d4b0369906f0dbaeefe501",
   "cad/generated/hardware/hardware.glb": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
   "design/explorations/ups-cowl/review.py": "964fbe9a0c9adc24f21cd93e4b4a980859105af64abdacfb9ae6c0bd20763517",
-  "tools/guide_steps.py": "b78917fd93a55dfe31e4e89b2dd1c4b7f3a1b90dd4423a05459175f473954d07",
-  "tools/guide_study.py": "7ae469fc5006592e201b1c6961f0ebc6d83607b3e858cf3a19b227273888cd42",
+  "tools/guide_steps.py": "da3c69c446a4b758043159277df1d5a4f79033a27fd23398e4bb9f70b9d0cc90",
+  "tools/guide_study.py": "93bd470d7c6f0f61bfa84a1768ffa1a686fbf6400096111e0de7da5ee6be3b32",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "88440650d42aa0479f0ca6c74feef605dd56f94cdc44ba16a0e0e59210c0c226",
+ "manifest_sha256": "5b2d4b0142f75a73469fca90a5c80e93e13d2bf750d9a4b1d9c0e656ee123545",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "6b713e865d5420d146195b017ceb87a79070329419476a7e9910e3953404bebe"
+   "sha256": "dc88ee9389f4a7cf47e25c4e144ad153f7920bd53e2adaa448083e4240c1abc2"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
@@ -20,8 +20,8 @@
   },
   "guide/data/ups-cowl/camera_base.stl": {
    "frame": "bed",
-   "sha256": "2b2822d2cfbcbe78edf3727dc1a988bd54508db1873cd546e7cd6a775ea6580e",
-   "source": "d43240aef14804a1f74b07e7c9dd57477f4911faae204ea27b5e3a18b428fdba"
+   "sha256": "c4048b5e4bc8d6901cbae0817912cad030062e6d17c906c77ee82a519f38a973",
+   "source": "297601e4e152d9c728fc0c8bcd0aa8fe0640ceade9756644daf97cf226d034ba"
   },
   "guide/data/ups-cowl/camera_house.stl": {
    "frame": "bed",
@@ -35,7 +35,7 @@
   },
   "guide/data/ups-cowl/hardware.glb": {
    "frame": "robot",
-   "sha256": "76b3882f77406f6930e6647876da16ce0dde902a61c4fe21e1d654dfc4dc6eeb"
+   "sha256": "76f1b19bfbe9f91fe08624462d44787abdbfc05c5df7e6de171b395fd2a258ac"
   },
   "guide/data/ups-cowl/ups_adapter.stl": {
    "frame": "bed",
@@ -1569,7 +1569,7 @@
    ]
   },
   "hw_gemini": {
-   "approx": "Illustrative envelope only. Check actual hardware before fitting.",
+   "approx": "Illustrative envelope. Mount and trim checked separately with the Orbbec V2.0 STEP.",
    "bb": [
     [
      -45.0,
@@ -1591,11 +1591,11 @@
    "color": "",
    "explode": [
     0,
-    -46,
-    0
+    0,
+    35
    ],
    "kind": "purchased",
-   "label": "Gemini 335 \u00b7 level",
+   "label": "Gemini 335 V2.0 \u00b7 level",
    "material": "",
    "placement_status": "display",
    "provenance": "tools/guide_study.py",

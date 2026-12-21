@@ -177,7 +177,8 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
     for x in (-31,-8,10,31):
         for r,d,col in [(5,.1,'#516a84'),(4,.2,'#0d1827'),(2.6,.3,'#1d425e')]:
             camera.append((cylinder(r,(x,P.CAM_FACE,P.CAM_Z),(x,P.CAM_FACE-d,P.CAM_Z)),col))
-    purchased('hw_gemini','Gemini 335 · level','Orbbec Gemini',camera,(0,-46,0))
+    purchased('hw_gemini','Gemini 335 V2.0 · level','Orbbec Gemini',camera,(0,0,35),
+              'Illustrative envelope. Mount and trim checked separately with the Orbbec V2.0 STEP.')
     purchased('hw_gemini_usb','Recessed USB-C elbow','Right-angle USB-C',[(P.elbow(),'#dd8745')],(-26,0,0),
               'Plug gauge and first drop only; check actual connector, bend and slack.')
     # Use the same authored UPS envelopes as the study, never purchased CAD.

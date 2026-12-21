@@ -79,6 +79,12 @@ class Docs(unittest.TestCase):
         self.assertAlmostEqual(guide['parts']['hw_brass_upper']['bb'][1][2],74.376)
         self.assertAlmostEqual(guide['parts']['hw_ddsm_hat']['bb'][0][2],74.376)
         self.assertAlmostEqual(guide['parts']['camera_house']['bb'][1][2],117.)
+        self.assertIn('V2.0',guide['parts']['hw_gemini']['label'])
+        self.assertEqual(guide['steps'][11]['scene']['nodes']['hw_gemini']['k'][0][1],[0,0,35])
+        fit=json.loads((ROOT/'design/explorations/ups-cowl/cad/generated/orbbec-fit.json').read_text())
+        self.assertEqual(fit['step_sha256'],'961a73e2a50331cdc291be19b2b395589f501903e730805591b2d34c1d1e0f81')
+        self.assertEqual(fit['solid_count'],12)
+        self.assertFalse(fit['failures'])
         for code,length in [('F-PI-POST','20 mm'),('F-HAT-POST','15 mm')]:
             row,=[r for r in guide['bom']['hardware'] if r['code']==code]
             self.assertIn(length,row['item'])

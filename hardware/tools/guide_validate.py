@@ -25,6 +25,12 @@ def check(doc):
     screen=json.loads((GE.ROOT/study.STUDY/'cad/generated/mechanical-review.json').read_text())
     need(screen['manifest_sha256']==GD.sha(study.MANIFEST) and not screen['failures'] and
          not screen['physical_release'],'stale, failed or incorrectly released study')
+    camera=json.loads((GE.ROOT/study.STUDY/'cad/generated/orbbec-fit.json').read_text())
+    need(camera['manifest_sha256']==GD.sha(study.MANIFEST) and
+         camera['validator_sha256']==GD.sha(study.STUDY+'/tools/validate_orbbec.py') and
+         camera['model']=='Orbbec Gemini 335 V2.0' and camera['solid_count']==12 and
+         camera['checks'] and all(c['ok'] for c in camera['checks']) and
+         not camera['failures'] and not camera['physical_release'],'stale or failed Gemini 335 V2 fit report')
     for layer,names in [('assembly',ids),('hardware',set(hardware))]:
         scene=GE.trimesh.load(GE.ROOT/doc['generated'][layer]['file'],force='scene',process=False)
         need(set(scene.graph.nodes_geometry)==names,layer+': wrong model leaves')

@@ -112,6 +112,8 @@ def download_allowlist(root=ROOT):
                  '12-Rear-clips.jpg','Rear-clip.mp4'):
         image=STUDY+'/'+name
         allow[image]=doc['generated']['sources'][image]
+    fit=STUDY+'/cad/generated/orbbec-fit.json'
+    allow[fit]=doc['generated']['sources'][fit]
     # Only source documents actually bound to this guide, not private markdown.
     allow.update({p: h for p, h in doc['generated']['sources'].items() if p.endswith('.md') and
                   (p.startswith('docs/') or p in {'BOM.md', 'POWER.md', 'PRINTING.md', 'cad/bambu/README.md',
