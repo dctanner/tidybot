@@ -1,0 +1,135 @@
+"""Generate the ups-cowl review. Only project meshes and authored envelopes are shown."""
+import sys, json, math, base64, zlib, argparse
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE/'tools'))
+from validate_ups import load, stack_fasteners
+from service_params import *
+from cad_fixings import self_tapper,button
+from cad_pi5 import PI_HOLES,DDSM_FACE
+from cad_wheels import wheel_mount
+from cad_custom import caster_envelopes
+from cad_common import xf
+from panel_envelopes import visual
+from textcad_catalog import STOCK
+import trimesh as tr
+
+C=dict(chalk='eeeae2', carbon='303640', dark='161e28', metal='a8b1b9', brass='cc984d',
+       tire='222730',cell='70889b',guard='4a6776',teal='137d7e', blue='1c4975',amber='e2ab3e',
+       ink='ccd5dc',socket='475566',black='101418',nickel='687880',ribbon='e48234')
+parts=[]
+
+
+def add(group,name,c,geom):
+    if isinstance(geom,b.Shape):
+        v,t=geom.tessellate(.035,.16)
+        mesh=tr.Trimesh([tuple(x) for x in v],t,process=True)
+        v,t=mesh.vertices,mesh.faces
+    else:v,t=geom
+    parts.append((group,name,c,np.array(v),np.array(t)))
+
+
+def block(x,y,z,w,d,h):return box(x-w/2,x+w/2,y-d/2,y+d/2,z-h/2,z+h/2)
+
+
+def pin(x,y,z,r,h,axis='z',n=40):
+    center=np.array([x,y,z],dtype=float);center['xyz'.index(axis)]-=h/2
+    return cyl(r,h,axis,tuple(center),seg=n)
+
+
+def existing_review():
+    html=(HW/'design/review/Level-chassis.html').read_text().split('const parts=')[1]
+    defs,idx=json.JSONDecoder().raw_decode(html)
+    data=zlib.decompress(base64.b64decode(html[idx:].split("'")[1]));k=0
+    for name,group,c,n,f,metal in defs:
+        vertices=np.frombuffer(data,'<i2',3*n,k).reshape(-1,3)/32;k+=6*n
+        faces=np.frombuffer(data,'<u2',3*f,k).reshape(-1,3);k+=6*f
+        yield name,group,c,vertices,faces,metal
+
+
+def module():
+    # The four module fasteners stay with the adapter during service.
+    add('ups','UPS Module 3S board','dark',ups_plate(UPS_Z,UPS_Z+1.6))
+    y=UPS_Y;seat=UPS_Z+1.6
+    add('ups','Cell holder','black',block(0,y,seat+1,77.8,59.8,2))
+    for x in (-37.6,37.6):
+        add('ups','Cell stops','carbon',block(x,y,seat+10,2.5,59.8,20))
+    for i in (-1,0,1):
+        v=y+i*19.65
+        add('cells','18650 envelope','cell',pin(0,v,seat+11.65,9.22,65,'x'))
+        for s in (-1,1):
+            add('cells','Contact','nickel',pin(s*34.15,v,seat+11.65,6.25,3.35,'x'))
+        for s in (-1,1):
+            add('ups','Moulded separator','dark',block(0,v+s*9.75,seat+5.2,75.2,.7,9.6))
+        add('cells','Cell end','ink',pin(-28 if i==0 else 28,v,seat+11.65,9.25,2,'x'))
+    for x,a in UPS_HOLES:
+        add('ups','Mounting pad','brass',pin(x,a,seat+.025,2.95,.05)-pin(x,a,seat,1.55,.8))
+        add('fix','Bench fixing · M3 × 14 allowance','metal',
+            button(x,a,SEAT_Z,14)-pin(x,a,SEAT_Z-1.6,1.1,1.45,'z',6))
+        add('upper','Top pillar · allowance','carbon',pin(x,a,seat+12.5,2.72,25,'z',6))
+        add('guard','Top screw','metal',pin(x,a,LID_Z+2.7,2.75,1.4)-pin(x,a,LID_Z+3.3,1.15,1,'z',6))
+    for a in (-14,-4.67,4.67,14):
+        add('ups','Power connections','ink',block(42.7,y+a,seat+3.25,5.6,8,6.5)-block(42.7,y+a,seat+5,4.2,6.3,6))
+        for j in (-1,1):add('ups','JST pins','brass',pin(42.7,y+a+j*1.27,seat+3.2,.3,5))
+    add('ups','Expansion header','carbon',block(-42.7,y,seat+1.2,5,11,2.4))
+    for i in (-1,1):
+        for j in (-3,-1,1,3):add('ups','Header pins','brass',pin(-42.7+i*1.27,y+j*1.27,seat+4,.35,8,'z',6))
+    add('guard','Top cover envelope','guard',ups_plate(LID_Z,LID_Z+ACRYLIC))
+    # Illustrative underside population. Not electronics keepout data.
+    for x,y0,l,w,h in [(-19,-10,10,11,3.2),(26,14,14,10,4.4),(0,13,10,9,3.8),(-26,11,9,8,3.1),(16,-10,13,9,4.1)]:
+        add('ups','Underside devices · indicative','carbon',block(x,y+y0,UPS_Z-h/2,l,w,h))
+
+
+def design(source=False):
+    parts.clear();shapes=load(source)
+    add('shell','body_shell','chalk',shapes['body_shell'])
+    add('base','chassis','chalk',shapes['chassis'])
+    add('plate','ups_adapter','teal',shapes['ups_adapter'])
+    for x,y in REAR_POINTS:
+        driver=block(x,y,PLATE_TOP,3.5,.78,1.35)+block(x,y,PLATE_TOP,.78,3.5,1.35)
+        add('tap','Countersunk thread-former','brass',self_tapper(x,y,PLATE_TOP,up=False)-driver)
+    module()
+    for x,y in PI_HOLES:add('boards','M2.5 upper collar','ink',pin(x,y,DDSM_FACE+2.4,2.5,1.2))
+    for name,g,c,v,f,metal in existing_review():
+        if g in ('drive','mount','lead','casterTap'):
+            if name.startswith('Caster ') and v[:,1].mean()>0:continue
+            color='tire' if c==0x192734 else 'metal' if metal else 'carbon' if g=='mount' else f'{c:06x}'
+            if g=='lead':color='ribbon'
+            add('wire' if g=='lead' else 'drive',name,color,(v,f))
+        elif g in ('boards','brass','washer','screw','bottom'):
+            add('boards',name,'brass' if g=='brass' else 'metal' if g in ('screw','bottom') else f'{c:06x}',(v,f))
+        elif g=='motor':
+            add(g,name,'brass' if name=='Lift horn' else 'carbon',(v@TILT[:3,:3].T+TILT[:3,3],f))
+        elif g=='arm':
+            add(g,name,'chalk' if c==0xe4e6e4 else 'carbon',(v+LIFT-ref.LIFT,f))
+        elif g=='camera':add('camera',name,f'{c:06x}',(v+[0,CAM_FACE+79.5,CAM_Z-99.7],f))
+        elif g=='shell' and name!='body_shell':add('switch',name,'metal' if name.startswith('blade') else 'dark',(v+[SWITCH[0]-49,TAIL-84,SWITCH[1]-106],f))
+
+
+def package():
+    batches={}
+    for group,name,c,v,f in parts:
+        if name in ('chassis','body_shell') and len(f)>18000:
+            mesh=tr.Trimesh(v,f,process=True).simplify_quadric_decimation(face_count=18000)
+            v,f=mesh.vertices,mesh.faces
+        batches.setdefault((group,c),[]).append((v,f))
+    meta=[];payload=bytearray()
+    for (group,c),meshes in batches.items():
+        verts=[];tri=[];offset=0
+        for v,f in meshes:
+            verts.append(v);tri.append(f.astype(int)+offset);offset+=len(v)
+        v=np.vstack(verts);f=np.vstack(tri)
+        payload.extend(np.rint(v*64).astype('<i2').tobytes())
+        payload.extend(f.astype('<u2' if len(v)<65536 else '<u4').tobytes())
+        meta.append([group,C.get(c,c),len(v),len(f)])
+    three=(HW/'guide/vendor/three.module.min.js').read_text()
+    src,exports=three.rsplit('export{',1)
+    keys=','.join(':'.join(reversed(s.split(' as '))) for s in exports.split('}')[0].split(','))
+    lib='/*'+(HW/'guide/vendor/LICENSE-three.txt').read_text()+'*/\n'+src+';return {'+keys+'};'
+    page=(HERE/'viewer.in').read_text().replace('__THREE__',lib).replace('__META__',json.dumps(meta))
+    page=page.replace('__DATA__',base64.b64encode(zlib.compress(payload,9)).decode())
+    (HERE/'Cowl-and-UPS.html').write_text(page)
+
+
+if __name__=='__main__':
+    design();package()

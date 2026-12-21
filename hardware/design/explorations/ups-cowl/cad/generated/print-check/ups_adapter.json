@@ -1,0 +1,102 @@
+{
+  "id": "ups_adapter",
+  "command": [
+    "print-check",
+    "check",
+    "cad/step/ups_adapter.step",
+    "--printer",
+    "bambu_a1_mini",
+    "--material",
+    "petg",
+    "--up",
+    "0",
+    "0",
+    "1",
+    "--format",
+    "json"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "report": {
+    "schema_version": 1,
+    "tool_version": "0.1.0",
+    "exit_code": 0,
+    "results": [
+      {
+        "path": "cad/step/ups_adapter.step",
+        "mode": "solid",
+        "status": "warn",
+        "rules_run": [
+          "solids",
+          "sliver",
+          "build_volume",
+          "overhang",
+          "floating",
+          "hole_ceiling",
+          "stability",
+          "warp_risk",
+          "pin",
+          "projection_ratio",
+          "bed_bevel",
+          "concave_cosmetic",
+          "min_wall"
+        ],
+        "context": {
+          "bed": [
+            180.0,
+            180.0,
+            180.0
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "overhang_limit": 45.0,
+          "bridge_limit": 30.0,
+          "overhang_reach": 1.0,
+          "forward": null,
+          "projection_limit": 2.5,
+          "cosmetic_chamfer": 1.0,
+          "min_wall": 1.0,
+          "sliver_area": 1.0,
+          "warp_area": 20000.0,
+          "warp_radius": 8.0,
+          "material": "petg",
+          "accepted": {}
+        },
+        "stats": {
+          "solids": 1,
+          "extents_mm": [
+            112.19999999999999,
+            66.35,
+            9.5
+          ]
+        },
+        "findings": [
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.8mm strip sitting in a concave junction over 3.3mm2, which is polish where a structural chamfer belongs",
+            "value": 0.8,
+            "where": [
+              33.9,
+              115.17,
+              1.5
+            ],
+            "plain": "a 0.8mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          }
+        ],
+        "limitations": [
+          "Heuristic findings, not proof of printability or mechanical safety.",
+          "Curved faces and wall thickness are sampled; local defects can be missed.",
+          "build_volume may find another orientation while other rules use the requested up axis.",
+          "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+          "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+        ]
+      }
+    ]
+  },
+  "step_sha256": "12ba210e5372a320f68b1165eb29cab1a2763dad7c2a0be46807d780f90512b8"
+}

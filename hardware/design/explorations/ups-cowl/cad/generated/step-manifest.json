@@ -1,0 +1,158 @@
+{
+  "design_revision": "tidybot-r1 / UPS and cowl study",
+  "units": "mm",
+  "up": [
+    0,
+    0,
+    1
+  ],
+  "printer": "bambu_a1_mini",
+  "scope": "Changed parts only; unqualified branch study, not a release.",
+  "parts": [
+    {
+      "id": "body_shell",
+      "file": "cad/step/body_shell.step",
+      "sha256": "a8cb4cda4fb5f351478bbbf45263a8ce7e98db999d28ba3bddecb3bb909f7f61",
+      "material": "petg",
+      "qty": 1,
+      "bed_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          20.694984369961674
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          86.00000010000277
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        168.00000020000786,
+        102.81003146007129,
+        174.31900678067336
+      ],
+      "volume_mm3": 197196.38670557138
+    },
+    {
+      "id": "chassis",
+      "file": "cad/step/chassis.step",
+      "sha256": "1332cb84689d5f86101a46fc83a8f954ea3310c686d7b5fbbe8edd032fd4b8f8",
+      "material": "petg",
+      "qty": 1,
+      "bed_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          89.84999995168212
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -19.99999989999999
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        162.2,
+        161.900000096628,
+        87.36654863289208
+      ],
+      "volume_mm3": 113524.7904929146
+    },
+    {
+      "id": "ups_adapter",
+      "file": "cad/step/ups_adapter.step",
+      "sha256": "12ba210e5372a320f68b1165eb29cab1a2763dad7c2a0be46807d780f90512b8",
+      "material": "petg",
+      "qty": 1,
+      "bed_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          41.17499999999984
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -61.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        112.19999999999999,
+        66.35,
+        9.5
+      ],
+      "volume_mm3": 6893.48062183309
+    }
+  ],
+  "generator_sources_sha256": {
+    "design/explorations/ups-cowl/tools/cad_cowl.py": "f3af971a8148f21b617eba1784c0cf6a14cb0494f8e35249b143b05c895cce4a",
+    "design/explorations/ups-cowl/tools/cad_frame.py": "eee5bd53dd0f3c71a7dde34941c9bc72ba712177deffe21dc885d135213e565f",
+    "design/explorations/ups-cowl/tools/release_step.py": "3e4a829076395c7022ceb5f314339561fa686e72864b73336323cb021a45c121",
+    "design/explorations/ups-cowl/tools/service_params.py": "07858a4dfda3c0a8a6cca1729c3df2e96de82acc6273eabf7eb5bcfb8b0cf37f",
+    "tools/cad_common.py": "8c498f46bbbace1d85c2e611c650bcd7e2301ab5142b9fd9fc02062d4d27d7bc",
+    "tools/cad_custom.py": "9771bf74140e13d5d8eff76d906fa4d3d2ea6700a0add6505f953cb567bc45f7",
+    "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",
+    "tools/cad_fixings.py": "fdd792cf6228671355201728055b6a16dbc18328370c7609ed98a8875fa93a99",
+    "tools/cad_front_panel.py": "118a41132258cbf1828a651efbb968199ebb6f9a8cba9e3d2f5b525bbedd51c7",
+    "tools/cad_gemini.py": "087650c53ccec55147265f33131916143fe4420afe225bb492f0d08822fe5e3e",
+    "tools/cad_hat_mount.py": "cfd0093e952079c95a7a5ac6ffe78a063a6497d415b76e94b42c8266fb9036c1",
+    "tools/cad_hatch.py": "50f607738090b9720725679865a885700191a1caf54dc1f40a124b0492306a9d",
+    "tools/cad_locks.py": "499cf499a6285a13a1ae10b196672e3afc78e8c82a09ae364e4d42eede8f6022",
+    "tools/cad_pi5.py": "1ff5e858872275d0fcbfefc571af7757978e434bc9ac18fbb1da888a4a6a9109",
+    "tools/cad_shell.py": "fd823d6b2dae245cee67b7953d72cdb6a63d9f7ea3d94e0b6fa379d8715fbef3",
+    "tools/cad_shoulder.py": "a4dd045892aa956118598a2100125e36767068dd6384ec8ae827bc57d9f33c42",
+    "tools/cad_stack.py": "27168072f5d0795b757196f32492bb0156cd17cfef2f8c432ddc34bb3b7930df",
+    "tools/cad_tower_skin.py": "c8f66ebc153ca4d52c91bee02f97ed3421a46944f05f714c0299fb66a5b9628d",
+    "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
+    "tools/cad_wheel_braces.py": "a3379287f381ce1dffc684d280f521a401b2a56c3834b1cb44e6a431b0482c97",
+    "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
+    "tools/cad_wrist.py": "0590a8cad534edb2653afe96939fd516fa8ada7f42926aa99779ddf4db9b32c0",
+    "tools/check_step.py": "49ccd671c087b8341fd95f49bcf606f911962967a075a849330a232dfeb40a9c",
+    "tools/datums.py": "9d7a31b12c57154b414f3f13365a4f320b9a6b35151c53bc4f5ae5861ec89dfc",
+    "tools/params.py": "0a5c979b3dbb2c696b6b60500cae7ec4ebc03e1f768c598a5f3ea5e0522d41ef",
+    "tools/release_step.py": "83c98a4a64205ee67eb598722a7538a5af20f50bb8e52c30234240cf8b41da24"
+  }
+}

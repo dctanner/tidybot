@@ -1,0 +1,4276 @@
+{
+  "physical_release": false,
+  "manifest_sha256": "7fcf0878ae8f62909bbe155c8941e97ec8ae34dd167c2f3f0b785985feab9500",
+  "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
+  "motor_axis_mm": [
+    -19.440459241723573,
+    -1.0803488442205875,
+    121.53567118360387
+  ],
+  "roof_pitch_deg": 10.28656061147494,
+  "backstops_cm3": 3.884837345132748,
+  "adapter_cm3": 6.893480621833088,
+  "main_braces_cm3": 16.807405264495536,
+  "limitations": [
+    "No proof of insulation, torque, cable flex, current capacity or cooling. Manufacturer requires acrylic insulating board.",
+    "Official module STEP omits underside component detail and plate hardware. 6.5 mm underside allowance is a design target, not a measurement of the actual components.",
+    "Upper arm samples are not a motion plan. No self-collision or optical or full harness qualification."
+  ],
+  "failures": [],
+  "checks": [
+    {
+      "check": "body_shell / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / ups_adapter",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / UPS",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / upper guard",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / lift servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / S1 reserve",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / camera elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / left mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / left hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / right mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / ups_adapter",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / UPS",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / upper guard",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / Gemini",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / lift servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / S1 reserve",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / camera elbow",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / left mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / left hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / right mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ups_adapter / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ups_adapter / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "full adapter land 0",
+      "ok": true
+    },
+    {
+      "check": "adapter bore 0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 0 / ups_adapter",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 0 / UPS",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 0 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 0 / left hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 0 / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Waveshare hole gauge 0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "negative: offset UPS hole 0",
+      "ok": true
+    },
+    {
+      "check": "full adapter land 1",
+      "ok": true
+    },
+    {
+      "check": "adapter bore 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 1 / ups_adapter",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 1 / UPS",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 1 / left hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 1 / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Waveshare hole gauge 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "negative: offset UPS hole 1",
+      "ok": true
+    },
+    {
+      "check": "full adapter land 2",
+      "ok": true
+    },
+    {
+      "check": "adapter bore 2",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 2 / ups_adapter",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 2 / UPS",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 2 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 2 / left hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 2 / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Waveshare hole gauge 2",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "negative: offset UPS hole 2",
+      "ok": true
+    },
+    {
+      "check": "full adapter land 3",
+      "ok": true
+    },
+    {
+      "check": "adapter bore 3",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 3 / ups_adapter",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 3 / UPS",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 3 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 3 / left hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bench bolt 3 / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Waveshare hole gauge 3",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "negative: offset UPS hole 3",
+      "ok": true
+    },
+    {
+      "check": "underside 6.5 mm keepout / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "underside 6.5 mm keepout / ups_adapter",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "UPS rear skin clearance",
+      "ok": true,
+      "gap_mm": 0.5
+    },
+    {
+      "check": "guard clearance",
+      "ok": true,
+      "gap_mm": 0.3005
+    },
+    {
+      "check": "left connector to chassis guide",
+      "ok": true,
+      "gap_mm": 0.7005
+    },
+    {
+      "check": "left connector to adapter",
+      "ok": true,
+      "gap_mm": 2.4448
+    },
+    {
+      "check": "left connector to UPS PCB",
+      "ok": true,
+      "gap_mm": 11.3907
+    },
+    {
+      "check": "left keepout / lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left bracket rests against yoke",
+      "ok": true
+    },
+    {
+      "check": "left full stop contact y=24.5",
+      "ok": true
+    },
+    {
+      "check": "left full stop contact y=43.0",
+      "ok": true
+    },
+    {
+      "check": "left lead insertion 0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left lead insertion 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left lead insertion 2",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left lead insertion 3",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left lead insertion 4",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left lead insertion 5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left lead insertion 6",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left lead insertion 8",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left lead insertion 10",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left lead insertion 14",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left lead insertion 18",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left lead insertion 24",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right connector to chassis guide",
+      "ok": true,
+      "gap_mm": 0.7005
+    },
+    {
+      "check": "right connector to adapter",
+      "ok": true,
+      "gap_mm": 2.4448
+    },
+    {
+      "check": "right connector to UPS PCB",
+      "ok": true,
+      "gap_mm": 11.3907
+    },
+    {
+      "check": "right keepout / lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right bracket rests against yoke",
+      "ok": true
+    },
+    {
+      "check": "right full stop contact y=24.5",
+      "ok": true
+    },
+    {
+      "check": "right full stop contact y=43.0",
+      "ok": true
+    },
+    {
+      "check": "right lead insertion 0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right lead insertion 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right lead insertion 2",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right lead insertion 3",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right lead insertion 4",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right lead insertion 5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right lead insertion 6",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right lead insertion 8",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right lead insertion 10",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right lead insertion 14",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right lead insertion 18",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right lead insertion 24",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "flush countersink X-51.6",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "head cannot sink 0.1 mm X-51.6",
+      "ok": true
+    },
+    {
+      "check": "pilot interference only X-51.6",
+      "ok": true,
+      "entry_mm": 5.0,
+      "nominal_tip_margin_mm": 1.4000000000000004,
+      "overlap_mm3": 10.79922
+    },
+    {
+      "check": "top driver X-51.6 / UPS",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "top driver X-51.6 / upper guard",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "top driver X-51.6 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "top driver X-51.6 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "top driver X-51.6 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "top driver X-51.6 / lift servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "driver X-51.6 / top pillar -43.0,30.1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "driver X-51.6 / top pillar -43.0,76.1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "driver X-51.6 / top pillar 43.0,30.1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "driver X-51.6 / top pillar 43.0,76.1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "flush countersink X51.6",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "head cannot sink 0.1 mm X51.6",
+      "ok": true
+    },
+    {
+      "check": "pilot interference only X51.6",
+      "ok": true,
+      "entry_mm": 5.0,
+      "nominal_tip_margin_mm": 1.4000000000000004,
+      "overlap_mm3": 10.79922
+    },
+    {
+      "check": "top driver X51.6 / UPS",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "top driver X51.6 / upper guard",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "top driver X51.6 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "top driver X51.6 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "top driver X51.6 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "top driver X51.6 / lift servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "driver X51.6 / top pillar -43.0,30.1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "driver X51.6 / top pillar -43.0,76.1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "driver X51.6 / top pillar 43.0,30.1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "driver X51.6 / top pillar 43.0,76.1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "negative: tower prevents vertical removal",
+      "ok": true
+    },
+    {
+      "check": "negative: tongue stops over-insertion",
+      "ok": true
+    },
+    {
+      "check": "withdraw Y0 lift Z0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y0 lift Z0 / lift servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y0 lift Z0 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y0 lift Z0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y1 lift Z0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y1 lift Z0 / lift servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y1 lift Z0 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y1 lift Z0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y2 lift Z0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y2 lift Z0 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y2 lift Z0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y3 lift Z0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y3 lift Z0 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y3 lift Z0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y4 lift Z0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y4 lift Z0 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y4 lift Z0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y5 lift Z0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y5 lift Z0 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y5 lift Z0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y6 lift Z0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y6 lift Z0 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y6 lift Z0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y7 lift Z0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y7 lift Z0 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y7 lift Z0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y8 lift Z0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y8 lift Z0 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y8 lift Z0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z0 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z1 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z1 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z3 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z3 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z5 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z5 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z5 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z7 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z7 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z7 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z10 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z10 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z10 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z13 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z13 / left tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z13 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z17 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z22 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z30 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "withdraw Y9 lift Z40 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +0 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +4 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +8 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +8 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +12 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +12 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +16 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +16 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +20 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +20 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +24 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +24 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +28 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +28 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +32 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +32 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +36 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +36 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +40 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +40 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +44 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +44 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +48 / servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +48 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +52 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +56 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +60 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +64 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +68 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +72 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +76 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +80 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +84 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +88 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +92 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +96 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +100 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +104 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "lift case +108 / tower",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera bore -22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera 3 mm full grip -22.5",
+      "ok": true
+    },
+    {
+      "check": "screw feed -22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hex return -22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera bore 22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "camera 3 mm full grip 22.5",
+      "ok": true
+    },
+    {
+      "check": "screw feed 22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "hex return 22.5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "arm -0.500 / body_shell",
+      "ok": true,
+      "gap_mm": 5.25
+    },
+    {
+      "check": "arm -0.500 / chassis",
+      "ok": true,
+      "gap_mm": 5.25
+    },
+    {
+      "check": "arm -0.500 / Gemini",
+      "ok": true,
+      "gap_mm": 40.8975
+    },
+    {
+      "check": "arm -0.500 / upper guard",
+      "ok": true,
+      "gap_mm": 20.6474
+    },
+    {
+      "check": "arm -0.283 / body_shell",
+      "ok": true,
+      "gap_mm": 5.25
+    },
+    {
+      "check": "arm -0.283 / chassis",
+      "ok": true,
+      "gap_mm": 5.25
+    },
+    {
+      "check": "arm -0.283 / Gemini",
+      "ok": true,
+      "gap_mm": 40.8975
+    },
+    {
+      "check": "arm -0.283 / upper guard",
+      "ok": true,
+      "gap_mm": 20.6474
+    },
+    {
+      "check": "arm -0.067 / body_shell",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm -0.067 / chassis",
+      "ok": true,
+      "gap_mm": 5.25
+    },
+    {
+      "check": "arm -0.067 / Gemini",
+      "ok": true,
+      "gap_mm": 40.8724
+    },
+    {
+      "check": "arm -0.067 / upper guard",
+      "ok": true,
+      "gap_mm": 20.6474
+    },
+    {
+      "check": "arm 0.150 / body_shell",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.150 / chassis",
+      "ok": true,
+      "gap_mm": 5.25
+    },
+    {
+      "check": "arm 0.150 / Gemini",
+      "ok": true,
+      "gap_mm": 39.2859
+    },
+    {
+      "check": "arm 0.150 / upper guard",
+      "ok": true,
+      "gap_mm": 20.6475
+    },
+    {
+      "check": "arm 0.367 / body_shell",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.367 / chassis",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.367 / Gemini",
+      "ok": true,
+      "gap_mm": 35.3013
+    },
+    {
+      "check": "arm 0.367 / upper guard",
+      "ok": true,
+      "gap_mm": 20.6475
+    },
+    {
+      "check": "arm 0.583 / body_shell",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.583 / chassis",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.583 / Gemini",
+      "ok": true,
+      "gap_mm": 29.1047
+    },
+    {
+      "check": "arm 0.583 / upper guard",
+      "ok": true,
+      "gap_mm": 20.6475
+    },
+    {
+      "check": "arm 0.800 / body_shell",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.800 / chassis",
+      "ok": true,
+      "gap_mm": 5.2499
+    },
+    {
+      "check": "arm 0.800 / Gemini",
+      "ok": true,
+      "gap_mm": 20.9861
+    },
+    {
+      "check": "arm 0.800 / upper guard",
+      "ok": true,
+      "gap_mm": 20.6475
+    },
+    {
+      "check": "brass_lower_1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_lower_1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_upper_1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_upper_1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "washer_1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "washer_1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi_screw_1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi_screw_1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "stack_screw_1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "stack_screw_1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_lower_2 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_lower_2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_upper_2 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_upper_2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "washer_2 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "washer_2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi_screw_2 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi_screw_2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "stack_screw_2 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "stack_screw_2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_lower_3 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_lower_3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_upper_3 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_upper_3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "washer_3 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "washer_3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi_screw_3 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi_screw_3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "stack_screw_3 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "stack_screw_3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_lower_4 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_lower_4 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_upper_4 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "brass_upper_4 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "washer_4 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "washer_4 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi_screw_4 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi_screw_4 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "stack_screw_4 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "stack_screw_4 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "upper collar 0 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "upper collar 0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "upper collar 1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "upper collar 1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "upper collar 2 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "upper collar 2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "upper collar 3 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "upper collar 3 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5 envelope clear of body_shell",
+      "ok": true
+    },
+    {
+      "check": "pi5/OBJ8569 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8569 / pi_screw_1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8569 / pi_screw_2",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8569 / pi_screw_3",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8569 / pi_screw_4",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ417 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ427 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ437 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ447 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ457 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ467 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ477 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ487 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ497 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ507 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ517 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ527 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ537 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ547 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ557 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ567 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ577 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ587 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ597 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ607 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ617 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ627 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ637 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ647 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ657 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ667 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ677 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ687 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ697 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ707 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ717 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ727 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ737 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ747 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ757 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ767 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ777 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ787 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ797 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ807 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ817 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ827 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ837 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ849 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ861 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ873 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ885 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ897 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ909 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ921 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ933 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ945 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ957 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ969 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ981 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ993 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1005 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1017 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1029 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1041 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1053 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1065 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1077 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1089 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1101 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1113 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1125 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1137 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1149 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1161 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1173 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1185 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1197 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1209 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1221 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1233 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1245 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1257 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1275 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1287 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1301 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1311 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1321 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1331 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1341 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1351 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1361 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1371 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1381 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1391 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1401 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1411 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1421 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1431 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1441 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1451 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1461 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1471 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1481 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1491 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1501 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1511 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1521 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1531 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1541 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1551 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1561 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1571 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1581 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1591 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1601 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1611 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1621 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1631 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1641 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1651 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1661 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1671 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1681 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1691 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1701 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1711 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1721 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1731 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1741 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1759 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1829 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1833 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1837 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1841 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1845 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1849 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1853 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1857 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1869 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1881 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1893 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1905 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ1927 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3113 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3123 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3137 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3161 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3173 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3185 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3197 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3209 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3221 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3233 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3245 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3255 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3265 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3275 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3285 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3295 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3305 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3315 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3325 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3335 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3345 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3355 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3365 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3375 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3385 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3395 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3405 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3425 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3533 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3641 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3655 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3687 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3719 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3727 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3735 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3825 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3843 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3861 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3885 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3895 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3907 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3919 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3931 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3943 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3955 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ3959 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ4251 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ4275 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ4289 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ4359 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ4903 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ4927 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5011 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5037 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5069 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5101 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5145 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5151 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5161 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5171 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5181 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5191 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5201 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5211 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5221 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5231 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5241 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5251 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5261 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5271 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5281 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5291 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5301 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5311 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5321 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5331 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5341 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5351 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5361 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5371 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5381 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5391 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5401 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5411 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5421 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5431 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5441 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5451 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5461 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5471 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5481 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5491 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5501 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5511 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5521 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5531 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5541 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5551 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5561 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5571 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5581 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5591 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5601 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5611 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5621 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5631 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5641 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5651 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5661 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5671 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5681 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5691 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5701 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5711 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5721 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5731 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5741 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5751 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5761 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5771 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5781 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5791 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5801 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5811 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5821 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5831 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5841 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5851 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5861 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5871 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5881 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5891 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5901 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5911 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5921 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5931 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5941 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5951 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5961 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5971 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5981 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ5991 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6001 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6011 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6021 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6031 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6041 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6051 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6061 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6071 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6081 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6091 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6101 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6111 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6121 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6131 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6141 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6151 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6161 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6171 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6181 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6191 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6201 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6211 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6221 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6231 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6241 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6251 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6261 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6271 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6281 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6291 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6301 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6311 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6321 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6331 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6341 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6351 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6361 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6371 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6381 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6391 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6401 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6411 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6421 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6431 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6441 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6451 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6461 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6471 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6481 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6491 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6501 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6511 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6521 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6531 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6541 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6551 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6561 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6571 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6581 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6591 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6601 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6611 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6621 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6631 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6643 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6655 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6667 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6679 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6691 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6703 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6715 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6727 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6739 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6751 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6763 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6775 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6787 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6799 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6811 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6823 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6835 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6847 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6859 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6871 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6883 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6895 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6907 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6919 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6931 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6943 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6955 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6967 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6979 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ6991 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7003 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7015 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7027 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7039 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7051 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7063 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7075 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7087 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7099 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7111 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7123 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7135 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7147 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7159 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7171 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7183 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7195 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7207 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7219 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7231 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7243 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7255 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7267 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7279 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7291 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7303 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7315 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7327 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7339 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7351 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7363 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7375 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7387 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7401 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7415 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7425 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7435 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7445 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7455 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7465 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7475 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7485 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7495 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7505 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7515 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7525 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7535 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7545 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7555 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7565 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7575 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7585 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7595 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7605 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7615 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7625 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7635 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7645 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7655 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7665 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7675 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7685 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7695 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7705 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7715 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7725 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7735 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7745 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7755 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7765 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7775 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7785 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7795 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7805 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7815 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7825 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7835 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7845 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7855 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7865 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7875 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7885 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7895 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7905 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7915 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7925 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7935 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7945 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7955 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7965 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7975 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7985 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ7995 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8005 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8015 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8025 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8035 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8045 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8055 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8065 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8075 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8085 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8095 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8105 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8115 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8125 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8135 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8145 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8155 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8165 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8175 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8185 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8195 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8205 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8215 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8225 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8235 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8245 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8255 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8277 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8289 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8317 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8327 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8337 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8347 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8357 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8367 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8377 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8387 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8399 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8411 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8429 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8447 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8465 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8483 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8501 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8537 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8553 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "pi5/OBJ8561 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat envelope clear of body_shell",
+      "ok": true
+    },
+    {
+      "check": "servo_hat envelope clear of chassis",
+      "ok": true
+    },
+    {
+      "check": "servo_hat/Board / brass_upper_1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/Board / brass_upper_2",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/Board / brass_upper_3",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo_hat/Board / brass_upper_4",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat envelope clear of body_shell",
+      "ok": true
+    },
+    {
+      "check": "ddsm_hat envelope clear of chassis",
+      "ok": true
+    },
+    {
+      "check": "ddsm_hat/Board / stack_screw_1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/Board / stack_screw_2",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/Board / stack_screw_3",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "ddsm_hat/Board / stack_screw_4",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "main cable servo H2 arm0 envelope clear of body_shell",
+      "ok": true
+    },
+    {
+      "check": "main cable servo H2 arm0 envelope clear of chassis",
+      "ok": true
+    },
+    {
+      "check": "body_shell closed tessellation",
+      "ok": true
+    },
+    {
+      "check": "chassis closed tessellation",
+      "ok": true
+    },
+    {
+      "check": "ups_adapter closed tessellation",
+      "ok": true
+    }
+  ]
+}
