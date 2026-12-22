@@ -109,7 +109,7 @@ def download_allowlist(root=ROOT):
     allow[hardware['file']] = hardware['sha256']
     for name in ('01-One-piece-shell.jpg','02-Layout.jpg','03-Adapter.jpg','04-Service.jpg','UPS-removal.mp4',
                  '07-Tower-anchor.jpg','08-Wheel-wall.jpg','09-UPS-panels.jpg','10-Wire-guards.jpg','11-Low-stack.jpg',
-                 '12-Rear-clips.jpg','Rear-clip.mp4','13-Rear-controls.jpg'):
+                 '12-Rear-clips.jpg','Rear-clip.mp4','13-Rear-controls.jpg','14-Inward-USB.jpg'):
         image=STUDY+'/'+name
         allow[image]=doc['generated']['sources'][image]
     fit=STUDY+'/cad/generated/orbbec-fit.json'

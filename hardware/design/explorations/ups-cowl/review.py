@@ -11,6 +11,7 @@ from cad_wheels import wheel_mount
 from cad_custom import caster_envelopes
 from cad_common import xf
 from cad_controls import visual
+from cad_tier import cable_gauges
 from textcad_catalog import STOCK
 import trimesh as tr
 
@@ -121,6 +122,12 @@ def camera_visuals():
             yield 'Optics (illustrative)',color,cyl(scale*r,.06,'y',(x,CAM_FACE-.10-.05*j,CAM_Z))
 
 
+def power_socket():
+    """Pi USB-C can and opening, oriented by the manufacturer's face."""
+    x,y,z=PI_POWER
+    return facade(x,z,8.94,3.16,1.58,y-7.78,y)-facade(x,z,8.42,2.56,1.28,y-6.,y+1)
+
+
 def design(source=False):
     parts.clear();shapes=load(source)
     fast=stack_fasteners()
@@ -141,6 +148,9 @@ def design(source=False):
         add('wire','Wheel plug '+side,'ribbon',plug)
     module()
     for name,color,part in camera_visuals():add('camera',name,color,part)
+    add('boards','Pi USB-C socket','metal',power_socket())
+    for i,gauge in enumerate(cable_gauges()['Pi USB-C power']):
+        add('boards','Pi USB-C gauge '+str(i),'ribbon',gauge)
     for port in PANEL_PORTS:
         for name,color,part in visual(port):add('switch',name,color,part)
     for name,g,c,v,f,metal in existing_review():
@@ -151,7 +161,7 @@ def design(source=False):
             add('drive',name,color,(v,f))
         elif g in ('boards','brass','washer','screw','bottom'):
             dz=-DROP if g=='boards' and v[:,2].min()>69 else 0.
-            shape=fast[name] if name in fast else (v+[0,STACK_SHIFT,dz],f)
+            shape=fast[name] if name in fast else (v@STACK_POSE[:3,:3].T+STACK_POSE[:3,3]+[0,0,dz],f)
             add('boards',name,'brass' if g=='brass' else 'metal' if g in ('screw','bottom') else f'{c:06x}',shape)
         elif g=='motor':
             add(g,name,'brass' if name=='Lift horn' else 'carbon',(v@TILT[:3,:3].T+TILT[:3,3],f))

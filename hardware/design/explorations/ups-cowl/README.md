@@ -57,12 +57,12 @@ The public viewer and downloadable review assembly use an authored camera envelo
 
 ## Horizontal Gemini anchor
 
-The [finned holder](02-Layout.jpg) uses four original M2.5 PCB lands. A short upright grows directly beside the rear PCB screw instead of a separate side arm. The [horizontal anchor](07-Tower-anchor.jpg) enters the front of the tower. The camera is held by two recessed M3 buttons; the [clip-on surround](06-Camera-house.jpg) carries no camera load.
+The [finned holder](02-Layout.jpg) uses four M2.5 lands on the rotated PCB stack. The right-hand rail bypasses P3/P4. Underside pockets clear H1 and DC1. A short upright grows directly beside the rear PCB screw instead of a separate side arm. The [horizontal anchor](07-Tower-anchor.jpg) enters the front of the tower. The camera is held by two recessed M3 buttons; the [clip-on surround](06-Camera-house.jpg) carries no camera load.
 
 1. Start the frame 4 mm towards the nose to clear the shoulder servo. At 8 mm above its seats, move back 4 mm and lower onto four 0.2 mm insulating shims above the inverted DDSM HAT. Use four M2.5 × 6 stack screws at 58 × 49 mm centres. Check for flat seating without board deflection.
-2. Before installing the camera, drive a 3 × 8 mm K30 horizontally from the front through the opening under the fins, at X−0.5, Z86.25. The 3.5 mm lug gives 4.5 mm nominal entry in a Ø2.5 × 6.4 mm pilot. Never draw a misaligned lug into place with the screw.
+2. Before installing the camera, drive a 3 × 8 mm K30 horizontally from the front through the opening under the fins, at X−12.25, Z86.25. The 3.5 mm lug gives 4.5 mm nominal entry in a Ø2.5 × 6.4 mm pilot. Never draw a misaligned lug into place with the screw.
 3. With the shell and trim off, lower the camera vertically onto both curved saddles, level with the rear mounting holes. Use two slim M3 × 6 buttons from behind on 45 mm centres. Ø3.4 through bores have Ø6.4 × 1.85 mm counterbores. A Ø5.7 × 1.65 mm head sits 0.20 mm below the face. The 3.2 mm grip gives 2.8 mm nominal entry. Measure both tips through the print: **3 mm maximum projection**.
-4. The [Orbbec V2.0 drawing](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip) places the recessed side socket about 25 mm behind the front. Connect a compact USB-C elbow. The gauge projects 8.5 mm, with a 5.6 × 11.6 mm section and Ø4.5 lead. Route the lead down the 6 mm rail relief, clear of the tilt servo and clips. Verify the actual connector and bend.
+4. The [Orbbec V2.0 drawing](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip) places the recessed side socket about 25 mm behind the front. Connect a compact USB-C elbow. The gauge projects 8.5 mm, with a 5.6 × 11.6 mm section and Ø4.5 lead. Route the lead down the open −X side, clear of the tilt servo and clips. Verify the actual connector and bend.
 5. After the carrier checks, lower the shell vertically over the camera. The roof opening is nominally 0.55 mm clear. Keep both UPS panel fittings out of the shell during the drop. Slide the surround straight back from the front, open end first, without pressing on the glass. Stop if it jams. Pull evenly forward for service.
 
 ### Fins and surround
@@ -73,13 +73,17 @@ The Gemini stays level looking along −Y. Its housing face centre is (0, −69,
 
 ## Packaging and print trials
 
-All coordinates in mm. Forward −Y, ground Z−2. The Pi stack is 9.2 mm farther rearward than main at `5eeb77c`, Pi underside Z36.5, servo HAT top Z59.376, inverted DDSM mounting plane Z74.376 and camera mount bearing Z76.176. Keep the four thin insulating shims. The populated STEP models leave about 0.30 mm between J1 and TVS1. Check solder tails, board flex and actual connector clearance. Fit the lower fasteners before the front #2692 caster at X4.5, Y−49.55. There is no rear caster. Check balance, floor stiffness, tipping and reach under load.
+All coordinates in mm. Forward −Y, ground Z−2. The [Pi power input](14-Inward-USB.jpg) now faces the inside of the robot (+Y). The Pi, both HATs, cooler and lead allowances turn together through 180° in plan. The USB-A banks face −X. Board mounting holes are at X−5 and +53, Y−63.95 and −14.95. Use the matching chassis and camera base. Pi underside Z36.5, servo HAT top Z59.376, inverted DDSM mounting plane Z74.376 and camera mount bearing Z76.176. Keep the four thin insulating shims. The populated STEP models leave about 0.30 mm between J1 and TVS1. Check solder tails, board flex and actual connector clearance. Fit the lower fasteners before the front #2692 caster at X−3, Y−49.55. This keeps the front −X screw head inside the flange recess. There is no rear caster. Check balance, floor stiffness, tipping and reach under load.
 
 The roof and shoulder share a 10.2866° pitch. The straight nose below the R16 roll is perpendicular to the roof. The R18 sides and R30 tail use a 38° print lead-in. At Y0 the roof is Z99.2. The lift axis runs along X at Y−0.08, Z116.72. Recalibrate before any operation. Keep the shell vertical during removal to avoid loading the camera.
 
+### Inward Pi USB-C
+
+The Pi manufacturer's STEP places the USB-C face at X45.3, Y−10.25, Z39.486. Its outward normal is +Y. A 12 × 7 mm elbow gauge projects 13 mm from the face and turns towards the centreline. Check the actual plug before installing the wheels. The camera USB-C elbow is a separate part. This checks mechanical space, not an approved supply or a complete harness.
+
 ### Rear controls
 
-Use the [supplied UPS controls](13-Rear-controls.jpg) in two plain circular holes through the 2.4 mm rear wall, below the vents. Both centres are at Z42, 22 mm above the hem. Viewed from behind, the **Ø11.8 mm latching push-button** stays on the centreline at X0. The **Ø7.55 mm DC5521 jack** sits 18 mm to its left at X+18. There is 8.325 mm of wall between the bores. No keyway, counterbore or added diameter allowance.
+Use the [supplied UPS controls](13-Rear-controls.jpg) in two plain circular holes through the 2.4 mm rear wall, below the vents. Both centres are at Z42, 22 mm above the hem. Viewed from behind, the **Ø7.55 mm DC5521 jack** sits 9 mm left of centre (X+9) and the **Ø11.8 mm latching push-button** sits 9 mm right of centre (X−9). The pair is centred with 18 mm spacing. There is 8.325 mm of wall between the bores. No keyway, counterbore or added diameter allowance.
 
 These are specified hole diameters, not measured accessory tolerances. The [Waveshare kit](https://www.waveshare.com/ups-module-3s.htm) supplies both leads. Use the optional `sample_ports.py` strip to check the holes in the shell’s print orientation. Dry-fit the threads and nuts on the loose shell. The models use provisional space for bodies and wire starts, not actual cable routes. Neither control can travel vertically past the installed UPS. Keep both clear for the shell drop and lift. Confirm access to the supplied retainers and lead ends with the shell seated; if blocked, stop rather than forcing the connectors or pinching the wires. Leave power disconnected.
 
@@ -101,10 +105,10 @@ The [roof-down shell](05-Inverted-shell.jpg) has approximately 19,935 mm² of pl
 
 | Part | Bed-oriented bounds, mm | PETG estimate | Supports |
 |---|---|---|---|
-| `body_shell` | 168.00 × 169.81 × 93.58 | 188.34 g · 7 h 35 min | Off |
+| `body_shell` | 168.00 × 169.81 × 93.58 | 188.34 g · 7 h 36 min | Off |
 | `camera_house` | 95.00 × 30.00 × 36.35 | 16.18 g · 46 min | Off |
-| `camera_base` | 102.85 × 54.70 × 38.37 | 16.12 g · 1 h 05 min | Off |
-| `chassis` | 162.20 × 149.55 × 82.55 | 99.63 g · 4 h 23 min | On |
+| `camera_base` | 105.05 × 54.60 × 38.37 | 16.17 g · 1 h 04 min | Off |
+| `chassis` | 162.20 × 149.55 × 82.55 | 99.68 g · 4 h 22 min | On |
 | `ups_adapter` | 109.50 × 63.50 × 24.00 | 8.87 g · 38 min | Off |
 
 Bambu Studio, A1 mini, textured PEI, 0.4 mm nozzle, 0.2 mm layers. Keep the shell roof down, the mount lands down and the surround front rim down. Print the UPS adapter **flat underside down**, guard walls up. Nominal planar bed contact is 2,101 mm². The support-free trial used four Classic walls, 25% infill and no brim. The previous angled adapter was 11.57 g and 56 minutes. Inspect the hook, countersinks, guard tips and layer bonding. The adapter showed no disconnected regions in 120 layers at 0.0625 mm raster resolution. The chassis still requires supports elsewhere. The trial toolpaths around the diamond opening showed no bridge or support paths and no floating islands. This does not assess overhang quality, sag or adhesion.
@@ -130,9 +134,9 @@ D=design/explorations/ups-cowl
 .venv-cad/bin/python -B "$D/tools/validate_ups.py" /path/to/UPS_Module_3S.step
 .venv-cad/bin/python -B "$D/tools/validate_orbbec.py" /path/to/Orbbec-V2.zip
 .venv-cad/bin/python -B "$D/test_study.py" -v
-.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-UPS-Ports.step
+.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-Inward-USB.step
 # Optional, private only:
-.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-V2-UPS-Ports.step --gemini /path/to/Orbbec-V2.zip
+.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-V2-Inward-USB.step --gemini /path/to/Orbbec-V2.zip
 .venv-cad/bin/python -B "$D/tools/sample_ports.py" /tmp/ups-port-fit
 .venv-cad/bin/python -B "$D/tools/sample_pair.py" /tmp/clip-fit --location rear
 .venv-cad/bin/python -B "$D/tools/sample_pair.py" /tmp/clip-fit --location side

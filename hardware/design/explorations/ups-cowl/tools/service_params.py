@@ -5,7 +5,7 @@ import numpy as np
 import build123d as b
 import datums as ref
 from params import TOWER_RIM_Z, LIFT_Y, SHELL_T, HAT_FACE_SPACING
-from cad_pi5 import SERVO_TOP,PI_HOLES
+from cad_pi5 import SERVO_TOP,PI_HOLES as ORIGINAL_HOLES
 from cad_hat_mount import WASHER_H,HAT_LAND,CAP_T
 from cad_common import box, cyl, xf, rrect_prism, rrect_wire, union, hull_points
 
@@ -15,8 +15,7 @@ PARTS=('body_shell','chassis','camera_house','camera_base','ups_adapter')
 PITCH=math.asin(30/168)
 C,S=math.cos(PITCH),math.sin(PITCH)
 GRADE=S/C
-# The Pi-to-servo tier and everything grounded to the floor stay fixed.
-# Only the four upper male–female standoffs change.
+# Keep the two standoff heights independent of the in-plane rotation.
 UPPER_GAP=15.
 DROP=HAT_FACE_SPACING-UPPER_GAP
 DDSM_FACE=SERVO_TOP+UPPER_GAP
@@ -27,9 +26,17 @@ MID=104.2-DROP
 TAIL=86.0
 NOSE=-85.55       # front plane in roof coordinates, perpendicular to the lid
 RAKE=PITCH
-STACK_SHIFT=9.2
+STACK_SHIFT=9.2   # reference study offset before turning the stack
+# A proper 180° turn (no mirroring) of both populated HATs and Pi.
+# Centre the former Y span on -39.2, then move +2 in X and -.25 in Y.
+STACK_TURN=np.array([[-1.,0,0,2.],[0,-1.,0,-78.65],[0,0,1.,0],[0,0,0,1.]])
+STACK_POSE=STACK_TURN.copy()
+STACK_POSE[1,3]-=STACK_SHIFT
+PI_HOLES=tuple(tuple(np.round((STACK_POSE@np.array([x,y,0,1]))[:2],4))
+               for x,y in ORIGINAL_HOLES)
+PI_POWER=(45.3,-10.25,39.486)
 CASTER_Y=-49.55
-CASTER_X=4.5       # keep the recessed Pi screw fully inside the caster bore
+CASTER_X=-3.       # keep the new -X front Pi recess inside the caster seat
 CASTER_SHIFT=(CASTER_X,CASTER_Y+62.,0.)
 FLOOR_Y=-68.45
 HEM=20.
@@ -52,10 +59,9 @@ WALL=SHELL_T
 SIDE_R,FRONT_R,REAR_R=18.,16.,30.
 R_PLAN=24.
 BEVEL=1.5
-# Owner-specified finished bores. Keep the original rear button datum and
-# put the jack on the UPS connector side, below the insulating shield.
-BUTTON=(0.,42.,11.8)
-BARREL=(18.,42.,7.55)
+# Owner-specified finished bores, symmetric about the body centreline.
+BUTTON=(-9.,42.,11.8)
+BARREL=(9.,42.,7.55)
 PANEL_PORTS={'button':BUTTON,'barrel':BARREL}
 # Last-on trim clears the installed roof lip on a horizontal approach.
 HOUSING_GAP=.55        # XY offset, maintained throughout a straight roof lift
@@ -143,7 +149,7 @@ REAR_POINTS=((-51.25,65.5),(51.25,65.5))
 POST_R=3.3
 GEM_FACE=-14.5
 GEM_GRIP=3.5
-GEM_AXIS=(-.5,91.25-DROP)
+GEM_AXIS=(-12.25,91.25-DROP)
 WALL_Y=26.3
 WALL_H=10.
 WALL_T=3.

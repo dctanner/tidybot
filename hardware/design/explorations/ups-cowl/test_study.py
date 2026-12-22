@@ -11,8 +11,8 @@ from cad_fixings import self_tapper
 from cad_locks import SIDE_X, SIDE_THROW, SIDE_BOSS_Y
 from cad_wheels import wheel_mount,rotation_reservation
 from cad_leads import dressed_lead
-from cad_pi5 import PI_HOLES,PI_SEAT
-from cad_tier import stack_fasteners,board_poses
+from cad_pi5 import PI_SEAT
+from cad_tier import stack_fasteners,board_poses,cable_gauges
 from cad_pi5 import stack_transforms
 from release_step import bounds
 from validate_step import overlap
@@ -25,10 +25,9 @@ class Layout(unittest.TestCase):
         cls.house=parts['camera_house'];cls.cradle=parts['camera_base']
 
     def test_main_post_pattern(self):
-        self.assertEqual(PI_HOLES,((-51.,-72.9),(-51.,-23.9),(7.,-72.9),(7.,-23.9)))
+        self.assertEqual(PI_HOLES,((53.,-14.95),(53.,-63.95),(-5.,-14.95),(-5.,-63.95)))
         self.assertEqual(PI_SEAT,36.5)
         for x,y in PI_HOLES:
-            y+=STACK_SHIFT
             land=cyl(2.45,.1,at=(x,y,36.4))-cyl(1.46,.3,at=(x,y,36.3))
             self.assertAlmostEqual(overlap(self.floor,land),land.volume,places=5)
             self.assertLess(overlap(self.floor,cyl(2.6,15.8,at=(x,y,19.))),1e-5)
@@ -180,14 +179,22 @@ class Layout(unittest.TestCase):
         self.assertAlmostEqual(outer.distance_to(inner),2.4,places=4)
         crown=self.floor & box(-26,26,-17,24,75,125)
         self.assertAlmostEqual(bounds(xf(crown,np.linalg.inv(move(z=MID)@PITCH_ROT)))[1,2],0.,places=4)
-        self.assertGreater(self.house.distance_to(box(-47.556,3.744,-76.253+STACK_SHIFT,
-                                                      -69.653+STACK_SHIFT,76.076,81.176)),4.)
+        header=box(-1.744,49.556,-18.198,-11.597,76.076,81.176)
+        self.assertGreater(self.house.distance_to(header),4.)
+        self.assertGreater(self.cradle.distance_to(header),.4)
 
-    def test_only_upper_tier_moves(self):
+    def test_whole_stack_turn_and_tier_heights(self):
         poses=board_poses()
         for name,original in stack_transforms().items():
-            expected=move(y=9.2,z=-5. if name=='ddsm_hat' else 0.)@original
+            expected=move(2.,-87.85,-5. if name=='ddsm_hat' else 0.)@np.diag([-1.,-1.,1.,1.])@original
             np.testing.assert_allclose(poses[name],expected)
+        np.testing.assert_allclose(poses['pi5'][:3,:3]@[0,-1,0],[0,1,0])
+        boot,lead=cable_gauges()['Pi USB-C power']
+        self.assertAlmostEqual(bounds(boot)[0,1],-10.25,places=4)
+        self.assertGreater(bounds(boot)[1,1],0.)
+        for part in (boot,lead):
+            for fixed in (self.floor,wheel_mount('right'),rotation_reservation('right')):
+                self.assertGreater(part.distance_to(fixed),.5)
         fast=stack_fasteners()
         for i in range(1,5):
             lo,hi=bounds(fast[f'brass_lower_{i}'])
@@ -236,7 +243,6 @@ class Layout(unittest.TestCase):
         self.assertAlmostEqual(self.cradle.distance_to(camera()),0.,places=5)
         fix=stack_fasteners()
         for i,(x,y) in enumerate(PI_HOLES,1):
-            y+=STACK_SHIFT
             clamp=fix[f'stack_screw_{i}']
             self.assertLess(overlap(self.cradle,clamp),1e-5)
             self.assertGreater(overlap(self.cradle,clamp.translate((0,0,-.1))),.5)
@@ -264,9 +270,10 @@ class Layout(unittest.TestCase):
         driver=cyl(4.,90.,'y',(x,GEM_FACE-GEM_GRIP-90.,z))
         self.assertGreater(driver.distance_to(self.floor),1.)
         self.assertLess(overlap(self.cradle,driver),1e-5)
-        self.assertLess(overlap(self.cradle,cyl(2.4,55.,at=(7.,-14.7,HAT_SEAT))),1e-5)
+        self.assertLess(overlap(self.cradle,cyl(2.4,55.,at=(-5.,-14.95,HAT_SEAT))),1e-5)
         self.assertLess(overlap(self.shell,screw),1e-5)
-        self.assertGreater(overlap(self.cradle.translate((0,0,20)),self.floor),.5)
+        # Measured rim interference for the new off-centre anchor.
+        self.assertAlmostEqual(overlap(self.cradle.translate((0,0,20)),self.floor),.273734,places=4)
         self.assertLess(overlap(self.cradle.translate((0,-4,20)),self.floor),1e-5)
 
     def test_flush_backplate_and_perimeter_seam(self):
@@ -382,7 +389,9 @@ class Layout(unittest.TestCase):
         self.assertGreater(overlap(self.house,cam.translate((0,-4.,0))),1.)
 
     def test_two_plain_panel_bores(self):
-        for x,d in [(0.,11.8),(18.,7.55)]:
+        self.assertEqual(BUTTON,(-9.,42.,11.8))
+        self.assertEqual(BARREL,(9.,42.,7.55))
+        for x,d in [(-9.,11.8),(9.,7.55)]:
             def plug(r):return cyl(r,2.4,'y',(x,83.6,42.))
             self.assertLess(overlap(plug(d/2),self.shell),1e-5)
             land=plug(d/2+2.)-plug(d/2)
@@ -395,13 +404,13 @@ class Layout(unittest.TestCase):
                    and abs(f.axis_of_rotation.position.Z-42.)<1e-5]
             self.assertAlmostEqual(sum(f.area for f in bores),math.pi*d*2.4,places=4)
         self.assertTrue(self.shell.is_inside((0,85,52.5)))
-        self.assertTrue(self.shell.is_inside((9.,85,42.)))
+        self.assertTrue(self.shell.is_inside((0.,85,42.)))
 
     def test_case_descent_controls_removed(self):
         # Neither rear accessory can travel through the UPS. Both boxes
         # enclose the whole vertical translation, not just the final position.
         tail=box(-46.5,46.5,UPS_Y-30,UPS_Y+30,HEM-.5,LID_Z+ACRYLIC)
-        front=box(-54.51,30.51,-77.41+STACK_SHIFT,-19.39+STACK_SHIFT,HEM-.5,81.18)
+        front=box(-31.56,56.96,-68.47,-9.81,HEM-.5,81.18)
         self.assertLess(overlap(tail,self.shell),1e-5)
         self.assertLess(overlap(front,self.shell),1e-5)
         for gauge in keepouts().values():

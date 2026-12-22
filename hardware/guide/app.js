@@ -87,6 +87,11 @@ $('#country').onchange = e => {
 // counts and progress on the unchanged bolted wheels.
 const mountRevision = G.generated.revision;
 if (P.mountRevision !== mountRevision) {
+  for (const id of ['chassis','camera_base','body_shell']) delete P.printed[id];
+  for (const id of ['G-01','G-04','G-05','G-07','G-08','G-09','G-11','G-12','G-14','G-18']) delete P.steps[id];
+  if (P.mountRevision === 'ups-rear-controls') P.mountRevision = mountRevision;
+}
+if (P.mountRevision !== mountRevision) {
   delete P.printed.body_shell;
   for (const id of ['G-01','G-04','G-05','G-14','G-18']) delete P.steps[id];
   if (P.mountRevision === 'gemini-335-v2-contour') P.mountRevision = mountRevision;
@@ -414,7 +419,7 @@ function renderHome() {
   </div>
   <div class="box warn" style="margin-bottom:14px"><b class="h">Sloped-shell study · unpowered review</b>Use the matching chassis and finned Gemini mount. Check the kit acrylic and screw reach. Do not install live cells, charge or power up. <a href="#/power/review">Read the fit checks and limitations</a>.</div>
   <div class="card home-power"><h2>Review the updated assembly</h2>
-    <a href="#/step/G-11/stack">15 mm upper stack</a> · <a href="#/step/G-11/tower-anchor">Gemini anchor</a> · <a href="#/step/G-13/wire-guards">UPS wire guards</a> · <a href="#/step/G-06/countersinks">M2.5 countersinks</a> · <a href="#/step/G-13/hook">UPS diamond lock</a> · <a href="#/step/G-13/posts">Rear posts</a> · <a href="#/step/G-10/wall">Wheel wall</a> · <a href="#/step/G-14/ports">UPS panel holes</a> · <a href="#/step/G-14/rear-clips">Rear shell clips</a> · <a href="#/step/G-14/side-clips">Side shell clips</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
+    <a href="#/step/G-08/usb-c">Inward Pi USB-C</a> · <a href="#/step/G-11/stack">15 mm upper stack</a> · <a href="#/step/G-11/tower-anchor">Gemini anchor</a> · <a href="#/step/G-13/wire-guards">UPS wire guards</a> · <a href="#/step/G-06/countersinks">M2.5 countersinks</a> · <a href="#/step/G-13/hook">UPS diamond lock</a> · <a href="#/step/G-13/posts">Rear posts</a> · <a href="#/step/G-10/wall">Wheel wall</a> · <a href="#/step/G-14/ports">UPS panel holes</a> · <a href="#/step/G-14/rear-clips">Rear shell clips</a> · <a href="#/step/G-14/side-clips">Side shell clips</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
   </div>
   <div class="card home-power">
     <h2><a href="#/power">Power &amp; operation →</a></h2>
@@ -652,6 +657,7 @@ function renderStep(id) {
     ${['G-03', 'G-17'].includes(s.id) ? `<a href="/wrist-mount.png" target="_blank" rel="noopener"><img src="/wrist-mount.png" style="width:100%" alt="Flat IMX335-B frame with component pocket and rear slot">Enlarge the wrist mounting diagram</a>` : ''}
     ${['G-04','G-08','G-09','G-11','G-12'].includes(s.id) ? `<a href="#/power/review">Chassis dimensions, hardware and fit checks →</a>` : ''}
     ${['G-11','G-12','G-15'].includes(s.id) ? `<div class="box note"><b>Gemini 335 V2.0 only</b><p>The display uses a simplified camera. Fit was checked against all 12 solids in Orbbec’s STEP. Verify the printed seats, cable and fasteners in person.</p><a href="${study}cad/generated/orbbec-fit.json" target="_blank" rel="noopener">Fit measurements</a> · <a href="https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip">Orbbec CAD</a></div>` : ''}
+    ${s.id==='G-08' ? `<a href="${study}14-Inward-USB.jpg" target="_blank" rel="noopener"><img src="${study}14-Inward-USB.jpg" style="width:100%" alt="Pi 5 power socket on the inside edge">Inspect the USB-C orientation</a>` : ''}
     ${s.id==='G-11' ? `<a href="${study}07-Tower-anchor.jpg" target="_blank" rel="noopener"><img src="${study}07-Tower-anchor.jpg" style="width:100%" alt="Horizontal screw beside the PCB fixing">Enlarge the tower anchor detail</a>` : ''}
     ${s.id==='G-11' ? `<a href="${study}11-Low-stack.jpg" target="_blank" rel="noopener"><img src="${study}11-Low-stack.jpg" style="width:100%" alt="20 mm lower and 15 mm upper posts">Enlarge the lower stack</a>` : ''}
     ${s.id==='G-06' ? `<a href="${study}09-UPS-panels.jpg" target="_blank" rel="noopener"><img src="${study}09-UPS-panels.jpg" style="width:100%" alt="Acrylic base panels and underside countersunk screws">Enlarge the kit assembly</a>` : ''}
@@ -744,6 +750,7 @@ function route() {
     if (b === 'G-18' && view === 'backplate') selectSub(2);
     if (b === 'G-11' && view === 'tower-anchor') selectSub(3);
     if (b === 'G-11' && view === 'stack') selectSub(1);
+    if (b === 'G-08' && view === 'usb-c') selectSub(2);
     if (b === 'G-13' && ['hook','rear-anchors'].includes(view)) selectSub(1);
     if (b === 'G-13' && view === 'posts') selectSub(2);
     if (b === 'G-13' && view === 'wire-guards') selectSub(3);

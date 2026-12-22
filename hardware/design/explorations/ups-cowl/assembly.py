@@ -11,6 +11,7 @@ from cad_leads import lead_display
 from cad_fixings import self_tapper
 from cad_custom import caster_envelopes
 from cad_controls import visual
+from review import power_socket
 from textcad_catalog import STOCK
 
 
@@ -37,9 +38,13 @@ def export(dest,gemini=None):
         for n,c,s in visual(name):add(n+' gauge',s,metal if c=='metal' else dark)
     for name,w,y0,y1,z,h,c in [('Pi_5',85,-78,-22,PI_SEAT,1.276,'257a59'),('Servo_HAT',65,-78,-21,SERVO_TOP-1.6,1.6,'235c85'),('DDSM_HAT',85,-79,-22,DDSM_FACE,1.6,'225575')]:
         pcb=rrect_prism(PI_X0,PI_X0+w,y0+PI_STACK_Y,y1+PI_STACK_Y,2.6,z,z+h)
-        for x,y in PI_HOLES:pcb-=cyl(1.45,4,at=(x,y,z-1))
-        add(name+' outline',pcb.translate((0,STACK_SHIFT,0)),c)
-    add('P2 allowance',box(-47.556,3.744,-76.253,-69.653,81.076,86.176).translate((0,STACK_SHIFT,-DROP)),dark)
+        for x,y in ORIGINAL_HOLES:pcb-=cyl(1.45,4,at=(x,y,z-1))
+        add(name+' outline',xf(pcb,STACK_POSE),c)
+    add('P2 allowance',xf(box(-47.556,3.744,-76.253,-69.653,81.076,86.176),STACK_POSE@move(z=-DROP)),dark)
+    from cad_tier import cable_gauges
+    add('Pi USB-C socket',power_socket(),metal)
+    for i,part in enumerate(cable_gauges()['Pi USB-C power']):
+        add('Pi USB-C first-turn gauge '+str(i),part,'df8629')
     if gemini is None:
         add('Gemini 335 V2 - display envelope only',camera(),'162733')
     else:

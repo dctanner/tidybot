@@ -2,26 +2,26 @@
  "inputs": {
   "cad/generated/current-model/exports/gemini-level-assembly/assembly.glb": "2367ce8913cbe9fa1002559dcd3c4a0cc6c57ecd82d4b0369906f0dbaeefe501",
   "cad/generated/hardware/hardware.glb": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
-  "design/explorations/ups-cowl/review.py": "e682c61149bc60602aa1f56eaa0de4ffadeb381b059d7018fccc998a1de655e3",
-  "tools/guide_steps.py": "281c6089fffca5c36be4bb8568fb6af40e025e514a75f8316ffb7eb0b65665e0",
-  "tools/guide_study.py": "1a74b6a3d25d7ecccf7d1b370da85c510c2a326214a3422eb27e6b1ff47de1c9",
+  "design/explorations/ups-cowl/review.py": "6d5e6cb9ac283afead608df2087d121b96f58681db2d00695d3ae668886e11f8",
+  "tools/guide_steps.py": "3df423a26fb198777f23b4facf8ce2708621372219bf19eef6578038be681bb6",
+  "tools/guide_study.py": "876f27e00f81bc4c706c82539e11ea9b4c7ff116ad0cd2907b49e93dee241f8e",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "acc82a0f12913d975ea08e036a9de249f739c30ea7d3454fcfba02eec6207eee",
+ "manifest_sha256": "ad2572d3106a0205b424a4560c38852f41c03a684cc0c4d3018b28c4dbdc31e5",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "30764966dbcef1b18db0bdd27c40571fa803e0cfd07e31eb686e75afd15c3ecb"
+   "sha256": "16de07f258904b4e7119f3a0fc1add341d6ae80030e19502ca4d41df334c4d16"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
-   "sha256": "4f57bbb72ca024027ccd285efcd4c96ad81f308a601006700a35d6c2027fe7d6",
-   "source": "67c2649383ac4637eb1de7c9179582f46f38510c965dbafaf1d314f1a469674a"
+   "sha256": "38246da809a63ac5e80d9a97add8480a41cce1e2f8d17c72c31b8844ac6bc306",
+   "source": "187fc6d91dbccce3bdfa267dea4716b989042cac9af2faaab28f2e5fce947e4a"
   },
   "guide/data/ups-cowl/camera_base.stl": {
    "frame": "bed",
-   "sha256": "709a4c28d41dbfbb2d398e7789fe49512850b74cbf4d3deb916366ec5824afef",
-   "source": "c0f34047d9d71c3f1c5a6b7fb26b02ad66948287584a4cb2398cba9739157b45"
+   "sha256": "7126d488d783001a7688db0494536ce072223c672bd0365d0fd8849d704b862e",
+   "source": "e290c009535a1559738f154da6fc84dc8a268d2ca2393a8d0d17a4153d202b02"
   },
   "guide/data/ups-cowl/camera_house.stl": {
    "frame": "bed",
@@ -30,12 +30,12 @@
   },
   "guide/data/ups-cowl/chassis.stl": {
    "frame": "bed",
-   "sha256": "34abb1d441247f1f7d76a6221f3d536fe822979e709d6684014ac8b97a94fc47",
-   "source": "082208c469993c674abbb6acc7104cd8c019c4a0495c9f2102c1b4cff964a587"
+   "sha256": "96280e11a5746bef424637da10c634778c77e1b848bfe4da52fd8c6c255401c3",
+   "source": "8a5f7740ce21edcc1eff9a8cc1b9df60ae485831d6089530b2dbc280912ea740"
   },
   "guide/data/ups-cowl/hardware.glb": {
    "frame": "robot",
-   "sha256": "9fb627825063e4a5d890e950e8c94334a08e630788b392458ffaac21eab0ae8d"
+   "sha256": "85fac614613236deb85585a5733322b9a57a7bba62b9199dbc2c7877f57b4704"
   },
   "guide/data/ups-cowl/ups_adapter.stl": {
    "frame": "bed",
@@ -454,19 +454,19 @@
    "approx": "",
    "bb": [
     [
-     -57.8,
-     -66.69907,
+     -45.05,
+     -66.75,
      76.176
     ],
     [
-     45.05,
-     -12.0,
+     60.0,
+     -12.15,
      114.55
     ]
    ],
    "c": [
-    -6.375,
-    -39.34953,
+    7.475,
+    -39.45,
     95.363
    ],
    "color": "chalk",
@@ -923,19 +923,19 @@
    "approx": "Supplied with UPS Module 3S. Indicative body only; verify nut access and lead routing.",
    "bb": [
     [
-     12.8,
+     3.8,
      73.0,
      36.8
     ],
     [
-     23.2,
+     14.2,
      88.8,
      47.2
     ]
    ],
    "bom": "UPS DC5521 barrel jack",
    "c": [
-    18.0,
+    9.0,
     80.9,
     42.0
    ],
@@ -982,19 +982,19 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -4.31218,
+     -11.81218,
      -55.8,
      23.4
     ],
     [
-     13.31218,
+     5.81218,
      -39.8,
      31.4
     ]
    ],
    "bom": "F-K30",
    "c": [
-    4.5,
+    -3.0,
     -47.8,
     27.4
    ],
@@ -1100,20 +1100,20 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -53.3094,
-     -65.7,
+     -7.3094,
+     -65.95,
      37.776
     ],
     [
-     9.3094,
-     -12.7,
+     55.3094,
+     -12.95,
      57.776
     ]
    ],
    "bom": "F-PI-POST",
    "c": [
-    -22.0,
-    -39.2,
+    24.0,
+    -39.45,
     47.776
    ],
    "color": "",
@@ -1159,20 +1159,20 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -53.3094,
-     -65.7,
+     -7.3094,
+     -65.95,
      54.376
     ],
     [
-     9.3094,
-     -12.7,
+     55.3094,
+     -12.95,
      74.376
     ]
    ],
    "bom": "F-HAT-POST",
    "c": [
-    -22.0,
-    -39.2,
+    24.0,
+    -39.45,
     64.376
    ],
    "color": "",
@@ -1218,19 +1218,19 @@
    "approx": "Supplied with UPS Module 3S. Indicative body only; verify nut access and lead routing.",
    "bb": [
     [
-     -7.1,
+     -16.1,
      69.0,
      34.9
     ],
     [
-     7.1,
+     -1.9,
      88.35,
      49.1
     ]
    ],
    "bom": "UPS latching push-button",
    "c": [
-    0.0,
+    -9.0,
     78.675,
     42.0
    ],
@@ -1336,19 +1336,19 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -4.56218,
+     -12.06218,
      -56.05,
      23.4
     ],
     [
-     13.56218,
+     6.06218,
      -39.55,
      25.4
     ]
    ],
    "bom": "F-SEAT",
    "c": [
-    4.5,
+    -3.0,
     -47.8,
     24.4
    ],
@@ -1395,19 +1395,19 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -12.5,
+     -20.0,
      -66.55,
      -2.0
     ],
     [
-     21.5,
+     14.0,
      -32.55,
      27.0
     ]
    ],
    "bom": "Caster #2692",
    "c": [
-    4.5,
+    -3.0,
     -49.55,
     12.5
    ],
@@ -1513,20 +1513,20 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -34.5,
-     -59.2,
+     -9.5,
+     -61.45,
      37.9
     ],
     [
-     11.5,
-     -17.2,
+     36.5,
+     -19.45,
      51.0
     ]
    ],
    "bom": "Active Cooler",
    "c": [
-    -11.5,
-    -38.2,
+    13.5,
+    -40.45,
     44.45
    ],
    "color": "",
@@ -1572,20 +1572,20 @@
    "approx": "Inverted upper board, 15 mm posts. Verify the tight J1/TVS1 gap and lead exits.",
    "bb": [
     [
-     -54.5,
-     -68.2,
+     -28.5,
+     -67.45,
      74.376
     ],
     [
-     30.5,
-     -11.2,
+     56.5,
+     -10.45,
      81.176
     ]
    ],
    "bom": "Waveshare DDSM Driver",
    "c": [
-    -12.0,
-    -39.7,
+    14.0,
+    -38.95,
     77.776
    ],
    "color": "",
@@ -1867,20 +1867,20 @@
    "approx": "Board outline only. Check header seating, isolation and both gaps.",
    "bb": [
     [
-     -54.5,
-     -67.2,
+     -8.5,
+     -68.45,
      57.776
     ],
     [
-     10.5,
-     -10.2,
+     56.5,
+     -11.45,
      59.376
     ]
    ],
    "bom": "Waveshare Bus Servo Driver",
    "c": [
-    -22.0,
-    -38.7,
+    24.0,
+    -39.95,
     58.576
    ],
    "color": "",
@@ -2159,24 +2159,24 @@
    ]
   },
   "hw_pi5": {
-   "approx": "Board outline only. Check header seating, isolation and both gaps.",
+   "approx": "Power socket marked on the inward edge. Board detail illustrative.",
    "bb": [
     [
-     -54.5,
-     -67.2,
+     -28.5,
+     -67.45,
      36.5
     ],
     [
-     30.5,
-     -11.2,
-     37.776
+     56.5,
+     -10.25,
+     41.066
     ]
    ],
    "bom": "Raspberry Pi 5",
    "c": [
-    -12.0,
-    -39.2,
-    37.138
+    14.0,
+    -38.85,
+    38.783
    ],
    "color": "",
    "explode": [
@@ -2185,10 +2185,69 @@
     40
    ],
    "kind": "purchased",
-   "label": "Raspberry Pi 5",
+   "label": "Pi 5 \u00b7 USB-C facing inwards",
    "material": "",
    "placement_status": "display",
    "provenance": "tools/guide_hardware.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hw_pi_power": {
+   "approx": "Space for a compact side-exit plug, not a supplied cable or an approved power path.",
+   "bb": [
+    [
+     25.3,
+     -10.25,
+     35.986
+    ],
+    [
+     51.3,
+     2.75,
+     42.986
+    ]
+   ],
+   "bom": "Raspberry Pi 5",
+   "c": [
+    38.3,
+    -3.75,
+    39.486
+   ],
+   "color": "",
+   "explode": [
+    0,
+    7,
+    0
+   ],
+   "kind": "purchased",
+   "label": "Pi USB-C \u00b7 elbow clearance gauge",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
    "reference_only": false,
    "view_correction": [
     [
@@ -2221,20 +2280,20 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -53.4,
-     -66.1,
+     -7.4,
+     -66.35,
      33.3
     ],
     [
-     9.4,
-     -12.3,
+     55.4,
+     -12.55,
      40.9
     ]
    ],
    "bom": "F-M25x6",
    "c": [
-    -22.0,
-    -39.2,
+    24.0,
+    -39.45,
     37.1
    ],
    "color": "",
@@ -2280,20 +2339,20 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -53.4,
-     -66.1,
+     -7.4,
+     -66.35,
      71.376
     ],
     [
-     9.4,
-     -12.3,
+     55.4,
+     -12.55,
      78.976
     ]
    ],
    "bom": "F-M25x6",
    "c": [
-    -22.0,
-    -39.2,
+    24.0,
+    -39.45,
     75.176
    ],
    "color": "",
@@ -2339,19 +2398,19 @@
    "approx": "Illustrative envelope only. Check actual hardware before fitting.",
    "bb": [
     [
-     -3.25,
+     -15.0,
      -18.0,
      83.5
     ],
     [
-     2.25,
+     -9.5,
      -10.0,
      89.0
     ]
    ],
    "bom": "F-K30",
    "c": [
-    -0.5,
+    -12.25,
     -14.0,
     86.25
    ],
@@ -2693,20 +2752,20 @@
    "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
    "bb": [
     [
-     33.5,
-     -45.2,
+     -64.0,
+     -65.45,
      37.8
     ],
     [
-     66.0,
-     -13.2,
+     -31.5,
+     -33.45,
      52.8
     ]
    ],
    "bom": "Short USB-A",
    "c": [
-    49.75,
-    -29.2,
+    -47.75,
+    -49.45,
     45.3
    ],
    "color": "",
@@ -2752,20 +2811,20 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -53.5,
-     -66.2,
+     -7.5,
+     -66.45,
      75.976
     ],
     [
-     9.5,
-     -12.2,
+     55.5,
+     -12.45,
      76.176
     ]
    ],
    "bom": "F-SHIM",
    "c": [
-    -22.0,
-    -39.2,
+    24.0,
+    -39.45,
     76.076
    ],
    "color": "",
@@ -2929,20 +2988,20 @@
    "approx": "Compact side-exit allowance only. Verify the actual leads in the 15 mm upper tier.",
    "bb": [
     [
-     -65.0,
-     -42.8,
+     45.1,
+     -49.0,
      62.376
     ],
     [
-     -43.1,
-     -29.65,
+     67.0,
+     -35.85,
      69.876
     ]
    ],
    "bom": "Waveshare DDSM210",
    "c": [
-    -54.05,
-    -36.225,
+    56.05,
+    -42.425,
     66.126
    ],
    "color": "",
@@ -2988,20 +3047,20 @@
    "approx": "Compact side-exit allowance only. Verify the actual leads in the 15 mm upper tier.",
    "bb": [
     [
-     -72.0,
-     -53.7,
+     45.0,
+     -31.55,
      65.276
     ],
     [
-     -43.0,
-     -47.1,
+     74.0,
+     -24.95,
      71.376
     ]
    ],
    "bom": "Feetech STS3215",
    "c": [
-    -57.5,
-    -50.4,
+    59.5,
+    -28.25,
     68.326
    ],
    "color": "",
@@ -3047,20 +3106,20 @@
    "approx": "Compact side-exit allowance only. Verify the actual leads in the 15 mm upper tier.",
    "bb": [
     [
-     10.65,
-     -66.8,
+     -41.0,
+     -58.45,
      58.076
     ],
     [
-     43.0,
-     -20.2,
+     -8.65,
+     -11.85,
      75.676
     ]
    ],
    "bom": "Short USB-A",
    "c": [
-    26.825,
-    -43.5,
+    -24.825,
+    -35.15,
     66.876
    ],
    "color": "",

@@ -149,7 +149,11 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
             info['label']='Upper posts · 15 mm male–female'
         elif group in ('pi','leads'):
             upper=name in ('hw_ddsm_hat','hw_stack_screw','hw_washer')
-            mesh.apply_translation([0,P.STACK_SHIFT,-P.DROP if upper else 0.])
+            mesh.apply_transform(P.STACK_POSE@P.move(z=-P.DROP if upper else 0.))
+            if name=='hw_pi5':
+                mesh=tr.util.concatenate((mesh,paint([(review.power_socket(),'#bbc4c7')])))
+                info['label']='Pi 5 · USB-C facing inwards'
+                info['approx']='Power socket marked on the inward edge. Board detail illustrative.'
             if name=='hw_brass_lower':info['label']='Lower posts · 20 mm female–female'
             if name=='hw_ddsm_hat':info['approx']='Inverted upper board, 15 mm posts. Verify the tight J1/TVS1 gap and lead exits.'
         elif group=='casters':mesh.apply_translation(P.CASTER_SHIFT)
@@ -161,6 +165,9 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
         add('hardware',name,paint(pieces),dict(label=label,kind='purchased',material='',color='',
             reference_only=False,placement_status='display',explode=list(offset),provenance='tools/guide_study.py',approx=note,bom=key))
 
+    purchased('hw_pi_power','Pi USB-C · elbow clearance gauge','Raspberry Pi 5',
+              [(part,'#db772d') for part in ports['Pi USB-C power']],(0,7,0),
+              'Space for a compact side-exit plug, not a supplied cable or an approved power path.')
     from cad_controls import visual
     for port,key in [('button','UPS latching push-button'),('barrel','UPS DC5521 barrel jack')]:
         purchased('hw_'+port,key,key,[(s,'#'+review.C[c]) for _,c,s in visual(port)],(0,45,0),

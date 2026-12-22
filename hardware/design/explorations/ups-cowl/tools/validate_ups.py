@@ -204,13 +204,11 @@ def check(path,source=False):
         placed=item(f'withdraw {dy:g} lift {dz:g}',ups_travel(moving,dy,dz))
         pairs(placed,[ob for ob in objects if ob.name in fixed])
     print('UPS and wheels complete',flush=True)
-    # First secure the adapted original frame to the stack with the four
-    # existing M2.5 screws, then the front-facing tower anchor.
+    # Check the turned stack's four screw lands directly in robot space.
     house=parts['camera_house'];carrier=parts['camera_base']
     for i,(x,y) in enumerate(PI_HOLES):
-        y+=STACK_SHIFT
         land=cyl(2.4,HAT_SEAT-BEARING,at=(x,y,BEARING))-cyl(1.46,2.,at=(x,y,BEARING-.2))
-        record(f'original PCB bearing land {i}',abs(land.volume-overlap(land,carrier))<1e-5)
+        record(f'PCB bearing land {i}',abs(land.volume-overlap(land,carrier))<1e-5)
         clear(f'open PCB access {i}',cyl(2.4,55.,at=(x,y,HAT_SEAT)),carrier)
     x,z=GEM_AXIS
     anchor=tower_screw()
@@ -233,8 +231,10 @@ def check(path,source=False):
     # the board connectors and the tower as it is lowered onto the stack.
     # Start 4 mm forward to clear the tilted rim and servo, align over
     # the holes with 8 mm still to descend, then drop vertically.
-    record('negative: straight drop clips rim',overlap(carrier.translate((0,0,20)),base)>.5)
-    record('negative: 1.5 mm offset clips servo',overlap(carrier.translate((0,-1.5,45)),servo)>.05)
+    # The relocated lug grazes the rim briefly, and would hit the servo
+    # farther up the same straight approach. Check both negative controls.
+    record('negative: straight drop clips rim',abs(overlap(carrier.translate((0,0,20)),base)-.27373)<.002)
+    record('negative: straight drop clips servo',overlap(carrier.translate((0,0,45)),servo)>4.)
     for dy,dz in [(0,1),(0,2),(0,4),(0,6),(0,8),(-1,8),(-2,8),(-3,8)]+[(-4,z) for z in (8,10,15,18,20,22,25,35,40,45,50,55)]:
         lifted=carrier.translate((0,dy,dz))
         clear(f'lower camera frame {dy},{dz} / tower',lifted,base)
@@ -359,8 +359,25 @@ def check(path,source=False):
                 clear(f'continuous shell drop / {i.name}',box(*np.stack([lo,i.bb[1]],axis=1).flatten()),case)
         print(name,'complete',flush=True)
     nearest(checks,'populated servo HAT / inverted DDSM HAT',boards['servo_hat'],boards['ddsm_hat'])
+    # The +Y mating face on the Pi manufacturer's USB-C connector is
+    # inside the robot, not against the sloped nose. Verify the full pose.
+    usb,=[i for i in boards['pi5'] if i.name=='pi5/OBJ5101']
+    face,=[f for f in usb.shape.faces() if f.geom_type==b.GeomType.PLANE and
+           f.normal_at().Y>.999 and f.area>6. and abs(f.center().Y-PI_POWER[1])<.001]
+    record('Pi USB-C opening faces inward',np.allclose(list(face.center()),PI_POWER,atol=.001),
+           centre_mm=list(face.center()),normal=list(face.normal_at()))
+    power=cable_gauges()['Pi USB-C power']
+    for idx,gauge in enumerate(power):
+        clear(f'Pi USB-C gauge {idx} / socket',gauge,usb.shape)
+        for key in ('chassis','right mount','right tread sweep','right hub with lead'):
+            gap(f'Pi USB-C gauge {idx} / '+key,gauge,static[key],.5)
+        for dy in (1.,3.,5.,7.):
+            for key in ('chassis','right mount','right tread sweep','right hub with lead'):
+                clear(f'Pi USB-C feed {idx} +{dy} / '+key,gauge.translate((0,dy,0)),static[key])
     plugs=[item('front cable '+k+str(i),q) for k,v in cable_gauges().items() for i,q in enumerate(v)]
     screen(plugs,objects+fast)
+    screen([q for q in plugs if q.name.startswith('front cable Pi USB-C')],[
+        i for group in boards.values() for i in group if i.name!=usb.name])
     for group,other in [('DDSM','servo_hat'),('servo','ddsm_hat')]:
         cables=[p for p in plugs if p.name.startswith('front cable '+group)]
         nearest(checks,group+' cable gauges / '+other,cables,boards[other])

@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "acc82a0f12913d975ea08e036a9de249f739c30ea7d3454fcfba02eec6207eee",
+  "manifest_sha256": "ad2572d3106a0205b424a4560c38852f41c03a684cc0c4d3018b28c4dbdc31e5",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -289,7 +289,7 @@
     {
       "check": "UPS button reserve / chassis",
       "ok": true,
-      "gap_mm": 10.0
+      "gap_mm": 5.8071
     },
     {
       "check": "negative: remove before shell lift / UPS button reserve",
@@ -303,7 +303,7 @@
     {
       "check": "DC jack reserve / chassis",
       "ok": true,
-      "gap_mm": 1.265
+      "gap_mm": 9.8071
     },
     {
       "check": "negative: remove before shell lift / DC jack reserve",
@@ -319,7 +319,7 @@
       "ok": true,
       "bore_mm": 11.8,
       "centre_xz_mm": [
-        0.0,
+        -9.0,
         42.0
       ],
       "wall_mm": 2.4
@@ -349,7 +349,7 @@
       "ok": true,
       "bore_mm": 7.55,
       "centre_xz_mm": [
-        18.0,
+        9.0,
         42.0
       ],
       "wall_mm": 2.4
@@ -1376,7 +1376,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "original PCB bearing land 0",
+      "check": "PCB bearing land 0",
       "ok": true
     },
     {
@@ -1385,7 +1385,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "original PCB bearing land 1",
+      "check": "PCB bearing land 1",
       "ok": true
     },
     {
@@ -1394,7 +1394,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "original PCB bearing land 2",
+      "check": "PCB bearing land 2",
       "ok": true
     },
     {
@@ -1403,7 +1403,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "original PCB bearing land 3",
+      "check": "PCB bearing land 3",
       "ok": true
     },
     {
@@ -1590,7 +1590,7 @@
       "ok": true
     },
     {
-      "check": "negative: 1.5 mm offset clips servo",
+      "check": "negative: straight drop clips servo",
       "ok": true
     },
     {
@@ -3718,7 +3718,7 @@
     {
       "check": "USB lead / stack rail 24.845000000000002",
       "ok": true,
-      "gap_mm": 0.6
+      "gap_mm": 4.805
     },
     {
       "check": "USB elbow running clearance / 24.845000000000002 mm socket",
@@ -3733,7 +3733,7 @@
     {
       "check": "USB lead / stack rail 24.995",
       "ok": true,
-      "gap_mm": 0.75
+      "gap_mm": 4.655
     },
     {
       "check": "USB elbow running clearance / 24.995 mm socket",
@@ -3748,7 +3748,7 @@
     {
       "check": "USB lead / stack rail 25.145",
       "ok": true,
-      "gap_mm": 0.75
+      "gap_mm": 4.505
     },
     {
       "check": "USB elbow running clearance / 25.145 mm socket",
@@ -3917,7 +3917,7 @@
     {
       "check": "arm -0.500 / camera_base",
       "ok": true,
-      "gap_mm": 21.9388
+      "gap_mm": 18.4187
     },
     {
       "check": "arm -0.500 / upper guard",
@@ -3947,7 +3947,7 @@
     {
       "check": "arm -0.283 / camera_base",
       "ok": true,
-      "gap_mm": 21.9388
+      "gap_mm": 18.4187
     },
     {
       "check": "arm -0.283 / upper guard",
@@ -3977,7 +3977,7 @@
     {
       "check": "arm -0.067 / camera_base",
       "ok": true,
-      "gap_mm": 21.8981
+      "gap_mm": 18.4187
     },
     {
       "check": "arm -0.067 / upper guard",
@@ -4007,7 +4007,7 @@
     {
       "check": "arm 0.150 / camera_base",
       "ok": true,
-      "gap_mm": 20.7484
+      "gap_mm": 18.4187
     },
     {
       "check": "arm 0.150 / upper guard",
@@ -7676,11 +7676,481 @@
       "ok": true
     },
     {
-      "check": "front cable servo H2 arm0 envelope clear of body_shell",
-      "ok": true
+      "check": "Pi USB-C opening faces inward",
+      "ok": true,
+      "centre_mm": [
+        45.3,
+        -10.250000000000004,
+        39.486
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ]
     },
     {
-      "check": "front cable servo H2 arm0 envelope clear of chassis",
+      "check": "Pi USB-C gauge 0 / socket",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C gauge 0 / chassis",
+      "ok": true,
+      "gap_mm": 1.2007
+    },
+    {
+      "check": "Pi USB-C gauge 0 / right mount",
+      "ok": true,
+      "gap_mm": 12.1114
+    },
+    {
+      "check": "Pi USB-C gauge 0 / right tread sweep",
+      "ok": true,
+      "gap_mm": 4.55
+    },
+    {
+      "check": "Pi USB-C gauge 0 / right hub with lead",
+      "ok": true,
+      "gap_mm": 19.4856
+    },
+    {
+      "check": "Pi USB-C feed 0 +1.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +1.0 / right mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +1.0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +1.0 / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +3.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +3.0 / right mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +3.0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +3.0 / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +5.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +5.0 / right mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +5.0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +5.0 / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +7.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +7.0 / right mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +7.0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 0 +7.0 / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C gauge 1 / socket",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C gauge 1 / chassis",
+      "ok": true,
+      "gap_mm": 3.9908
+    },
+    {
+      "check": "Pi USB-C gauge 1 / right mount",
+      "ok": true,
+      "gap_mm": 15.8718
+    },
+    {
+      "check": "Pi USB-C gauge 1 / right tread sweep",
+      "ok": true,
+      "gap_mm": 15.5819
+    },
+    {
+      "check": "Pi USB-C gauge 1 / right hub with lead",
+      "ok": true,
+      "gap_mm": 26.6841
+    },
+    {
+      "check": "Pi USB-C feed 1 +1.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +1.0 / right mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +1.0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +1.0 / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +3.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +3.0 / right mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +3.0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +3.0 / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +5.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +5.0 / right mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +5.0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +5.0 / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +7.0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +7.0 / right mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +7.0 / right tread sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Pi USB-C feed 1 +7.0 / right hub with lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable servo H2 arm0 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable servo H2 arm0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable servo H2 arm1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable servo H2 arm1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable servo XT600 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable servo XT600 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable servo XT601 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable servo XT601 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable servo Type_C10 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable servo Type_C10 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable servo Type_C11 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable servo Type_C11 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM XT600 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM XT600 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM XT601 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM XT601 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM ESP32 Type_C20 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM ESP32 Type_C20 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM ESP32 Type_C21 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM ESP32 Type_C21 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM P3 TTL0 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM P3 TTL0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM P3 TTL1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM P3 TTL1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM P4 TTL0 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM P4 TTL0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM P4 TTL1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM P4 TTL1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM P4 TTL2 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable DDSM P4 TTL2 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB3 low0 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB3 low0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB3 low1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB3 low1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB3 high0 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB3 high0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB3 high1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB3 high1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB2 low0 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB2 low0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB2 low1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB2 low1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB2 high0 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB2 high0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB2 high1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB2 high1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB-C power0 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB-C power0 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB-C power1 / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB-C power1 / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "front cable Pi USB-C power0 envelope clear of pi5/OBJ5069",
       "ok": true
     },
     {

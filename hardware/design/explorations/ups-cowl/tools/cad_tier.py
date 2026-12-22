@@ -1,22 +1,22 @@
 """Upper-tier hardware and local cable gauges for the 15 mm stack study."""
 from service_params import (UPPER_GAP,DROP,STACK_SHIFT,DDSM_FACE,SERVO_TOP,
-                            PI_HOLES,box,move)
+                            ORIGINAL_HOLES,PI_POWER,STACK_POSE,STACK_TURN,box,cyl,move,xf)
 from cad_pi5 import stack_transforms as original_transforms
 from cad_hat_mount import hardware,standoff
 from cad_ddsm_hat import lead_allocations
 
 
 def board_poses():
-    return {name:move(y=STACK_SHIFT,z=-DROP if name=='ddsm_hat' else 0.)@pose
+    return {name:STACK_POSE@move(z=-DROP if name=='ddsm_hat' else 0.)@pose
             for name,pose in original_transforms().items()}
 
 
 def stack_fasteners():
     # Rebuild, don't scale: the M2.5 stud and socket depths are unchanged.
     pieces=hardware();del pieces['tower_screw']
-    for i,(x,y) in enumerate(PI_HOLES,1):
+    for i,(x,y) in enumerate(ORIGINAL_HOLES,1):
         pieces[f'brass_upper_{i}']=standoff(x,y,SERVO_TOP,UPPER_GAP,female_both_ends=False)
-    return {name:s.translate((0,STACK_SHIFT,-DROP if name.startswith(('washer_', 'stack_screw_')) else 0.))
+    return {name:xf(s,STACK_POSE@move(z=-DROP if name.startswith(('washer_', 'stack_screw_')) else 0.))
             for name,s in pieces.items()}
 
 
@@ -36,4 +36,9 @@ def cable_gauges():
                             box(-72,-52,-51.6,-48.,s+8.2,s+12.)]
     groups['servo XT60'][1]=box(24.,43.,-56.,-50.,s+4.35,s+9.35)
     groups['servo Type_C1'][0]=box(10.65,29.,-41.6,-30.8,s-1.3,s+3.6)
-    return groups
+    placed={k:[xf(q,STACK_TURN) for q in qs] for k,qs in groups.items()}
+    # A low-profile elbow exits towards the centreline, below the HATs.
+    x,y,z=PI_POWER
+    placed['Pi USB-C power']=[box(x-6,x+6,y,y+13,z-3.5,z+3.5),
+                              cyl(2.25,15.,'x',(x-20.,y+8.,z))]
+    return placed

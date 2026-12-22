@@ -40,16 +40,16 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 
 | Rule | Severity | Value | Location | Finding |
 |---|---|---|---|---|
-| `hole_ceiling` | warn | 2.9 | [39.0, 19.98, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 2.9 | [39.0, 68.98, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 5.4 | [97.0, 19.98, 7.0] | a 5.4mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 2.5 | [88.44, 30.63, 7.0] | a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 2.5 | [100.56, 30.63, 7.0] | a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 2.5 | [94.5, 41.13, 7.0] | a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 2.9 | [97.0, 68.98, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
-| `hole_ceiling` | warn | 2.9 | [97.0, 19.98, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 5.4 | [85.0, 19.73, 7.0] | a 5.4mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.5 | [80.94, 30.63, 7.0] | a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.5 | [93.06, 30.63, 7.0] | a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.5 | [87.0, 41.13, 7.0] | a 2.5mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.9 | [85.0, 68.73, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.9 | [143.0, 19.73, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.9 | [143.0, 68.73, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
+| `hole_ceiling` | warn | 2.9 | [85.0, 19.73, 14.9] | a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix |
 | `min_wall` | warn | 0.623 | [108.26, 78.64, 21.0] | 0.62mm section, under the 1.00mm this printer lays down reliably |
-| `overhang` | warn | 35.2 | [94.44, 34.47, 7.0] | 35mm bridge over 935.5mm2, past the 30mm this printer spans |
+| `overhang` | warn | 35.2 | [87.05, 34.48, 7.0] | 35mm bridge over 935.5mm2, past the 30mm this printer spans |
 | `sliver` | warn | 0.778 | [71.4, 81.46, 40.56] | 2 faces under 1.0mm2, 0 accounted for |
 
 ## ups_adapter

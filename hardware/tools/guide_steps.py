@@ -10,7 +10,7 @@ HUBS=['hw_wheel_left','hw_wheel_right']
 HUB_SCREWS=['hw_hub_screws_left','hw_hub_screws_right']
 WHEEL_LEADS=['hw_lead_left','hw_lead_right']
 WHEELS=HUBS+HUB_SCREWS+['hw_bolts_wheel']+WHEEL_LEADS
-PI_BASE=['hw_pi5','hw_cooler','hw_pi_screw','hw_brass_lower']
+PI_BASE=['hw_pi5','hw_cooler','hw_pi_screw','hw_brass_lower','hw_pi_power']
 HATS=['hw_hat','hw_brass_upper','hw_ddsm_hat']
 PI=PI_BASE+HATS
 HOLDER=['hw_washer','camera_base','hw_stack_screw','hw_tower_screw']
@@ -50,7 +50,8 @@ STEPS=[
 SUBSTEPS={
  5:[('**Insulation:**',PANELS+['hw_ups','hw_guard'],30),('**Rear controls:**',CONTROLS,15),('**Power rails:**',['hw_hat','hw_ddsm_hat'])],
  6:[('**Base panels:**',['ups_adapter']+PANELS,40),('**Bench screws:**',['ups_adapter','hw_ups_shield','hw_ups_fix'],30),('**Clearances:**',TRAY,35)],
- 8:[('**Bottom screws:**',['chassis']+PI_BASE),('**Access check:**',['chassis','hw_pi_screw','hw_caster_support'])],
+ 8:[('**Bottom screws:**',['chassis']+PI_BASE),('**Access check:**',['chassis','hw_pi_screw','hw_caster_support']),
+    ('**Pi USB-C:**',['chassis','hw_pi5','hw_pi_power'],38)],
  9:[('**Support:**',['chassis']+CASTERS),('**Metal seats:**',CASTERS)],
  10:[('**Check the keys:**',MOUNTS),('**Load the locknuts:**',MOUNTS+['hw_bolts_wheel']),
      ('**Seat each hub:**',MOUNTS+HUBS+HUB_SCREWS),('**Route the lead:**',MOUNTS+HUBS+WHEEL_LEADS),
@@ -103,7 +104,9 @@ def motion(i,nodes):
         for j,name in enumerate(MODULE):
             offset=nodes[name]['k'][0][1]
             nodes[name]['k']=[[j*.36,offset],[j*.36+.86,[0,0,0]]]
-    if i==8:nodes['chassis'].pop('k')
+    if i==8:
+        nodes['chassis'].pop('k')
+        nodes['hw_pi_power']['k']=[[1.75,[0,7,0]],[2.4,[0,0,0]]]
     if i==11:
         nodes['camera_base']['k']=[[1,[0,-4,55]],[1.85,[0,-4,8]],[2.15,[0,0,8]],[2.45,[0,0,0]]]
         nodes['hw_stack_screw']['k']=[[2.5,[0,0,40]],[3.25,[0,0,0]]]

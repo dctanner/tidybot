@@ -5,11 +5,10 @@ from cad_gemini_fit import back_panel
 from cad_custom import rear_caster_boss
 from cad_wheels import wheel_floor_relief,FOOT_Y,FOOT_X
 from cad_locks import SIDE_X,SIDE_BOSS_Y
-from cad_stack import pi_supports,gemini_holder
+from cad_stack import pi_supports
 from cad_fixings import countersink
-from cad_hat_mount import BEARING as ORIGINAL_BEARING,TOP as ORIGINAL_TOP
-from cad_pi5 import PI_HOLES,PI_SEAT
-from cad_hat_mount import bottom_fixing,HEAD_POCKET_R,CLEAR_R
+from cad_pi5 import PI_SEAT
+from cad_hat_mount import PI_LAND,HEAD_POCKET_R,CLEAR_R
 from cad_shoulder import (tower_to_robot,servo_screw_axes,_teardrop_x,cable_notch,
                           truss_windows,housing_reliefs)
 from params import (HOUSING_R,SERVO_FLOOR_Z,CASTER_RECESS_R,TAP_PILOT_R,SERVO_LAND_T)
@@ -195,21 +194,29 @@ def vent_back():
 
 
 def anchor_arm():
-    # Return directly from the +X rear PCB screw land. Keep the M2.5
-    # head recess and a clear vertical path for its driver.
+    # Return from the -X rear land on the clear side of the P2 header.
     x,z=GEM_AXIS
-    arm=box(x-4.,5.2,-21.,GEM_FACE,BEARING,TOP)
-    arm-=cyl(2.8,6.,at=(7.,-14.7,BEARING+1.2))
+    arm=box(x-4.,-5.,-21.,GEM_FACE,BEARING,TOP)
     arm+=box(x-4.,x+4.,GEM_FACE-GEM_GRIP,GEM_FACE,BEARING,z+4.)
     return arm-mounting_eye(x,z)
 
 
+def stack_rails():
+    """Flat printed ladders around the rotated DDSM solder tails."""
+    def rail(x0,x1,y0,y1):
+        return box(x0,x1,y0,y1,BEARING,TOP)
+    x0,x1=sorted({x for x,y in PI_HOLES})
+    front,rear=sorted({y for x,y in PI_HOLES})
+    bars=[rail(x0-2.8,x0+2.8,front,rear),rail(56.,60.,front,rear)]
+    bars.extend(rail(x1,60.,y-2.8,y+2.8) for y in (front,rear))
+    bars.extend(cyl(2.8,CAP_T,at=(x,y,BEARING)) for x,y in PI_HOLES)
+    bars.extend([rail(-28.5,-16.5,-59.3,-39.),rail(16.5,28.5,-59.3,-39.),
+                 rail(-18.,18.,-50.,-45.),rail(26.,60.,-40.,-34.5)])
+    return union(bars)
+
+
 def camera_base():
-    # Reuse the four lands, head rebates, diagonals and cross-link of the
-    # original PCB-stack holder. The old tower tie and uprights cannot follow
-    # the shifted stack: trim above the rails and behind the last screw.
-    rails=gemini_holder() & box(-61,34,-78,-21.2,ORIGINAL_BEARING-.2,ORIGINAL_TOP)
-    base=rails.translate((0,STACK_SHIFT,-DROP))
+    base=stack_rails()
     # The seats, back bearings and clip guides all rise from the rails.
     for x in CAM_SCREWS:
         toe=SILL_END+.25
@@ -235,10 +242,15 @@ def camera_base():
     for x in CAM_SCREWS:
         base-=cyl(1.7,8.,'y',(x,BACK-1,CAM_Z))
         base-=cyl(COUNTER_R,HEAD_RECESS+1.,'y',(x,BACK+CAM_GRIP,CAM_Z))
-    # Keep the jacket clear of the left rail on its way down to the PCB.
-    base+=rrect_prism(CORD_X-6,CORD_X+6,PORT_Y-6.,PORT_Y-2.,1.6,BEARING,TOP)
-    base-=cyl(3.,6.,at=(CORD_X,PORT_Y,BEARING-.5))
-    base-=box(CORD_X-3,CORD_X+3,PORT_Y,PORT_Y+4.,BEARING-.5,TOP+.5)
+    # Open the M2.5 head pockets and keep the H1 and DC1 pin ends clear.
+    for x,y in PI_HOLES:
+        base-=cyl(CLEAR_R,7.,at=(x,y,BEARING-1))
+        # Open-sided seats rather than circular rebates tangent to a rail.
+        base-=box(x-(3.25 if x<0 else 3.),x+3.,y-3.,y+3.,HAT_SEAT,TOP+.5)
+    for x0,x1,y0,y1,depth in [(-21.2,-18.3,-52.2,-50.,1.2),
+                               (-23.,-20.5,-45.,-41.,2.5),
+                               (-21.,-16.,-40.,-37.,2.5)]:
+        base-=box(x0,x1,y0,y1,BEARING-1.,BEARING+depth)
     return base
 
 
@@ -286,14 +298,13 @@ def chassis():
     for window in (side_window(),rear_window()):
         floor-=window+window.mirror(b.Plane.YZ)
     caster=rear_caster_boss().translate(CASTER_SHIFT) & box(-30,30,FLOOR_Y,-24,22,36)
-    seats=[p.translate((0,STACK_SHIFT,0)) for p in pi_supports()]
+    seats=[xf(p,STACK_POSE) for p in pi_supports()]
     rib=guard()
     body=union([floor,caster,carrier_tower(),*seats,wheel_wall(),rib,rib.mirror(b.Plane.YZ)])
     cuts=[cyl(CASTER_RECESS_R,8,at=(CASTER_X,CASTER_Y,19.))]
     for x,y in ref.CASTER_PTS:cuts.append(cyl(TAP_PILOT_R,6.8,at=(x+CASTER_X,y+CASTER_SHIFT[1],26)))
     for x,y in PI_HOLES:
-        underside,seat,_=bottom_fixing(x,y)
-        y+=STACK_SHIFT
+        seat=PI_SEAT-PI_LAND
         cuts.append(cyl(HEAD_POCKET_R,seat-19.,at=(x,y,19.)))
         cuts.append(cyl(CLEAR_R,PI_SEAT-seat+2,at=(x,y,seat-1)))
     for s in (-1,1):

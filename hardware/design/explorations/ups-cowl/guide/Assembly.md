@@ -14,12 +14,13 @@ Check the actual boards, connectors, camera and screws. Confirm the chassis sits
 
 ## Ports and leads
 
-Identify the Pi, lower servo HAT and inverted upper DDSM HAT. Mark the two board USB leads and the wheel connectors before closing the stack. Check actual boot shapes, cable slack and isolation. Do not join regulator outputs or connect a supply. Servo identification and commissioning require a separate qualified procedure.
+The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI edge faces the inside of the robot, towards the rear. Keep the servo HAT upright and the DDSM HAT inverted. Mark the two board USB leads and the wheel connectors before closing the stack. Check boot shapes, slack and isolation. Do not join regulator outputs or connect a supply.
 
 ## Pi and chassis
 
-- **Bottom screws:** With the caster off, rest the Pi on the four hollow supports. Fit the four lower M2.5 × 6 screws from below into the female–female posts. Confirm the board bears evenly. Dry-fit the cooler and check header clearance.
-- **Access check:** The forward screw recess shares the caster opening. Check that its head seats completely and remains clear of the flange. Fit the caster only after this check.
+- **Bottom screws:** With the caster off, place the Pi USB-C edge towards the tower and the USB-A banks on the −X side. Fit the four lower M2.5 × 6 screws from below into the female–female posts. Confirm the board bears evenly. Dry-fit the cooler and check header clearance.
+- **Access check:** The front screw at X−5 shares the caster opening. Check that its head seats completely and remains clear of the flange. Fit the caster only after this check.
+- **Pi USB-C:** The power socket faces inwards (+Y), beside the tower. Trial-fit a compact elbow before installing the wheel brackets. The orange gauge reserves 12 × 7 mm across the boot, 13 mm projection and a turn towards the centre. Check the actual plug, lead bend and strain relief. No electrical connection is approved.
 
 ## Front caster
 
@@ -41,12 +42,12 @@ Identify the Pi, lower servo HAT and inverted upper DDSM HAT. Mark the two board
 - **Shoulder:** Dry-fit the unpowered shoulder servo in the pitched tower. Check the seating faces, cable exit and side screw access. Support the assembly; keep the moving arm off.
 - **Board stack:** Keep the four 20 mm female–female posts between Pi and servo HAT. Use four 15 mm M2.5 male–female posts between the servo HAT and inverted DDSM HAT. Keep the upper GPIO header unused. Dry-fit with the actual leads: the model leaves only 0.30 mm between J1 and TVS1. Check pin lengths, solder clearance and isolation.
 - **Holder:** Place the four 0.2 mm insulating shims. Start the one-piece finned `camera_base` 4 mm towards the nose to clear the servo. At 8 mm above the seats, slide back 4 mm and lower onto the four posts. Start the four M2.5 × 6 upper screws. Confirm the rails clear the solder tails and H1 connector.
-- **Tower anchor:** Before installing the camera, USB or shell, make sure the upturned lug beside the rear PCB screw sits flat on the tower. Drive one 3 × 8 mm K30 countersunk plastic thread-former horizontally from the front through the centre opening into the Ø2.5 × 6.4 mm pilot. Nominal entry is 4.5 mm. Keep the head flush. Do not substitute an M3 machine screw or use the fixing to pull a bent PCB into place.
+- **Tower anchor:** The lug beside the −X rear PCB screw avoids the unmated P2 header. With the camera and shell off, seat the lug on the tower. Drive one 3 × 8 mm K30 horizontally from the front at X−12.25, Z86.25. The Ø2.5 × 6.4 mm pilot gives 4.5 mm nominal entry. Keep the head flush. Do not pull a bent PCB into place.
 
 ## Gemini and USB
 
 - **Camera:** Use the Gemini 335 V2.0 housing without rubber feet. With the shell and surround off, lower it vertically onto both curved saddles. The wider back cannot pass through the smaller front opening. Seat both rear flats against the uprights. Fit two slim M3 × 6 buttons from behind on 45 mm centres. Check projection through the print first: 2.8 mm nominal, **3 mm maximum**. Do not tighten to close a gap or tilt the camera.
-- **USB drop:** Connect a compact right-angle USB-C plug in the recessed side socket. Route the jacket down through the rail relief. The design gauge projects 8.5 mm from the socket; no specific cable is qualified. Check strain relief and keep the clip guides clear.
+- **USB drop:** Connect a compact right-angle USB-C plug in the recessed side socket. Drop the lead down the open −X side beside the Pi USB-A banks. The design gauge projects 8.5 mm from the socket; no specific cable is qualified. Check strain relief and keep the clip guides clear.
 - **Other leads:** The former 16 mm cable drops do not fit the 15 mm tier. Check compact side exits at P3/P4 and H2, the servo USB boot and outboard power lead away from DC1. The model is not a complete loom. Stop for pinching or inadequate bend radius; keep slack clear of the tower, UPS and wheels. No live connection.
 
 ## Carrier installation
@@ -62,7 +63,7 @@ Identify the Pi, lower servo HAT and inverted upper DDSM HAT. Mark the two board
 - **Vertical drop:** Leave the upper arm, both rear controls and camera surround off. Check the wire path and lower the shell straight over the fixed Gemini and shoulder. Align all four hooks with their floor openings before pressing above the catches. Do not load the camera or USB plug.
 - **Rear clips:** Check that both pads sit on the fixed rim without rocking and the rear hooks catch under the 19.05 mm floor springs. For release, push each spring towards the back wall through the inboard opening from below. Never pry on the rear controls or use the UPS as a stop.
 - **Side clips:** Check both 15 mm floor springs near the front. Confirm that the hooks engage and both springs return fully. For release, press these springs towards the centre, not towards the back. Hold all four catches clear for the first 5 mm of straight lift. Stop if a spring binds or whitens.
-- **Panel holes:** Dry-fit the supplied controls in the loose shell first. Looking at the rear, the centred Ø11.8 mm hole takes the push-button. The Ø7.55 mm hole 18 mm to its left takes the barrel jack. Check both retainers on the 2.4 mm wall, then remove both parts for shell installation.
+- **Panel holes:** Dry-fit the controls in the loose shell. Looking at the rear, the Ø7.55 mm barrel jack is 9 mm left of centre and the Ø11.8 mm push-button is 9 mm right of centre. Both are 22 mm above the hem. Check the retainers on the 2.4 mm wall and remove both parts for shell installation.
 - **Rear controls:** These are position gauges, not a verified installation sequence. Neither control can pass vertically through the UPS. Confirm access for the actual nuts and prewired plugs with the shell seated. If access is blocked, stop rather than trapping a lead. Disconnect and withdraw both fittings before shell removal.
 
 ## Front surround
