@@ -137,7 +137,7 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
                  'lead_ddsm':('DDSM P3 TTL','DDSM P4 TTL'),'lead_servo_arm':('servo H2 arm',)}
     for name,record in hardware['parts'].items():
         group=record['group']
-        if group in ('battery','bay','camera') or name in ('lead_pack','lead_pack_pos','hw_tower_screw','hw_caster_antitip','hw_xt60_ddsm','hw_xt60_hat'):
+        if group in ('battery','bay','camera','controls') or name in ('lead_pack','lead_pack_pos','hw_tower_screw','hw_caster_antitip','hw_xt60_ddsm','hw_xt60_hat'):
             continue
         mesh=original_mesh(stock_hw,name)
         info=hw_meta[name].copy()
@@ -154,7 +154,6 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
             if name=='hw_ddsm_hat':info['approx']='Inverted upper board, 15 mm posts. Verify the tight J1/TVS1 gap and lead exits.'
         elif group=='casters':mesh.apply_translation(P.CASTER_SHIFT)
         elif group=='arm':mesh.apply_transform(P.TILT if name=='hw_arm_servo_shoulder' else arm_shift)
-        elif group=='controls':mesh.apply_translation([P.SWITCH[0]-49,P.TAIL-84,P.SWITCH[1]-106])
         elif group!='wheels':raise ValueError('Unmapped hardware: '+name)
         add('hardware',name,mesh,info)
 
@@ -162,6 +161,10 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
         add('hardware',name,paint(pieces),dict(label=label,kind='purchased',material='',color='',
             reference_only=False,placement_status='display',explode=list(offset),provenance='tools/guide_study.py',approx=note,bom=key))
 
+    from cad_controls import visual
+    for port,key in [('button','UPS latching push-button'),('barrel','UPS DC5521 barrel jack')]:
+        purchased('hw_'+port,key,key,[(s,'#'+review.C[c]) for _,c,s in visual(port)],(0,45,0),
+                  'Supplied with UPS Module 3S. Indicative body only; verify nut access and lead routing.')
     purchased('hw_tower_screw','Horizontal Gemini anchor · K30 × 8','F-K30',
               [(review.anchor_display(),BRASS)],(0,-36,0))
     purchased('hw_guard_screws','Two slim rear post screws · K30 × 8','F-K30',

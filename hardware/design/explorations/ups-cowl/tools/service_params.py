@@ -52,7 +52,11 @@ WALL=SHELL_T
 SIDE_R,FRONT_R,REAR_R=18.,16.,30.
 R_PLAN=24.
 BEVEL=1.5
-SWITCH=(0.,42.)
+# Owner-specified finished bores. Keep the original rear button datum and
+# put the jack on the UPS connector side, below the insulating shield.
+BUTTON=(0.,42.,11.8)
+BARREL=(18.,42.,7.55)
+PANEL_PORTS={'button':BUTTON,'barrel':BARREL}
 # Last-on trim clears the installed roof lip on a horizontal approach.
 HOUSING_GAP=.55        # XY offset, maintained throughout a straight roof lift
 CROWN_Z=122.0-DROP

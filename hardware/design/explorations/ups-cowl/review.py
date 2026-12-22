@@ -10,7 +10,7 @@ from cad_leads import placed_plug, BEND_R, robot_from_vendor
 from cad_wheels import wheel_mount
 from cad_custom import caster_envelopes
 from cad_common import xf
-from panel_envelopes import visual
+from cad_controls import visual
 from textcad_catalog import STOCK
 import trimesh as tr
 
@@ -141,6 +141,8 @@ def design(source=False):
         add('wire','Wheel plug '+side,'ribbon',plug)
     module()
     for name,color,part in camera_visuals():add('camera',name,color,part)
+    for port in PANEL_PORTS:
+        for name,color,part in visual(port):add('switch',name,color,part)
     for name,g,c,v,f,metal in existing_review():
         if g in ('drive','mount','casterTap'):
             if name.startswith('Caster ') and v[:,1].mean()>0:continue
@@ -155,7 +157,6 @@ def design(source=False):
             add(g,name,'brass' if name=='Lift horn' else 'carbon',(v@TILT[:3,:3].T+TILT[:3,3],f))
         elif g=='arm':
             add(g,name,'chalk' if c==0xe4e6e4 else 'carbon',(v+LIFT-ref.LIFT,f))
-        elif g=='shell' and name!='body_shell':add('switch',name,'metal' if name.startswith('blade') else 'dark',(v+[SWITCH[0]-49,TAIL-84,SWITCH[1]-106],f))
 
 
 def package():

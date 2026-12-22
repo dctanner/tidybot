@@ -9,6 +9,7 @@ from cad_leads import purchased_wheel,dressed_lead
 from cad_shoulder import placed_vendor
 from cad_wheel_braces import wheel_braces
 from cad_frame import wheel_wall
+from cad_controls import keepouts,visual
 from cad_custom import caster_envelopes
 from cad_fixings import self_tapper
 from params import TAP_D,TAP_L,TAP_PILOT_R
@@ -66,11 +67,11 @@ def check(path,source=False):
             else:near.append(obstacle)
         for i in group:pairs(i,near)
     servo=placed_vendor('STS3215_03a','sts3215_03a_v1','shoulder_link',ref.U.fk({},base=ARM_BASE))
-    x,z=SWITCH
+    panel_space=keepouts()
     layers=lower_panels()
     panels=b.Compound(children=list(layers))
     static={**parts,'UPS':module,'lower panels':panels,'upper guard':ups_plate(LID_Z,LID_Z+ACRYLIC),'Gemini':cam,'lift servo':servo,
-        'S1 reserve':box(x-11.5,x+11.5,TAIL-42.,TAIL-WALL-.1,z-11.5,z+11.5),
+        **panel_space,
         'camera elbow':elbow(),
         'caster':next(iter(caster_envelopes().values())).translate(CASTER_SHIFT)}
     for side in ['left','right']:
@@ -91,7 +92,23 @@ def check(path,source=False):
     record('flat tray: no printed stand-offs under acrylic',abs(bounds(deck)[1,2]-PLATE_TOP)<1e-5)
     for i,(lower,upper) in enumerate(zip([plate,*layers],[*layers,module])):
         record(f'kit seated layer {i}',lower.distance_to(upper)<1e-5 and overlap(lower,upper)<1e-5)
-    gap('lower shield / rear switch reserve',layers[0],static['S1 reserve'],1.)
+    for label,space in panel_space.items():
+        gap(label+' / lower shield',space,layers[0],1.)
+        gap(label+' / chassis',space,base,1.)
+        record('negative: remove before shell lift / '+label,
+               overlap(space.translate((0,0,20.)),reserve)>1.)
+    for name,(x,z,d) in PANEL_PORTS.items():
+        # Full-depth pin and flat ring check on the assembled STEP. A
+        # residual rocker keyway or a larger bore would break the ring.
+        def gauge(r):return cyl(r,WALL,'y',(x,TAIL-WALL,z))
+        ring=gauge(d/2+2.)-gauge(d/2)
+        clear(name+' / round through bore',gauge(d/2),case)
+        # A common taken from the loft side inherits a spline approximation
+        # of its planar face. Check the analytic annulus and its difference.
+        record(name+' / full bearing ring',not (ring-case) and abs(overlap(ring,case)-ring.volume)<1e-5,
+               bore_mm=d,centre_xz_mm=[x,z],wall_mm=WALL)
+        for label,_,env in visual(name):clear(label+' / shell',env,case)
+    gap('button to jack reserves',*panel_space.values(),2.)
     for i,(x,y) in enumerate(UPS_HOLES):
         land=cyl(3.2,.12,at=(x,y,PLATE_TOP-.12))-cyl(1.6,.3,at=(x,y,PLATE_TOP-.2))
         record(f'full adapter land {i}',abs(land.volume-overlap(land,plate))<1e-5)
@@ -366,6 +383,7 @@ def check(path,source=False):
               'Rearward dressed motor leads are constant-length design envelopes. Check the real four-wire bend, plug access and continuation before assembly.',
               'USB-C boot and cable are gauges. Check connector reach, jacket compression, flex and retention on real parts.',
               'Official module STEP omits underside component detail and panel hardware. Three 2 mm layers and 12 mm M2.5 overall length are unverified gauges. Measure engagement before assembly.',
+              'Button and DC5521 bore sizes are specified; bodies, retainers, cable access and installation sequence require a physical dry fit. Remove both controls before lifting the shell.',
               'Upper arm samples are not a motion plan. No self-collision or optical or full harness qualification.'],
             failures=failed,checks=checks)
         (OUT/'mechanical-review.json').write_text(json.dumps(result,indent=2)+'\n')

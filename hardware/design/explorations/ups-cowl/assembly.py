@@ -10,7 +10,7 @@ from cad_wheels import wheel_mount
 from cad_leads import lead_display
 from cad_fixings import self_tapper
 from cad_custom import caster_envelopes
-from panel_envelopes import visual
+from cad_controls import visual
 from textcad_catalog import STOCK
 
 
@@ -33,7 +33,8 @@ def export(dest,gemini=None):
         add('Wheel cable '+side,cable,'df8629')
         add('Wheel connector '+side,plug,'df8629')
     add('Front caster',next(iter(caster_envelopes().values())).translate(CASTER_SHIFT),metal)
-    for n,(s,c) in visual().items():add(n,s.translate((SWITCH[0]-49,TAIL-84,SWITCH[1]-106)),dark)
+    for name in PANEL_PORTS:
+        for n,c,s in visual(name):add(n+' gauge',s,metal if c=='metal' else dark)
     for name,w,y0,y1,z,h,c in [('Pi_5',85,-78,-22,PI_SEAT,1.276,'257a59'),('Servo_HAT',65,-78,-21,SERVO_TOP-1.6,1.6,'235c85'),('DDSM_HAT',85,-79,-22,DDSM_FACE,1.6,'225575')]:
         pcb=rrect_prism(PI_X0,PI_X0+w,y0+PI_STACK_Y,y1+PI_STACK_Y,2.6,z,z+h)
         for x,y in PI_HOLES:pcb-=cyl(1.45,4,at=(x,y,z-1))

@@ -11,6 +11,13 @@ Stack hardware for this branch: keep four 20 mm M2.5 female–female Pi posts. F
 | Waveshare UPS Module 3S | 1 | TBD | TBD | 93 × 60 mm board on the removable carrier. Verify insulating board, supplied columns and holes. No power or charging. | — | — | [Waveshare](https://www.waveshare.com/ups-module-3s.htm) · [insulation requirement](https://www.waveshare.com/wiki/UPS_Module_3S#Interface_Definition) |
 | 18650 dummy gauge, inert | 3 | TBD | TBD | Verify cell and guard clearances with nonconductive dummies only. Not live cells. | — | — | [Module reference](https://www.waveshare.com/wiki/UPS_Module_3S) |
 
+## Included accessories
+
+| Item | Qty | UK | US | Use | UK shop | US shop | Reference |
+|---|---|---|---|---|---|---|---|
+| UPS latching push-button | 1 | £0.00 | $0.00 | Included with the UPS Module 3S. XH2.54 lead, approximately 15 cm. Ø11.8 mm panel hole. Verify thread and nut fit. | — | — | [Waveshare package contents](https://www.waveshare.com/ups-module-3s.htm) |
+| UPS DC5521 barrel jack | 1 | £0.00 | $0.00 | Included with the UPS Module 3S. Female socket on an XH2.54 lead, approximately 15 cm. Ø7.55 mm panel hole. Check retention and cable clearance. | — | — | [Waveshare package contents](https://www.waveshare.com/ups-module-3s.htm) |
+
 ## Included hardware
 
 | Code | Item | Qty | UK | US | Use | UK shop | US shop | Reference |

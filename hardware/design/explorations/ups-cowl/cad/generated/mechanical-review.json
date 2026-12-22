@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "764f4ed5e547901270fb8bb6d87e298ae4ae040c595d1c3a1ceafb6bb670e185",
+  "manifest_sha256": "acc82a0f12913d975ea08e036a9de249f739c30ea7d3454fcfba02eec6207eee",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -26,6 +26,7 @@
     "Rearward dressed motor leads are constant-length design envelopes. Check the real four-wire bend, plug access and continuation before assembly.",
     "USB-C boot and cable are gauges. Check connector reach, jacket compression, flex and retention on real parts.",
     "Official module STEP omits underside component detail and panel hardware. Three 2 mm layers and 12 mm M2.5 overall length are unverified gauges. Measure engagement before assembly.",
+    "Button and DC5521 bore sizes are specified; bodies, retainers, cable access and installation sequence require a physical dry fit. Remove both controls before lifting the shell.",
     "Upper arm samples are not a motion plan. No self-collision or optical or full harness qualification."
   ],
   "failures": [],
@@ -76,7 +77,12 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "body_shell / S1 reserve",
+      "check": "body_shell / UPS button reserve",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "body_shell / DC jack reserve",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -161,7 +167,12 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "chassis / S1 reserve",
+      "check": "chassis / UPS button reserve",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "chassis / DC jack reserve",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -246,11 +257,6 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "ups_adapter / S1 reserve",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "Gemini / camera elbow",
       "ok": true,
       "overlap_mm3": 0.0
@@ -276,9 +282,92 @@
       "ok": true
     },
     {
-      "check": "lower shield / rear switch reserve",
+      "check": "UPS button reserve / lower shield",
       "ok": true,
-      "gap_mm": 1.5
+      "gap_mm": 4.0
+    },
+    {
+      "check": "UPS button reserve / chassis",
+      "ok": true,
+      "gap_mm": 10.0
+    },
+    {
+      "check": "negative: remove before shell lift / UPS button reserve",
+      "ok": true
+    },
+    {
+      "check": "DC jack reserve / lower shield",
+      "ok": true,
+      "gap_mm": 6.5
+    },
+    {
+      "check": "DC jack reserve / chassis",
+      "ok": true,
+      "gap_mm": 1.265
+    },
+    {
+      "check": "negative: remove before shell lift / DC jack reserve",
+      "ok": true
+    },
+    {
+      "check": "button / round through bore",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "button / full bearing ring",
+      "ok": true,
+      "bore_mm": 11.8,
+      "centre_xz_mm": [
+        0.0,
+        42.0
+      ],
+      "wall_mm": 2.4
+    },
+    {
+      "check": "Button barrel / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Button bezel / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "Push cap / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "barrel / round through bore",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "barrel / full bearing ring",
+      "ok": true,
+      "bore_mm": 7.55,
+      "centre_xz_mm": [
+        18.0,
+        42.0
+      ],
+      "wall_mm": 2.4
+    },
+    {
+      "check": "DC5521 jack / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "DC5521 pin / shell",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "button to jack reserves",
+      "ok": true,
+      "gap_mm": 2.5
     },
     {
       "check": "full adapter land 0",

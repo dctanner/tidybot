@@ -2,21 +2,21 @@
  "inputs": {
   "cad/generated/current-model/exports/gemini-level-assembly/assembly.glb": "2367ce8913cbe9fa1002559dcd3c4a0cc6c57ecd82d4b0369906f0dbaeefe501",
   "cad/generated/hardware/hardware.glb": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
-  "design/explorations/ups-cowl/review.py": "1158ed391b3606280f48a4c0a0cbf1ae25d0f71c10d9e0518b65b64d4b4b79cb",
-  "tools/guide_steps.py": "da3c69c446a4b758043159277df1d5a4f79033a27fd23398e4bb9f70b9d0cc90",
-  "tools/guide_study.py": "85243dd13dbc4b93bea6a69d8f13b4f9ad7cdd8a04b2a73612dfbf307648247b",
+  "design/explorations/ups-cowl/review.py": "e682c61149bc60602aa1f56eaa0de4ffadeb381b059d7018fccc998a1de655e3",
+  "tools/guide_steps.py": "281c6089fffca5c36be4bb8568fb6af40e025e514a75f8316ffb7eb0b65665e0",
+  "tools/guide_study.py": "1a74b6a3d25d7ecccf7d1b370da85c510c2a326214a3422eb27e6b1ff47de1c9",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "764f4ed5e547901270fb8bb6d87e298ae4ae040c595d1c3a1ceafb6bb670e185",
+ "manifest_sha256": "acc82a0f12913d975ea08e036a9de249f739c30ea7d3454fcfba02eec6207eee",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "a5dadb44a1a483ebf6d9070171c6a47f454d149e28df914f1419659f81c7d09c"
+   "sha256": "30764966dbcef1b18db0bdd27c40571fa803e0cfd07e31eb686e75afd15c3ecb"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
-   "sha256": "7c4f7cc6075c5c0a0947cc4ae74056fef051793bcd8328598f5ebfb77a57e04e",
-   "source": "1c48ac6b88462046e517eed21ea4596abd43f177ea10118da94805def6ed3be0"
+   "sha256": "4f57bbb72ca024027ccd285efcd4c96ad81f308a601006700a35d6c2027fe7d6",
+   "source": "67c2649383ac4637eb1de7c9179582f46f38510c965dbafaf1d314f1a469674a"
   },
   "guide/data/ups-cowl/camera_base.stl": {
    "frame": "bed",
@@ -35,7 +35,7 @@
   },
   "guide/data/ups-cowl/hardware.glb": {
    "frame": "robot",
-   "sha256": "5162dcd6bdfdfb4ad62da3dd3f06b685da771afa4b5c9ffb589c89c3fb7467d2"
+   "sha256": "9fb627825063e4a5d890e950e8c94334a08e630788b392458ffaac21eab0ae8d"
   },
   "guide/data/ups-cowl/ups_adapter.stl": {
    "frame": "bed",
@@ -919,6 +919,65 @@
     ]
    ]
   },
+  "hw_barrel": {
+   "approx": "Supplied with UPS Module 3S. Indicative body only; verify nut access and lead routing.",
+   "bb": [
+    [
+     12.8,
+     73.0,
+     36.8
+    ],
+    [
+     23.2,
+     88.8,
+     47.2
+    ]
+   ],
+   "bom": "UPS DC5521 barrel jack",
+   "c": [
+    18.0,
+    80.9,
+    42.0
+   ],
+   "color": "",
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "kind": "purchased",
+   "label": "UPS DC5521 barrel jack",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
   "hw_bolts_caster": {
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
@@ -1156,36 +1215,36 @@
    ]
   },
   "hw_button": {
-   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "approx": "Supplied with UPS Module 3S. Indicative body only; verify nut access and lead routing.",
    "bb": [
     [
-     -11.75,
-     61.7,
-     30.25
+     -7.1,
+     69.0,
+     34.9
     ],
     [
-     11.75,
-     91.66039,
-     53.75
+     7.1,
+     88.35,
+     49.1
     ]
    ],
-   "bom": "Round DPST rocker",
+   "bom": "UPS latching push-button",
    "c": [
     0.0,
-    76.6802,
+    78.675,
     42.0
    ],
    "color": "",
    "explode": [
     0,
-    65,
+    45,
     0
    ],
    "kind": "purchased",
-   "label": "S1 \u00b7 DPST rocker",
+   "label": "UPS latching push-button",
    "material": "",
    "placement_status": "display",
-   "provenance": "tools/guide_hardware.py",
+   "provenance": "tools/guide_study.py",
    "reference_only": false,
    "view_correction": [
     [

@@ -57,12 +57,13 @@ Identify the Pi, lower servo HAT and inverted upper DDSM HAT. Mark the two board
 - **Wire guards:** Keep the loom inside both curved side walls on the UPS carrier. Use separate strain relief. Confirm the cable cannot escape around the ends, touch a tyre or cross either screw head. Turn both wheels by hand and check slack at full steering and arm travel with all power disconnected.
 - **Removal:** Disconnect and support the carrier. Remove both rear screws. Nudge the level tray about 0.3 mm towards the tower, lift 1.5 mm to free the lip, then slide back about 7 mm and lift clear. Leave the wheels, panels and four kit screws in place.
 
-## Shell and rocker
+## Shell and rear controls
 
-- **Vertical drop:** Leave the upper arm, rocker and camera surround off. Check the wire path and lower the shell straight over the fixed Gemini and shoulder. Align all four hooks with their floor openings before pressing above the catches. Do not load the camera or USB plug.
-- **Rear clips:** Check that both pads sit on the fixed rim without rocking and the rear hooks catch under the 19.05 mm floor springs. For release, push each spring towards the back wall through the inboard opening from below. Never pry on the rocker or use the UPS as a stop.
+- **Vertical drop:** Leave the upper arm, both rear controls and camera surround off. Check the wire path and lower the shell straight over the fixed Gemini and shoulder. Align all four hooks with their floor openings before pressing above the catches. Do not load the camera or USB plug.
+- **Rear clips:** Check that both pads sit on the fixed rim without rocking and the rear hooks catch under the 19.05 mm floor springs. For release, push each spring towards the back wall through the inboard opening from below. Never pry on the rear controls or use the UPS as a stop.
 - **Side clips:** Check both 15 mm floor springs near the front. Confirm that the hooks engage and both springs return fully. For release, press these springs towards the centre, not towards the back. Hold all four catches clear for the first 5 mm of straight lift. Stop if a spring binds or whitens.
-- **Rocker:** Insert the low rear rocker only after the shell is seated. Check the terminal clearance with no power. Remove the rocker before lifting the shell.
+- **Panel holes:** Dry-fit the supplied controls in the loose shell first. Looking at the rear, the centred Ø11.8 mm hole takes the push-button. The Ø7.55 mm hole 18 mm to its left takes the barrel jack. Check both retainers on the 2.4 mm wall, then remove both parts for shell installation.
+- **Rear controls:** These are position gauges, not a verified installation sequence. Neither control can pass vertically through the UPS. Confirm access for the actual nuts and prewired plugs with the shell seated. If access is blocked, stop rather than trapping a lead. Disconnect and withdraw both fittings before shell removal.
 
 ## Front surround
 

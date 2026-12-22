@@ -63,7 +63,7 @@ The [finned holder](02-Layout.jpg) uses four original M2.5 PCB lands. A short up
 2. Before installing the camera, drive a 3 × 8 mm K30 horizontally from the front through the opening under the fins, at X−0.5, Z86.25. The 3.5 mm lug gives 4.5 mm nominal entry in a Ø2.5 × 6.4 mm pilot. Never draw a misaligned lug into place with the screw.
 3. With the shell and trim off, lower the camera vertically onto both curved saddles, level with the rear mounting holes. Use two slim M3 × 6 buttons from behind on 45 mm centres. Ø3.4 through bores have Ø6.4 × 1.85 mm counterbores. A Ø5.7 × 1.65 mm head sits 0.20 mm below the face. The 3.2 mm grip gives 2.8 mm nominal entry. Measure both tips through the print: **3 mm maximum projection**.
 4. The [Orbbec V2.0 drawing](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip) places the recessed side socket about 25 mm behind the front. Connect a compact USB-C elbow. The gauge projects 8.5 mm, with a 5.6 × 11.6 mm section and Ø4.5 lead. Route the lead down the 6 mm rail relief, clear of the tilt servo and clips. Verify the actual connector and bend.
-5. After the carrier checks, lower the shell vertically over the camera. The roof opening is nominally 0.55 mm clear. Fit the low rocker after the shell. Slide the surround straight back from the front, open end first, without pressing on the glass. Stop if it jams. Pull evenly forward for service.
+5. After the carrier checks, lower the shell vertically over the camera. The roof opening is nominally 0.55 mm clear. Keep both UPS panel fittings out of the shell during the drop. Slide the surround straight back from the front, open end first, without pressing on the glass. Stop if it jams. Pull evenly forward for service.
 
 ### Fins and surround
 
@@ -77,6 +77,12 @@ All coordinates in mm. Forward −Y, ground Z−2. The Pi stack is 9.2 mm farthe
 
 The roof and shoulder share a 10.2866° pitch. The straight nose below the R16 roll is perpendicular to the roof. The R18 sides and R30 tail use a 38° print lead-in. At Y0 the roof is Z99.2. The lift axis runs along X at Y−0.08, Z116.72. Recalibrate before any operation. Keep the shell vertical during removal to avoid loading the camera.
 
+### Rear controls
+
+Use the [supplied UPS controls](13-Rear-controls.jpg) in two plain circular holes through the 2.4 mm rear wall, below the vents. Both centres are at Z42, 22 mm above the hem. Viewed from behind, the **Ø11.8 mm latching push-button** stays on the centreline at X0. The **Ø7.55 mm DC5521 jack** sits 18 mm to its left at X+18. There is 8.325 mm of wall between the bores. No keyway, counterbore or added diameter allowance.
+
+These are specified hole diameters, not measured accessory tolerances. The [Waveshare kit](https://www.waveshare.com/ups-module-3s.htm) supplies both leads. Use the optional `sample_ports.py` strip to check the holes in the shell’s print orientation. Dry-fit the threads and nuts on the loose shell. The models use provisional space for bodies and wire starts, not actual cable routes. Neither control can travel vertically past the installed UPS. Keep both clear for the shell drop and lift. Confirm access to the supplied retainers and lead ends with the shell seated; if blocked, stop rather than forcing the connectors or pinching the wires. Leave power disconnected.
+
 ### Four shell clips
 
 [Watch the rear clip engage and release](Rear-clip.mp4). The moving section illustrates the clearance at one hook, not a spring simulation.
@@ -87,15 +93,15 @@ The four receiver springs are part of **the chassis only**. The two rear receive
 
 Use `tools/sample_pair.py` to cut 1:1 fit pairs from the released STEPs, one for each receiver type. The `tower` option makes an additional sample of the UPS diamond and lip. The small samples check local engagement only, not alignment of the complete assembly. Keep the supplied bed orientations and test at 100% scale. The isolated side hook has a local thin-section warning (0.69 mm on the sample STEP); inspect the tip and return edge in the slicer. Check recovery and release force on prints. A short test piece will not reproduce full chassis stiffness or shell warp.
 
-- With power isolated and the arm, rocker and trim off, lower the shell vertically and align all four hooks. Verify each return from underneath. Test on bare printed parts before fitting electronics.
-- To remove, disconnect the harness, support and remove the arm, free the rocker and take off the trim. Reach through the access opening just inboard of each rear hook with a blunt flat tool. Move the spring towards the rear wall. The CAD allows a 1.5 × 2 mm tool tip. Release each side spring inwards. Hold the four catches clear for the first 5 mm of vertical lift. Stop if a spring binds or the shell twists.
+- With power isolated and the arm, both rear controls and trim off, lower the shell vertically and align all four hooks. Verify each return from underneath. Test on bare printed parts before fitting electronics.
+- To remove, disconnect the harness, support and remove the arm, withdraw both rear fittings and take off the trim. Reach through the access opening just inboard of each rear hook with a blunt flat tool. Move the spring towards the rear wall. The CAD allows a 1.5 × 2 mm tool tip. Release each side spring inwards. Hold the four catches clear for the first 5 mm of vertical lift. Stop if a spring binds or the shell twists.
 - The rigid sweep has no overlap at rest. The intended contacts at partial engagement are confined to the four cams. Curved clearance gauges with 1.16 mm rear and 1.40 mm side tip travel clear the hooks in the sampled poses. These are geometric envelopes, not predicted deflections or push instructions. This does not establish release force, retention, creep or fatigue life. Check the return edges, tool access, spring recovery and simultaneous release on a print.
 
 The [roof-down shell](05-Inverted-shell.jpg) has approximately 19,935 mm² of planar bed contact. Its nearest edge is 5.09 mm inside the A1 mini bed. Check actual exclusions, warp and adhesion. The 468-layer support-free trial showed no disconnected regions without prior support at 0.083 mm raster resolution. Inspect the cam ledges for sag.
 
 | Part | Bed-oriented bounds, mm | PETG estimate | Supports |
 |---|---|---|---|
-| `body_shell` | 168.00 × 169.81 × 93.58 | 187.86 g · 7 h 34 min | Off |
+| `body_shell` | 168.00 × 169.81 × 93.58 | 188.34 g · 7 h 35 min | Off |
 | `camera_house` | 95.00 × 30.00 × 36.35 | 16.18 g · 46 min | Off |
 | `camera_base` | 102.85 × 54.70 × 38.37 | 16.12 g · 1 h 05 min | Off |
 | `chassis` | 162.20 × 149.55 × 82.55 | 99.63 g · 4 h 23 min | On |
@@ -109,7 +115,7 @@ Bambu Studio, A1 mini, textured PEI, 0.4 mm nozzle, 0.2 mm layers. Keep the shel
 
 **Do not energise this assembly.** The [Waveshare UPS Module 3S](https://www.waveshare.com/ups-module-3s.htm) study includes allowances for the lower kit panels. [Waveshare Note 5](https://www.waveshare.com/wiki/UPS_Module_3S#Interface_Definition) calls for its acrylic insulating board before use. Confirm actual panel fit, coverage, safe screw reach and insulation before use. The [manufacturer STEP](https://files.waveshare.com/upload/3/38/UPS_Module_3Sstep.zip) lacks full underside and wiring detail. Do not join regulator outputs.
 
-The [mechanical screen](cad/generated/mechanical-review.json) records nominal clearance and fastener checks. See the individual checks and 31 study tests, including fixed pad contact, lateral restraint, rear retention, spring spans and release gauges. The withdrawal screen samples 46 positions with the panel and board envelope and four kit screws, not a continuous sweep or a harness test. Model gaps include 0.70 mm under the lead, 0.79 mm from lead to bracket, 1.10 mm between carrier ear and reserved wheel sweep, 3.75 mm to the stationary bracket, 14.09 mm from connector to PCB and 0.50 mm to the rear shell. Check actual plugs, wire routing and tolerances. These are geometry checks, not validation of flex, torque, shock, fatigue, cooling, insulation, stability or operation.
+The [mechanical screen](cad/generated/mechanical-review.json) records nominal clearance and fastener checks. See the individual checks and 32 study tests, including fixed pad contact, lateral restraint, rear retention, spring spans and release gauges. The withdrawal screen samples 46 positions with the panel and board envelope and four kit screws, not a continuous sweep or a harness test. Model gaps include 0.70 mm under the lead, 0.79 mm from lead to bracket, 1.10 mm between carrier ear and reserved wheel sweep, 3.75 mm to the stationary bracket, 14.09 mm from connector to PCB and 0.50 mm to the rear shell. Check actual plugs, wire routing and tolerances. These are geometry checks, not validation of flex, torque, shock, fatigue, cooling, insulation, stability or operation.
 
 The [13-rule print report](Print-findings.md) records zero failures and 34 warnings. The shell has 17 including first-layer bevels and a 0.87 mm local section. The chassis has 11 including hole ceilings, a 35 mm bridge and a 0.62 mm section. The chassis also has a small-face warning. The adapter has six bed-bevel warnings: the two lower tongue slopes and four underside M2.5 countersinks. Check for first-layer spread and confirm the heads seat flush. The Gemini base and surround have no reported findings. Nothing has been physically printed or qualified.
 
@@ -124,9 +130,10 @@ D=design/explorations/ups-cowl
 .venv-cad/bin/python -B "$D/tools/validate_ups.py" /path/to/UPS_Module_3S.step
 .venv-cad/bin/python -B "$D/tools/validate_orbbec.py" /path/to/Orbbec-V2.zip
 .venv-cad/bin/python -B "$D/test_study.py" -v
-.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-Contour.step
+.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-UPS-Ports.step
 # Optional, private only:
-.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-V2-Contour.step --gemini /path/to/Orbbec-V2.zip
+.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-V2-UPS-Ports.step --gemini /path/to/Orbbec-V2.zip
+.venv-cad/bin/python -B "$D/tools/sample_ports.py" /tmp/ups-port-fit
 .venv-cad/bin/python -B "$D/tools/sample_pair.py" /tmp/clip-fit --location rear
 .venv-cad/bin/python -B "$D/tools/sample_pair.py" /tmp/clip-fit --location side
 .venv-cad/bin/python -B "$D/tools/sample_pair.py" /tmp/clip-fit --location tower

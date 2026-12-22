@@ -6,6 +6,7 @@ from validate_ups import load
 from service_params import *
 from cad_cowl import nose_y
 from cad_frame import wheel_wall,guard
+from cad_controls import keepouts
 from cad_fixings import self_tapper
 from cad_locks import SIDE_X, SIDE_THROW, SIDE_BOSS_Y
 from cad_wheels import wheel_mount,rotation_reservation
@@ -64,7 +65,8 @@ class Layout(unittest.TestCase):
             self.assertAlmostEqual(bounds(s)[0,2],55+2*i,places=4)
             self.assertTrue(s.is_inside((0.,UPS_Y,56+2*i))==(i==0))
             for x,y in UPS_HOLES:self.assertLess(overlap(kit_screw(x,y),s),1e-5)
-        self.assertGreater(layers[0].distance_to(box(-11.5,11.5,44,83.5,30.5,53.5)),1.4)
+        for gauge in keepouts().values():
+            self.assertGreater(layers[0].distance_to(gauge),3.9)
 
     def test_wire_fences_follow_tyre_and_leave_tool_access(self):
         for x,y in REAR_POINTS:
@@ -379,14 +381,31 @@ class Layout(unittest.TestCase):
             self.assertLess(overlap(self.house.translate((0,-offset,0)),cam),1e-5,offset)
         self.assertGreater(overlap(self.house,cam.translate((0,-4.,0))),1.)
 
-    def test_case_descent_switch_removed(self):
-        # The rear rocker must not be fitted for this operation. Both boxes
+    def test_two_plain_panel_bores(self):
+        for x,d in [(0.,11.8),(18.,7.55)]:
+            def plug(r):return cyl(r,2.4,'y',(x,83.6,42.))
+            self.assertLess(overlap(plug(d/2),self.shell),1e-5)
+            land=plug(d/2+2.)-plug(d/2)
+            self.assertFalse(land-self.shell)
+            self.assertAlmostEqual(overlap(land,self.shell),land.volume,places=4)
+            # Each wall is a circle, not a slot or a polygonal approximation.
+            bores=[f for f in self.shell.faces() if f.geom_type==b.GeomType.CYLINDER
+                   and abs(f.radius-d/2)<1e-5 and abs(f.axis_of_rotation.direction.Y)>.9999
+                   and abs(f.axis_of_rotation.position.X-x)<1e-5
+                   and abs(f.axis_of_rotation.position.Z-42.)<1e-5]
+            self.assertAlmostEqual(sum(f.area for f in bores),math.pi*d*2.4,places=4)
+        self.assertTrue(self.shell.is_inside((0,85,52.5)))
+        self.assertTrue(self.shell.is_inside((9.,85,42.)))
+
+    def test_case_descent_controls_removed(self):
+        # Neither rear accessory can travel through the UPS. Both boxes
         # enclose the whole vertical translation, not just the final position.
         tail=box(-46.5,46.5,UPS_Y-30,UPS_Y+30,HEM-.5,LID_Z+ACRYLIC)
         front=box(-54.51,30.51,-77.41+STACK_SHIFT,-19.39+STACK_SHIFT,HEM-.5,81.18)
         self.assertLess(overlap(tail,self.shell),1e-5)
         self.assertLess(overlap(front,self.shell),1e-5)
-        self.assertGreater(overlap(tail,box(-11.5,11.5,44,83.5,30.5,53.5)),1.)
+        for gauge in keepouts().values():
+            self.assertGreater(overlap(tail,gauge),1.)
 
     def test_shell_lifts_past_fixed_housing(self):
         fixed=b.Compound(children=[self.house,self.cradle,camera(),elbow(),

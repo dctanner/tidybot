@@ -102,10 +102,10 @@ def shell():
     hook=rear_hook()
     body+=hook+hook.mirror(b.Plane.YZ)
     body-=shoulder_cut()
-    x,z=SWITCH
-    key=hull_points([(u,y,v) for u in (x-1.1,x+1.1) for y in (TAIL-5,TAIL+1)
-                     for v in (z,z+11.+(y-TAIL+WALL)*.24)])
-    body-=cyl(10.1,10,'y',(x,TAIL-6,z))+key
+    # Plain round through holes, normal to the flat rear wall. No rocker
+    # keyway or extra diameter allowance on the specified finished sizes.
+    for x,z,d in PANEL_PORTS.values():
+        body-=cyl(d/2,WALL+2.,'y',(x,TAIL-WALL-1.,z))
     for x in (-28.,-20.,-12.,-4.,4.,12.,20.,28.):
         body-=facade(x,99.-DROP,4.6,20.,2.29,TAIL-11,TAIL+4)
     return body

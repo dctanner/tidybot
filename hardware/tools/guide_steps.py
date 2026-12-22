@@ -21,6 +21,7 @@ PANELS=['hw_ups_shield','hw_ups_frame1','hw_ups_frame2']
 MODULE=PANELS+['hw_ups','hw_cells','hw_guard','hw_ups_fix']
 TRAY=['ups_adapter']+MODULE
 UPS=TRAY+['hw_guard_screws']
+CONTROLS=['hw_button','hw_barrel']
 OPEN=['chassis']+PI+HOLDER+CAMERA+CASTERS+MOUNTS+WHEELS+UPS+LEADS+ARM+ARM_SERVOS
 ASSEMBLY=GUIDE+'/Assembly.md'
 PRINTING=GUIDE+'/Printing.md'
@@ -31,7 +32,7 @@ STEPS=[
  ('Print the official SO-101 arm parts',PRINTING,'Official SO-101 parts',ARM,'preview'),
  ('Print the compact wrist camera mount',WRIST_DOC,'Printing the mount',[OPTIONAL],'reference'),
  ('Check the parts, power isolated',ASSEMBLY,'Dry fit',['chassis']+PI+HOLDER,'bench'),
- ('Check the UPS isolation hold',POWER,'Power hold',PANELS+['hw_ups','hw_guard','hw_button','hw_hat','hw_ddsm_hat'],'preview'),
+ ('Check the UPS isolation hold',POWER,'Power hold',PANELS+['hw_ups','hw_guard','hw_hat','hw_ddsm_hat']+CONTROLS,'preview'),
  ('Fit the acrylic stack and M2.5 screws',ASSEMBLY,'Bench carrier',TRAY,'bench'),
  ('Identify ports and leads',ASSEMBLY,'Ports and leads',PI+LEADS,'preview'),
  ('Mount the Pi before the caster',ASSEMBLY,'Pi and chassis',['chassis']+PI_BASE,'add'),
@@ -40,14 +41,14 @@ STEPS=[
  ('Secure the stack and tower anchor',ASSEMBLY,'Stack and tower',ARM_SERVOS[:1]+HATS+HOLDER,'add'),
  ('Mount the Gemini and connect USB',ASSEMBLY,'Gemini and USB',CAMERA+LEADS,'add'),
  ('Secure the low UPS carrier',ASSEMBLY,'Carrier installation',UPS,'add'),
- ('Lower the shell, then fit the rocker',ASSEMBLY,'Shell and rocker',['body_shell','hw_button'],'add'),
+ ('Lower the shell and check rear controls',ASSEMBLY,'Shell and rear controls',['body_shell']+CONTROLS,'add'),
  ('Clip on the Gemini surround',ASSEMBLY,'Front surround',['camera_house'],'add'),
  ('Official arm',ASSEMBLY,'Arm',ARM+ARM_SERVOS[1:],'add'),
  ('Fit the Waveshare IMX335-B to the wrist mount',WRIST_DOC,'Fitting the camera',[OPTIONAL],'reference'),
  ('Review the assembly, unpowered',ASSEMBLY,'Review',[],'final'),
 ]
 SUBSTEPS={
- 5:[('**Insulation:**',PANELS+['hw_ups','hw_guard'],30),('**Switch:**',['hw_button'],30),('**Power rails:**',['hw_hat','hw_ddsm_hat'])],
+ 5:[('**Insulation:**',PANELS+['hw_ups','hw_guard'],30),('**Rear controls:**',CONTROLS,15),('**Power rails:**',['hw_hat','hw_ddsm_hat'])],
  6:[('**Base panels:**',['ups_adapter']+PANELS,40),('**Bench screws:**',['ups_adapter','hw_ups_shield','hw_ups_fix'],30),('**Clearances:**',TRAY,35)],
  8:[('**Bottom screws:**',['chassis']+PI_BASE),('**Access check:**',['chassis','hw_pi_screw','hw_caster_support'])],
  9:[('**Support:**',['chassis']+CASTERS),('**Metal seats:**',CASTERS)],
@@ -63,7 +64,7 @@ SUBSTEPS={
      ('**Removal:**',['chassis']+UPS+HUBS,45)],
  14:[('**Vertical drop:**',['body_shell','camera_base']+CAMERA,220),
      ('**Rear clips:**',['body_shell','chassis'],18),('**Side clips:**',['body_shell','chassis'],110),
-     ('**Rocker:**',['body_shell','hw_button'],30)],
+     ('**Panel holes:**',['body_shell'],0),('**Rear controls:**',['body_shell']+CONTROLS,10)],
  15:[('**Clip guides:**',['camera_base','camera_house'],230),('**Fit last:**',['body_shell','camera_house','camera_base']+CAMERA,215)],
  18:[('**Shell off:**',OPEN,235),('**Battery side:**',OPEN,45),
      ('**Backplate:**',['camera_base','camera_house']+CAMERA,35)],
@@ -77,8 +78,8 @@ BOM_USE=[
  ('Feetech STS3215',[7,11,12,16]),('Waveshare DDSM210',[7,10,12]),
  ('Waveshare Bus Servo Driver',[4,5,7,11]),('Waveshare DDSM Driver',[4,5,7,11]),
  ('Waveshare UPS Module',[5,6,13,14]),('18650 dummy',[5,6,13]),
- ('Round DPST rocker',[5,14]),('Caster #2692',[9]),('PETG chalk',[1,2,3])]
-POWER_ITEMS=('Waveshare UPS Module','18650 dummy','Round DPST rocker','Waveshare Bus Servo Driver','Waveshare DDSM Driver')
+ ('UPS latching push-button',[5,14]),('UPS DC5521 barrel jack',[5,14]),('Caster #2692',[9]),('PETG chalk',[1,2,3])]
+POWER_ITEMS=('Waveshare UPS Module','18650 dummy','UPS latching push-button','UPS DC5521 barrel jack','Waveshare Bus Servo Driver','Waveshare DDSM Driver')
 HARDWARE_USE={
  'F-HUB':[10],'F-M3x12':[10],'F-M3-LOCK':[10],'F-M3x6':[12,17],
  'F-K30':[9,11,13],'F-SEAT':[9],'F-UPS-M25':[6,13],
@@ -121,5 +122,6 @@ def motion(i,nodes):
     if i==14:
         nodes['body_shell']['k']=[[0,[0,0,125]],[1.65,[0,0,0]]]
         nodes['hw_button']['k']=[[1.75,[0,45,0]],[2.55,[0,0,0]]]
+        nodes['hw_barrel']['k']=[[2.6,[0,45,0]],[3.4,[0,0,0]]]
     if i==15:nodes['camera_house']['k']=[[0,[0,-62,0]],[1.8,[0,0,0]]]
     return max((v['k'][-1][0] for v in nodes.values() if 'k' in v),default=0)

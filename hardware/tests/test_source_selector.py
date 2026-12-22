@@ -53,7 +53,7 @@ class PiHarness(unittest.TestCase):
         guide = json.loads((ROOT / 'guide/data/guide.json').read_text())
         nodes = set(guide['steps'][-1]['scene']['nodes'])
         self.assertTrue({'hw_pi5','hw_hat','hw_ddsm_hat','hw_ups','ups_adapter','hw_tower_screw',
-                         'camera_base','camera_house','hw_button','hw_ups_fix',
+                         'camera_base','camera_house','hw_button','hw_barrel','hw_ups_fix',
                          'hw_gemini_usb','hw_wheel_left','hw_wheel_right','hw_guard_screws',
                          'hw_lead_left','hw_lead_right'} <= nodes)
         self.assertFalse({'hw_caster_antitip','hw_pack','hw_keeper','hw_fuse','body_front_panel',
@@ -69,18 +69,19 @@ class PiHarness(unittest.TestCase):
         self.assertEqual(guide['steps'][14]['scene']['nodes']['camera_house']['k'][0][1],[0,-62,0])
         final=guide['steps'][-1]['substeps']
         for view in final[:2]:
-            self.assertEqual(set(view['nodes']),nodes-{'body_shell','camera_house','hw_button'})
+            self.assertEqual(set(view['nodes']),nodes-{'body_shell','camera_house','hw_button','hw_barrel'})
         self.assertEqual(set(final[2]['nodes']),{'camera_house','camera_base','hw_gemini','hw_camera_screws','hw_gemini_usb'})
         self.assertFalse({'hw_jack', 'hw_bms', 'hw_pad', 'hw_pack_foam', 'lead_balance',
                           'lead_bms_bneg', 'lead_bms_pneg'} & nodes)
         rows = guide['bom']['purchased']
         items = '\n'.join(r['item'] for r in rows)
         self.assertNotIn('Daly', items)
+        self.assertNotIn('R13244AAAA',items)
         self.assertNotRegex(json.dumps(guide['steps']), r'\bK0\b|discharge guard')
         self.assertNotRegex(items.lower(), 'tab adapter|blade joiner|spade adapter')
         for part, count in [('Feetech STS3215', 5), ('DDSM210', 2), ('DDSM Driver HAT', 1),
                             ('Bus Servo Driver HAT', 1), ('Waveshare UPS Module',1),
-                            ('18650 dummy',3),('R13244AAAA',1)]:
+                            ('18650 dummy',3),('UPS latching push-button',1),('UPS DC5521 barrel jack',1)]:
             row, = [r for r in rows if part in r['item']]
             self.assertEqual(row['qty'], count)
             for offer in row['offers'].values():
@@ -88,6 +89,10 @@ class PiHarness(unittest.TestCase):
             if part in ('Waveshare UPS Module','18650 dummy'):
                 self.assertIsNone(row['offers']['UK']['unit'])
                 self.assertIn('G-05', row['steps'])
+            if part.startswith('UPS '):
+                self.assertEqual(row['supply'],'included')
+                self.assertIn('G-14',row['steps'])
+                self.assertEqual(row['offers']['UK']['unit'],0)
             if part == 'Feetech STS3215':
                 self.assertIn('lead_servo_arm', row['nodes'])
                 self.assertNotIn('SR-Cable', items)

@@ -17,9 +17,10 @@ SHOTS = {'home': 'overview', 'print/camera_base': 'finned-base-print', 'print/ca
          'step/G-15': 'front-slot-assembly', 'step/G-16': 'arm-servos', 'step/G-17': 'wrist-mount-reference', 'step/G-18': 'current-print-assembly'}
 
 
-SUB_SHOTS = {('G-05',0): 'ups.png', ('G-05',1): 'rocker.png', ('G-11',3): 'anchor.png', ('G-18',2): 'backplate.png', ('G-18',0): 'shell-off.png',
+SUB_SHOTS = {('G-05',0): 'ups.png', ('G-05',1): 'ups-controls.png', ('G-11',3): 'anchor.png', ('G-18',2): 'backplate.png', ('G-18',0): 'shell-off.png',
              ('G-06',1):'kit.png',('G-10',6):'guards.png',('G-11',1):'board-stack.png',('G-13',1):'tower-fixing.png',('G-13',2):'guard-fixings.png',('G-13',3):'wire-guards.png',
-             ('G-14',1):'rear-clips.png',('G-14',2):'side-clips.png'}
+             ('G-14',1):'rear-clips.png',('G-14',2):'side-clips.png',
+             ('G-14',3):'panel-holes.png',('G-14',4):'rear-ports.png'}
 
 
 def chrome():
@@ -158,7 +159,7 @@ def main():
             pg.select_option('#horn-spares', '0')
             nav('#/power')
             pg.select_option('#country', 'US')
-            if 'Line (USD)' not in pg.text_content('#power-list') or not pg.locator('#power-list a[href*="digikey.com/"]').count():
+            if 'Line (USD)' not in pg.text_content('#power-list') or not pg.locator('#power-list a[href*="ups-module-3s.htm"]').count():
                 fails.append('power: currency or stores did not switch')
             nav('#/buy')
             pg.reload(); pg.wait_for_function('window.__guide && __guide.ready')
@@ -247,7 +248,7 @@ def main():
                     if pg.evaluate('__guide.state().sub') != k: fails.append(f'{sid}.{k+1}: sub-step not selected')
                     if sid == 'G-18' and k<2:
                         open_parts = set(pg.evaluate('__guide.visible()'))
-                        if open_parts != set(visible) - {'body_shell','camera_house','hw_button'}:
+                        if open_parts != set(visible) - {'body_shell','camera_house','hw_button','hw_barrel'}:
                             fails.append('G-18: incorrect shell-off model')
                     r = pg.evaluate('__guide.probe()')
                     rows.append((f'{sid}.{k+1}', r['nonBackground'], r['hiPixels'], r['inFrame']))
