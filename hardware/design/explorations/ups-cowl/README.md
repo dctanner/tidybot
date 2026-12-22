@@ -75,6 +75,8 @@ The Gemini stays level looking along −Y. Its housing face centre is (0, −69,
 
 All coordinates in mm. Forward −Y, ground Z−2. The [Pi power input](14-Inward-USB.jpg) now faces the inside of the robot (+Y). The Pi, both HATs, cooler and lead allowances turn together through 180° in plan. The USB-A banks face −X. Board mounting holes are at X−5 and +53, Y−63.95 and −14.95. Use the matching chassis and camera base. Pi underside Z36.5, servo HAT top Z59.376, inverted DDSM mounting plane Z74.376 and camera mount bearing Z76.176. Keep the four thin insulating shims. The populated STEP models leave about 0.30 mm between J1 and TVS1. Check solder tails, board flex and actual connector clearance. Fit the lower fasteners before the front #2692 caster at X−3, Y−49.55. This keeps the front −X screw head inside the flange recess. There is no rear caster. Check balance, floor stiffness, tipping and reach under load.
 
+The [shoulder opening](15-Tower-opening.jpg) is a single 42.8 × 34.8 mm rounded rectangle (R3.75) in the roof plane. There is no side cutout in the shell. Route the lead down through the existing notch in the chassis tower before lowering the shell. Keep the wire clear of the 0.55 mm side gap and check for pinching on the actual assembly.
+
 The roof and shoulder share a 10.2866° pitch. The straight nose below the R16 roll is perpendicular to the roof. The R18 sides and R30 tail use a 38° print lead-in. At Y0 the roof is Z99.2. The lift axis runs along X at Y−0.08, Z116.72. Recalibrate before any operation. Keep the shell vertical during removal to avoid loading the camera.
 
 ### Inward Pi USB-C
@@ -101,11 +103,11 @@ Use `tools/sample_pair.py` to cut 1:1 fit pairs from the released STEPs, one for
 - To remove, disconnect the harness, support and remove the arm, withdraw both rear fittings and take off the trim. Reach through the access opening just inboard of each rear hook with a blunt flat tool. Move the spring towards the rear wall. The CAD allows a 1.5 × 2 mm tool tip. Release each side spring inwards. Hold the four catches clear for the first 5 mm of vertical lift. Stop if a spring binds or the shell twists.
 - The rigid sweep has no overlap at rest. The intended contacts at partial engagement are confined to the four cams. Curved clearance gauges with 1.16 mm rear and 1.40 mm side tip travel clear the hooks in the sampled poses. These are geometric envelopes, not predicted deflections or push instructions. This does not establish release force, retention, creep or fatigue life. Check the return edges, tool access, spring recovery and simultaneous release on a print.
 
-The [roof-down shell](05-Inverted-shell.jpg) has approximately 19,935 mm² of planar bed contact. Its nearest edge is 5.09 mm inside the A1 mini bed. Check actual exclusions, warp and adhesion. The 468-layer support-free trial showed no disconnected regions without prior support at 0.083 mm raster resolution. Inspect the cam ledges for sag.
+The [roof-down shell](05-Inverted-shell.jpg) has approximately 20,033 mm² of planar bed contact. Its nearest edge is 5.09 mm inside the A1 mini bed. Check actual exclusions, warp and adhesion. The 468-layer support-free trial showed no disconnected regions without prior support at 0.083 mm raster resolution. Inspect the cam ledges for sag.
 
 | Part | Bed-oriented bounds, mm | PETG estimate | Supports |
 |---|---|---|---|
-| `body_shell` | 168.00 × 169.81 × 93.58 | 188.34 g · 7 h 36 min | Off |
+| `body_shell` | 168.00 × 169.81 × 93.58 | 188.57 g · 7 h 36 min | Off |
 | `camera_house` | 95.00 × 30.00 × 36.35 | 16.18 g · 46 min | Off |
 | `camera_base` | 105.05 × 54.60 × 38.37 | 14.83 g · 1 h 02 min | Off |
 | `chassis` | 162.20 × 149.55 × 82.55 | 99.68 g · 4 h 22 min | On |
@@ -119,7 +121,7 @@ Bambu Studio, A1 mini, textured PEI, 0.4 mm nozzle, 0.2 mm layers. Keep the shel
 
 **Do not energise this assembly.** The [Waveshare UPS Module 3S](https://www.waveshare.com/ups-module-3s.htm) study includes allowances for the lower kit panels. [Waveshare Note 5](https://www.waveshare.com/wiki/UPS_Module_3S#Interface_Definition) calls for its acrylic insulating board before use. Confirm actual panel fit, coverage, safe screw reach and insulation before use. The [manufacturer STEP](https://files.waveshare.com/upload/3/38/UPS_Module_3Sstep.zip) lacks full underside and wiring detail. Do not join regulator outputs.
 
-The [mechanical screen](cad/generated/mechanical-review.json) records nominal clearance and fastener checks. See the individual checks and 33 study tests, including fixed pad contact, lateral restraint, rear retention, spring spans and release gauges. The withdrawal screen samples 46 positions with the panel and board envelope and four kit screws, not a continuous sweep or a harness test. Model gaps include 0.70 mm under the lead, 0.79 mm from lead to bracket, 1.10 mm between carrier ear and reserved wheel sweep, 3.75 mm to the stationary bracket, 14.09 mm from connector to PCB and 0.50 mm to the rear shell. Check actual plugs, wire routing and tolerances. These are geometry checks, not validation of flex, torque, shock, fatigue, cooling, insulation, stability or operation.
+The [mechanical screen](cad/generated/mechanical-review.json) records nominal clearance and fastener checks. See the individual checks and 34 study tests, including fixed pad contact, lateral restraint, rear retention, spring spans and release gauges. The withdrawal screen samples 46 positions with the panel and board envelope and four kit screws, not a continuous sweep or a harness test. Model gaps include 0.70 mm under the lead, 0.79 mm from lead to bracket, 1.10 mm between carrier ear and reserved wheel sweep, 3.75 mm to the stationary bracket, 14.09 mm from connector to PCB and 0.50 mm to the rear shell. Check actual plugs, wire routing and tolerances. These are geometry checks, not validation of flex, torque, shock, fatigue, cooling, insulation, stability or operation.
 
 The [13-rule print report](Print-findings.md) records zero failures and 34 warnings. The shell has 17 including first-layer bevels and a 0.87 mm local section. The chassis has 11 including hole ceilings, a 35 mm bridge and a 0.62 mm section. The chassis also has a small-face warning. The adapter has six bed-bevel warnings: the two lower tongue slopes and four underside M2.5 countersinks. Check for first-layer spread and confirm the heads seat flush. The Gemini base and surround have no reported findings. Nothing has been physically printed or qualified.
 
@@ -134,9 +136,9 @@ D=design/explorations/ups-cowl
 .venv-cad/bin/python -B "$D/tools/validate_ups.py" /path/to/UPS_Module_3S.step
 .venv-cad/bin/python -B "$D/tools/validate_orbbec.py" /path/to/Orbbec-V2.zip
 .venv-cad/bin/python -B "$D/test_study.py" -v
-.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-Slim-Holder.step
+.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-Clean-Roof.step
 # Optional, private only:
-.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-V2-Slim-Holder.step --gemini /path/to/Orbbec-V2.zip
+.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-V2-Clean-Roof.step --gemini /path/to/Orbbec-V2.zip
 .venv-cad/bin/python -B "$D/tools/sample_ports.py" /tmp/ups-port-fit
 .venv-cad/bin/python -B "$D/tools/sample_pair.py" /tmp/clip-fit --location rear
 .venv-cad/bin/python -B "$D/tools/sample_pair.py" /tmp/clip-fit --location side

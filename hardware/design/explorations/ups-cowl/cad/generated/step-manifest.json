@@ -12,7 +12,7 @@
     {
       "id": "body_shell",
       "file": "cad/step/body_shell.step",
-      "sha256": "187fc6d91dbccce3bdfa267dea4716b989042cac9af2faaab28f2e5fce947e4a",
+      "sha256": "3219336141f1ac676d7ad56baa6b1095cb6cb836b6bfdd5367b9342435f7366a",
       "material": "petg",
       "qty": 1,
       "bed_from_source": [
@@ -46,7 +46,7 @@
         169.8128808037816,
         93.5781718493088
       ],
-      "volume_mm3": 168144.03633930886
+      "volume_mm3": 168378.90395395877
     },
     {
       "id": "chassis",
@@ -207,7 +207,7 @@
   ],
   "generator_sources_sha256": {
     "design/explorations/ups-cowl/tools/cad_controls.py": "da29792add741fbfe2377701becbe28b8bde7111e7641c28f079511917301dde",
-    "design/explorations/ups-cowl/tools/cad_cowl.py": "9090010467eefbc347fb2970951900b2079bff0dba8279f8d06c6b6d7a7e0e07",
+    "design/explorations/ups-cowl/tools/cad_cowl.py": "e630e4c745f9118a1ea21d77494cfbf02a64a1bce0fa758fc2b3707178c935fb",
     "design/explorations/ups-cowl/tools/cad_frame.py": "9f747f9a0c2e618eccb54f152eb109f165f65b7ac02ab4ccb5e0e750b8d3467b",
     "design/explorations/ups-cowl/tools/cad_gemini_fit.py": "cbcbe7a3a09e1b4d9c1bed29c965a32a7bf041671735d35c893b481aebfbaae6",
     "design/explorations/ups-cowl/tools/cad_leads.py": "39190049b4d52964d617106da34fc1b3adfa025ab25a3a79862276086adce332",

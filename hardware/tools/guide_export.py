@@ -34,7 +34,7 @@ GUIDE_INPUTS = ['cad/current-consumers.json', 'tools/textcad_paths.py', 'tools/g
                 study.STUDY+'/10-Wire-guards.jpg',study.STUDY+'/11-Low-stack.jpg',study.STUDY+'/UPS-removal.mp4',
                 study.STUDY+'/12-Rear-clips.jpg',study.STUDY+'/Rear-clip.mp4',
                 study.STUDY+'/tools/validate_orbbec.py',study.STUDY+'/cad/generated/orbbec-fit.json',
-                study.STUDY+'/13-Rear-controls.jpg',study.STUDY+'/14-Inward-USB.jpg']
+                study.STUDY+'/13-Rear-controls.jpg',study.STUDY+'/14-Inward-USB.jpg',study.STUDY+'/15-Tower-opening.jpg']
 HOLD = ('Unpowered mechanical study. Verify kit insulation, panel thickness and M2.5 engagement. '
         'No live cells, charging, power or motion. Wrist mount on hold for servo clearance. '
         'Fit, stability, thread retention and cooling still require physical checks.')
@@ -140,7 +140,7 @@ def print_record(p, receipt, bambu_for_part):
         if changed:
             notes = dict(
                 chassis='Floor down. Use the matching inward-USB camera base. Inspect all four spring slots, the shifted caster seat, Pi posts and both lower slopes of the diamond.',
-                body_shell='Broad exterior roof down. Check the four clip hooks and round rear bores: Ø11.8 mm push-button and Ø7.55 mm DC5521 jack. Classic walls, 15% infill, no brim.',
+                body_shell='Broad exterior roof down. The cable notch is in the chassis tower only. Check the four clip hooks and round rear bores: Ø11.8 mm push-button and Ø7.55 mm DC5521 jack. Classic walls, 15% infill, no brim.',
                 camera_base='PCB lands and full rear edge down. V2.0 only. Trial: no supports, four Arachne walls and 25% infill. Check both 6 mm saddles, the three peaked openings, M3 recesses and 13 vents.',
                 camera_house='Front rim down, fingers rising vertically. Fits over the installed V2.0 camera with 0.42 mm minimum nominal clearance. Check the tapered opening and both clips.',
                 ups_adapter='Flat underside down. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the diamond tongue and four M2.5 countersinks for first-layer spread. Check both lip faces against the inside of the tower.')
@@ -290,7 +290,7 @@ def build(write=True):
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
                 hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
-                revision='slim-gemini-holder',arm_pose=assembly['pose']),
+                revision='plain-tower-opening',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],

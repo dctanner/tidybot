@@ -183,6 +183,18 @@ class Layout(unittest.TestCase):
         self.assertGreater(self.house.distance_to(header),4.)
         self.assertGreater(self.cradle.distance_to(header),.4)
 
+    def test_shoulder_lead_notch_is_only_in_chassis(self):
+        from cad_shoulder import cable_notch,tower_to_robot
+        # In tower coordinates the straight cable-side edge is X−20.95.
+        # The former relief took a further 4.95 mm out of the roof here.
+        def placed(shape):
+            return xf(tower_to_robot(shape),TILT)
+        strip=placed(box(-25.85,-21.,2.,16.,TOWER_RIM_Z-WALL+.01,TOWER_RIM_Z-.01))
+        self.assertAlmostEqual(overlap(strip,self.shell),strip.volume,places=4)
+        gap=placed(box(-20.94,-20.41,2.,16.,TOWER_RIM_Z-3.,TOWER_RIM_Z+1.))
+        self.assertLess(overlap(gap,self.shell),1e-5)
+        self.assertLess(overlap(placed(cable_notch()),self.floor),1e-5)
+
     def test_whole_stack_turn_and_tier_heights(self):
         poses=board_poses()
         for name,original in stack_transforms().items():

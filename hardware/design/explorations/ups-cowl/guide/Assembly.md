@@ -39,7 +39,7 @@ The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI
 
 ## Stack and tower
 
-- **Shoulder:** Dry-fit the unpowered shoulder servo in the pitched tower. Check the seating faces, cable exit and side screw access. Support the assembly; keep the moving arm off.
+- **Shoulder:** Dry-fit the unpowered shoulder servo in the pitched tower. Route the lead down through the notch in the chassis tower, not over its rim. Check the seating faces and side screw access. Support the assembly; keep the moving arm off.
 - **Board stack:** Keep the four 20 mm female–female posts between Pi and servo HAT. Use four 15 mm M2.5 male–female posts between the servo HAT and inverted DDSM HAT. Keep the upper GPIO header unused. Dry-fit with the actual leads: the model leaves only 0.30 mm between J1 and TVS1. Check pin lengths, solder clearance and isolation.
 - **Holder:** Place the four 0.2 mm insulating shims. Start the one-piece finned `camera_base` 4 mm towards the nose to clear the servo. At 8 mm above the seats, slide back 4 mm and lower onto the four posts. Start the four M2.5 × 6 upper screws. Check that the full-height back and narrow ribs clear the PCB, solder tails and H1. Stop if the base rocks.
 - **Tower anchor:** With the camera and shell off, pass a slim driver through the −X peaked opening below the vents. Drive one 3 × 8 mm K30 horizontally from the front at X−12.25, Z86.25. The Ø2.5 × 6.4 mm pilot gives 4.5 mm nominal entry. Keep the head flush. Do not pull a bent PCB into place.
@@ -60,7 +60,7 @@ The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI
 
 ## Shell and rear controls
 
-- **Vertical drop:** Leave the upper arm, both rear controls and camera surround off. Check the wire path and lower the shell straight over the fixed Gemini and shoulder. Align all four hooks with their floor openings before pressing above the catches. Do not load the camera or USB plug.
+- **Vertical drop:** Leave the upper arm, both rear controls and camera surround off. The shell opening has no cable cutout. Check the lead stays in the tower notch as you lower the shell straight over the Gemini and shoulder. Stop if the lead catches. Align all four hooks with their floor openings before pressing above the catches. Do not load the camera or USB plug.
 - **Rear clips:** Check that both pads sit on the fixed rim without rocking and the rear hooks catch under the 19.05 mm floor springs. For release, push each spring towards the back wall through the inboard opening from below. Never pry on the rear controls or use the UPS as a stop.
 - **Side clips:** Check both 15 mm floor springs near the front. Confirm that the hooks engage and both springs return fully. For release, press these springs towards the centre, not towards the back. Hold all four catches clear for the first 5 mm of straight lift. Stop if a spring binds or whitens.
 - **Panel holes:** Dry-fit the controls in the loose shell. Looking at the rear, the Ø7.55 mm barrel jack is 9 mm left of centre and the Ø11.8 mm push-button is 9 mm right of centre. Both are 22 mm above the hem. Check the retainers on the 2.4 mm wall and remove both parts for shell installation.

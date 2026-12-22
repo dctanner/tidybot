@@ -46,8 +46,8 @@ def skin(t):
 def shoulder_cut():
     x0,x1=HOUSING_X;y0,y1=HOUSING_Y
     hole=tower_to_robot(rrect_prism(x0-.55,x1+.55,y0-.55,y1+2.85,HOUSING_R+.55,82,155))
-    notch=tower_to_robot(rrect_prism(x0-5.5,x0+4,-1,19,2.1,82,155))
-    return xf(hole+notch,TILT)
+    # The shoulder lead drops through the chassis tower's own lip notch.
+    return xf(hole,TILT)
 
 
 def snap_finger():

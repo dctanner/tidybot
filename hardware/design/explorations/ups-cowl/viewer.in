@@ -18,7 +18,7 @@ const views=[
  ['Rear posts','Access beside the UPS','The open wheel guards carry the two slim posts. Each takes a vertical K30 screw through a carrier ear. Confirm driver access and retention on a sample.','Ø6.6 mm posts · Ø2.5 mm pilots',[.68,1,1.4],[43,62,53],71],
  ['Rear wall','Centred Waveshare controls','Viewed from behind the jack sits 9 mm left of centre and the push-button 9 mm right. Check the actual retainers and leads on the loose shell.','Ø7.55 jack · Ø11.8 button · 18 mm centres',[0,1,.01],[0,86,49],88],
  ['Wheel guards','Joined connector channels','One low wall links the wheel brackets and both connector guards. The orange leads bend rearward. The two thinner rear posts grow from the guards. No UPS load goes through a plug.','82 × 3 × 10 mm wall above the floor',[.39,1,1.12],[0,34,42],211],
- ['Roof on bed','Full roof down','The export cancels the 10.3° slope before inversion. The broad flat roof lies directly on the 180 mm bed. There is no camera bump or split front panel on this part.','168 × 169.81 × 93.28 mm · 10 mm grid',[.87,1,.55],[0,0,47],259],
+ ['Roof on bed','Full roof down','The export cancels the 10.3° slope before inversion. The broad flat roof lies directly on the 180 mm bed. There is no camera bump or split front panel on this part.','168 × 169.81 × 93.58 mm · 10 mm grid',[.87,1,.55],[0,0,47],259],
  ['Adapter only','Flat deck, curved guards','The kit acrylic sits on flat rails. Both 1.4 mm side walls keep wiring inboard of the wheels. Rotate to inspect the four underside M2.5 countersinks.','Ø2.9 through · Ø5.2 × 90° countersink',[-.45,1,.9],[0,49,55],128],
  ['Bench fixings','Retain the kit acrylic','From below: printed carrier, solid insulating plate, two open spacer frames, then the UPS. Four kit screws enter from underneath. Check actual thickness, length and thread engagement before fitting.','86 × 46 mm · 2 mm per layer assumed',[.75,1,.8],[0,52,83],151],
  ['USB exit','Connect before the shell','The compact elbow plugs into the recessed side socket. The lead drops through a relief in the stack rail, shown in teal. No hole is needed in the surround. Check the actual boot and bend radius.','Amber · plug and cable gauge',[-.75,1,.36],[-35,-43,100],72],
@@ -32,7 +32,8 @@ const views=[
  ['Rear clips','Short rear receivers','The two rear hooks catch under the 19.05 mm floor springs. Both pads seat on the fixed rim. Push the springs towards the back to release. Keep all four clear for the first 5 mm of lift.','0.65 mm overlap · 0.10 mm nominal vertical play',[.32,.68,-1.6],[54,76,21],39],
  ['Side clips','Short side receivers','Viewed from below. The 15 mm receivers sit near the front. Press each spring towards the centre to clear its hook. Check recovery after release.','Rounded slot ends · 0.725 mm maximum overlap',[.56,-.1,-1.7],[74,-51,21],34],
  ['Pi USB-C','The power port faces the interior','Looking from the rear towards the front stack. The orange gauge shows a compact elbow on the Pi power socket, not a specified cable. Verify fit and isolation before any connection.','Opening points +Y · 13 mm plug allowance',[.4,1,.24],[42,-9,42],63],
- ['Holder only','Slender curved saddles','Each saddle is 6 mm wide and follows the V2 camera for 15.75 mm. The backplate rises from a continuous 90.10 mm foot. Print with the flat PCB lands down. Inspect the recessed holes and the clip shoulders.','PETG trial · 14.83 g · supports off',[.35,-1,.75],[6,-39,93],130]
+ ['Holder only','Slender curved saddles','Each saddle is 6 mm wide and follows the V2 camera for 15.75 mm. The backplate rises from a continuous 90.10 mm foot. Print with the flat PCB lands down. Inspect the recessed holes and the clip shoulders.','PETG trial · 14.83 g · supports off',[.35,-1,.75],[6,-39,93],130],
+ ['Tower opening','The cable notch stays in the chassis','The white roof has one rounded rectangular opening. Route the shoulder lead down through the notch in the teal tower. Keep it clear of the shell edge when lowering the roof. Servo and lead omitted.','0.55 mm side gap · no extra roof cutout',[.23,-.7,1.65],[0,3,99],64]
 ];
 const $=id=>document.getElementById(id),canvas=$('stage'),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,4000);cam.up.set(0,0,1);const pieces=[];let renderer,view=0,theta,phi,zoom,span,target;
 function render(){if(!renderer||!target)return;const w=canvas.clientWidth,h=canvas.clientHeight,ratio=w/h;renderer.setSize(w,h,false);const r=.5*span/zoom*Math.max(1,1.17/ratio);Object.assign(cam,{left:-r*ratio,right:r*ratio,top:r,bottom:-r});cam.position.set(Math.sin(theta)*Math.cos(phi),Math.cos(theta)*Math.cos(phi),Math.sin(phi)).multiplyScalar(950).add(target);cam.lookAt(target);cam.updateProjectionMatrix();renderer.render(scene,cam)}
@@ -57,6 +58,7 @@ function layout(){
   if(view===20||view===21)o.visible=g==='base'||g==='shell';
   if(view===22)o.visible=['boards','base','cradle'].includes(g);
   if(view===23)o.visible=g==='cradle';
+  if(view===24)o.visible=g==='shell'||g==='base';
   if(view===13)o.visible=g==='sleeve';
   if(view===14)o.visible=['boards','cradle','towerFix','base','motor'].includes(g);
   if((view===3||view===16)&&g==='sleeve')o.visible=false;
@@ -70,6 +72,7 @@ function layout(){
   if(carrier&&u)o.position.set(0,slide,lift);
   o.material.color.set(view===18&&g==='cradle'?0xeeeae2:view===12&&g==='usb'?0xe48234:o.userData.col);
   if(view===20||view===21)o.material.color.set(g==='shell'?0x139991:0x647382);
+  if(view===24)o.material.color.set(g==='shell'?0xeeeae2:0x13847f);
   if(view===15&&g==='sleeve')o.position.y=-motion*.6;
   if(view===9&&g==='shell')o.applyMatrix4(bedPose);
   if(view===11)o.position.z=({fix:-17,plate:0,shield:10,frame1:21,frame2:32})[g]??43;

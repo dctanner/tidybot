@@ -7,16 +7,16 @@
   "tools/guide_study.py": "876f27e00f81bc4c706c82539e11ea9b4c7ff116ad0cd2907b49e93dee241f8e",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "7aa78301b4f3d02242544c257cded7bafb37b306b4d1e6adeab598bd9a289154",
+ "manifest_sha256": "a5c0e2ae038bd943e46a027b3649abd0f624b0fad4416ca0782e54aca2386929",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "ec69f52371f1d33aa3ecc19110bea99b61b47cc7e41d53604c177923f87fa96e"
+   "sha256": "cf45a66a9ab05d3477a6bf222c6d2fb724d3b0bbe24ad419b574f1cdb3d71e57"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
-   "sha256": "38246da809a63ac5e80d9a97add8480a41cce1e2f8d17c72c31b8844ac6bc306",
-   "source": "187fc6d91dbccce3bdfa267dea4716b989042cac9af2faaab28f2e5fce947e4a"
+   "sha256": "aed8189d894a9a85624cadcf2f6eaad7403a48d13d7f3b95290f86f39feaa6d8",
+   "source": "3219336141f1ac676d7ad56baa6b1095cb6cb836b6bfdd5367b9342435f7366a"
   },
   "guide/data/ups-cowl/camera_base.stl": {
    "frame": "bed",

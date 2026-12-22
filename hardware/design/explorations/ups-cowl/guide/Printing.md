@@ -16,7 +16,7 @@ Use the six original PLA+ follower STL files as supplied. Start from the [offici
 | `camera_base` | PCB lands and full rear edge flat on the bed. Gemini 335 V2.0 only. The PETG trial uses no supports. Check the two 6 × 15.75 mm curved saddles, three peaked openings, 13 vents and M3 recesses. |
 | `camera_house` | Front rim down. Check the tapered opening, first-layer spread and both hidden clips. Allow for shrinkage: minimum nominal clearance to the V2.0 camera is 0.42 mm. Use the matching contoured base. |
 | `ups_adapter` | Flat underside down, wire guards up. Check first-layer spread at the tongue and four M2.5 countersinks. Verify the lip enters the diamond level, then seats behind the lower edges. Leave the deck flat for the acrylic. |
-| `body_shell` | Broad roof down, pitch already cancelled. Inspect the two rear seats and all four hook ramps and return edges. Check the 5.09 mm minimum bed margin before any brim. |
+| `body_shell` | Broad roof down, pitch already cancelled. The rounded tower opening has straight sides. Only the chassis has a cable notch. Inspect the two rear seats and all four hook ramps and return edges. Check the 5.09 mm minimum bed margin before any brim. |
 | `wheel_mount_left` | Recessed inboard face down. |
 | `wheel_mount_right` | Recessed inboard face down. |
 | `wrist_camera_mount` | Side down. Reference only, servo clearance on hold. |
