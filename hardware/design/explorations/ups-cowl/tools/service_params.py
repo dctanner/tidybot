@@ -116,7 +116,7 @@ PORT_X=-35.2
 CORD_X=-40.7
 CORD_R=2.25
 UPS_Y=53.1
-# The diamond tongue bears on the tower wall; two rear screws secure it.
+# The upright and both rear ears each take one countersunk K30.
 SEAT_Z=52.
 PLATE_T=3.
 PLATE_TOP=SEAT_Z+PLATE_T
@@ -131,22 +131,13 @@ KIT_LENGTH=12.
 KIT_RECESS=(KIT_MOUTH-KIT_HEAD)/2
 PILOT_DEPTH=6.4
 UPS_FACE=22.5
-HOOK_HALF=4.
-HOOK_TIP=16.5
-HOOK_SLOPE=1.05
-HOOK_CREST=.75
-DIAMOND_BOTTOM=51.15
-DIAMOND_TOP=62.9
-HOOK_GRIP=.95
-HOOK_CLEAR=.55
-HOOK_LIFT=1.5
-HOOK_NUDGE=.32
-SLIDE=7.
-
-
-def wall_inside(z):
-    """Inner skin of the rear tower wall: Y21 at Z31 to Y18 at Z61."""
-    return 21.-.1*(z-31.)
+UPS_GRIP=3.
+UPS_LAND=UPS_FACE-UPS_GRIP
+UPS_RECESS=.2
+UPS_AXIS_Z=SEAT_Z+18.
+UPS_TAB_W=11.
+UPS_TAB_TOP=UPS_AXIS_Z+4.5
+UPS_APPROACH=4.
 REAR_POINTS=((-51.25,65.5),(51.25,65.5))
 POST_R=3.3
 GEM_FACE=-14.5
@@ -166,9 +157,10 @@ def tower_screw():
     return self_tapper(0,0,0,up=False).rotate(b.Axis.X,90).translate((x,GEM_FACE-GEM_GRIP,z))
 
 
-def ups_travel(part,slide,lift):
-    """Keep the board level as the lip clears the sloped inner wall."""
-    return part.translate((0,slide,lift))
+def ups_screw():
+    """Rear-facing countersunk K30. Fit before installing the UPS kit."""
+    from cad_fixings import self_tapper
+    return self_tapper(0,0,0,up=False).rotate(b.Axis.X,-90).translate((0,UPS_FACE-UPS_RECESS,UPS_AXIS_Z))
 
 LID_Z=UPS_Z+1.6+25.
 UPS_HOLES=tuple((x,UPS_Y+dy) for x in (-43.,43.) for dy in (-23.,23.))

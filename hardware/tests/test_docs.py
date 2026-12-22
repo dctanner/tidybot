@@ -94,7 +94,12 @@ class Docs(unittest.TestCase):
             self.assertEqual(row['qty'],4)
         self.assertEqual(guide['steps'][10]['scene']['nodes']['hw_tower_screw']['k'][0][1],[0,-36,0])
         self.assertNotIn('hw_ups_screws',guide['steps'][12]['scene']['nodes'])
-        self.assertEqual(guide['steps'][12]['substeps'][1]['title'],'Diamond lock')
+        self.assertEqual(guide['steps'][12]['substeps'][1]['title'],'UPS anchor')
+        carrier=guide['steps'][12]['scene']['nodes']
+        self.assertAlmostEqual(guide['parts']['hw_ups_anchor']['c'][2],70.)
+        self.assertEqual(carrier['hw_ups']['k'],carrier['ups_adapter']['k'])
+        self.assertLess(carrier['hw_ups_anchor']['k'][-1][0],carrier['hw_cells']['k'][0][0])
+        self.assertLess(carrier['hw_cells']['k'][-1][0],carrier['hw_guard']['k'][0][0])
         self.assertEqual(guide['steps'][12]['scene']['nodes']['hw_guard_screws']['k'][0][1],[0,0,48])
         self.assertAlmostEqual(guide['parts']['hw_guard_screws']['bb'][1][2],55.)
         clips=guide['steps'][13]['substeps'][1]
@@ -161,7 +166,7 @@ class Docs(unittest.TestCase):
         self.assertEqual(HARDWARE_USE['F-M3x6'], [12,17])
         self.assertEqual(HARDWARE_USE['F-K30'], [9,11,13])
         qty={r['code']:r['qty'] for r in bom['hardware']}
-        self.assertEqual(qty['F-K30'],6)
+        self.assertEqual(qty['F-K30'],7)
         self.assertEqual(qty['F-UPS-M25'],4)
         self.assertNotIn('F-M3x14',qty)
         self.assertIn(11,HARDWARE_USE['F-SERVO'])

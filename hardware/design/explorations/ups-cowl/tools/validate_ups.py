@@ -8,7 +8,7 @@ from cad_wheels import wheel_mount,rotation_reservation
 from cad_leads import purchased_wheel,dressed_lead
 from cad_shoulder import placed_vendor
 from cad_wheel_braces import wheel_braces
-from cad_frame import wheel_wall
+from cad_frame import wheel_wall,rear_wall
 from cad_controls import keepouts,visual
 from cad_custom import caster_envelopes
 from cad_fixings import self_tapper
@@ -131,6 +131,7 @@ def check(path,source=False):
         mount=static[side+' mount'];lead=dressed_lead(side)
         gap(side+' lead to floor',lead,base,.65)
         gap(side+' lead to transverse wall',lead,wheel_wall(),2.95)
+        gap(side+' lead to rear wall',lead,rear_wall(),5.)
         gap(side+' angled lead to wheel bracket',lead,mount,.65)
         gap(side+' sweep to carrier ear',static[side+' tread sweep'],plate,1.)
         gap(side+' motor bracket to frame',mount,plate,1.)
@@ -153,30 +154,42 @@ def check(path,source=False):
         # Check the original dressed elbow during axial engagement too.
         for shift in (0,1,2,3,4,5,6,8,10,14,18,24):
             clear(f'{side} lead insertion {shift}',lead.translate((shift*sign,0,0)),base)
-    # The two lower diamond faces are the actual seats. Check both the
-    # load path through the wall and the return on the inside of the wall.
-    clear('no support ledge under front rail',box(-5,5,22.5,29.,44.,52.),base)
-    record('negative: horizontal pull jams immediately',overlap(plate.translate((0,.01,0)),base)>.04)
-    record('negative: lift without first unloading lip',overlap(plate.translate((0,0,.35)),base)>.07)
-    clear('diamond centre through wall',box(-1.,1.,17.9,21.6,52.5,61.5),base)
-    for sign in (-1,1):
-        slope,=[f for f in plate.faces() if f.normal_at().Z<-.6 and
-                19.5<f.center().Y<22 and 1.<sign*f.center().X<4.]
-        seat=slope & base
-        area=seat.area if seat else 0.
-        record(f'diamond seat {sign} supports tongue',area>10.9 and
-               all(abs(v.Z-DIAMOND_BOTTOM-abs(v.X)*HOOK_SLOPE)<1e-5 for v in seat.vertices()),
-               contact_mm2=round(area,5))
-        lip,=[f for f in plate.faces() if f.normal_at().Y>.99 and
-              18.5<f.center().Y<19 and 1.<sign*f.center().X<4.]
-        contact=lip & base
-        area=contact.area if contact else 0.
-        record(f'lip {sign} grips inside wall at rest',area>2.6 and abs(area-lip.area)<1e-5 and
-               all(abs(v.Y-wall_inside(v.Z))<1e-5 for v in contact.vertices()),
-               contact_mm2=round(area,5))
-        flank=base & box(*sorted((sign*.75,sign*4.45)),18.,21.3,51.,56.)
-        record(f'negative: downward load stops on flank {sign}',overlap(plate.translate((0,0,-.01)),flank)>.07)
-        record(f'negative: pull catches diamond flank {sign}',overlap(plate.translate((0,.25,0)),flank)>.5)
+    for label,gauge in [('forward wall to tower',box(-15.,15.,22.7,27.7,23.,33.)),
+                        ('rear continuous web',box(-50.,50.,62.05,64.15,23.,31.75))]:
+        record(label,abs(overlap(gauge,base)-gauge.volume)<1e-4)
+    for label,space in panel_space.items():
+        gap(label+' / rear wall',space,rear_wall(),1.)
+    # Check the flat tab, load ring and the entire blind hole, not merely
+    # the presence of a recess on the outside of the shell.
+    tap=ups_screw()
+    entry=TAP_L-UPS_GRIP+UPS_RECESS
+    clear('UPS horizontal head and shank / adapter',tap,plate)
+    record('UPS countersink stops head',overlap(tap.translate((0,-.1,0)),plate)>.5)
+    record('UPS horizontal thread engagement',abs(overlap(tap,base)-
+           math.pi*((TAP_D/2)**2-TAP_PILOT_R**2)*entry)<1e-4 and PILOT_DEPTH-entry>=1.,
+           height_above_base_mm=UPS_AXIS_Z-SEAT_Z,entry_mm=entry,tip_margin_mm=PILOT_DEPTH-entry)
+    land=cyl(3.5,.1,'y',(0,UPS_LAND-.1,UPS_AXIS_Z))-cyl(1.75,.3,'y',(0,UPS_LAND-.15,UPS_AXIS_Z))
+    record('UPS flat seat around pilot',abs(overlap(land,base)-land.volume)<1e-5 and
+           abs(overlap(land.translate((0,.1,0)),plate)-land.volume)<1e-5)
+    pilot=cyl(TAP_PILOT_R,PILOT_DEPTH,'y',(0,UPS_LAND-PILOT_DEPTH,UPS_AXIS_Z))
+    wall=cyl(2.75,PILOT_DEPTH+1,'y',(0,UPS_LAND-PILOT_DEPTH-1,UPS_AXIS_Z))-pilot
+    clear('UPS pilot to full depth',pilot,base)
+    record('UPS pilot surrounded and blind',abs(overlap(wall,base)-wall.volume)<1e-5)
+    # The vendor file is one closed module envelope, not empty bays.
+    # Use only the authored holder floor and end stops for this sequence.
+    driver=cyl(4.,85.,'y',(0,UPS_FACE,UPS_AXIS_Z))
+    for name in ('chassis','ups_adapter','lift servo','lower panels'):
+        clear('UPS horizontal driver / '+name,driver,static[name])
+    empty=box(-46.5,46.5,UPS_Y-30,UPS_Y+30,UPS_Z,UPS_Z+3.6)
+    gap('horizontal driver / illustrative empty bay floor',driver,empty,1.3)
+    for s in (-1,1):
+        stop=box(*sorted((36.*s,39.*s)),UPS_Y-30,UPS_Y+30,UPS_Z,UPS_Z+23.1)
+        clear(f'horizontal driver / end stop {s}',driver,stop)
+    for j in (-1,0,1):
+        cell=cyl(9.25,65,'x',(-32.5,UPS_Y+19.65*j,UPS_Z+13.25))
+        record(f'negative: cell {j} blocks horizontal driver',overlap(driver,cell)>1.)
+    for name in ('UPS','lower panels','upper guard','lift servo','body_shell'):
+        clear('UPS horizontal fastener / '+name,tap,static[name])
     entry=TAP_L-PLATE_T
     expected=math.pi*((TAP_D/2)**2-TAP_PILOT_R**2)*entry
     for x,y in REAR_POINTS:
@@ -192,16 +205,16 @@ def check(path,source=False):
         for n in ('UPS','lower panels','upper guard','chassis','left tread sweep','right tread sweep','lift servo'):
             clear(f'guard driver {x} / {n}',driver,static[n])
     record('negative: tower stops over-insertion',overlap(plate.translate((0,-1.5,0)),base)>1.)
-    # Bound the board, guard, cells and pillars by their envelope. Keep
-    # actual lower fasteners and frame for the governing lower clearances.
-    moving=b.Compound(children=[plate,*bench,box(-46.5,46.5,UPS_Y-30,UPS_Y+30,PLATE_TOP,LID_Z+ACRYLIC+1.5)])
+    # The base, panels and four screws stay on the carrier. Bound them
+    # conservatively by the full kit for the move, not for driver access.
+    kit=box(-46.5,46.5,UPS_Y-30,UPS_Y+30,PLATE_TOP,LID_Z+ACRYLIC+1.5)
+    gap('kit / UPS screw',kit,ups_screw(),.5)
+    moving=b.Compound(children=[plate,*bench,kit])
     fixed=['chassis','left mount','right mount','left tread sweep','right tread sweep','left hub with lead','right hub with lead','lift servo']
-    travel=([(d,0) for d in np.linspace(0,-HOOK_NUDGE,5)]+
-            [(-HOOK_NUDGE,h) for h in np.linspace(0,HOOK_LIFT,11)[1:]]+
-            [(d,HOOK_LIFT) for d in np.linspace(-HOOK_NUDGE,SLIDE,21)[1:]]+
-            [(SLIDE,h) for h in (2,3,5,8,12,18,25,35,50,65,80)])
+    travel=([(d,0) for d in np.linspace(0,UPS_APPROACH,17)]+
+            [(UPS_APPROACH,h) for h in (1,2,3,5,8,12,18,25,35,50,65,80)])
     for dy,dz in travel:
-        placed=item(f'withdraw {dy:g} lift {dz:g}',ups_travel(moving,dy,dz))
+        placed=item(f'withdraw tray and base {dy:g} lift {dz:g}',moving.translate((0,dy,dz)))
         pairs(placed,[ob for ob in objects if ob.name in fixed])
     print('UPS and wheels complete',flush=True)
     # Check the turned stack's four screw lands directly in robot space.
@@ -394,8 +407,10 @@ def check(path,source=False):
         result=dict(physical_release=False,manifest_sha256=sha(OUT/'step-manifest.json'),module_step_sha256=sha(path),
             motor_axis_mm=LIFT.tolist(),roof_pitch_deg=math.degrees(PITCH),upper_tier_mm=UPPER_GAP,
             camera_face_mm=[0,CAM_FACE,CAM_Z],wall_mm=COWL_WALL,radial_play_mm=CAM_PLAY,
-            wheel_wall_cm3=wheel_wall().volume/1000,adapter_cm3=plate.volume/1000,main_braces_cm3=sum(s.volume for s in wheel_braces())/1000,
+            wheel_wall_cm3=wheel_wall().volume/1000,rear_web_cm3=rear_wall().volume/1000,
+            adapter_cm3=plate.volume/1000,main_braces_cm3=sum(s.volume for s in wheel_braces())/1000,
             limitations=['No proof of insulation, torque, cable flex, current capacity or cooling. Manufacturer requires acrylic insulating board.',
+              'Empty-bay driver access uses an illustrative holder floor. Confirm actual ribs, screw access, pillar engagement and stiffness physically. No load rating inferred.',
               'Rear and side snap contact is a geometric allowance only. Check release, retention, wear and spring recovery on prints.',
               '15 mm upper tier reported dry-fit by owner. Side-exit first-turn allowances are not measured cable routes.',
               'Rearward dressed motor leads are constant-length design envelopes. Check the real four-wire bend, plug access and continuation before assembly.',

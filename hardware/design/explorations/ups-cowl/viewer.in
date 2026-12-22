@@ -13,11 +13,11 @@ const views=[
  ['Nose profile','A straight inclined front','A planar nose slopes inward toward the floor. Only the top perimeter is rounded. The shoulder follows the sloped roof; the camera stays level.','10.3° rake · R18 sides · R16 nose · R30 tail',[1,-.04,.065],[0,0,71],200],
  ['Gemini','Contoured for the 335 V2.0','The opening wraps around the rounded ends and widens towards the back. The two long curved saddles follow the underside. The display camera is illustrative; the fit study uses all 12 Orbbec solids.','0.42 mm minimum nominal camera-to-trim gap',[-.39,-1,.25],[0,-54,101],119],
  ['Bench setup','Inward-facing Pi power','The Pi, servo HAT and inverted DDSM HAT turn together. The orange USB-C plug gauge points inside the robot. Select Pi USB-C for a close view.','20 mm lower · 15 mm upper · Gemini Z102',[1.15,1,.92],[0,0,68],241],
- ['UPS removal','Level removal','With the shell off and leads disconnected, support the carrier. Remove both rear screws. Nudge forward 0.32 mm, lift 1.5 mm, slide back about 7 mm and lift out. Do not tilt.','Keep the kit panels and wheels fitted',[.48,1,.35],[0,42,74],204],
- ['Diamond lock','The tongue is the seat','Both lower slopes of the diamond support the tongue directly. Slide towards zero to see the holder enter level, lower onto both slopes and seat the lip against the inside wall.','0.95 mm engagement · no separate ledge',[.34,1,.48],[0,22,55],34],
+ ['UPS removal','Expose the screw first','With the shell off and leads disconnected, remove the cover and inert cells. Support the carrier. Remove both rear screws and the horizontal tower screw. Move back 4 mm and lift out.','Keep the UPS base and acrylic on the carrier',[.48,1,.35],[0,42,74],204],
+ ['UPS screw','One horizontal tower screw','Drive one 3 × 8 mm K30 from the rear through the small upright before fitting cells or the cover. The base stays on the adapter. Check driver access across the empty bays.','18 mm above underside · 5.2 mm entry',[.23,1,.43],[0,21,64],38],
  ['Rear posts','Access beside the UPS','The open wheel guards carry the two slim posts. Each takes a vertical K30 screw through a carrier ear. Confirm driver access and retention on a sample.','Ø6.6 mm posts · Ø2.5 mm pilots',[.68,1,1.4],[43,62,53],71],
  ['Rear wall','Centred Waveshare controls','Viewed from behind the jack sits 9 mm left of centre and the push-button 9 mm right. Check the actual retainers and leads on the loose shell.','Ø7.55 jack · Ø11.8 button · 18 mm centres',[0,1,.01],[0,86,49],88],
- ['Wheel guards','Joined connector channels','One low wall links the wheel brackets and both connector guards. The orange leads bend rearward. The two thinner rear posts grow from the guards. No UPS load goes through a plug.','82 × 3 × 10 mm wall above the floor',[.39,1,1.12],[0,34,42],211],
+ ['Wheel guards','Two continuous cross-walls','The forward wall is fused to the foot of the tower. The back wall runs between the guard posts, dipping slightly to clear the switch lead. Check both wire paths and test stiffness under load.','32 mm tower junction · 8.8 mm rear web height',[.32,1,1.45],[0,36,39],148],
  ['Roof on bed','Full roof down','The export cancels the 10.3° slope before inversion. The broad flat roof lies directly on the 180 mm bed. There is no camera bump or split front panel on this part.','168 × 169.81 × 93.58 mm · 10 mm grid',[.87,1,.55],[0,0,47],259],
  ['Adapter only','Flat deck, curved guards','The kit acrylic sits on flat rails. Both 1.4 mm side walls keep wiring inboard of the wheels. Rotate to inspect the four underside M2.5 countersinks.','Ø2.9 through · Ø5.2 × 90° countersink',[-.45,1,.9],[0,49,55],128],
  ['Bench fixings','Retain the kit acrylic','From below: printed carrier, solid insulating plate, two open spacer frames, then the UPS. Four kit screws enter from underneath. Check actual thickness, length and thread engagement before fitting.','86 × 46 mm · 2 mm per layer assumed',[.75,1,.8],[0,52,83],151],
@@ -44,12 +44,12 @@ function layout(){
  bedGrid.visible=view===9;
  const exposed=[3,4,5,6,8,10,11,14].includes(view);
  const motion=+$('rise').value,u=view>=15?0:motion;
- const stage=start=>Math.min(1,Math.max(0,(u-start)/20));
- const slide=-.32*stage(20)+7.32*stage(60),lift=1.5*stage(40)+55*stage(80);
+ const stage=(start,duration=16)=>Math.min(1,Math.max(0,(u-start)/duration));
+ const slide=4*stage(64),lift=62*stage(80,20);
  for(const o of pieces){
   const g=o.userData.g,carrier=['ups','cells','upper','guard','plate','fix','shield','frame1','frame2'].includes(g);
   o.visible=($('arm').checked||g!=='arm')&&!(exposed&&['shell','switch'].includes(g))&&($('guard').checked||g!=='guard');
-  if(view===5)o.visible=['base','plate'].includes(g);
+  if(view===5)o.visible=['base','plate','upsFix','ups','shield','frame1','frame2'].includes(g);
   if(view===8)o.visible=['base','drive','wire'].includes(g);
   if(view===9)o.visible=g==='shell';
   if(view===12||view===17)o.visible=['cradle','cameraFix','camera','usb'].includes(g);
@@ -63,13 +63,13 @@ function layout(){
   if(view===14)o.visible=['boards','cradle','towerFix','base','motor'].includes(g);
   if((view===3||view===16)&&g==='sleeve')o.visible=false;
   if(view===10)o.visible=g==='plate';
-  if(view===11)o.visible=carrier&&g!=='guard';
-  if(g==='guardFix'&&u>=20)o.visible=false;
-  o.position.set(0,0,g==='guardFix'?u*2.4:0);
+  if(view===11)o.visible=carrier&&!['cells','guard'].includes(g);
+  if((g==='guard'&&u>=16)||(g==='cells'&&u>=32)||(g==='guardFix'&&u>=48)||(g==='upsFix'&&u>=64))o.visible=false;
+  o.position.set(0,g==='upsFix'?74*stage(48):0,g==='guardFix'?48*stage(32):0);
   if(view===16&&g==='shell')o.position.z=motion*1.25;
   if(view===16&&g==='switch')o.visible=false;
   o.rotation.set(0,0,0);
-  if(carrier&&u)o.position.set(0,slide,lift);
+  if(carrier&&u)o.position.set(0,slide,lift+(g==='guard'?74*stage(0):g==='cells'?62*stage(16):0));
   o.material.color.set(view===18&&g==='cradle'?0xeeeae2:view===12&&g==='usb'?0xe48234:o.userData.col);
   if(view===20||view===21)o.material.color.set(g==='shell'?0x139991:0x647382);
   if(view===24)o.material.color.set(g==='shell'?0xeeeae2:0x13847f);
@@ -78,9 +78,9 @@ function layout(){
   if(view===11)o.position.z=({fix:-17,plate:0,shield:10,frame1:21,frame2:32})[g]??43;
  }
  $('travel').querySelector('label').textContent=view===16?'Lift shell':view===15?'Pull forward':'Remove carrier';
- $('mm').textContent=view===16?`${(motion*1.25).toFixed(1)} mm`:view===15?`${(motion*.6).toFixed(1)} mm`:u===0?'Seated':u<=20?'Screws out':u<=40?'In '+(-slide).toFixed(2)+' mm':u<=60?'Up '+lift.toFixed(1)+' mm':u<=80?'Back '+(slide+.32).toFixed(1)+' mm':'Up '+lift.toFixed(1)+' mm';render()
+ $('mm').textContent=view===16?`${(motion*1.25).toFixed(1)} mm`:view===15?`${(motion*.6).toFixed(1)} mm`:u===0?'Seated':u<16?'Cover':u<32?'Cells':u<48?'Rear screws':u<64?'Tower screw':u<=80?'Back '+slide.toFixed(1)+' mm':'Up '+lift.toFixed(1)+' mm';render()
 }
-function choose(i){view=i;const v=views[i];$('count').textContent=`${String(i+1).padStart(2,'0')} / ${views.length}  ·  ${v[0]}`;$('title').textContent=v[1];$('desc').textContent=v[2];$('fact').textContent=v[3];Array.from($('views').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('armRow').hidden=![0,1,2,3,7].includes(i);$('arm').checked=i===0;$('guardRow').hidden=![3,4,6].includes(i);$('guard').checked=$('guardRow').hidden;$('travel').hidden=![4,5,6,15,16].includes(i);$('rise').value=i===5?50:i===6?16:i===15||i===16?100:0;layout();reset()}
+function choose(i){view=i;const v=views[i];$('count').textContent=`${String(i+1).padStart(2,'0')} / ${views.length}  ·  ${v[0]}`;$('title').textContent=v[1];$('desc').textContent=v[2];$('fact').textContent=v[3];Array.from($('views').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('armRow').hidden=![0,1,2,3,7].includes(i);$('arm').checked=i===0;$('guardRow').hidden=![3,4,6].includes(i);$('guard').checked=i===4||$('guardRow').hidden;$('travel').hidden=![4,5,6,15,16].includes(i);$('rise').value=i===5?48:i===6?32:i===15||i===16?100:0;layout();reset()}
 async function init(){renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(2,window.devicePixelRatio));scene.add(new T.HemisphereLight(0xffffff,0xcbdde5,1.41));for(const [x,y,z,c,p] of [[-4,-6,9,0xfff6e9,1.92],[5,-2,4,0xdcecff,1.1],[2,5,4,0xe6f4ff,1.25]]){const l=new T.DirectionalLight(c,p);l.position.set(x,y,z);scene.add(l)}
 const meta=__META__,binary=Uint8Array.from(atob('__DATA__'),ch=>ch.charCodeAt(0));const buf=await new Response(new Blob([binary]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();let offset=0;
 for (const [g,col,n,f] of meta){const geo=new T.BufferGeometry(),v=Float32Array.from(new Int16Array(buf,offset,3*n),x=>x/64);offset+=n*6;geo.setAttribute('position',new T.BufferAttribute(v,3));const Type=n<65536?Uint16Array:Uint32Array;const len=f*3*Type.BYTES_PER_ELEMENT;geo.setIndex(new T.BufferAttribute(new Type(buf.slice(offset,offset+len)),1));offset+=len;const mat=new T.MeshStandardMaterial({color:'#'+col,roughness:.64,metalness:.04,flatShading:true,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),o=new T.Mesh(geo,mat);o.userData={g,col:'#'+col};if(['shell','sleeve','cradle','highlight','ups','base','boards','cells'].includes(g))o.add(new T.LineSegments(new T.EdgesGeometry(geo,36),new T.LineBasicMaterial({color:0x122d39,opacity:.27,transparent:true})));scene.add(o);pieces.push(o)}

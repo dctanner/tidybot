@@ -12,7 +12,7 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 | `chassis` | 0 | 0 | 11 |
 | `camera_house` | 0 | 0 | 0 |
 | `camera_base` | 0 | 0 | 0 |
-| `ups_adapter` | 0 | 0 | 6 |
+| `ups_adapter` | 0 | 0 | 4 |
 
 ## body_shell
 
@@ -56,9 +56,7 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 
 | Rule | Severity | Value | Location | Finding |
 |---|---|---|---|---|
-| `bed_bevel` | warn | 7.56 | [87.16, 59.39, 1.18] | 44deg face meets the build plate over 7.6mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 7.56 | [92.84, 59.39, 1.18] | 44deg face meets the build plate over 7.6mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 20.69 | [130.97, 71.85, 0.58] | 45deg face meets the build plate over 20.7mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 20.69 | [44.97, 71.85, 0.58] | 45deg face meets the build plate over 20.7mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 20.69 | [130.97, 117.85, 0.58] | 45deg face meets the build plate over 20.7mm2, which is polish on the first layer |
-| `bed_bevel` | warn | 20.69 | [44.97, 117.85, 0.58] | 45deg face meets the build plate over 20.7mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 20.69 | [130.97, 70.35, 0.58] | 45deg face meets the build plate over 20.7mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 20.69 | [44.97, 70.35, 0.58] | 45deg face meets the build plate over 20.7mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 20.69 | [130.97, 116.35, 0.58] | 45deg face meets the build plate over 20.7mm2, which is polish on the first layer |
+| `bed_bevel` | warn | 20.69 | [44.97, 116.35, 0.58] | 45deg face meets the build plate over 20.7mm2, which is polish on the first layer |

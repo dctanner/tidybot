@@ -54,7 +54,7 @@ class PiHarness(unittest.TestCase):
         nodes = set(guide['steps'][-1]['scene']['nodes'])
         self.assertTrue({'hw_pi5','hw_hat','hw_ddsm_hat','hw_ups','ups_adapter','hw_tower_screw',
                          'camera_base','camera_house','hw_button','hw_barrel','hw_ups_fix',
-                         'hw_gemini_usb','hw_wheel_left','hw_wheel_right','hw_guard_screws',
+                         'hw_gemini_usb','hw_wheel_left','hw_wheel_right','hw_guard_screws','hw_ups_anchor',
                          'hw_lead_left','hw_lead_right'} <= nodes)
         self.assertFalse({'hw_caster_antitip','hw_pack','hw_keeper','hw_fuse','body_front_panel',
                           'gemini_holder','hw_xt60_hat','hw_xt60_ddsm'} & nodes)
@@ -65,7 +65,14 @@ class PiHarness(unittest.TestCase):
         self.assertEqual(guide['parts']['camera_house']['explode'],[0,-62,0])
         tray=guide['steps'][12]['scene']['nodes']['ups_adapter']
         self.assertNotIn('tilt',tray)
-        self.assertEqual([q[1] for q in tray['k'][1:]],[[0,7,1.5],[0,-.32,1.5],[0,-.32,0],[0,0,0]])
+        self.assertEqual([q[1] for q in tray['k']],[[0,4,62],[0,4,0],[0,0,0]])
+        carrier=guide['steps'][12]['scene']['nodes']
+        for part in ('hw_ups','hw_ups_shield','hw_ups_frame1','hw_ups_frame2','hw_ups_fix'):
+            self.assertEqual(carrier[part]['k'],tray['k'])
+        anchor=carrier['hw_ups_anchor']['k']
+        self.assertEqual([q[1] for q in anchor],[[0,74,0],[0,0,0]])
+        self.assertLess(tray['k'][-1][0],anchor[0][0])
+        self.assertLess(anchor[-1][0],carrier['hw_cells']['k'][0][0])
         self.assertEqual(guide['steps'][14]['scene']['nodes']['camera_house']['k'][0][1],[0,-62,0])
         final=guide['steps'][-1]['substeps']
         for view in final[:2]:

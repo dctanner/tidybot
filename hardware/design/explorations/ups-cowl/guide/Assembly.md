@@ -10,7 +10,7 @@ Check the actual boards, connectors, camera and screws. Confirm the chassis sits
 
 - **Base panels:** Keep the solid insulating plate and both open frames supplied with the UPS. From the bottom up: printed carrier, solid acrylic plate, both frames, PCB. No printed stands. Match the 86 × 46 mm hole pattern and the cutouts around the components. Do not modify the acrylic or PCB.
 - **Bench screws:** Use the four included M2.5 countersunk screws from the underside of the loose carrier. The model assumes a Ø5 mm head with a 90° cone. Measure overall length, including the head. The carrier uses about 2.9 mm of reach; confirm sufficient thread engagement without bottoming out. Stop if a screw is too short or the acrylic bows.
-- **Clearances:** The panels are shown as three 2 mm layers, not measured kit dimensions. Verify the lower shield, solder clearances, columns and guard with no live cells. The four screws stay with the carrier for service.
+- **Clearances:** The panels are shown as three 2 mm layers, not measured kit dimensions. Check insulation, solder clearance and column engagement. Leave the battery bays empty and the top cover off. The UPS base, panels and four screws stay on the adapter for installation and service.
 
 ## Ports and leads
 
@@ -34,7 +34,7 @@ The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI
 - **Seat each hub:** Test the KA2.5 × 12 countersunk self-tapping screws in the empty mount. Measure 5 mm projection including the point. Use a slim shaft, at most 4 mm for the final 8 mm. Start all three per side by hand and tighten evenly without pulling a misaligned hub into place.
 - **Route the lead:** Feed the lead from below. Guide it rearward into the open guard. The study leaves 3 mm straight after the fanout, then uses an R14 bend directed 55° rearwards from vertical. Do not force a bend, cut a lead or use the plug to support the UPS. Check the actual mating cable and keep it clear of the tyre.
 - **Bolt to the floor:** Slide each assembly in from outboard. Check the wall ends meet the stationary mounts, then fit two M3 × 12 screws upward per side. Confirm the threads reach through the nylon. Stop for distortion or loose nuts.
-- **Stiffening wall:** Check both 3 mm wall ends and the cable channels on either side. The 10 mm high wall joins the guards. Their two slim rear posts support the UPS ears. Check each lead has slack and is free of the post and bracket.
+- **Stiffening walls:** The forward wall is fused to the tower across 32 mm. The rear wall runs continuously between the two guard posts. Check the junctions for cracks, inspect the chassis for bowing and keep the wheel cables in their open channels. Check the switch lead clears the rear wall.
 - **Check before power:** Turn both wheels by hand with and without the shell. Check clearance to the UPS and verify the front caster sits on the ground. Keep power disconnected.
 
 ## Stack and tower
@@ -52,11 +52,12 @@ The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI
 
 ## Carrier installation
 
-- **Engage:** With the shell off and leads free, keep the tray level. Start about 7 mm back and 1.5 mm above the seats. Feed the tongue through the diamond until the lip clears the inside wall. Lower it onto the two bottom slopes and rear posts. Draw back about 0.3 mm to seat the lip and align the rear holes.
-- **Diamond lock:** The tongue sits directly on the two lower faces of the diamond. The lip hooks behind both edges against the inside wall. Check that the tray sits level and a gentle straight pull meets a stop immediately. Do not force a snap, tilt the board or draw it into place with the screws.
+- **Engage:** With power isolated and the shell off, lower the adapter with the UPS base already bolted on. Keep the cells and cover out. Start 4 mm back, lower level to the rear posts and slide forward until the upright sits flat against the tower. Support the adapter until secured.
+- **UPS anchor:** Drive a single countersunk 3 × 8 mm K30 horizontally from the rear across the empty bays. The axis is 18 mm above the adapter underside. The Ø2.5 × 6.4 mm tower pilot gives 5.2 mm nominal entry. Check the real driver clears all ribs and contacts. Stop if it binds or the head stands proud. Do not pull a misaligned tray into place.
 - **Rear posts:** The UPS is hidden here for visibility. Fasten the two rear ears from above using one K30 3 × 8 per guard. The Ø6.6 mm posts have Ø2.5 × 6.4 mm trial pilots. Check the real head, driver, wall thickness and clearance to the wheel. Avoid repeated tightening into PETG.
 - **Wire guards:** Keep the loom inside both curved side walls on the UPS carrier. Use separate strain relief. Confirm the cable cannot escape around the ends, touch a tyre or cross either screw head. Turn both wheels by hand and check slack at full steering and arm travel with all power disconnected.
-- **Removal:** Disconnect and support the carrier. Remove both rear screws. Nudge the level tray about 0.3 mm towards the tower, lift 1.5 mm to free the lip, then slide back about 7 mm and lift clear. Leave the wheels, panels and four kit screws in place.
+- **Cells and cover:** Only after all three screws are seated, check the fit of the inert cell gauges and top cover. They conceal the horizontal screw. Leave live cells out.
+- **Removal:** Isolate and disconnect. Remove the cover and inert cells first. Support the tray, remove the two rear screws and the horizontal tower screw, slide back 4 mm and lift clear. Keep the UPS base and acrylic attached to the adapter.
 
 ## Shell and rear controls
 
@@ -78,5 +79,5 @@ Support the robot and arm. Follow the official SO-101 follower instructions from
 ## Review
 
 - **Shell off:** Review the Pi supports, tower anchor, rear and side spring windows, camera clamp, cable drop and UPS clearances. The stack and camera remain on the chassis. Check the mount without its cosmetic surround.
-- **Battery side:** Check the UPS hook, both guard screws, cable bends and withdrawal clearance. No live cells. Resolve the insulating board requirement before power.
+- **Battery side:** Before covering the UPS anchor, check the three carrier screws, cable bends and withdrawal clearance. No live cells. Resolve the insulating board requirement before power.
 - **Backplate:** Confirm the finned face sits flush with the surround, both slim button heads are recessed and the vertical slots are clear. Cooling, motion, torque and physical fit remain unverified.

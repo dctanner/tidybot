@@ -26,6 +26,7 @@ def export(dest,gemini=None):
     for j,(x,y) in enumerate(REAR_POINTS):
         add('Guard screw '+str(j+1),self_tapper(x,y,PLATE_TOP,up=False),gold)
     add('Horizontal Gemini tower anchor',tower_screw(),gold)
+    add('Horizontal UPS tower anchor',ups_screw(),gold)
     for n,s in stack_fasteners().items():add(n,s,gold if 'brass' in n else metal)
     for s,side in [(-1,'left'),(1,'right')]:
         add('wheel_mount_'+side,wheel_mount(side),dark)

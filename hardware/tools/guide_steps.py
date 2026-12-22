@@ -18,9 +18,9 @@ CAMERA=['hw_gemini','hw_camera_screws','hw_gemini_usb']
 CASTERS=['hw_caster_support','hw_caster_seats','hw_bolts_caster']
 LEADS=['hw_usb_plugs','lead_usb_hat','lead_servo_arm','lead_ddsm']
 PANELS=['hw_ups_shield','hw_ups_frame1','hw_ups_frame2']
-MODULE=PANELS+['hw_ups','hw_cells','hw_guard','hw_ups_fix']
+MODULE=PANELS+['hw_ups','hw_ups_fix']
 TRAY=['ups_adapter']+MODULE
-UPS=TRAY+['hw_guard_screws']
+UPS=TRAY+['hw_ups_anchor','hw_guard_screws','hw_cells','hw_guard']
 CONTROLS=['hw_button','hw_barrel']
 OPEN=['chassis']+PI+HOLDER+CAMERA+CASTERS+MOUNTS+WHEELS+UPS+LEADS+ARM+ARM_SERVOS
 ASSEMBLY=GUIDE+'/Assembly.md'
@@ -56,13 +56,13 @@ SUBSTEPS={
  10:[('**Check the keys:**',MOUNTS),('**Load the locknuts:**',MOUNTS+['hw_bolts_wheel']),
      ('**Seat each hub:**',MOUNTS+HUBS+HUB_SCREWS),('**Route the lead:**',MOUNTS+HUBS+WHEEL_LEADS),
      ('**Bolt to the floor:**',['chassis']+MOUNTS+WHEELS),('**Check before power:**',MOUNTS+WHEELS),
-     ('**Stiffening wall:**',['chassis']+MOUNTS+WHEEL_LEADS,28)],
+     ('**Stiffening walls:**',['chassis']+MOUNTS+WHEEL_LEADS,28)],
  11:[('**Shoulder:**',['chassis',ARM_SERVOS[0]]),('**Board stack:**',PI),
      ('**Holder:**',PI+HOLDER[:3],130),('**Tower anchor:**',['chassis','camera_base','hw_tower_screw',ARM_SERVOS[0]]+PI+['hw_stack_screw'],169)],
  12:[('**Camera:**',HOLDER+CAMERA[:2],35),('**USB drop:**',['camera_base']+CAMERA,320),('**Other leads:**',PI+LEADS)],
- 13:[('**Engage:**',['chassis']+UPS,35),('**Diamond lock:**',['chassis','ups_adapter'],28),
+ 13:[('**Engage:**',['chassis']+TRAY,35),('**UPS anchor:**',['chassis','ups_adapter','hw_ups_anchor','hw_ups']+PANELS,6),
      ('**Rear posts:**',['chassis','ups_adapter','hw_guard_screws']+WHEEL_LEADS,28),('**Wire guards:**',['ups_adapter']+MOUNTS+HUBS+WHEEL_LEADS+['hw_guard_screws'],36),
-     ('**Removal:**',['chassis']+UPS+HUBS,45)],
+     ('**Cells and cover:**',['chassis']+UPS,30),('**Removal:**',['chassis']+UPS+HUBS,45)],
  14:[('**Vertical drop:**',['body_shell','camera_base']+CAMERA,220),
      ('**Rear clips:**',['body_shell','chassis'],18),('**Side clips:**',['body_shell','chassis'],110),
      ('**Panel holes:**',['body_shell'],0),('**Rear controls:**',['body_shell']+CONTROLS,10)],
@@ -78,7 +78,7 @@ BOM_USE=[
  ('Right-angle USB-C',[12,14,15,18]),('Short USB-A',[4,7,12]),('Externally powered',[18]),
  ('Feetech STS3215',[7,11,12,16]),('Waveshare DDSM210',[7,10,12]),
  ('Waveshare Bus Servo Driver',[4,5,7,11]),('Waveshare DDSM Driver',[4,5,7,11]),
- ('Waveshare UPS Module',[5,6,13,14]),('18650 dummy',[5,6,13]),
+ ('Waveshare UPS Module',[5,6,13,14]),('18650 dummy',[5,13]),
  ('UPS latching push-button',[5,14]),('UPS DC5521 barrel jack',[5,14]),('Caster #2692',[9]),('PETG chalk',[1,2,3])]
 POWER_ITEMS=('Waveshare UPS Module','18650 dummy','UPS latching push-button','UPS DC5521 barrel jack','Waveshare Bus Servo Driver','Waveshare DDSM Driver')
 HARDWARE_USE={
@@ -116,12 +116,14 @@ def motion(i,nodes):
         nodes['hw_camera_screws']['k']=[[1,[0,12,0]],[1.6,[0,0,0]]]
         nodes['hw_gemini_usb']['k']=[[1.65,[-22,0,0]],[2.35,[0,0,0]]]
     if i==13:
-        # A level approach keeps the top of the UPS away from the tower.
-        # After lowering, take up the final 0.32 mm against the inside wall.
+        # Keep the four underside screws in the bench assembly. Insert
+        # the horizontal screw through empty bays before the cells and lid.
         for name in TRAY:
-            nodes[name]['k']=[[0,[0,7,62]],[1.1,[0,7,1.5]],[2,[0,-.32,1.5]],
-                              [2.8,[0,-.32,0]],[3.6,[0,0,0]]]
-        nodes['hw_guard_screws']['k']=[[3.7,[0,0,48]],[4.5,[0,0,0]]]
+            nodes[name]['k']=[[0,[0,4,62]],[1.2,[0,4,0]],[1.8,[0,0,0]]]
+        nodes['hw_ups_anchor']['k']=[[1.9,[0,74,0]],[3.1,[0,0,0]]]
+        nodes['hw_guard_screws']['k']=[[3.2,[0,0,48]],[4,[0,0,0]]]
+        nodes['hw_cells']['k']=[[4.1,[0,0,62]],[5.1,[0,0,0]]]
+        nodes['hw_guard']['k']=[[5.2,[0,0,74]],[6.1,[0,0,0]]]
     if i==14:
         nodes['body_shell']['k']=[[0,[0,0,125]],[1.65,[0,0,0]]]
         nodes['hw_button']['k']=[[1.75,[0,45,0]],[2.55,[0,0,0]]]

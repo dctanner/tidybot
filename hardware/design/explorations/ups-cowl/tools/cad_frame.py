@@ -11,17 +11,7 @@ from cad_pi5 import PI_SEAT
 from cad_hat_mount import PI_LAND,HEAD_POCKET_R,CLEAR_R
 from cad_shoulder import (tower_to_robot,servo_screw_axes,_teardrop_x,cable_notch,
                           truss_windows,housing_reliefs)
-from params import (HOUSING_R,SERVO_FLOOR_Z,CASTER_RECESS_R,TAP_PILOT_R,SERVO_LAND_T)
-
-
-def diamond():
-    """One through opening in the rear wall, not a pair of projecting tabs."""
-    mid=(DIAMOND_TOP+DIAMOND_BOTTOM)/2
-    half=(mid-DIAMOND_BOTTOM)/HOOK_SLOPE
-    profile=[(0,DIAMOND_BOTTOM),(half,mid),(0,DIAMOND_TOP),(-half,mid)]
-    face=b.Face(b.Wire.make_polygon([(x,10,z) for x,z in profile]))
-    tool=b.Solid.extrude(face,(0,23,0))
-    return tool.fillet(.65,tool.edges().filter_by(b.Axis.Y))
+from params import (HOUSING_R,SERVO_FLOOR_Z,CASTER_RECESS_R,TAP_PILOT_R,TAP_HEAD_R,SERVO_LAND_T)
 
 
 def tower():
@@ -37,7 +27,11 @@ def tower():
         rrect_wire(-16.5,16.5,-6.5,17.8,4.,84-DROP)],ruled=True)
     core &= hull_points([(x,y,z) for x in (-30,30) for y,z in
                          [(-18,20),(-18,59),(5,82-DROP),(25,61),(25,20)]])
-    cuts=[core,diamond()]
+    # Back the flat tab seat and blind pilot inside the hollow tower.
+    # Grow inwards on slopes rather than hanging a boss in the cavity.
+    backing=hull_points([(x,y,z) for x in (-7.,7.) for y,z in
+        [(20.3,48.5),(16.8,52.5),(16.8,58.),(11.5,65.),(11.5,72.),(20.3,72.)]])
+    cuts=[core-backing]
     replaced=0
     for window in truss_windows():
         if window.bounding_box().max.Z>=73:continue
@@ -58,8 +52,19 @@ def tower():
 
 
 def wheel_wall():
-    """A short cross-wall joins the two open connector channels."""
-    return box(-41,41,WALL_Y-WALL_T/2,WALL_Y+WALL_T/2,22.8,23.+WALL_H)
+    """Carry the forward cross-wall into the full width of the tower flat."""
+    return (box(-41,41,WALL_Y-WALL_T/2,WALL_Y+WALL_T/2,22.8,23.+WALL_H)
+            +box(-16.,16.,22.3,WALL_Y,22.8,23.+WALL_H))
+
+
+def rear_wall():
+    # Join the existing guard returns. Keep the centre below the push-button
+    # body and its reserved lead path without breaking the wall at floor level.
+    y=REAR_POINTS[1][1]
+    profile=[(-25.,22.8),(25.,22.8),(25.,34.),(23.5,34.),(19.,31.8),
+             (-19.,31.8),(-23.5,34.),(-25.,34.)]
+    face=b.Face(b.Wire.make_polygon([(x,y-3.5,z) for x,z in profile]))
+    return b.Solid.extrude(face,(0,2.2,0))
 
 
 def guard():
@@ -86,6 +91,11 @@ def mounting_eye(x,z):
 
 def carrier_tower():
     out=tower()
+    # Recess only the centre of the pitched rear skin so the tab sits
+    # flush on a vertical face, clear of the acrylic starting at Y23.1.
+    half=UPS_TAB_W/2+.5
+    out-=box(-half,half,UPS_LAND,25.,SEAT_Z-.6,UPS_TAB_TOP+.6)
+    out-=cyl(TAP_PILOT_R,PILOT_DEPTH+1,'y',(0,UPS_LAND-PILOT_DEPTH,UPS_AXIS_Z))
     x,z=GEM_AXIS
     # An inclined foot brings a small vertical land out to the rear PCB
     # rail without a separate post. Stop the pilot before the servo pocket.
@@ -113,24 +123,15 @@ def wire_fence():
     return foot+blade
 
 
-def diamond_hook():
-    # The two lower lip faces seat against the taper INSIDE the wall.
-    # A continuous flat keel supports both parts of the hook on the bed.
-    def beam(bottom,end):
-        foot=(SEAT_Z-bottom)/HOOK_SLOPE
-        top=DIAMOND_TOP-HOOK_LIFT-HOOK_CLEAR
-        half=[(foot,SEAT_Z),(HOOK_HALF,bottom+HOOK_HALF*HOOK_SLOPE),
-              (HOOK_HALF,top-HOOK_HALF*HOOK_SLOPE),(HOOK_CREST,top-HOOK_CREST*HOOK_SLOPE)]
-        profile=half+[(-x,z) for x,z in reversed(half)]
-        face=b.Face(b.Wire.make_polygon([(x,HOOK_TIP,z) for x,z in profile]))
-        return b.Solid.extrude(face,(0,end-HOOK_TIP,0))
-    # Shares both lower slopes with the opening, including through the
-    # thickness of the tower. Clearance above is for the level release.
-    stem=beam(DIAMOND_BOTTOM,UPS_FACE+.2)
-    lip=beam(DIAMOND_BOTTOM-HOOK_GRIP,20.)
-    inside=hull_points([(x,y,z) for z in (50.,63.) for x in (-6.,6.)
-                        for y in (HOOK_TIP-1.,wall_inside(z))])
-    return stem+(lip & inside)
+def ups_upright():
+    """Flat-bottomed integral wall, countersink facing the empty tray."""
+    h=UPS_TAB_W/2
+    tab=box(-h,h,UPS_LAND,UPS_FACE,SEAT_Z,UPS_TAB_TOP)
+    tab=tab.fillet(2.,[e for e in tab.edges().filter_by(b.Axis.Y)
+                       if e.center().Z>UPS_TAB_TOP-.01])
+    hole=cyl(1.7,UPS_GRIP+2,at=(0,0,-UPS_GRIP-1))+countersink(0,0,-UPS_RECESS,up=False)
+    hole+=cyl(TAP_HEAD_R,UPS_RECESS+1,at=(0,0,-UPS_RECESS))
+    return tab-hole.rotate(b.Axis.X,-90).translate((0,UPS_FACE,UPS_AXIS_Z))
 
 
 def ups_adapter():
@@ -138,7 +139,7 @@ def ups_adapter():
     plate=hull_points([(x,v,z) for x in (-47,47) for v,z in
         [(y,SEAT_Z),(29.,SEAT_Z),(29.,53.1),(27.4,PLATE_TOP),(y,PLATE_TOP)]])
     plate+=box(-3.,3.,y,29.,SEAT_Z,PLATE_TOP)
-    plate+=diamond_hook()
+    plate+=ups_upright()
     arm=box(38.,47.,y,80.,SEAT_Z,PLATE_TOP)+wire_fence()
     # Keep the frame corners on the bed without thickening the whole rail.
     arm+=hull_points([(34.,29.,52.),(38.,33.,52.),(38.,29.,52.),
@@ -294,7 +295,7 @@ def chassis():
     caster=rear_caster_boss().translate(CASTER_SHIFT) & box(-30,30,FLOOR_Y,-24,22,36)
     seats=[xf(p,STACK_POSE) for p in pi_supports()]
     rib=guard()
-    body=union([floor,caster,carrier_tower(),*seats,wheel_wall(),rib,rib.mirror(b.Plane.YZ)])
+    body=union([floor,caster,carrier_tower(),*seats,wheel_wall(),rear_wall(),rib,rib.mirror(b.Plane.YZ)])
     cuts=[cyl(CASTER_RECESS_R,8,at=(CASTER_X,CASTER_Y,19.))]
     for x,y in ref.CASTER_PTS:cuts.append(cyl(TAP_PILOT_R,6.8,at=(x+CASTER_X,y+CASTER_SHIFT[1],26)))
     for x,y in PI_HOLES:

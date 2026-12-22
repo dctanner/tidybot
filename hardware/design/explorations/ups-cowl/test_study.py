@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent/'tools'))
 from validate_ups import load
 from service_params import *
 from cad_cowl import nose_y
-from cad_frame import wheel_wall,guard
+from cad_frame import wheel_wall,guard,rear_wall,carrier_tower
 from cad_controls import keepouts
 from cad_fixings import self_tapper
 from cad_locks import SIDE_X, SIDE_THROW, SIDE_BOSS_Y
@@ -95,46 +95,39 @@ class Layout(unittest.TestCase):
 
     def test_tower_anchor_and_release(self):
         self.assertGreater(overlap(self.plate.translate((0,-1.5,0)),self.floor),2.)
-        # The lips are seated already, not several millimetres inside the tower.
-        self.assertGreater(overlap(self.plate.translate((0,.01,0)),self.floor),.04)
-        self.assertGreater(overlap(self.plate.translate((0,0,.35)),self.floor),.07)
-        for y,z in [(0,0),(-.32,0),(-.32,.6),(-.32,1.5),(0,1.5),(1,1.5),
-                    (2,1.5),(3,1.5),(5,1.5),(7,1.5),(7,8),(7,35),(7,65)]:
-            self.assertLess(overlap(ups_travel(self.plate,y,z),self.floor),1e-5)
+        self.assertGreater(overlap(self.plate.translate((0,0,1)),self.floor),1.)
+        for y,z in [(0,0),(.1,0),(1,0),(2,0),(3,0),(4,0),(4,1),(4,5),(4,20),(4,55)]:
+            self.assertLess(overlap(self.plate.translate((0,y,z)),self.floor),1e-5)
+        sweep=box(-46.5,46.5,23.1,83.1,55.,150.)
+        self.assertLess(overlap(sweep,self.plate),1e-5)
+        self.assertLess(overlap(sweep,self.floor),1e-5)
+        self.assertGreater(sweep.distance_to(ups_screw()),.79)
 
-    def test_notch_and_lip(self):
-        self.assertTrue(self.plate.is_inside((0,17.,59.5)))
-        self.assertFalse(self.plate.is_inside((0,16.,55.)))
-        self.assertLess(overlap(self.floor,box(-1.,1.,19.,21.3,52.5,59.5)),1e-5)
-        self.assertLess(overlap(self.floor,box(-5.,5.,22.5,29.,43.,52.)),1e-5)
-        for sign in (-1,1):
-            for x in (1.1,2.,3.,3.9,5.):
-                low,high=51.15+x*1.05,62.9-x*1.05
-                self.assertTrue(self.floor.is_inside((sign*x,20.,low-.05)))
-                self.assertFalse(self.floor.is_inside((sign*x,20.,low+.05)))
-                self.assertTrue(self.floor.is_inside((sign*x,20.,high+.05)))
-                self.assertFalse(self.floor.is_inside((sign*x,20.,high-.05)))
-                if x<4.:
-                    self.assertTrue(self.plate.is_inside((sign*x,20.,low+.05)))
-                    self.assertFalse(self.plate.is_inside((sign*x,20.,low-.05)))
-            # At X±3, the lower edge is Z54.30 and the lip starts at
-            # Z53.35. The two solids meet at Y18.72 at Z53.8.
-            x=sign*3.
-            self.assertTrue(self.plate.is_inside((x,18.71,53.8)))
-            self.assertFalse(self.plate.is_inside((x,18.73,53.8)))
-            self.assertFalse(self.floor.is_inside((x,18.71,53.8)))
-            self.assertTrue(self.floor.is_inside((x,18.73,53.8)))
-        self.assertGreater(overlap(self.plate.translate((0,0,-.01)),
-                                   self.floor & box(-5.,5.,18.,22.,51.,56.)),.14)
-        self.assertTrue(self.plate.is_inside((0,28.,52.05)))
-        self.assertLess(self.plate.volume,8350.)
+    def test_ups_horizontal_anchor(self):
+        screw=ups_screw()
+        self.assertEqual(UPS_AXIS_Z-bounds(self.plate)[0,2],18.)
+        np.testing.assert_allclose(bounds(screw),[[-2.75,14.3,67.25],[2.75,22.3,72.75]],atol=1e-5)
+        self.assertLess(overlap(screw,self.plate),1e-5)
+        self.assertGreater(overlap(screw.translate((0,-.1,0)),self.plate),.5)
+        self.assertAlmostEqual(overlap(screw,self.floor),math.pi*(1.5**2-1.25**2)*5.2,places=4)
+        for gauge,part in [(box(-5.4,5.4,19.5,22.5,52.,66.),self.plate),
+                           (box(-5.4,5.4,17.5,19.5,53.,64.),self.floor)]:
+            self.assertAlmostEqual(overlap(part,gauge),gauge.volume,places=4)
+        driver=cyl(4.,90.,'y',(0.,22.5,70.))
+        for item in [self.floor,self.plate,*[kit_screw(*p) for p in UPS_HOLES]]:
+            self.assertLess(overlap(driver,item),1e-5)
 
-    def test_single_wall_and_open_connector_guards(self):
+    def test_tied_walls_and_open_connector_guards(self):
         rib=box(-41.,41.,24.8,27.8,23.,33.)
         self.assertAlmostEqual(overlap(self.floor,rib),rib.volume,places=4)
+        self.assertGreater(overlap(wheel_wall(),carrier_tower()),180.)
+        for gauge in (box(-15.,15.,22.7,27.7,23.,33.),box(-50.,50.,62.,64.2,23.,31.8)):
+            self.assertAlmostEqual(overlap(self.floor,gauge),gauge.volume,places=4)
+        for control in keepouts().values():self.assertGreater(rear_wall().distance_to(control),1.)
         for side,sign in [('left',-1),('right',1)]:
             channel=guard() if sign>0 else guard().mirror(b.Plane.YZ)
             self.assertGreater(overlap(channel,rib),1.)
+            self.assertGreater(overlap(channel,rear_wall()),30.)
             self.assertEqual(len(channel.solids()),1)
             self.assertGreater(channel.distance_to(dressed_lead(side)),1.)
             self.assertGreater(rotation_reservation(side).distance_to(self.plate),1.)

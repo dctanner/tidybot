@@ -86,6 +86,12 @@ $('#country').onchange = e => {
 // Recheck only the affected assemblies. Keep paid amounts, measured spare
 // counts and progress on the unchanged bolted wheels.
 const mountRevision = G.generated.revision;
+if (P.mountRevision !== mountRevision) {
+  for (const id of ['chassis','ups_adapter']) delete P.printed[id];
+  for (const id of ['G-01','G-04','G-06','G-10','G-11','G-13','G-14','G-18']) delete P.steps[id];
+  delete P.hardware['F-K30'];
+  if (P.mountRevision === 'plain-tower-opening') P.mountRevision = mountRevision;
+}
 if (['slim-gemini-holder','inward-pi-usbc'].includes(P.mountRevision)) {
   delete P.printed.body_shell;
   for (const id of ['G-01','G-04','G-14','G-18']) delete P.steps[id];
@@ -157,7 +163,7 @@ if (['gemini-335-v2-seats','ups-diamond-lock','ups-split-catch','ups-short-recei
     if (!PRINTS.some(p => p.id === id) || ['chassis','gemini_holder','body_shell','body_front_panel'].includes(id)) delete P.printed[id];
   }
   if (!sameWrist) { delete P.printed.wrist_camera_mount; delete P.steps['G-03']; delete P.steps['G-17']; }
-  delete P.hardware['F-K30']; // three caster + one Gemini + two UPS screws
+  delete P.hardware['F-K30']; // three caster + one Gemini + three UPS screws
   delete P.hardware['F-HAT-POST'];
   for (const id of ['G-01','G-04','G-05','G-06','G-07','G-08','G-09','G-11','G-12','G-13','G-14','G-15','G-16','G-18']) delete P.steps[id];
 }
@@ -429,7 +435,7 @@ function renderHome() {
   </div>
   <div class="box warn" style="margin-bottom:14px"><b class="h">Sloped-shell study · unpowered review</b>Use the matching chassis and finned Gemini mount. Check the kit acrylic and screw reach. Do not install live cells, charge or power up. <a href="#/power/review">Read the fit checks and limitations</a>.</div>
   <div class="card home-power"><h2>Review the updated assembly</h2>
-    <a href="#/step/G-08/usb-c">Inward Pi USB-C</a> · <a href="#/step/G-11/stack">15 mm upper stack</a> · <a href="#/step/G-11/holder">Slim Gemini holder</a> · <a href="#/step/G-11/tower-anchor">Gemini anchor</a> · <a href="#/step/G-13/wire-guards">UPS wire guards</a> · <a href="#/step/G-06/countersinks">M2.5 countersinks</a> · <a href="#/step/G-13/hook">UPS diamond lock</a> · <a href="#/step/G-13/posts">Rear posts</a> · <a href="#/step/G-10/wall">Wheel wall</a> · <a href="#/step/G-14/tower">Tower opening</a> · <a href="#/step/G-14/ports">UPS panel holes</a> · <a href="#/step/G-14/rear-clips">Rear shell clips</a> · <a href="#/step/G-14/side-clips">Side shell clips</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
+    <a href="#/step/G-08/usb-c">Inward Pi USB-C</a> · <a href="#/step/G-11/stack">15 mm upper stack</a> · <a href="#/step/G-11/holder">Slim Gemini holder</a> · <a href="#/step/G-11/tower-anchor">Gemini anchor</a> · <a href="#/step/G-13/wire-guards">UPS wire guards</a> · <a href="#/step/G-06/countersinks">M2.5 countersinks</a> · <a href="#/step/G-13/anchor">UPS tower screw</a> · <a href="#/step/G-13/posts">Rear posts</a> · <a href="#/step/G-10/wall">Wheel walls</a> · <a href="#/step/G-14/tower">Tower opening</a> · <a href="#/step/G-14/ports">UPS panel holes</a> · <a href="#/step/G-14/rear-clips">Rear shell clips</a> · <a href="#/step/G-14/side-clips">Side shell clips</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
   </div>
   <div class="card home-power">
     <h2><a href="#/power">Power &amp; operation →</a></h2>
@@ -600,7 +606,7 @@ function renderBuy() {
     <label>Verified spare M3 × 6 horn screws
       <select id="horn-spares">${Array.from({length:horn.qty+1},(_,n)=>`<option ${n===P.hornSpares?'selected':''}>${n}</option>`).join('')}</select>
     </label>
-    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 2 wrist saddle (on hold), 2 Gemini. The caster, tower and UPS use six separate K30 thread-formers, not M3 screws.</p>
+    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 2 wrist saddle (on hold), 2 Gemini. The caster, tower and UPS use seven separate K30 thread-formers, not M3 machine screws.</p>
     <p>Reserve the arm set first. <a href="#/power/review">Measure camera head size and screw projection</a> before counting spares.</p>
     ${partsTable(hw)}
     ${supplied.length ? `<details id="included-parts" open class="box ok"><summary>Included in kits (${supplied.length}) · already checked, no separate order</summary>
@@ -673,8 +679,8 @@ function renderStep(id) {
     ${s.id==='G-11' ? `<a href="${study}11-Low-stack.jpg" target="_blank" rel="noopener"><img src="${study}11-Low-stack.jpg" style="width:100%" alt="20 mm lower and 15 mm upper posts">Enlarge the lower stack</a>` : ''}
     ${s.id==='G-06' ? `<a href="${study}09-UPS-panels.jpg" target="_blank" rel="noopener"><img src="${study}09-UPS-panels.jpg" style="width:100%" alt="Acrylic base panels and underside countersunk screws">Enlarge the kit assembly</a>` : ''}
     ${s.id==='G-10' ? `<a href="${study}08-Wheel-wall.jpg" target="_blank" rel="noopener"><img src="${study}08-Wheel-wall.jpg" style="width:100%" alt="Transverse chassis wall">Enlarge the wheel wall detail</a>` : ''}
-    ${s.id==='G-13' ? `<a href="${study}04-Service.jpg" target="_blank" rel="noopener"><img src="${study}04-Service.jpg" style="width:100%" alt="Cutaway of the lip seated against the inner tower wall">Enlarge the diamond lock section</a> · <a href="${study}UPS-removal.mp4" target="_blank" rel="noopener">Watch removal</a>
-      <a href="${study}03-Adapter.jpg" target="_blank" rel="noopener"><img src="${study}03-Adapter.jpg" style="width:100%" alt="Flat carrier and two rear screws">Enlarge the carrier detail</a>` : ''}
+    ${s.id==='G-13' ? `<a href="${study}04-Service.jpg" target="_blank" rel="noopener"><img src="${study}04-Service.jpg" style="width:100%" alt="Access to the horizontal screw with the UPS base fitted">Enlarge the UPS screw sequence</a> · <a href="${study}UPS-removal.mp4" target="_blank" rel="noopener">Watch removal</a>
+      <a href="${study}03-Adapter.jpg" target="_blank" rel="noopener"><img src="${study}03-Adapter.jpg" style="width:100%" alt="UPS upright and recessed horizontal screw">Enlarge the carrier detail</a>` : ''}
     ${s.id==='G-13' ? `<a href="${study}10-Wire-guards.jpg" target="_blank" rel="noopener"><img src="${study}10-Wire-guards.jpg" style="width:100%" alt="Curved cable guards between the UPS and wheels">Enlarge the wire channels</a>` : ''}
     ${['G-05','G-14'].includes(s.id) ? `<a href="${study}13-Rear-controls.jpg" target="_blank" rel="noopener"><img src="${study}13-Rear-controls.jpg" style="width:100%" alt="Rear shell: Ø7.55 mm jack and Ø11.8 mm push-button">Rear wall dimensions</a> · <a href="#/step/G-14/ports">Holes</a> · <a href="#/step/G-14/controls">Fittings</a>` : ''}
     ${s.id==='G-14' ? `<a href="${study}15-Tower-opening.jpg" target="_blank" rel="noopener"><img src="${study}15-Tower-opening.jpg" style="width:100%" alt="Plain roof opening and the separate cable notch in the chassis tower">Inspect the tower opening</a>` : ''}
@@ -765,9 +771,10 @@ function route() {
     if (b === 'G-11' && view === 'tower-anchor') selectSub(3);
     if (b === 'G-11' && view === 'stack') selectSub(1);
     if (b === 'G-08' && view === 'usb-c') selectSub(2);
-    if (b === 'G-13' && ['hook','rear-anchors'].includes(view)) selectSub(1);
+    if (b === 'G-13' && ['anchor','hook','rear-anchors'].includes(view)) selectSub(1);
     if (b === 'G-13' && view === 'posts') selectSub(2);
     if (b === 'G-13' && view === 'wire-guards') selectSub(3);
+    if (b === 'G-13' && view === 'cover') selectSub(4);
     if (b === 'G-06' && view === 'countersinks') selectSub(1);
     if (b === 'G-10' && view === 'wall') selectSub(6);
   }

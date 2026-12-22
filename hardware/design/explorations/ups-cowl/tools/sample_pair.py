@@ -1,4 +1,4 @@
-"""Cut a 1:1 shell clip or UPS diamond fit pair from the analytic STEP solids.
+"""Cut a 1:1 shell clip or UPS tower screw fit pair from the analytic STEP solids.
 
 From hardware/: .venv-cad/bin/python -B design/explorations/ups-cowl/tools/sample_pair.py /tmp/fit
 The samples do not replace the full-size parts or test overall stiffness.
@@ -8,7 +8,8 @@ import json
 import subprocess
 from pathlib import Path
 from validate_ups import OUT, bounds, load, overlap, sha
-from service_params import ROOT, b, box, np, xf, ups_travel, HOOK_NUDGE, HOOK_LIFT, SLIDE
+from service_params import ROOT, b, box, np, xf, ups_screw, UPS_APPROACH, UPS_GRIP, UPS_RECESS
+from params import TAP_D, TAP_L, TAP_PILOT_R
 from check_step import DEFAULT_CLI
 
 
@@ -27,15 +28,17 @@ def inspect(path):
 def check_tower(sample):
     tray=sample['ups_adapter']
     wall=sample['chassis']
-    travel=([(d,0) for d in np.linspace(0,-HOOK_NUDGE,5)]+
-            [(-HOOK_NUDGE,h) for h in np.linspace(0,HOOK_LIFT,11)]+
-            [(d,HOOK_LIFT) for d in np.linspace(-HOOK_NUDGE,SLIDE,45)])
+    travel=([(d,0) for d in np.linspace(0,UPS_APPROACH,17)]+
+            [(UPS_APPROACH,h) for h in np.linspace(0,28,15)])
     for d,h in travel:
-        if overlap(ups_travel(tray,d,h),wall)>1e-5:
+        if overlap(tray.translate((0,d,h)),wall)>1e-5:
             raise ValueError(f'Blocked at slide {d}, lift {h}')
-    for d,h,limit in [(.01,0,.04),(0,-.01,.14),(0,.35,.07)]:
-        if overlap(ups_travel(tray,d,h),wall)<limit:
-            raise ValueError('Missing diamond seat or inside lip contact')
+    screw=ups_screw()
+    expected=np.pi*((TAP_D/2)**2-TAP_PILOT_R**2)*(TAP_L-UPS_GRIP+UPS_RECESS)
+    if abs(overlap(screw,wall)-expected)>1e-4 or overlap(screw,tray)>1e-5:
+        raise ValueError('Unexpected pilot engagement or head interference')
+    if overlap(screw.translate((0,-.1,0)),tray)<.5:
+        raise ValueError('Missing countersink seat')
 
 
 def export(dest,location):
@@ -44,7 +47,7 @@ def export(dest,location):
     data=json.loads((OUT/'step-manifest.json').read_text())
     side=location=='side'
     if location=='tower':
-        crops={'chassis':box(-22,22,14,31,36,64.4),'ups_adapter':box(-17,17,8,31,48,61)}
+        crops={'chassis':box(-6.9,6.9,11.5,25,50,77),'ups_adapter':box(-17,17,17,31,48,77)}
     else:
         # Include the whole receiver root and the hook. Retain the front
         # corner on the side sample for bed stability.
@@ -56,7 +59,12 @@ def export(dest,location):
         if name not in crops:continue
         filename=dest/(location+'-'+name+'.step')
         pose=np.array(row['bed_from_source'])
-        piece=xf(parts[name] & crops[name],pose)
+        cropped=parts[name] & crops[name]
+        if location=='tower' and name=='chassis':
+            # A sample-only plinth below the interface replaces the missing
+            # tower and floor. No material added in the pilot or seat.
+            cropped+=box(-8,8,10,22,48.5,51.2)
+        piece=xf(cropped,pose)
         if name=='body_shell':
             # Remove the roof at an integral number of 0.2 mm layers. The
             # tapered brace and its complete attachment remain intact.

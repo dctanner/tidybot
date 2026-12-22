@@ -139,11 +139,11 @@ def print_record(p, receipt, bambu_for_part):
         note = 'STEP file in print orientation. The preview is a mesh made from it.'
         if changed:
             notes = dict(
-                chassis='Floor down. Use the matching inward-USB camera base. Inspect all four spring slots, the shifted caster seat, Pi posts and both lower slopes of the diamond.',
+                chassis='Floor down. Inspect the two continuous wheel webs, the tower junction, four spring slots, caster seat, Pi posts and both horizontal tower pilots.',
                 body_shell='Broad exterior roof down. The cable notch is in the chassis tower only. Check the four clip hooks and round rear bores: Ø11.8 mm push-button and Ø7.55 mm DC5521 jack. Classic walls, 15% infill, no brim.',
                 camera_base='PCB lands and full rear edge down. V2.0 only. Trial: no supports, four Arachne walls and 25% infill. Check both 6 mm saddles, the three peaked openings, M3 recesses and 13 vents.',
                 camera_house='Front rim down, fingers rising vertically. Fits over the installed V2.0 camera with 0.42 mm minimum nominal clearance. Check the tapered opening and both clips.',
-                ups_adapter='Flat underside down. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the diamond tongue and four M2.5 countersinks for first-layer spread. Check both lip faces against the inside of the tower.')
+                ups_adapter='Flat underside down. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the upright and its horizontal countersink 18 mm above the bed, plus four M2.5 underside seats.')
             note += ' '+notes[p['id']]
         elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
         elif p['id'].startswith('wheel_mount_'): note += ' Recessed inboard face down, raised stops up. Check the countersinks, both locknut slots and flat foot seats.'
@@ -228,9 +228,12 @@ def build(write=True):
                 sub.update(focus='hw_tower_screw',el=5,hide_context=True)
             if key=='**Pi USB-C:**':
                 sub.update(focus='hw_pi_power',az=32,el=32,hide_context=True)
-            if key=='**Diamond lock:**':
-                sub.update(focus='ups_adapter',el=30,hide_context=True,
-                           detail_box=[[-4,16.5,52],[4,22.7,60.1]],at=1.1)
+            if key=='**UPS anchor:**':
+                sub.update(focus='hw_ups_anchor',el=17,hide_context=True,
+                           detail_box=[[-9,12,55],[9,31,78]],at=3.1)
+            if key=='**Stiffening walls:**':
+                sub.update(focus='chassis',el=55,hide_context=True,
+                           detail_box=[[-54,0,20],[54,75,53]])
             if key=='**Bench screws:**':
                 sub.update(focus='hw_ups_fix',el=-55,hide_context=True)
             if key=='**Rear posts:**':
@@ -290,7 +293,7 @@ def build(write=True):
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
                 hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
-                revision='plain-tower-opening',arm_pose=assembly['pose']),
+                revision='ups-tower-screw',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],

@@ -49,7 +49,7 @@ def existing_review():
 
 
 def module():
-    # The four module fasteners stay with the adapter during service.
+    # The base, panels and four lower screws travel with the adapter.
     for i,panel in enumerate(lower_panels()):
         add('shield' if not i else f'frame{i}','Kit acrylic layer '+str(i+1),
             'carbon' if i!=1 else 'nickel',panel)
@@ -63,8 +63,7 @@ def module():
         add('cells','18650 envelope','cell',pin(0,v,seat+11.65,9.22,65,'x'))
         for s in (-1,1):
             add('cells','Contact','nickel',pin(s*34.15,v,seat+11.65,6.25,3.35,'x'))
-        for s in (-1,1):
-            add('ups','Moulded separator','dark',block(0,v+s*9.75,seat+5.2,75.2,.7,9.6))
+        # No measured empty-bay separator geometry is available.
         add('cells','Cell end','ink',pin(-28 if i==0 else 28,v,seat+11.65,9.25,2,'x'))
     for x,a in UPS_HOLES:
         add('ups','Mounting pad','brass',pin(x,a,seat+.025,2.95,.05)-pin(x,a,seat,1.55,.8))
@@ -90,6 +89,11 @@ def anchor_display():
     y=GEM_FACE-GEM_GRIP
     recess=block(x,y,z,3.5,1.35,.78)+block(x,y,z,.78,1.35,3.5)
     return tower_screw()-recess
+
+
+def ups_anchor_display():
+    y=UPS_FACE-UPS_RECESS
+    return ups_screw()-(block(0,y,UPS_AXIS_Z,3.5,1.35,.78)+block(0,y,UPS_AXIS_Z,.78,1.35,3.5))
 
 
 def guard_screw(x,y):
@@ -140,6 +144,7 @@ def design(source=False):
     add('usb','Slim right angle USB-C and lead','carbon',elbow())
     add('base','chassis','chalk',shapes['chassis'])
     add('plate','ups_adapter','teal',shapes['ups_adapter'])
+    add('upsFix','Horizontal UPS tower screw','brass',ups_anchor_display())
     for x,y in REAR_POINTS:
         add('guardFix','Rear guard post screw','brass',guard_screw(x,y))
     for side in ('left','right'):

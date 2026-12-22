@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "a5c0e2ae038bd943e46a027b3649abd0f624b0fad4416ca0782e54aca2386929",
+  "manifest_sha256": "d6fddd6acda713e8d77056deef07dcb6f322d0d53428b5556a1803af57c05d28",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -16,11 +16,13 @@
   ],
   "wall_mm": 2.05,
   "radial_play_mm": 0.45,
-  "wheel_wall_cm3": 2.5092,
-  "adapter_cm3": 8.316067157482573,
+  "wheel_wall_cm3": 3.3251999999999993,
+  "rear_web_cm3": 1.0263000000000004,
+  "adapter_cm3": 8.742225606968091,
   "main_braces_cm3": 16.807405264495536,
   "limitations": [
     "No proof of insulation, torque, cable flex, current capacity or cooling. Manufacturer requires acrylic insulating board.",
+    "Empty-bay driver access uses an illustrative holder floor. Confirm actual ribs, screw access, pillar engagement and stiffness physically. No load rating inferred.",
     "Rear and side snap contact is a geometric allowance only. Check release, retention, wear and spring recovery on prints.",
     "15 mm upper tier reported dry-fit by owner. Side-exit first-turn allowances are not measured cable routes.",
     "Rearward dressed motor leads are constant-length design envelopes. Check the real four-wire bend, plug access and continuation before assembly.",
@@ -289,7 +291,7 @@
     {
       "check": "UPS button reserve / chassis",
       "ok": true,
-      "gap_mm": 5.8071
+      "gap_mm": 1.2
     },
     {
       "check": "negative: remove before shell lift / UPS button reserve",
@@ -303,7 +305,7 @@
     {
       "check": "DC jack reserve / chassis",
       "ok": true,
-      "gap_mm": 9.8071
+      "gap_mm": 5.2
     },
     {
       "check": "negative: remove before shell lift / DC jack reserve",
@@ -636,6 +638,11 @@
       "gap_mm": 3.2263
     },
     {
+      "check": "left lead to rear wall",
+      "ok": true,
+      "gap_mm": 5.9567
+    },
+    {
       "check": "left angled lead to wheel bracket",
       "ok": true,
       "gap_mm": 0.7863
@@ -768,6 +775,11 @@
       "gap_mm": 3.2258
     },
     {
+      "check": "right lead to rear wall",
+      "ok": true,
+      "gap_mm": 5.9567
+    },
+    {
       "check": "right angled lead to wheel bracket",
       "ok": true,
       "gap_mm": 0.7868
@@ -890,58 +902,123 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "no support ledge under front rail",
+      "check": "forward wall to tower",
+      "ok": true
+    },
+    {
+      "check": "rear continuous web",
+      "ok": true
+    },
+    {
+      "check": "UPS button reserve / rear wall",
+      "ok": true,
+      "gap_mm": 1.2
+    },
+    {
+      "check": "DC jack reserve / rear wall",
+      "ok": true,
+      "gap_mm": 5.2
+    },
+    {
+      "check": "UPS horizontal head and shank / adapter",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "negative: horizontal pull jams immediately",
+      "check": "UPS countersink stops head",
       "ok": true
     },
     {
-      "check": "negative: lift without first unloading lip",
+      "check": "UPS horizontal thread engagement",
+      "ok": true,
+      "height_above_base_mm": 18.0,
+      "entry_mm": 5.2,
+      "tip_margin_mm": 1.2000000000000002
+    },
+    {
+      "check": "UPS flat seat around pilot",
       "ok": true
     },
     {
-      "check": "diamond centre through wall",
+      "check": "UPS pilot to full depth",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "diamond seat -1 supports tongue",
-      "ok": true,
-      "contact_mm2": 11.0007
-    },
-    {
-      "check": "lip -1 grips inside wall at rest",
-      "ok": true,
-      "contact_mm2": 2.61416
-    },
-    {
-      "check": "negative: downward load stops on flank -1",
+      "check": "UPS pilot surrounded and blind",
       "ok": true
     },
     {
-      "check": "negative: pull catches diamond flank -1",
-      "ok": true
-    },
-    {
-      "check": "diamond seat 1 supports tongue",
+      "check": "UPS horizontal driver / chassis",
       "ok": true,
-      "contact_mm2": 11.0007
+      "overlap_mm3": 0.0
     },
     {
-      "check": "lip 1 grips inside wall at rest",
+      "check": "UPS horizontal driver / ups_adapter",
       "ok": true,
-      "contact_mm2": 2.61416
+      "overlap_mm3": 0.0
     },
     {
-      "check": "negative: downward load stops on flank 1",
+      "check": "UPS horizontal driver / lift servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "UPS horizontal driver / lower panels",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "horizontal driver / illustrative empty bay floor",
+      "ok": true,
+      "gap_mm": 1.4
+    },
+    {
+      "check": "horizontal driver / end stop -1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "horizontal driver / end stop 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "negative: cell -1 blocks horizontal driver",
       "ok": true
     },
     {
-      "check": "negative: pull catches diamond flank 1",
+      "check": "negative: cell 0 blocks horizontal driver",
       "ok": true
+    },
+    {
+      "check": "negative: cell 1 blocks horizontal driver",
+      "ok": true
+    },
+    {
+      "check": "UPS horizontal fastener / UPS",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "UPS horizontal fastener / lower panels",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "UPS horizontal fastener / upper guard",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "UPS horizontal fastener / lift servo",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "UPS horizontal fastener / body_shell",
+      "ok": true,
+      "overlap_mm3": 0.0
     },
     {
       "check": "guard countersink -51.25",
@@ -1056,322 +1133,142 @@
       "ok": true
     },
     {
-      "check": "withdraw 0 lift 0 / chassis",
+      "check": "kit / UPS screw",
+      "ok": true,
+      "gap_mm": 0.8
+    },
+    {
+      "check": "withdraw tray and base 0 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw 0 lift 0 / lift servo",
+      "check": "withdraw tray and base 0.25 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.08 lift 0 / chassis",
+      "check": "withdraw tray and base 0.5 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.08 lift 0 / lift servo",
+      "check": "withdraw tray and base 0.75 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.16 lift 0 / chassis",
+      "check": "withdraw tray and base 1 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.16 lift 0 / lift servo",
+      "check": "withdraw tray and base 1.25 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.24 lift 0 / chassis",
+      "check": "withdraw tray and base 1.5 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.24 lift 0 / lift servo",
+      "check": "withdraw tray and base 1.75 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0 / chassis",
+      "check": "withdraw tray and base 2 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0 / lift servo",
+      "check": "withdraw tray and base 2.25 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0.15 / chassis",
+      "check": "withdraw tray and base 2.5 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0.15 / lift servo",
+      "check": "withdraw tray and base 2.75 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0.3 / chassis",
+      "check": "withdraw tray and base 3 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0.3 / lift servo",
+      "check": "withdraw tray and base 3.25 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0.45 / chassis",
+      "check": "withdraw tray and base 3.5 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0.45 / lift servo",
+      "check": "withdraw tray and base 3.75 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0.6 / chassis",
+      "check": "withdraw tray and base 4 lift 0 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0.6 / lift servo",
+      "check": "withdraw tray and base 4 lift 1 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0.75 / chassis",
+      "check": "withdraw tray and base 4 lift 2 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0.75 / lift servo",
+      "check": "withdraw tray and base 4 lift 3 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0.9 / chassis",
+      "check": "withdraw tray and base 4 lift 5 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 0.9 / lift servo",
+      "check": "withdraw tray and base 4 lift 8 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 1.05 / chassis",
+      "check": "withdraw tray and base 4 lift 12 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 1.05 / lift servo",
+      "check": "withdraw tray and base 4 lift 18 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 1.2 / chassis",
+      "check": "withdraw tray and base 4 lift 25 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 1.2 / lift servo",
+      "check": "withdraw tray and base 4 lift 35 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "withdraw -0.32 lift 1.35 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw -0.32 lift 1.35 / lift servo",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw -0.32 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw -0.32 lift 1.5 / lift servo",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 0.046 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 0.046 lift 1.5 / lift servo",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 0.412 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 0.412 lift 1.5 / lift servo",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 0.778 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 0.778 lift 1.5 / lift servo",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 1.144 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 1.144 lift 1.5 / lift servo",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 1.51 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 1.51 lift 1.5 / lift servo",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 1.876 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 2.242 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 2.608 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 2.974 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 3.34 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 3.706 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 4.072 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 4.438 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 4.804 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 5.17 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 5.536 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 5.902 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 6.268 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 6.634 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 7 lift 1.5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 7 lift 2 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 7 lift 3 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 7 lift 5 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 7 lift 8 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 7 lift 12 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 7 lift 18 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 7 lift 25 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 7 lift 35 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "withdraw 7 lift 50 / chassis",
+      "check": "withdraw tray and base 4 lift 50 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },

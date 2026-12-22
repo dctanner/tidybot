@@ -174,6 +174,8 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
                   'Supplied with UPS Module 3S. Indicative body only; verify nut access and lead routing.')
     purchased('hw_tower_screw','Horizontal Gemini anchor · K30 × 8','F-K30',
               [(review.anchor_display(),BRASS)],(0,-36,0))
+    purchased('hw_ups_anchor','Horizontal UPS anchor · K30 × 8','F-K30',
+              [(review.ups_anchor_display(),BRASS)],(0,74,0))
     purchased('hw_guard_screws','Two slim rear post screws · K30 × 8','F-K30',
               [(review.guard_screw(x,y),BRASS) for x,y in P.REAR_POINTS],(0,0,48))
     for side,sign in [('left',-1),('right',1)]:

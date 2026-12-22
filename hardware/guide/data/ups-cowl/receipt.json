@@ -2,16 +2,16 @@
  "inputs": {
   "cad/generated/current-model/exports/gemini-level-assembly/assembly.glb": "2367ce8913cbe9fa1002559dcd3c4a0cc6c57ecd82d4b0369906f0dbaeefe501",
   "cad/generated/hardware/hardware.glb": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
-  "design/explorations/ups-cowl/review.py": "6d5e6cb9ac283afead608df2087d121b96f58681db2d00695d3ae668886e11f8",
-  "tools/guide_steps.py": "3df423a26fb198777f23b4facf8ce2708621372219bf19eef6578038be681bb6",
-  "tools/guide_study.py": "876f27e00f81bc4c706c82539e11ea9b4c7ff116ad0cd2907b49e93dee241f8e",
+  "design/explorations/ups-cowl/review.py": "b31aed8e29e271380798b7224dcaffa31595d655cf446be1b3569480380d159e",
+  "tools/guide_steps.py": "af2eaf44583d7cefdacbf098a00eafef7184ec846acbb2f09575c04129062102",
+  "tools/guide_study.py": "4e6692292662e4068f47efe20ade8d2fb391b7237507e99ad472f9e70f58d462",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "a5c0e2ae038bd943e46a027b3649abd0f624b0fad4416ca0782e54aca2386929",
+ "manifest_sha256": "d6fddd6acda713e8d77056deef07dcb6f322d0d53428b5556a1803af57c05d28",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "cf45a66a9ab05d3477a6bf222c6d2fb724d3b0bbe24ad419b574f1cdb3d71e57"
+   "sha256": "732a8e0bb54dfb622d769d72c3845e3f93fc058621d3fdd62eff2b5a46df65e9"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
@@ -30,17 +30,17 @@
   },
   "guide/data/ups-cowl/chassis.stl": {
    "frame": "bed",
-   "sha256": "96280e11a5746bef424637da10c634778c77e1b848bfe4da52fd8c6c255401c3",
-   "source": "8a5f7740ce21edcc1eff9a8cc1b9df60ae485831d6089530b2dbc280912ea740"
+   "sha256": "73c999016934d0344331e04c6272668c33359b2d684f84bf28b315e34642ed33",
+   "source": "3f3a2fdb460be9fa223ed1cb715e64a9ac0e6d70904812b756edb921891db968"
   },
   "guide/data/ups-cowl/hardware.glb": {
    "frame": "robot",
-   "sha256": "85fac614613236deb85585a5733322b9a57a7bba62b9199dbc2c7877f57b4704"
+   "sha256": "6616c19e1c747ef4b5643d902a641b53b6fc1aad078c752abce97b5e4b2d5749"
   },
   "guide/data/ups-cowl/ups_adapter.stl": {
    "frame": "bed",
-   "sha256": "455d06d06a75b13847dd669ba785514700ea91c54db7a9a15658a37d00533c57",
-   "source": "a354442e8bd1946874818cbd2caefad958e8a2b1fb58a5a91813288f7a6862da"
+   "sha256": "0c19a3d28abb2331a69b9017afbf4108f796df970f660e3ded300b2af969c7d9",
+   "source": "59f09a12eb4a69bb67a76c8094be683d49421ac070dd2ceacc69f9c73091de02"
   }
  },
  "parts": {
@@ -2512,6 +2512,65 @@
     ]
    ]
   },
+  "hw_ups_anchor": {
+   "approx": "Illustrative envelope only. Check actual hardware before fitting.",
+   "bb": [
+    [
+     -2.75,
+     14.3,
+     67.25
+    ],
+    [
+     2.75,
+     22.3,
+     72.75
+    ]
+   ],
+   "bom": "F-K30",
+   "c": [
+    0.0,
+    18.3,
+    70.0
+   ],
+   "color": "",
+   "explode": [
+    0,
+    74,
+    0
+   ],
+   "kind": "purchased",
+   "label": "Horizontal UPS anchor \u00b7 K30 \u00d7 8",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
   "hw_ups_fix": {
    "approx": "Kit allowance only. Measure panel thickness, screw length and engagement. No live cells or power.",
    "bb": [
@@ -3166,7 +3225,7 @@
    "bb": [
     [
      -54.75,
-     16.5,
+     19.5,
      52.0
     ],
     [
@@ -3177,7 +3236,7 @@
    ],
    "c": [
     0.0,
-    48.25,
+    49.75,
     63.99957
    ],
    "color": "chalk",
