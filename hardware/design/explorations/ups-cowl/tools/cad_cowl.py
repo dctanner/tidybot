@@ -1,7 +1,7 @@
 """One-piece roof-down shell, straight sloping front and an independent sleeve."""
 from functools import lru_cache
 from service_params import *
-from cad_gemini_fit import STATIONS,loft,opening
+from cad_gemini_fit import STATIONS,loft,opening,lower_cam,side_cam
 from cad_shell import _boss
 from cad_locks import shell_hooks
 from cad_shoulder import tower_to_robot
@@ -54,11 +54,7 @@ def snap_finger():
     # Long insertion ramp, short pull-off ramp. The free end spreads
     # outwards under the camera and seats in the concealed cheek recess.
     a=LATCH_ROOT
-    nose=LATCH_X-LATCH_THROW
-    path=[(a,SILL_END-.4),(a,-48.9),(nose,-47.65),(nose,-47.05),
-          (a,-44.45),(a+LATCH_WIDTH,-44.45),(a+LATCH_WIDTH,SILL_END-.4)]
-    wire=b.Wire.make_polygon([(x,y,TRIM_BOTTOM) for x,y in path])
-    return b.Solid.extrude(b.Face(wire),(0,0,COWL_WALL))
+    return box(a,a+LATCH_WIDTH,SILL_END-.4,-44.45,TRIM_BOTTOM,TRIM_BOTTOM+COWL_WALL)+lower_cam()
 
 
 def camera_house():
@@ -67,8 +63,10 @@ def camera_house():
     body=loft(STATIONS,COWL_OFFSET,'outer')-opening()
     finger=snap_finger()
     body+=finger+finger.mirror(b.Plane.YZ)
+    catch=side_cam()
+    body+=catch+catch.mirror(b.Plane.YZ)
     roots=[e for e in body.edges().filter_by(b.Axis.Z)
-           if abs(e.center().Y-SILL_END)<1e-5 and 28.<abs(e.center().X)<31.]
+           if abs(e.center().Y-SILL_END)<1e-5 and 28.<abs(e.center().X)<32.]
     if len(roots)!=4:raise ValueError('Missing trim clip root')
     return body.solids()[0].fillet(.6,roots)
 

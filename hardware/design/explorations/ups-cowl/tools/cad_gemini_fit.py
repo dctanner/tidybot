@@ -61,6 +61,28 @@ def back_panel(y0,y1):
     return loft([(y0,12.50,1.),(y1,12.50,1.)],CAM_PLAY-BACK_PLAY,'open')
 
 
+def lower_cam():
+    """Shared tooth and receiver. Sloped top locks the finger onto its shelf."""
+    nose=LATCH_X-LATCH_THROW
+    wire=b.Wire.make_polygon([(x,y,TRIM_BOTTOM) for x,y in
+        [(LATCH_ROOT,-48.9),(nose,-47.65),(nose,-46.45),(LATCH_ROOT,-44.45)]])
+    cam=b.Solid.extrude(b.Face(wire),(0,0,COWL_WALL))
+    bevel=hull_points([(x,y,z) for y in (-50.,-43.) for x,z in
+        [(nose,TRIM_BOTTOM),(LATCH_ROOT,TRIM_BOTTOM),
+         (LATCH_ROOT,TRIM_BOTTOM+1.05+LATCH_ROOT-nose),(nose,TRIM_BOTTOM+1.05)]])
+    return cam & bevel
+
+
+def side_cam():
+    """One concealed rear detent and its matching backplate impression."""
+    x0=SIDE_SNAP_X-SIDE_SNAP_THROW
+    # The two bevels locate vertically. A longer ramp faces the rear so the
+    # trim slides on from the front and cams back off without a release hole.
+    return hull_points([(x0+d,POST_BACK-y,SIDE_SNAP_Z+sign*(SIDE_SNAP_HEIGHT/2+d))
+                        for d in (0.,.87) for y in (4.42+d,1.78-2*d)
+                        for sign in (-1,1)])
+
+
 def display_camera():
     # Public illustration / secondary fit gauge. The actual checks on the
     # camera solids are in validate_orbbec.py. Keep the underside clear of

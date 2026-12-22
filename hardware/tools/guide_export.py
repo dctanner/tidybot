@@ -29,7 +29,7 @@ GUIDE_INPUTS = ['cad/current-consumers.json', 'tools/textcad_paths.py', 'tools/g
                 'tools/guide_validate.py', 'guide/app.js', 'guide/index.html', 'guide/app.css', 'guide/serve.py',
                 'guide/wrist-mount.png', 'guide/wheel-mount.png','cad/bambu/profiles.json',
                 'cad/bambu/process/tidybot_shell_petg.json',study.STUDY+'/cad/generated/mechanical-review.json',
-                study.STUDY+'/01-One-piece-shell.jpg',study.STUDY+'/Fit-surround.mp4',study.STUDY+'/02-Layout.jpg',study.STUDY+'/07-Tower-anchor.jpg',
+                study.STUDY+'/01-One-piece-shell.jpg',study.STUDY+'/Fit-surround.mp4',study.STUDY+'/02-Layout.jpg',study.STUDY+'/06-Camera-house.jpg',study.STUDY+'/07-Tower-anchor.jpg',
                 study.STUDY+'/03-Adapter.jpg',study.STUDY+'/04-Service.jpg',study.STUDY+'/08-Wheel-wall.jpg',study.STUDY+'/09-UPS-panels.jpg',
                 study.STUDY+'/10-Wire-guards.jpg',study.STUDY+'/11-Low-stack.jpg',study.STUDY+'/UPS-removal.mp4',
                 study.STUDY+'/12-Rear-clips.jpg',study.STUDY+'/Rear-clip.mp4',
@@ -141,8 +141,8 @@ def print_record(p, receipt, bambu_for_part):
             notes = dict(
                 chassis='Floor down. Inspect the two continuous wheel webs, the tower junction, four spring slots, caster seat, Pi posts and both horizontal tower pilots.',
                 body_shell='Broad exterior roof down. The cable notch is in the chassis tower only. Check the four clip hooks and round rear bores: Ø11.8 mm push-button and Ø7.55 mm DC5521 jack. Classic walls, 15% infill, no brim.',
-                camera_base='PCB lands and full rear edge down. V2.0 only. Trial: no supports, four Arachne walls and 25% infill. Check both 6 mm saddles, the three peaked openings, M3 recesses and 13 vents.',
-                camera_house='Front rim down, fingers rising vertically. Fits over the installed V2.0 camera with 0.42 mm minimum nominal clearance. Check the tapered opening and both clips.',
+                camera_base='PCB lands and full rear edge down. V2.0 only. Trial: no supports, four Arachne walls and 25% infill. Check the shaped saddle pockets, front stops, side sockets, M3 recesses and 13 vents.',
+                camera_house='Front rim down. Gemini 335 V2.0 only. Inspect the two 2.25 mm lower fingers and both inside rear catches. Dry-fit on the matching holder before installing the camera.',
                 ups_adapter='Flat underside down. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the upright and its horizontal countersink 18 mm above the bed, plus four M2.5 underside seats.')
             note += ' '+notes[p['id']]
         elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
@@ -226,6 +226,9 @@ def build(write=True):
             sub = dict(title=sub_title, html=sub_html, nodes=list(shown), az=view[0] if view else None)
             if key=='**Tower anchor:**':
                 sub.update(focus='hw_tower_screw',el=5,hide_context=True)
+            if key=='**Clip guides:**':
+                sub.update(focus='camera_house',az=15,el=-54,hide_context=True,at=0.,
+                           detail_box=[[-47.5,-70.3,87.],[47.5,-33.95,117.]])
             if key=='**Pi USB-C:**':
                 sub.update(focus='hw_pi_power',az=32,el=32,hide_context=True)
             if key=='**UPS anchor:**':
@@ -293,7 +296,7 @@ def build(write=True):
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
                 hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
-                revision='ups-tower-screw',arm_pose=assembly['pose']),
+                revision='gemini-four-clips',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],

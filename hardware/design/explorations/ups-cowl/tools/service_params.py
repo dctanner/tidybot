@@ -107,7 +107,12 @@ SILL_END=-61.5
 LATCH_X=28.5
 LATCH_THROW=.45
 LATCH_ROOT=28.9
-LATCH_WIDTH=1.55
+LATCH_WIDTH=2.25
+SIDE_SNAP_X=CAM_WIDTH/2+CAM_PLAY-BACK_PLAY
+SIDE_SNAP_THROW=.33
+SIDE_SNAP_Z=95.6
+SIDE_SNAP_HEIGHT=4.5
+SIDE_EAR_DEPTH=5.95
 # Orbbec V2.0: front Z=11.35 to the side receptacle centre Z=-13.645.
 # Native +Y is up; the socket is on the -X step (not the rear screw face).
 PORT_DEPTH=24.995

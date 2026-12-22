@@ -15,7 +15,7 @@ from OCP.TopExp import TopExp_Explorer
 from validate_ups import OUT, bounds, load, overlap, sha
 from service_params import (BACK, CAM_FACE, CAM_Z, CAM_SCREWS, PORT_X, PORT_Y,
                             ROOT, b, box, camera_button, cyl, elbow, move, np, xf)
-from cad_gemini_fit import opening,STATIONS
+from cad_gemini_fit import opening,STATIONS,side_cam
 from OCP.IntCurvesFace import IntCurvesFace_ShapeIntersector
 from OCP.gp import gp_Pnt,gp_Lin,gp_Dir
 
@@ -84,7 +84,19 @@ def report(path):
         travel=t1-t
         add(f'nested opening Y{y} to {y1}',y1>y and h1>=h and travel>=0 and
             h1-h+3.16*travel-3.05*travel>=0)
-    clear('uninterrupted V2 trim opening',opening() & box(-60,60,-80,-30,89.06,130),trim)
+    detent=side_cam()
+    open_above=opening() & box(-60,60,-80,-30,89.06,130)
+    clear('only rear detents inside V2 trim opening',
+          open_above-detent-detent.mirror(b.Plane.YZ),trim)
+    # Bound the actual detents through the full slide. Their motion is
+    # parallel to Y; outward flex only increases housing clearance.
+    for sign in (-1,1):
+        tip=trim & open_above & box(*sorted((sign*44.,sign*46.)),-40.,-33.,92.,99.)
+        low,high=bounds(tip)
+        sweep=box(low[0],high[0],low[1]-60.,high[1],low[2],high[2])
+        for label,obj,limit in [('camera',b.Compound(children=solids),.4),('elbow',plug,1.)]:
+            gap=sweep.distance_to(obj)
+            add(f'rear detent {sign} continuous slide / {label}',gap>=limit,gap_mm=round(gap,5))
     add('fingers below camera',lo[2]-89.06>.4,gap_mm=round(lo[2]-89.06,5))
     inset=opening(.05)
     for i,s in enumerate(solids):
@@ -147,11 +159,9 @@ def report(path):
         add(f'rigid seat X{centre}',gap<.001 and -61.25<a.Y<-45.5,gap_mm=round(gap,6),at_mm=list(a))
         cradle=scanner(seat)
         gaps=[]
-        # Stay on the load-bearing width. Beyond |X|=27.35 the outer
-        # corner has a deliberate interruption for the moving clip nose.
+        # The shaped pocket is below the saddle, leaving its full width.
         for u in (22.6,24.,25.5,27.2,28.4):
             for y in np.linspace(-61.23,-45.52,41):
-                if u>27.35 and y>=-48.65:continue
                 start=(np.sign(x)*u,y,85.)
                 gaps.append(min(trace(sensor,start,(0,0,1)))-min(trace(cradle,start,(0,0,1))))
         add(f'saddle sweep X{centre}',min(gaps)>=-1.e-5 and max(gaps)<.01,

@@ -1,7 +1,7 @@
 """Front stack, flush shoulder and independent removable UPS carrier."""
 import build123d as b
 from service_params import *
-from cad_gemini_fit import back_panel
+from cad_gemini_fit import back_panel,lower_cam,side_cam
 from cad_custom import rear_caster_boss
 from cad_wheels import wheel_floor_relief,FOOT_Y,FOOT_X
 from cad_locks import SIDE_X,SIDE_BOSS_Y
@@ -169,6 +169,14 @@ def vent_back():
     # The full back now starts on the same bed plane as the four PCB
     # lands. The three pitched openings replace the 26 mm flat bridge.
     panel=back_panel(front,POST_BACK)+box(-w,w,front,POST_BACK,BEARING,CAM_Z)
+    # Locally thicken the outer posts towards the camera, preserving the
+    # flush rear edge and all thirteen air passages. Ramp up from the web.
+    tip=POST_BACK-SIDE_EAR_DEPTH
+    ear=hull_points([(x,y,z) for x in (42.45,w) for y,z in
+        [(front+.2,87.5),(tip,91.5),(tip,100.),(front+.2,100.)]])
+    cam=side_cam()
+    panel+=ear+ear.mirror(b.Plane.YZ)
+    panel-=cam+cam.mirror(b.Plane.YZ)
     for x in ARCH_CENTRES:
         outline=[(-4.75,BACK_SILL),(4.75,BACK_SILL),(4.75,88.05),
                  (0.,93.05),(-4.75,88.05)]
@@ -232,10 +240,12 @@ def camera_base():
         outline=b.Wire.combine([saddle]+[b.Edge.make_line(a,c) for i,(a,c) in
             enumerate(zip(points,points[1:]+points[:1])) if i!=len(profile)-1])[0]
         leg=b.Solid.extrude(b.Face(outline),(SADDLE_WIDTH,0,0))
-        shelf=hull_points([(a,y,z) for y in (-55.,-42.) for a,z in
-                           [(28.,87.7-DROP),(31.4,91.4-DROP),(31.4,TRIM_BOTTOM-.25),(28.,TRIM_BOTTOM-.25)]])
-        relief=box(27.35,32.,-48.65,-44.,TRIM_BOTTOM-.25,CAM_BOTTOM+1.5)
-        rib=(leg+shelf)-relief
+        # Support the full nose and adjoining beam, not the free spring span.
+        shelf=hull_points([(a,y,z) for y in (-51.6,-44.15) for a,z in
+                           [(28.,82.),(31.65,86.),(31.65,TRIM_BOTTOM),(28.,TRIM_BOTTOM)]])
+        # Stop the surround on the front sill, not on the camera itself.
+        stop=box(22.5,27.,SILL_END,toe+.4,84.2,89.35)
+        rib=(leg+shelf+stop)-lower_cam()
         base+=rib if sign>0 else rib.mirror(b.Plane.YZ)
     base+=vent_back()+anchor_arm()
     for x in CAM_SCREWS:

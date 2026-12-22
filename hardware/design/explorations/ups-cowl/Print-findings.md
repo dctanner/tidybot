@@ -11,7 +11,7 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 | `body_shell` | 0 | 0 | 17 |
 | `chassis` | 0 | 0 | 11 |
 | `camera_house` | 0 | 0 | 0 |
-| `camera_base` | 0 | 0 | 0 |
+| `camera_base` | 0 | 0 | 1 |
 | `ups_adapter` | 0 | 0 | 4 |
 
 ## body_shell
@@ -51,6 +51,12 @@ Each custom STEP file is checked on its own: Bambu A1 mini 180 mm bed, PETG, exp
 | `min_wall` | warn | 0.623 | [108.26, 78.64, 21.0] | 0.62mm section, under the 1.00mm this printer lays down reliably |
 | `overhang` | warn | 35.2 | [87.05, 34.48, 7.0] | 35mm bridge over 935.5mm2, past the 30mm this printer spans |
 | `sliver` | warn | 0.778 | [71.4, 81.46, 40.56] | 2 faces under 1.0mm2, 0 accounted for |
+
+## camera_base
+
+| Rule | Severity | Value | Location | Finding |
+|---|---|---|---|---|
+| `min_wall` | warn | 0.33 | [127.58, 91.53, 19.25] | 0.33mm section, under the 1.00mm this printer lays down reliably |
 
 ## ups_adapter
 

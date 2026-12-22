@@ -7,11 +7,11 @@
   "tools/guide_study.py": "4e6692292662e4068f47efe20ade8d2fb391b7237507e99ad472f9e70f58d462",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "d6fddd6acda713e8d77056deef07dcb6f322d0d53428b5556a1803af57c05d28",
+ "manifest_sha256": "fc85e475b9533711ed6f45769f01ac14811947385728eb20ebfcf1b122937721",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "732a8e0bb54dfb622d769d72c3845e3f93fc058621d3fdd62eff2b5a46df65e9"
+   "sha256": "a175b1edab13a4ed5832ef36addf8b76c27348aa5f8048675c3417e4adf15360"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
@@ -20,13 +20,13 @@
   },
   "guide/data/ups-cowl/camera_base.stl": {
    "frame": "bed",
-   "sha256": "f0db96704e6806b628555737d824822ffc1d67ae3b7c3feb2809d3ae3d54e0f9",
-   "source": "637f0b613cc2a23e29ba4efa635103c34f87202a875663972f288d5866e96a2c"
+   "sha256": "fbd97b495f330b6d34d177785f41826efd47c12bb116c795d34384a2e0373afd",
+   "source": "35dd8dca4743cfd38f095320d5f453640d75af6830fdad5eb9f87769a7273419"
   },
   "guide/data/ups-cowl/camera_house.stl": {
    "frame": "bed",
-   "sha256": "48938d9718f10be662d5c6eb9059ebdba2b16fddd4b6cc25e01088d72276d756",
-   "source": "017d7909ae690b1773b652e3230e962a9ef66b3a825ea2425468644a7cdc56f2"
+   "sha256": "a43ed922ed62088c3ee775af34652f15c959bfd08716c14413b3fdc846eee770",
+   "source": "5697d6c7ef64126f46c2a1f28e7a2eb121bc259a1b57f941b63bd1fc9446c725"
   },
   "guide/data/ups-cowl/chassis.stl": {
    "frame": "bed",

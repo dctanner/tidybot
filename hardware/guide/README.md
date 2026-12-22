@@ -6,7 +6,7 @@ Use the matching low shell and chassis. Four **15 mm** male–female upper posts
 
 Use the **Gemini 335 V2.0 without front rubber feet**. The guide illustrates a camera envelope; the [V2.0 fit report](../design/explorations/ups-cowl/cad/generated/orbbec-fit.json) binds the original Orbbec STEP to both camera prints. Regenerate the report after a study STEP export. The [engineering instructions](../design/explorations/ups-cowl/README.md) explain how to build a private review assembly with the actual camera.
 
-The chassis has two short [rear receivers](http://127.0.0.1:8770/#/step/G-14/rear-clips) behind the wheels and two [side receivers](http://127.0.0.1:8770/#/step/G-14/side-clips) near the front. The four shell hooks are unchanged. The camera surround clips are separate.
+The chassis has two short [rear receivers](http://127.0.0.1:8770/#/step/G-14/rear-clips) behind the wheels and two [side receivers](http://127.0.0.1:8770/#/step/G-14/side-clips) near the front. The four shell hooks are unchanged. The [four camera surround clips](http://127.0.0.1:8770/#/step/G-15/clips) are separate. Use a matching `camera_house` and `camera_base`; dry-fit the pair before installing the Gemini.
 
 ## Run locally
 

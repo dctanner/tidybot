@@ -254,11 +254,29 @@ def check(path,source=False):
         clear(f'lower camera frame {dy},{dz} / servo',lifted,servo)
     gap('roof / PCB frame',case,carrier & box(-60,36,-70,-10,80-DROP,90-DROP),1.)
     gap('roof aperture / rear uprights',case,carrier,.5)
-    gap('seated clip clearance',carrier,house,.15)
+    clear('four trim clips seated without interference',carrier,house)
+    # Zero travel at rest is separate from the elastic travel for assembly.
+    # Check each clip on the STEP independently, not just the entire sleeve.
+    for sign in (-1,1):
+        for name,x0,x1,y0,y1,z0,z1 in (
+                ('bottom',27.,32.,-50.,-44.,86.9,89.1),
+                ('rear',44.,47.5,-40.,-34.,92.,99.)):
+            zone=box(*sorted((sign*x0,sign*x1)),y0,y1,z0,z1)
+            tip=house & zone
+            mate=carrier & zone
+            record(f'{name} clip {sign} seated',tip.distance_to(mate)<1e-5)
+            for move_by in ((0,-.01,0),(0,.01,0),(0,0,.01),(0,0,-.01),(-sign*.01,0,0)):
+                v=overlap(tip.translate(move_by),mate)
+                record(f'{name} clip {sign} resists {move_by}',v>1e-4,rigid_overlap_mm3=round(v,6))
+        # The side detents move outwards during insertion. Bound their local
+        # travel inside the shell opening without assuming a spring constant.
+        edge=house & box(*sorted((44.*sign,48.*sign)),-40.,-33.9,87.,99.)
+        gap(f'rear clip {sign} spread / roof edge',
+            edge.translate((sign*(SIDE_SNAP_THROW+.05),0,0)),case,.15)
     fixed_screws=b.Compound(children=[camera_button(x) for x in CAM_SCREWS])
     # Last step: push the surround rearwards with shell, buttons, USB and
-    # camera already seated. Only the two spring noses may require flex.
-    for d in (40,36,32,28,24,20,16,15,14,12,10,8,6,4,3,2,1,.5,0):
+    # camera already seated. Only the four spring noses may require flex.
+    for d in (40,36,32,28,24,20,16,15,14,12,10,8,6,5,4.8,4,3,2,1,.5,.1,0):
         trim=house.translate((0,-d,0))
         gap(f'trim {d} / installed shell',trim,case,.5)
         gap(f'trim {d} / Gemini',trim,cam,.4)
@@ -266,13 +284,23 @@ def check(path,source=False):
         gap(f'trim {d} / USB',trim,elbow(),1.)
         hit=trim & carrier
         solids=[] if not hit else [r for r in hit.solids() if r.volume>1e-6]
-        ok=len(solids)==(2 if 0<d<16 else 0)
+        expected={(s,'bottom') for s in (-1,1) if 0<d<15.86}
+        expected.update((s,'rear') for s in (-1,1) if 0<d<4.83)
+        actual=set()
         for r in solids:
             lo,hi=bounds(r)
-            ok &= (min(abs(lo[0]),abs(hi[0]))>=LATCH_X-LATCH_THROW-.001 and
-                   max(abs(lo[0]),abs(hi[0]))<=LATCH_X+.001 and
-                   lo[1]>=-48.9-d-.001 and hi[1]<=-44.45-d+.001 and
-                   lo[2]>=TRIM_BOTTOM-.001 and hi[2]<=TRIM_BOTTOM+COWL_WALL+.001)
+            x0,x1=sorted((abs(lo[0]),abs(hi[0])))
+            name='unexpected'
+            if (LATCH_X-LATCH_THROW-.001<=x0 and x1<=LATCH_X+.001 and
+                lo[1]>=-48.9-d-.001 and hi[1]<=-44.45-d+.001 and
+                lo[2]>=TRIM_BOTTOM-.001 and hi[2]<=TRIM_BOTTOM+COWL_WALL+.001):
+                name='bottom'
+            if (SIDE_SNAP_X-SIDE_SNAP_THROW-.001<=x0 and x1<=SIDE_SNAP_X+.001 and
+                lo[1]>=POST_BACK-SIDE_EAR_DEPTH-.001 and hi[1]<=POST_BACK-1.12-d+.001 and
+                lo[2]>=93.019 and hi[2]<=98.181):
+                name='rear'
+            actual.add((np.sign(r.center().X),name))
+        ok=actual==expected and len(solids)==len(expected)
         record(f'trim {d} / only intended clip flex',ok,rigid_overlap_mm3=round(sum(r.volume for r in solids),5))
     # Shell service with both fasteners, camera and housing left installed.
     # Keep the nose clear and bound the two rear spring contacts separately
@@ -343,7 +371,7 @@ def check(path,source=False):
         for y in (-61.,-57.,-53.,-49.,-46.):
             # Check the changing height of the whole saddle rather than
             # measuring a chord which would pass through the curved face.
-            seat=box(*sorted([np.sign(x)*22.55,np.sign(x)*(27.3 if y>-48.65 else 28.45)]),
+            seat=box(*sorted([np.sign(x)*22.55,np.sign(x)*28.45]),
                      y-.05,y+.05,pad_top(y)-.11,pad_top(y)-.01)
             record(f'camera saddle X{x} Y{y}',abs(overlap(seat,carrier)-seat.volume)<1e-5
                    and overlap(seat.translate((0,0,.12)),carrier)<1e-5)

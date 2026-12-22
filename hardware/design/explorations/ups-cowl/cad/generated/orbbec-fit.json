@@ -3,8 +3,8 @@
   "source": "https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip",
   "member": "[3D][STP]Gemini 2 Gemini 335 Asm with FOV_V2.0_20241107.stp",
   "step_sha256": "961a73e2a50331cdc291be19b2b395589f501903e730805591b2d34c1d1e0f81",
-  "manifest_sha256": "d6fddd6acda713e8d77056deef07dcb6f322d0d53428b5556a1803af57c05d28",
-  "validator_sha256": "b9b28c1dfb772ce893e3460df93559879f4aac91b2a6343884c28010ee3f109e",
+  "manifest_sha256": "fc85e475b9533711ed6f45769f01ac14811947385728eb20ebfcf1b122937721",
+  "validator_sha256": "f1c6d50e1593fa7e42041ef472d4a61a5f5ba91dcaa9a81cf6f3883d3debd678",
   "pose_mm": [
     [
       1.0,
@@ -269,9 +269,29 @@
       "ok": true
     },
     {
-      "check": "uninterrupted V2 trim opening",
+      "check": "only rear detents inside V2 trim opening",
       "ok": true,
       "overlap_mm3": 0.0
+    },
+    {
+      "check": "rear detent -1 continuous slide / camera",
+      "ok": true,
+      "gap_mm": 0.45152
+    },
+    {
+      "check": "rear detent -1 continuous slide / elbow",
+      "ok": true,
+      "gap_mm": 1.02
+    },
+    {
+      "check": "rear detent 1 continuous slide / camera",
+      "ok": true,
+      "gap_mm": 0.45152
+    },
+    {
+      "check": "rear detent 1 continuous slide / elbow",
+      "ok": true,
+      "gap_mm": 79.92
     },
     {
       "check": "fingers below camera",
@@ -827,7 +847,7 @@
     {
       "check": "saddle sweep X-25.5",
       "ok": true,
-      "rays": 197,
+      "rays": 205,
       "min_mm": 4.7e-05,
       "max_mm": 0.006675
     },
@@ -873,15 +893,15 @@
       "ok": true,
       "gap_mm": 6.6e-05,
       "at_mm": [
-        24.112804355371086,
-        -58.537059290946424,
-        90.10126636437259
+        24.112804355386913,
+        -58.5370592823494,
+        90.10126636370798
       ]
     },
     {
       "check": "saddle sweep X25.5",
       "ok": true,
-      "rays": 197,
+      "rays": 205,
       "min_mm": 4.5e-05,
       "max_mm": 0.006673
     },

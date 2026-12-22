@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "d6fddd6acda713e8d77056deef07dcb6f322d0d53428b5556a1803af57c05d28",
+  "manifest_sha256": "fc85e475b9533711ed6f45769f01ac14811947385728eb20ebfcf1b122937721",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -1701,9 +1701,135 @@
       "gap_mm": 0.55
     },
     {
-      "check": "seated clip clearance",
+      "check": "four trim clips seated without interference",
       "ok": true,
-      "gap_mm": 0.1902
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "bottom clip -1 seated",
+      "ok": true
+    },
+    {
+      "check": "bottom clip -1 resists (0, -0.01, 0)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.005737
+    },
+    {
+      "check": "bottom clip -1 resists (0, 0.01, 0)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.005737
+    },
+    {
+      "check": "bottom clip -1 resists (0, 0, 0.01)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.009271
+    },
+    {
+      "check": "bottom clip -1 resists (0, 0, -0.01)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.148888
+    },
+    {
+      "check": "bottom clip -1 resists (0.01, 0, 0)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.044243
+    },
+    {
+      "check": "rear clip -1 seated",
+      "ok": true
+    },
+    {
+      "check": "rear clip -1 resists (0, -0.01, 0)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.015939
+    },
+    {
+      "check": "rear clip -1 resists (0, 0.01, 0)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.015939
+    },
+    {
+      "check": "rear clip -1 resists (0, 0, 0.01)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.010346
+    },
+    {
+      "check": "rear clip -1 resists (0, 0, -0.01)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.010346
+    },
+    {
+      "check": "rear clip -1 resists (0.01, 0, 0)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.188447
+    },
+    {
+      "check": "rear clip -1 spread / roof edge",
+      "ok": true,
+      "gap_mm": 0.17
+    },
+    {
+      "check": "bottom clip 1 seated",
+      "ok": true
+    },
+    {
+      "check": "bottom clip 1 resists (0, -0.01, 0)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.005737
+    },
+    {
+      "check": "bottom clip 1 resists (0, 0.01, 0)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.005737
+    },
+    {
+      "check": "bottom clip 1 resists (0, 0, 0.01)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.009271
+    },
+    {
+      "check": "bottom clip 1 resists (0, 0, -0.01)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.148888
+    },
+    {
+      "check": "bottom clip 1 resists (-0.01, 0, 0)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.044243
+    },
+    {
+      "check": "rear clip 1 seated",
+      "ok": true
+    },
+    {
+      "check": "rear clip 1 resists (0, -0.01, 0)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.015939
+    },
+    {
+      "check": "rear clip 1 resists (0, 0.01, 0)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.015939
+    },
+    {
+      "check": "rear clip 1 resists (0, 0, 0.01)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.010346
+    },
+    {
+      "check": "rear clip 1 resists (0, 0, -0.01)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.010346
+    },
+    {
+      "check": "rear clip 1 resists (-0.01, 0, 0)",
+      "ok": true,
+      "rigid_overlap_mm3": 0.188447
+    },
+    {
+      "check": "rear clip 1 spread / roof edge",
+      "ok": true,
+      "gap_mm": 0.17
     },
     {
       "check": "trim 40 / installed shell",
@@ -1903,7 +2029,7 @@
     {
       "check": "trim 15 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 0.22272
+      "rigid_overlap_mm3": 0.43207
     },
     {
       "check": "trim 14 / installed shell",
@@ -1928,7 +2054,7 @@
     {
       "check": "trim 14 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 1.63879
+      "rigid_overlap_mm3": 1.56124
     },
     {
       "check": "trim 12 / installed shell",
@@ -1948,12 +2074,12 @@
     {
       "check": "trim 12 / USB",
       "ok": true,
-      "gap_mm": 1.4419
+      "gap_mm": 1.3648
     },
     {
       "check": "trim 12 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 2.98727
+      "rigid_overlap_mm3": 2.42226
     },
     {
       "check": "trim 10 / installed shell",
@@ -1973,12 +2099,12 @@
     {
       "check": "trim 10 / USB",
       "ok": true,
-      "gap_mm": 1.2737
+      "gap_mm": 1.02
     },
     {
       "check": "trim 10 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 2.98727
+      "rigid_overlap_mm3": 2.42226
     },
     {
       "check": "trim 8 / installed shell",
@@ -1998,12 +2124,12 @@
     {
       "check": "trim 8 / USB",
       "ok": true,
-      "gap_mm": 1.2737
+      "gap_mm": 1.02
     },
     {
       "check": "trim 8 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 2.98727
+      "rigid_overlap_mm3": 2.42226
     },
     {
       "check": "trim 6 / installed shell",
@@ -2023,12 +2149,62 @@
     {
       "check": "trim 6 / USB",
       "ok": true,
-      "gap_mm": 1.2737
+      "gap_mm": 1.02
     },
     {
       "check": "trim 6 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 2.98727
+      "rigid_overlap_mm3": 2.42226
+    },
+    {
+      "check": "trim 5 / installed shell",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "trim 5 / Gemini",
+      "ok": true,
+      "gap_mm": 0.57
+    },
+    {
+      "check": "trim 5 / rear buttons",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "trim 5 / USB",
+      "ok": true,
+      "gap_mm": 1.02
+    },
+    {
+      "check": "trim 5 / only intended clip flex",
+      "ok": true,
+      "rigid_overlap_mm3": 2.42226
+    },
+    {
+      "check": "trim 4.8 / installed shell",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "trim 4.8 / Gemini",
+      "ok": true,
+      "gap_mm": 0.57
+    },
+    {
+      "check": "trim 4.8 / rear buttons",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "trim 4.8 / USB",
+      "ok": true,
+      "gap_mm": 1.02
+    },
+    {
+      "check": "trim 4.8 / only intended clip flex",
+      "ok": true,
+      "rigid_overlap_mm3": 2.42457
     },
     {
       "check": "trim 4 / installed shell",
@@ -2048,12 +2224,12 @@
     {
       "check": "trim 4 / USB",
       "ok": true,
-      "gap_mm": 1.2737
+      "gap_mm": 1.02
     },
     {
       "check": "trim 4 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 2.98727
+      "rigid_overlap_mm3": 4.04012
     },
     {
       "check": "trim 3 / installed shell",
@@ -2073,12 +2249,12 @@
     {
       "check": "trim 3 / USB",
       "ok": true,
-      "gap_mm": 1.2737
+      "gap_mm": 1.0201
     },
     {
       "check": "trim 3 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 2.98727
+      "rigid_overlap_mm3": 6.56377
     },
     {
       "check": "trim 2 / installed shell",
@@ -2103,7 +2279,7 @@
     {
       "check": "trim 2 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 2.34825
+      "rigid_overlap_mm3": 6.44694
     },
     {
       "check": "trim 1 / installed shell",
@@ -2128,7 +2304,7 @@
     {
       "check": "trim 1 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 0.61048
+      "rigid_overlap_mm3": 4.3353
     },
     {
       "check": "trim 0.5 / installed shell",
@@ -2153,7 +2329,32 @@
     {
       "check": "trim 0.5 / only intended clip flex",
       "ok": true,
-      "rigid_overlap_mm3": 0.03648
+      "rigid_overlap_mm3": 2.16765
+    },
+    {
+      "check": "trim 0.1 / installed shell",
+      "ok": true,
+      "gap_mm": 0.55
+    },
+    {
+      "check": "trim 0.1 / Gemini",
+      "ok": true,
+      "gap_mm": 0.4162
+    },
+    {
+      "check": "trim 0.1 / rear buttons",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "trim 0.1 / USB",
+      "ok": true,
+      "gap_mm": 1.2737
+    },
+    {
+      "check": "trim 0.1 / only intended clip flex",
+      "ok": true,
+      "rigid_overlap_mm3": 0.43353
     },
     {
       "check": "trim 0 / installed shell",
@@ -3615,7 +3816,7 @@
     {
       "check": "USB lead / stack rail 24.845000000000002",
       "ok": true,
-      "gap_mm": 4.805
+      "gap_mm": 1.455
     },
     {
       "check": "USB elbow running clearance / 24.845000000000002 mm socket",
@@ -3630,7 +3831,7 @@
     {
       "check": "USB lead / stack rail 24.995",
       "ok": true,
-      "gap_mm": 4.655
+      "gap_mm": 1.305
     },
     {
       "check": "USB elbow running clearance / 24.995 mm socket",
@@ -3645,7 +3846,7 @@
     {
       "check": "USB lead / stack rail 25.145",
       "ok": true,
-      "gap_mm": 4.505
+      "gap_mm": 1.155
     },
     {
       "check": "USB elbow running clearance / 25.145 mm socket",

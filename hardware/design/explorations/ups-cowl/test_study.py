@@ -261,7 +261,8 @@ class Layout(unittest.TestCase):
 
     def test_stack_mount_and_recessed_buttons(self):
         self.assertGreater(self.house.distance_to(self.shell),.5)
-        self.assertGreater(self.house.distance_to(self.cradle),.15)
+        self.assertAlmostEqual(self.house.distance_to(self.cradle),0.,places=5)
+        self.assertLess(overlap(self.house,self.cradle),1e-5)
         self.assertGreater(self.house.distance_to(self.floor),1.)
         self.assertGreater(self.cradle.distance_to(self.shell),.5)
         self.assertEqual(len(self.cradle.solids()),1)
@@ -376,9 +377,8 @@ class Layout(unittest.TestCase):
         self.assertGreater(elbow().distance_to(self.cradle),.7)
 
     def test_last_on_trim_and_concealed_cams(self):
-        # The shell and elbow are in place. Only the cantilever noses may
-        # pass through the two guide cheeks, not the top or the front rim.
-        for d in (40,36,29,20,16,14,10,6,3,1,0):
+        # Only the lower cams and rear detents may need outward motion.
+        for d in (40,36,29,20,16,14,10,6,5,4.8,3,1,.1,0):
             trim=self.house.translate((0,-d,0))
             self.assertGreater(trim.distance_to(self.shell),.5,d)
             self.assertGreater(trim.distance_to(elbow()),1.,d)
@@ -387,14 +387,35 @@ class Layout(unittest.TestCase):
             if d==0 or d>=16:
                 self.assertLess(overlap(trim,self.cradle),1e-5)
             else:
-                self.assertEqual(len(hit.solids()),2)
+                self.assertEqual(len(hit.solids()),4 if d<4.83 else 2)
                 for s in hit.solids():
                     lo,hi=bounds(s)
-                    self.assertTrue(28.049<=min(abs(lo[0]),abs(hi[0])))
-                    self.assertTrue(max(abs(lo[0]),abs(hi[0]))<=28.501)
-                    self.assertLess(hi[2],CAM_BOTTOM)
+                    x0,x1=sorted((abs(lo[0]),abs(hi[0])))
+                    if lo[2]>93:
+                        self.assertTrue(44.719<=x0<x1<=45.051)
+                        self.assertLess(hi[2],98.19)
+                    else:
+                        self.assertTrue(28.049<=x0<x1<=28.501)
+                        self.assertLess(hi[2],CAM_BOTTOM)
         # Positive stop against the two saddle toes on over-insertion.
         self.assertGreater(overlap(self.house.translate((0,.6,0)),self.cradle),1.)
+
+    def test_four_cam_seats_and_stops(self):
+        for sign in (-1,1):
+            beam=self.house & box(*sorted((sign*27.,sign*32.)),-57.,-52.,86.,89.1)
+            self.assertAlmostEqual(np.ptp(bounds(beam)[:,0]),2.25,places=4)
+            for x0,x1,y0,y1,z0,z1 in [(27.,32.,-50.,-44.,86.9,89.1),
+                                      (44.,48.,-40.,-34.,92.,99.)]:
+                gauge=box(*sorted((x0*sign,x1*sign)),y0,y1,z0,z1)
+                tip=self.house & gauge
+                mate=self.cradle & gauge
+                self.assertAlmostEqual(tip.distance_to(mate),0.,places=5)
+                self.assertLess(overlap(tip,mate),1e-5)
+                for delta in [(0,.01,0),(0,-.01,0),(-sign*.01,0,0),(0,0,.01),(0,0,-.01)]:
+                    self.assertGreater(overlap(tip.translate(delta),mate),1e-4)
+            # The 0.33 mm pocket is a recess, not a wall thickness.
+            back=box(*sorted((sign*42.5,sign*44.71)),-38.6,-35.1,93.,98.2)
+            self.assertAlmostEqual(overlap(self.cradle,back),back.volume,places=4)
 
     def test_no_front_service_opening(self):
         # The raked surface should intersect a forward ray across the old

@@ -13,8 +13,8 @@ Use the six original PLA+ follower STL files as supplied. Start from the [offici
 | Part | Supplied orientation |
 |---|---|
 | `chassis` | Floor down, tower up. Check all four shell spring slots after support removal. Inspect the caster bridge, both cross-walls, the forward junction with the tower and both horizontal pilots. |
-| `camera_base` | PCB lands and full rear edge flat on the bed. Gemini 335 V2.0 only. The PETG trial uses no supports. Check the two 6 × 15.75 mm curved saddles, three peaked openings, 13 vents and M3 recesses. |
-| `camera_house` | Front rim down. Check the tapered opening, first-layer spread and both hidden clips. Allow for shrinkage: minimum nominal clearance to the V2.0 camera is 0.42 mm. Use the matching contoured base. |
+| `camera_base` | PCB lands and full rear edge on the bed. Gemini 335 V2.0 only. Check both 6 × 15.75 mm saddles, the stops, lower shelves, shallow side sockets, 13 vents and M3 recesses. Inspect the thin-wall warning at the right socket in the slicer. |
+| `camera_house` | Front rim down. Inspect both 2.25 mm lower fingers and the two small catches inside the rear corners. Check for strings, burrs and first-layer spread. The clips have no designed play; test on the matching base without the camera first. The V2.0 housing has 0.42 mm nominal clearance. |
 | `ups_adapter` | Flat underside down, wire guards up. Check first-layer spread at the four M2.5 countersinks. Check that the upright is square and the K30 seats below its rear face. Leave the deck flat for the acrylic. |
 | `body_shell` | Broad roof down, pitch already cancelled. The rounded tower opening has straight sides. Only the chassis has a cable notch. Inspect the two rear seats and all four hook ramps and return edges. Check the 5.09 mm minimum bed margin before any brim. |
 | `wheel_mount_left` | Recessed inboard face down. |

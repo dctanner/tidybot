@@ -69,8 +69,8 @@ The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI
 
 ## Front surround
 
-- **Clip guides:** The two slim fingers under `camera_house` mate with the saddle pockets. Test layer strength, flex and release on a sample. The trim does not hold the camera.
-- **Fit last:** With the camera secured and USB already connected, slide the wide open end over the camera from the front. Keep it level. The tapered opening should clear both rounded ends without rubbing. Check the 0.40 mm backplate seam, open fins and seating of both hidden clips. Do not press on the glass. Pull evenly forward for service.
+- **Clip guides:** Use the matching holder and surround. Check the two 2.25 mm bottom fingers against their shaped saddle pockets and the two small inside catches against the backplate edges. Dry-fit the empty pair first. All four should seat without rocking. Stop for binding, whitening or cracks.
+- **Fit last:** With the camera secured, USB connected and shell seated, slide the wide end of the surround over the camera from the front. Keep it level and press evenly on the rim, never the glass. Check the front stops, both lower fingers and both rear catches. The rear faces should be flush with a 0.40 mm perimeter seam. Pull evenly forward for service. The trim does not support the camera.
 
 ## Arm
 
