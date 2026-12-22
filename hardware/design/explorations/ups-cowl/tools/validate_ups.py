@@ -330,7 +330,8 @@ def check(path,source=False):
         for y in (-61.,-57.,-53.,-49.,-46.):
             # Check the changing height of the whole saddle rather than
             # measuring a chord which would pass through the curved face.
-            seat=box(x-4.5,x+4.5,y-.05,y+.05,pad_top(y)-.11,pad_top(y)-.01)
+            seat=box(*sorted([np.sign(x)*22.55,np.sign(x)*(27.3 if y>-48.65 else 28.45)]),
+                     y-.05,y+.05,pad_top(y)-.11,pad_top(y)-.01)
             record(f'camera saddle X{x} Y{y}',abs(overlap(seat,carrier)-seat.volume)<1e-5
                    and overlap(seat.translate((0,0,.12)),carrier)<1e-5)
         # Access from behind before fitting the shell.

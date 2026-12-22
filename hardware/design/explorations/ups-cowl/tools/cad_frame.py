@@ -164,28 +164,28 @@ def vent_back():
     across the ends of the camera's own cooling ribs between the lands.
     """
     w=CAM_WIDTH/2+CAM_PLAY-BACK_PLAY
-    top=CROWN_Z-COWL_WALL-BACK_PLAY
     front=POST_BACK-BACK_SKIN
-    # Trim the bottom of the rounded profile square at the lower header.
-    panel=back_panel(front,POST_BACK)
-    panel &= box(-50,50,front-1,POST_BACK+1,BACK_SILL,top+1)
-    # The outer margins grow from the board rails. The inner ramps leave
-    # a 26 mm bridge between the original two upright bearings.
-    outer=hull_points([(x,y,z) for y in (front,POST_BACK)
-                       for x,z in [(26.,BEARING),(32.75,BEARING),
-                                   (w,BACK_SILL),(26.,BACK_SILL)]])
-    foot=box(26.,32.75,-46.,POST_BACK,BEARING,TOP)
-    ramp=hull_points([(x,y,z) for y in (front,POST_BACK)
-                      for x,z in [(16.5,BACK_SILL-4.7),(18.,BACK_SILL-4.7),
-                                  (18.,BACK_SILL),(13.,BACK_SILL)]])
-    support=outer+foot
-    panel+=support+support.mirror(b.Plane.YZ)
-    panel+=ramp+ramp.mirror(b.Plane.YZ)
+    # The full back now starts on the same bed plane as the four PCB
+    # lands. The three pitched openings replace the 26 mm flat bridge.
+    panel=back_panel(front,POST_BACK)+box(-w,w,front,POST_BACK,BEARING,CAM_Z)
+    for x in ARCH_CENTRES:
+        outline=[(-4.75,BACK_SILL),(4.75,BACK_SILL),(4.75,88.05),
+                 (0.,93.05),(-4.75,88.05)]
+        wire=b.Wire.make_polygon([(x+dx,front-1,z) for dx,z in outline])
+        panel-=b.Solid.extrude(b.Face(wire),(0,BACK_SKIN+2,0))
+    # Retain the full-width V2 bearing faces around the M3 bores. Grow
+    # their lower edges out of the wall instead of suspending them.
+    for x in CAM_SCREWS:
+        panel+=hull_points([(u,y,z) for u in (x-6.,x+6.) for y,z in
+            [(front+.3,85.75),(BACK,CAM_BOTTOM-.55),(BACK,CAM_Z+5.5),(front+.3,CAM_Z+5.5)]])
     # True semicircles avoid tiny flats where a rounded rectangle would
     # leave hairline faces. The 1.85 mm strips between channels are fins.
     radius=VENT_W/2
-    z0,z1=VENT_Z-VENT_H/2+radius,VENT_Z+VENT_H/2-radius
+    z1=VENT_Z+VENT_H/2-radius
     for x in VENT_X:
+        # Extend the outer banks down to the new sill, retaining the
+        # upper vent geometry and the original web spacing.
+        z0=(TOP+.2 if abs(x)>LATCH_X else VENT_Z-VENT_H/2)+radius
         slot=box(x-radius,x+radius,front-1,POST_BACK+1,z0,z1)
         for z in (z0,z1):
             slot+=cyl(radius,BACK_SKIN+2,'y',(x,front-1,z))
@@ -210,47 +210,41 @@ def stack_rails():
     bars=[rail(x0-2.8,x0+2.8,front,rear),rail(56.,60.,front,rear)]
     bars.extend(rail(x1,60.,y-2.8,y+2.8) for y in (front,rear))
     bars.extend(cyl(2.8,CAP_T,at=(x,y,BEARING)) for x,y in PI_HOLES)
-    bars.extend([rail(-28.5,-16.5,-59.3,-39.),rail(16.5,28.5,-59.3,-39.),
-                 rail(-18.,18.,-50.,-45.),rail(26.,60.,-40.,-34.5)])
+    bars.extend([rail(-23.5,23.5,-50.,-45.),rail(26.,60.,-40.,POST_BACK-BACK_SKIN)])
     return union(bars)
 
 
 def camera_base():
     base=stack_rails()
     # The seats, back bearings and clip guides all rise from the rails.
-    for x in CAM_SCREWS:
+    for sign in (-1,1):
+        x0=LATCH_X-SADDLE_WIDTH
         toe=SILL_END+.25
-        # Continue the heel exactly from the existing diagonal rail cut.
-        # Continue the toe wall instead of leaving a thin triangular lip
-        # where the original stack screw relief ends.
-        profile=[(-59.3,84.25-DROP),(-58.3,84.25-DROP),(-58.3,TOP),(-40.05,TOP),(POST_BACK,BACK_SILL-4.7),
-                 (POST_BACK,CAM_Z+5.5),(BACK,CAM_Z+5.5),(BACK,CAM_BOTTOM-.55),
+        # A narrow rib carries the complete V2 curve down to the bed.
+        # The outer face stays on the existing clip datum.
+        profile=[(-59.3,BEARING),(POST_BACK-BACK_SKIN,BEARING),
+                 (POST_BACK-BACK_SKIN,CAM_BOTTOM-.55),
                  (PAD_END,CAM_BOTTOM-.55),(PAD_END,pad_top(PAD_END))]
-        points=[(x-6.,y,z) for y,z in profile+[(toe,pad_top(toe)),(toe,88.-DROP),(-59.3,85.-DROP)]]
-        # One smooth concave seat per side rather than a short tangent.
-        saddle=b.Edge.make_bezier(*[(x-6.,y,z) for y,z in
+        points=[(x0,y,z) for y,z in profile+[(toe,pad_top(toe)),(toe,88.-DROP)]]
+        saddle=b.Edge.make_bezier(*[(x0,y,z) for y,z in
                                     zip(np.linspace(toe,PAD_END,4),SEAT_HEIGHTS)])
         outline=b.Wire.combine([saddle]+[b.Edge.make_line(a,c) for i,(a,c) in
             enumerate(zip(points,points[1:]+points[:1])) if i!=len(profile)-1])[0]
-        leg=b.Solid.extrude(b.Face(outline),(12.,0,0))
+        leg=b.Solid.extrude(b.Face(outline),(SADDLE_WIDTH,0,0))
         shelf=hull_points([(a,y,z) for y in (-55.,-42.) for a,z in
                            [(28.,87.7-DROP),(31.4,91.4-DROP),(31.4,TRIM_BOTTOM-.25),(28.,TRIM_BOTTOM-.25)]])
         relief=box(27.35,32.,-48.65,-44.,TRIM_BOTTOM-.25,CAM_BOTTOM+1.5)
-        if x<0:shelf,relief=shelf.mirror(b.Plane.YZ),relief.mirror(b.Plane.YZ)
-        base+=(leg+shelf)-relief
+        rib=(leg+shelf)-relief
+        base+=rib if sign>0 else rib.mirror(b.Plane.YZ)
     base+=vent_back()+anchor_arm()
     for x in CAM_SCREWS:
         base-=cyl(1.7,8.,'y',(x,BACK-1,CAM_Z))
         base-=cyl(COUNTER_R,HEAD_RECESS+1.,'y',(x,BACK+CAM_GRIP,CAM_Z))
-    # Open the M2.5 head pockets and keep the H1 and DC1 pin ends clear.
+    # H1 and DC1 now sit in the open space between the ribs.
     for x,y in PI_HOLES:
         base-=cyl(CLEAR_R,7.,at=(x,y,BEARING-1))
         # Open-sided seats rather than circular rebates tangent to a rail.
         base-=box(x-(3.25 if x<0 else 3.),x+3.,y-3.,y+3.,HAT_SEAT,TOP+.5)
-    for x0,x1,y0,y1,depth in [(-21.2,-18.3,-52.2,-50.,1.2),
-                               (-23.,-20.5,-45.,-41.,2.5),
-                               (-21.,-16.,-40.,-37.,2.5)]:
-        base-=box(x0,x1,y0,y1,BEARING-1.,BEARING+depth)
     return base
 
 

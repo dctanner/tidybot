@@ -41,8 +41,8 @@ The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI
 
 - **Shoulder:** Dry-fit the unpowered shoulder servo in the pitched tower. Check the seating faces, cable exit and side screw access. Support the assembly; keep the moving arm off.
 - **Board stack:** Keep the four 20 mm female–female posts between Pi and servo HAT. Use four 15 mm M2.5 male–female posts between the servo HAT and inverted DDSM HAT. Keep the upper GPIO header unused. Dry-fit with the actual leads: the model leaves only 0.30 mm between J1 and TVS1. Check pin lengths, solder clearance and isolation.
-- **Holder:** Place the four 0.2 mm insulating shims. Start the one-piece finned `camera_base` 4 mm towards the nose to clear the servo. At 8 mm above the seats, slide back 4 mm and lower onto the four posts. Start the four M2.5 × 6 upper screws. Confirm the rails clear the solder tails and H1 connector.
-- **Tower anchor:** The lug beside the −X rear PCB screw avoids the unmated P2 header. With the camera and shell off, seat the lug on the tower. Drive one 3 × 8 mm K30 horizontally from the front at X−12.25, Z86.25. The Ø2.5 × 6.4 mm pilot gives 4.5 mm nominal entry. Keep the head flush. Do not pull a bent PCB into place.
+- **Holder:** Place the four 0.2 mm insulating shims. Start the one-piece finned `camera_base` 4 mm towards the nose to clear the servo. At 8 mm above the seats, slide back 4 mm and lower onto the four posts. Start the four M2.5 × 6 upper screws. Check that the full-height back and narrow ribs clear the PCB, solder tails and H1. Stop if the base rocks.
+- **Tower anchor:** With the camera and shell off, pass a slim driver through the −X peaked opening below the vents. Drive one 3 × 8 mm K30 horizontally from the front at X−12.25, Z86.25. The Ø2.5 × 6.4 mm pilot gives 4.5 mm nominal entry. Keep the head flush. Do not pull a bent PCB into place.
 
 ## Gemini and USB
 

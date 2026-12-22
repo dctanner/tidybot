@@ -140,19 +140,21 @@ def report(path):
         contact=mount & base
         area=contact.area if contact else 0.
         add(f'back plane X{x}',area>70.,contact_mm2=round(area,4))
+        centre=np.sign(x)*25.5
         seat,=[f for f in base.faces() if f.geom_type!=b.GeomType.PLANE and
-               abs(f.center().X-x)<.01 and abs(f.center().Y+53.375)<.1 and f.normal_at().Z>.99]
+               abs(f.center().X-centre)<.01 and abs(f.center().Y+53.375)<.1 and f.normal_at().Z>.99]
         gap,a,_=seat.distance_to_with_closest_points(case)
-        add(f'rigid seat X{x}',gap<.001 and -61.25<a.Y<-45.5,gap_mm=round(gap,6),at_mm=list(a))
+        add(f'rigid seat X{centre}',gap<.001 and -61.25<a.Y<-45.5,gap_mm=round(gap,6),at_mm=list(a))
         cradle=scanner(seat)
         gaps=[]
         # Stay on the load-bearing width. Beyond |X|=27.35 the outer
         # corner has a deliberate interruption for the moving clip nose.
-        for dx in (-4.4,0.,4.4):
+        for u in (22.6,24.,25.5,27.2,28.4):
             for y in np.linspace(-61.23,-45.52,41):
-                start=(x+dx,y,85.)
+                if u>27.35 and y>=-48.65:continue
+                start=(np.sign(x)*u,y,85.)
                 gaps.append(min(trace(sensor,start,(0,0,1)))-min(trace(cradle,start,(0,0,1))))
-        add(f'saddle sweep X{x}',min(gaps)>=-1.e-5 and max(gaps)<.01,
+        add(f'saddle sweep X{centre}',min(gaps)>=-1.e-5 and max(gaps)<.01,
             rays=len(gaps),min_mm=round(min(gaps),6),max_mm=round(max(gaps),6))
         hits=[f for f in bores if abs(f.radius-1.325)<1e-4 and abs(f.axis_of_rotation.direction.Y)>.999 and
               abs(f.axis_of_rotation.position.X-x)<1e-4 and abs(f.axis_of_rotation.position.Z-CAM_Z)<1e-4]

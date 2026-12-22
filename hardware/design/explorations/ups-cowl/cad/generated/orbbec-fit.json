@@ -3,8 +3,8 @@
   "source": "https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip",
   "member": "[3D][STP]Gemini 2 Gemini 335 Asm with FOV_V2.0_20241107.stp",
   "step_sha256": "961a73e2a50331cdc291be19b2b395589f501903e730805591b2d34c1d1e0f81",
-  "manifest_sha256": "ad2572d3106a0205b424a4560c38852f41c03a684cc0c4d3018b28c4dbdc31e5",
-  "validator_sha256": "a67f17f887648ccbdc0e1832ec3c09c49223598f7c875e31b881470d38aecebb",
+  "manifest_sha256": "7aa78301b4f3d02242544c257cded7bafb37b306b4d1e6adeab598bd9a289154",
+  "validator_sha256": "b9b28c1dfb772ce893e3460df93559879f4aac91b2a6343884c28010ee3f109e",
   "pose_mm": [
     [
       1.0,
@@ -815,21 +815,21 @@
       "contact_mm2": 73.1641
     },
     {
-      "check": "rigid seat X-22.5",
+      "check": "rigid seat X-25.5",
       "ok": true,
       "gap_mm": 6.6e-05,
       "at_mm": [
-        -18.43066993590446,
-        -58.53706010064562,
-        90.1012664269681
+        -24.112804227295562,
+        -58.537060326651,
+        90.10126644443991
       ]
     },
     {
-      "check": "saddle sweep X-22.5",
+      "check": "saddle sweep X-25.5",
       "ok": true,
-      "rays": 123,
-      "min_mm": 6.7e-05,
-      "max_mm": 0.003063
+      "rays": 197,
+      "min_mm": 4.7e-05,
+      "max_mm": 0.006675
     },
     {
       "check": "actual M3 axis X-22.5",
@@ -869,21 +869,21 @@
       "contact_mm2": 73.5952
     },
     {
-      "check": "rigid seat X22.5",
+      "check": "rigid seat X25.5",
       "ok": true,
       "gap_mm": 6.6e-05,
       "at_mm": [
-        18.430670063657903,
-        -58.53706241112757,
-        90.1012666055848
+        24.112804355371086,
+        -58.537059290946424,
+        90.10126636437259
       ]
     },
     {
-      "check": "saddle sweep X22.5",
+      "check": "saddle sweep X25.5",
       "ok": true,
-      "rays": 123,
-      "min_mm": 6.7e-05,
-      "max_mm": 0.003063
+      "rays": 197,
+      "min_mm": 4.5e-05,
+      "max_mm": 0.006673
     },
     {
       "check": "actual M3 axis X22.5",

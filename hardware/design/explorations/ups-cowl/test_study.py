@@ -222,17 +222,37 @@ class Layout(unittest.TestCase):
         self.assertGreater(max(f.area for f in lands),18000.)
 
     def test_v2_saddle_surfaces(self):
-        for x in (-22.5,22.5):
+        for x in (-25.5,25.5):
             pad,=[f for f in self.cradle.faces() if abs(f.center().X-x)<.01
                   and abs(f.center().Y+53.375)<.1 and f.normal_at().Z>.99]
             lo,hi=bounds(pad)
-            self.assertAlmostEqual(hi[0]-lo[0],12.,places=4)
+            self.assertAlmostEqual(hi[0]-lo[0],6.,places=4)
             self.assertAlmostEqual(hi[1]-lo[1],15.75,places=4)
             self.assertAlmostEqual(hi[2]-lo[2],.82549,places=4)
             self.assertNotEqual(pad.geom_type,b.GeomType.PLANE)
             for y,z in [(-61.,90.320),(-58.,90.061),(-54.,89.824),(-49.,89.627),(-46.,89.539)]:
                 self.assertTrue(self.cradle.is_inside((x,y,z-.01)))
                 self.assertFalse(self.cradle.is_inside((x,y,z+.01)))
+
+    def test_full_bed_back_and_pitched_openings(self):
+        # Continuous flat band behind all three vent banks, right on Z0
+        # after export. The tool path must not depend on a sacrificial bridge.
+        strip=box(-45.,45.,-36.54,-33.96,BEARING,BEARING+1.95)
+        self.assertAlmostEqual(overlap(strip,self.cradle),strip.volume,places=4)
+        self.assertLess(self.cradle.volume,14000.)
+        # The -X PCB rail passes through two lower openings up to TOP.
+        # Preserve that rail and verify the rest of each opening is clear.
+        rail=box(-7.8,-2.2,-37.,-33.,BEARING,TOP)
+        for x in (-11.75,0.,11.75):
+            opening=box(x-4.7,x+4.7,-36.6,-33.9,78.2,88.)
+            self.assertLess(overlap(self.cradle,opening-rail),1e-5)
+            self.assertAlmostEqual(overlap(self.cradle,opening),overlap(rail,opening),places=5)
+            for offset in (-3.,0.,3.):
+                ceiling=93.05-abs(offset)*5/4.75
+                self.assertFalse(self.cradle.is_inside((x+offset,-35.,ceiling-.05)))
+                self.assertTrue(self.cradle.is_inside((x+offset,-35.,ceiling+.05)))
+        for x in (-40.,-35.25,-30.5,30.5,35.25,40.):
+            self.assertLess(overlap(self.cradle,box(x-1.4,x+1.4,-36.6,-33.9,81.4,95.)),1e-5)
 
     def test_stack_mount_and_recessed_buttons(self):
         self.assertGreater(self.house.distance_to(self.shell),.5)

@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "ad2572d3106a0205b424a4560c38852f41c03a684cc0c4d3018b28c4dbdc31e5",
+  "manifest_sha256": "7aa78301b4f3d02242544c257cded7bafb37b306b4d1e6adeab598bd9a289154",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,

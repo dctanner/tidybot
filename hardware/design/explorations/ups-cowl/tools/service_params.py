@@ -73,7 +73,8 @@ COWL_WALL=2.05
 COWL_OFFSET=CAM_PLAY+COWL_WALL
 CAM_Z=CROWN_Z-CAM_HEIGHT/2-COWL_OFFSET
 CAM_BOTTOM=CAM_Z-CAM_HEIGHT/2
-# Cubic fit to the V2 curved underside over the load-bearing region.
+# Keep the curved seating strips outboard for the existing hidden clips.
+SADDLE_WIDTH=6.
 PAD_END=-45.5
 SEAT_HEIGHTS=(90.34255,89.81016,89.68339,89.51706)
 
@@ -92,7 +93,8 @@ HEAD_RECESS=1.85
 POST_BACK=BACK+CAM_GRIP+HEAD_RECESS
 BACK_PLAY=.4     # radial seam inside trim, not an axial setback
 BACK_SKIN=2.6
-BACK_SILL=97.15-DROP
+BACK_SILL=BEARING+2.
+ARCH_CENTRES=(-11.75,0.,11.75)
 VENT_PITCH=4.75
 VENT_X=tuple(i*VENT_PITCH for i in range(-3,4))+tuple(
     sign*(30.5+i*VENT_PITCH) for sign in (-1,1) for i in range(3))
