@@ -51,7 +51,7 @@
     {
       "id": "chassis",
       "file": "cad/step/chassis.step",
-      "sha256": "2d9db2ed981b4f19ed01a56f8b951920995369866b52252c2a5fddfaeea50a8d",
+      "sha256": "e90c65c6673c341721641ab26401def03ca3185e4580b2d1a6b71f749f5f6b1d",
       "material": "petg",
       "qty": 1,
       "bed_from_source": [
@@ -85,7 +85,7 @@
         149.55000019726984,
         82.54803713505208
       ],
-      "volume_mm3": 106689.13264704472
+      "volume_mm3": 107006.02345543599
     },
     {
       "id": "camera_house",
@@ -207,7 +207,7 @@
     {
       "id": "wheel_mount_left",
       "file": "cad/step/wheel_mount_left.step",
-      "sha256": "862c225c87c95dab05945fbe5ebdd6027770b3a493b58b8756db806af7a26cdb",
+      "sha256": "4a0a2a139cca92e211ef020a5a5048bf54fa400ef3eaf186a735a40b411bf1c0",
       "material": "petg",
       "qty": 1,
       "bed_from_source": [
@@ -241,12 +241,12 @@
         52.0,
         14.0
       ],
-      "volume_mm3": 8416.904914705876
+      "volume_mm3": 8685.506110552602
     },
     {
       "id": "wheel_mount_right",
       "file": "cad/step/wheel_mount_right.step",
-      "sha256": "9eabac646f12d0aaadacd62eea52b1bdd18e3c95ffdc46b4da20f92892682ca0",
+      "sha256": "982f2bfef754eb368a8d48b0328884f75c4b16259bb354e34c404dbaf8d0dc2b",
       "material": "petg",
       "qty": 1,
       "bed_from_source": [
@@ -280,16 +280,16 @@
         52.0,
         14.0
       ],
-      "volume_mm3": 8416.904914705969
+      "volume_mm3": 8685.506110552702
     }
   ],
   "generator_sources_sha256": {
     "design/explorations/ups-cowl/tools/cad_controls.py": "da29792add741fbfe2377701becbe28b8bde7111e7641c28f079511917301dde",
     "design/explorations/ups-cowl/tools/cad_cowl.py": "6d490b2fa16b5f6d3bb1ba0778fa00bd823c6cc97758c4a785bb51c2b70f7814",
-    "design/explorations/ups-cowl/tools/cad_frame.py": "fee4e1e1f5b5f9bc11504fc205ddf5f98cd21d7c46c951320b4ba729795f7fb2",
+    "design/explorations/ups-cowl/tools/cad_frame.py": "a084b758bb8198afd90b43a3f361f660ec7d7c00a691b2d626c4b4f8d12f5f74",
     "design/explorations/ups-cowl/tools/cad_gemini_fit.py": "ba8b739defd5fce4bbb6cfda0275b5007e30b92364069001f4b1192d0eb3a134",
     "design/explorations/ups-cowl/tools/cad_leads.py": "39190049b4d52964d617106da34fc1b3adfa025ab25a3a79862276086adce332",
-    "design/explorations/ups-cowl/tools/cad_socket.py": "134844161e43d5eeb515c83097637fdd03f434303766c89a762adb159c2701ed",
+    "design/explorations/ups-cowl/tools/cad_socket.py": "a09541a8d0fac5386e9acedabf0cfb91ec59c81b57d5ebd48748668467da44c6",
     "design/explorations/ups-cowl/tools/cad_tier.py": "a40f9800cd7ba2330ef78d115e958dac26c785f5819fd3cecffc0c13c8bcc375",
     "design/explorations/ups-cowl/tools/release_step.py": "f298ff995244c5743bed2e9302d918b99b2396191122521b0e1af20e4f72920e",
     "design/explorations/ups-cowl/tools/service_params.py": "f8f19cf6d4228617679ed2ffb35fe66b7530bebb6ed9962fa07eb25b09225c44",

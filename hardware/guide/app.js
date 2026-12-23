@@ -87,6 +87,11 @@ $('#country').onchange = e => {
 // counts and progress on the unchanged bolted wheels.
 const mountRevision = G.generated.revision;
 if (P.mountRevision !== mountRevision) {
+  for (const id of ['chassis','wheel_mount_left','wheel_mount_right']) delete P.printed[id];
+  for (const id of ['G-01','G-04','G-10','G-11','G-14','G-16','G-18']) delete P.steps[id];
+  if (P.mountRevision === 'left-stack-open-feet') P.mountRevision = mountRevision;
+}
+if (P.mountRevision !== mountRevision) {
   for (const id of ['chassis','camera_base','wheel_mount_left','wheel_mount_right']) delete P.printed[id];
   for (const id of ['G-01','G-04','G-07','G-08','G-09','G-10','G-11','G-12','G-13','G-14','G-15','G-18']) delete P.steps[id];
   if (P.mountRevision === 'gemini-four-clips') P.mountRevision = mountRevision;
@@ -445,7 +450,7 @@ function renderHome() {
   </div>
   <div class="box warn" style="margin-bottom:14px"><b class="h">Sloped-shell study · unpowered review</b>Use the matching chassis and finned Gemini mount. Check the kit acrylic and screw reach. Do not install live cells, charge or power up. <a href="#/power/review">Read the fit checks and limitations</a>.</div>
   <div class="card home-power"><h2>Review the updated assembly</h2>
-    <a href="#/step/G-08/usb-c">Inward Pi USB-C</a> · <a href="#/step/G-11/stack">15 mm upper stack</a> · <a href="#/step/G-11/holder">Slim Gemini holder</a> · <a href="#/step/G-15/clips">Camera clips</a> · <a href="#/step/G-11/tower-anchor">Gemini anchor</a> · <a href="#/step/G-13/wire-guards">UPS wire guards</a> · <a href="#/step/G-06/countersinks">M2.5 countersinks</a> · <a href="#/step/G-13/anchor">UPS tower screw</a> · <a href="#/step/G-13/posts">Rear posts</a> · <a href="#/step/G-10/socket">Socket access</a> · <a href="#/step/G-10/wall">Wheel walls</a> · <a href="#/step/G-14/tower">Tower opening</a> · <a href="#/step/G-14/ports">UPS panel holes</a> · <a href="#/step/G-14/rear-clips">Rear shell clips</a> · <a href="#/step/G-14/side-clips">Side shell clips</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
+    <a href="#/step/G-08/usb-c">Inward Pi USB-C</a> · <a href="#/step/G-11/seat">Snug servo seat</a> · <a href="#/step/G-11/stack">15 mm upper stack</a> · <a href="#/step/G-11/holder">Slim Gemini holder</a> · <a href="#/step/G-15/clips">Camera clips</a> · <a href="#/step/G-11/tower-anchor">Gemini anchor</a> · <a href="#/step/G-13/wire-guards">UPS wire guards</a> · <a href="#/step/G-06/countersinks">M2.5 countersinks</a> · <a href="#/step/G-13/anchor">UPS tower screw</a> · <a href="#/step/G-13/posts">Rear posts</a> · <a href="#/step/G-10/socket">Socket access</a> · <a href="#/step/G-10/wall">Wheel walls</a> · <a href="#/step/G-14/tower">Tower opening</a> · <a href="#/step/G-14/ports">UPS panel holes</a> · <a href="#/step/G-14/rear-clips">Rear shell clips</a> · <a href="#/step/G-14/side-clips">Side shell clips</a> · <a href="#/step/G-15">Clip-on surround</a> · <a href="#/step/G-18">Complete robot</a> · <a href="#/step/G-18/shell-off">Shell off</a> · <a href="#/step/G-18/backplate">Finned backplate</a>
   </div>
   <div class="card home-power">
     <h2><a href="#/power">Power &amp; operation →</a></h2>
@@ -684,6 +689,7 @@ function renderStep(id) {
     ${['G-04','G-08','G-09','G-11','G-12'].includes(s.id) ? `<a href="#/power/review">Chassis dimensions, hardware and fit checks →</a>` : ''}
     ${['G-11','G-12','G-15'].includes(s.id) ? `<div class="box note"><b>Gemini 335 V2.0 only</b><p>The display uses a simplified camera. Fit was checked against all 12 solids in Orbbec’s STEP. Verify the printed seats, cable and fasteners in person.</p><a href="${study}cad/generated/orbbec-fit.json" target="_blank" rel="noopener">Fit measurements</a> · <a href="https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip">Orbbec CAD</a></div>` : ''}
     ${s.id==='G-08' ? `<a href="${study}14-Inward-USB.jpg" target="_blank" rel="noopener"><img src="${study}14-Inward-USB.jpg" style="width:100%" alt="Pi 5 power socket on the inside edge">Inspect the USB-C orientation</a>` : ''}
+    ${s.id==='G-11' ? `<a href="${study}17-Servo-seat.jpg" target="_blank" rel="noopener"><img src="${study}17-Servo-seat.jpg" style="width:100%" alt="Four snug servo walls and the separate test sample">Check the shoulder servo fit</a>` : ''}
     ${s.id==='G-11' ? `<a href="${study}02-Layout.jpg" target="_blank" rel="noopener"><img src="${study}02-Layout.jpg" style="width:100%" alt="Two slim curved seats and the full-height backplate">Inspect the holder in print orientation</a>` : ''}
     ${s.id==='G-11' ? `<a href="${study}07-Tower-anchor.jpg" target="_blank" rel="noopener"><img src="${study}07-Tower-anchor.jpg" style="width:100%" alt="Horizontal screw beside the PCB fixing">Enlarge the tower anchor detail</a>` : ''}
     ${s.id==='G-11' ? `<a href="${study}11-Low-stack.jpg" target="_blank" rel="noopener"><img src="${study}11-Low-stack.jpg" style="width:100%" alt="20 mm lower and 15 mm upper posts">Enlarge the lower stack</a>` : ''}
@@ -698,7 +704,7 @@ function renderStep(id) {
     ${s.id==='G-14' ? `<a href="${study}12-Rear-clips.jpg" target="_blank" rel="noopener"><img src="${study}12-Rear-clips.jpg" style="width:100%" alt="Shortened side and rear floor springs">Enlarge all four receivers</a> · <a href="${study}Rear-clip.mp4" target="_blank" rel="noopener">Watch the clip engage and release</a>` : ''}
     ${s.id==='G-15' ? `<a href="${study}06-Camera-house.jpg" target="_blank" rel="noopener"><img src="${study}06-Camera-house.jpg" style="width:100%" alt="Two wider bottom fingers and two concealed catches inside the rear sides">Inspect the four camera clips</a>
       <a href="${study}01-One-piece-shell.jpg" target="_blank" rel="noopener"><img src="${study}01-One-piece-shell.jpg" style="width:100%" alt="Finned Gemini surround">Enlarge the finished assembly</a> · <a href="${study}Fit-surround.mp4" target="_blank" rel="noopener">Watch the surround slide onto the holder</a>` : ''}
-    ${s.id === 'G-10' ? `<div class="box warn"><b>Use KA2.5 × 12 countersunk self-tappers, measured including the head.</b> Check that each seated tip projects 5 mm before fitting the hub. Use M3 × 12 bolts and DIN 985 locknuts for the floor. Hold each nut with a 5.5 mm socket from above, nylon collar up. Check that thread extends beyond the collar.</div>
+    ${s.id === 'G-10' ? `<div class="box warn"><b>Use KA2.5 × 12 countersunk self-tappers, measured including the head.</b> Check that each seated tip projects 5 mm before fitting the hub. Use M3 × 12 bolts and DIN 985 locknuts for the floor. Hold each nut with a 5.5 mm socket from above, nylon collar up. Tips should be flush. Check that full threads engage the nylon collar.</div>
       <a href="/wheel-mount.png" target="_blank" rel="noopener"><img src="/wheel-mount.png" style="width:100%" alt="Two printed stops flank the stationary hub flats without touching the rotor">Enlarge the wheel mounting diagram</a>` : ''}
     ${s.substeps.length ? `<h3>Sub-steps <span style="font-weight:400;color:var(--mute)">· shown one at a time in 3D · keys [ and ]</span></h3>
       <div class="navrow subnav"><button id="u-prev" title="Previous sub-step ([)">← Sub-step</button><button id="u-all" title="Whole step">Whole step</button><button id="u-next" title="Next sub-step (])">Sub-step →</button></div>
@@ -780,6 +786,7 @@ function route() {
     if (b === 'G-18' && view === 'shell-off') selectSub(0);
     if (b === 'G-18' && view === 'battery-side') selectSub(1);
     if (b === 'G-18' && view === 'backplate') selectSub(2);
+    if (b === 'G-11' && view === 'seat') selectSub(0);
     if (b === 'G-11' && view === 'holder') selectSub(2);
     if (b === 'G-11' && view === 'tower-anchor') selectSub(3);
     if (b === 'G-11' && view === 'stack') selectSub(1);

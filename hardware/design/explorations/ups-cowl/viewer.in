@@ -34,7 +34,8 @@ const views=[
  ['Pi USB-C','The power port faces the interior','Looking from the rear towards the front stack. The orange elbow is illustrative; a slim or straight plug is intended. Check isolation before any connection.','Opening points +Y · stack shifted 4 mm',[.4,1,.24],[38,-9,42],63],
  ['Holder only','Narrower curved seats','Both seats are 4 mm wide and follow the V2 housing for 15.75 mm. Only the inner edges moved. The four hidden clips and outside faces remain in place. Inspect the underside reliefs for J4, H1 and DC1.','2 mm removed per seat · supports off',[.35,-1,.75],[4,-39,93],128],
  ['Tower opening','The cable notch stays in the chassis','The white roof has one rounded rectangular opening. Route the shoulder lead down through the notch in the teal tower. Keep it clear of the shell edge when lowering the roof. Servo and lead omitted.','0.55 mm side gap · no extra roof cutout',[.23,-.7,1.65],[0,3,99],64],
- ['Wheel nuts','Top access for a 5.5 mm socket','Hold each exposed DIN 985 locknut from above before fitting the UPS. Turn the M3 × 12 button head from below with a 2 mm hex key. Both sides use the same 42 mm spacing.','4 mm feet · 1 mm nominal thread projection',[-.7,.24,1.2],[47,34,31],81]
+ ['Wheel nuts','Top access for a 5.5 mm socket','Hold each exposed DIN 985 locknut from above before fitting the UPS. Turn the M3 × 12 button head from below with a 2 mm hex key. Check full nylon engagement.','5 mm feet · nominally flush tips',[-.7,.24,1.2],[47,34,31],81],
+ ['Servo seat','A snug fit on all four sides','The four straight case walls move inward by 0.25 mm each. The floor, rib relief, cover relief and lead notch stay in place. Dry-fit without force before inserting screws.','31.6 × 24.6 mm · 0.10 mm nominal squeeze per side',[.32,-.64,1.8],[0,3,94],60]
 ];
 const $=id=>document.getElementById(id),canvas=$('stage'),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,4000);cam.up.set(0,0,1);const pieces=[];let renderer,view=0,theta,phi,zoom,span,target;
 function render(){if(!renderer||!target)return;const w=canvas.clientWidth,h=canvas.clientHeight,ratio=w/h;renderer.setSize(w,h,false);const r=.5*span/zoom*Math.max(1,1.17/ratio);Object.assign(cam,{left:-r*ratio,right:r*ratio,top:r,bottom:-r});cam.position.set(Math.sin(theta)*Math.cos(phi),Math.cos(theta)*Math.cos(phi),Math.sin(phi)).multiplyScalar(950).add(target);cam.lookAt(target);cam.updateProjectionMatrix();renderer.render(scene,cam)}
@@ -61,6 +62,7 @@ function layout(){
   if(view===23)o.visible=g==='cradle';
   if(view===24)o.visible=g==='shell'||g==='base';
   if(view===25)o.visible=['drive','wire','base'].includes(g);
+  if(view===26)o.visible=g==='base';
   if(view===13)o.visible=g==='sleeve';
   if(view===14)o.visible=['boards','cradle','towerFix','base','motor'].includes(g);
   if((view===3||view===16)&&g==='sleeve')o.visible=false;

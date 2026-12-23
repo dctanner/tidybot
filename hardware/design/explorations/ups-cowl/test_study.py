@@ -144,16 +144,19 @@ class Layout(unittest.TestCase):
         self.assertEqual(len(bed.solids()),1)
 
     def test_exposed_nuts_and_socket_path(self):
-        self.assertEqual((FOOT_X,FOOT_Y,NUT_Z),(47.,(13.,55.),27.))
+        self.assertEqual((FOOT_X,FOOT_Y,NUT_Z),(47.,(13.,55.),28.))
         for (x,y),(bolt,nut) in joints().items():
             side='right' if x>0 else 'left'
             mount=self.mounts[side]
-            gauge=cyl(5.5,80.,at=(x,y,27.))
+            gauge=cyl(5.5,80.,at=(x,y,28.))
             for part in (self.floor,mount,dressed_lead(side),rotation_reservation(side)):
                 self.assertLess(overlap(gauge,part),1e-5)
                 self.assertLess(overlap(bolt,part),1e-5)
                 self.assertLess(overlap(nut,part),1e-5)
-            self.assertAlmostEqual(bounds(bolt)[1,2]-bounds(nut)[1,2],1.,places=5)
+            self.assertAlmostEqual(bounds(bolt)[1,2],32.,places=5)
+            self.assertAlmostEqual(bounds(nut)[1,2],32.,places=5)
+            land=cyl(3.,5.,at=(x,y,23.))-cyl(2.41,5.,at=(x,y,23.))
+            self.assertAlmostEqual(overlap(mount,land),land.volume,places=4)
             self.assertGreater(overlap(nut.translate((0,0,-.1)),mount),.2)
             self.assertGreater(overlap(bolt.translate((0,0,.1)),self.floor),.2)
             self.assertGreater(overlap(gauge.translate((0,0,-.1)),mount),1.)
@@ -192,6 +195,20 @@ class Layout(unittest.TestCase):
         header=box(-5.744,45.556,-18.198,-11.597,76.076,81.176)
         self.assertGreater(self.house.distance_to(header),4.)
         self.assertGreater(self.cradle.distance_to(header),.4)
+
+    def test_snug_pitched_servo_seat(self):
+        from cad_shoulder import servo_screw_axes
+        frame=TILT@ref.ROBOT_FROM_TOWER
+        gauge=box(-15.06,16.54,1.7,26.3,103.9,121.95)
+        self.assertLess(overlap(self.floor,xf(gauge,frame)),1e-5)
+        for delta in ((.02,0,0),(-.02,0,0),(0,.02,0),(0,-.02,0),(0,0,-.02)):
+            self.assertGreater(overlap(self.floor,xf(gauge.translate(delta),frame)),.1)
+        for side,y,z in servo_screw_axes():
+            x=-15.06-2.2 if side<0 else 16.54
+            bore=cyl(1.09,2.2,'x',(x,y,z))
+            ring=cyl(1.8,2.2,'x',(x,y,z))-cyl(1.57,2.2,'x',(x,y,z))
+            self.assertLess(overlap(self.floor,xf(bore,frame)),1e-5)
+            self.assertAlmostEqual(overlap(self.floor,xf(ring,frame)),ring.volume,places=4)
 
     def test_shoulder_lead_notch_is_only_in_chassis(self):
         from cad_shoulder import cable_notch,tower_to_robot

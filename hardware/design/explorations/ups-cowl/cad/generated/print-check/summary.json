@@ -529,7 +529,7 @@
           }
         ]
       },
-      "step_sha256": "2d9db2ed981b4f19ed01a56f8b951920995369866b52252c2a5fddfaeea50a8d"
+      "step_sha256": "e90c65c6673c341721641ab26401def03ca3185e4580b2d1a6b71f749f5f6b1d"
     },
     {
       "id": "camera_house",
@@ -948,7 +948,7 @@
           }
         ]
       },
-      "step_sha256": "862c225c87c95dab05945fbe5ebdd6027770b3a493b58b8756db806af7a26cdb"
+      "step_sha256": "4a0a2a139cca92e211ef020a5a5048bf54fa400ef3eaf186a735a40b411bf1c0"
     },
     {
       "id": "wheel_mount_right",
@@ -1036,7 +1036,7 @@
           }
         ]
       },
-      "step_sha256": "9eabac646f12d0aaadacd62eea52b1bdd18e3c95ffdc46b4da20f92892682ca0"
+      "step_sha256": "982f2bfef754eb368a8d48b0328884f75c4b16259bb354e34c404dbaf8d0dc2b"
     }
   ]
 }

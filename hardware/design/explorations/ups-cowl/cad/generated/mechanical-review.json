@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "928545cb0341e34e70324628321cf56c9d88b74200c6edd0ad1a7a976753e7a6",
+  "manifest_sha256": "6a44b33029fabbe9509211f939aabb662b731b4782b8d33982e03853a6ec9102",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -25,7 +25,8 @@
     "Empty-bay driver access uses an illustrative holder floor. Confirm actual ribs, screw access, pillar engagement and stiffness physically. No load rating inferred.",
     "Rear and side snap contact is a geometric allowance only. Check release, retention, wear and spring recovery on prints.",
     "15 mm upper tier reported dry-fit by owner. Side-exit first-turn allowances are not measured cable routes.",
-    "Wheel sockets are \u00d811 straight gauges before UPS installation. Check actual tool diameter, screw projection, collar engagement and printed bearing faces.",
+    "The servo pocket has intentional 0.10 mm interference per case wall. Rigid overlap does not establish acceptable insertion force or retention.",
+    "Wheel sockets are \u00d811 straight gauges before UPS installation. Bolt tips are nominally flush; verify full nylon engagement on the actual hardware.",
     "Rearward dressed motor leads are constant-length design envelopes. Check the real four-wire bend, plug access and continuation before assembly.",
     "USB-C boot and cable are gauges. Check connector reach, jacket compression, flex and retention on real parts.",
     "Official module STEP omits underside component detail and panel hardware. Three 2 mm layers and 12 mm M2.5 overall length are unverified gauges. Measure engagement before assembly.",
@@ -165,7 +166,49 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "chassis / lift servo",
+      "check": "servo seat in tower axes",
+      "ok": true,
+      "opening_mm": [
+        31.6,
+        24.6
+      ],
+      "inward_per_side_mm": 0.25
+    },
+    {
+      "check": "servo / wall bands only +0",
+      "ok": true,
+      "intentional_interference_mm3": 105.89987,
+      "outside_bands_mm3": 0.0
+    },
+    {
+      "check": "servo contacts all four walls",
+      "ok": true
+    },
+    {
+      "check": "servo / wall bands only +1",
+      "ok": true,
+      "intentional_interference_mm3": 96.521546,
+      "outside_bands_mm3": 0.0
+    },
+    {
+      "check": "servo / wall bands only +4",
+      "ok": true,
+      "intentional_interference_mm3": 74.231531,
+      "outside_bands_mm3": 0.0
+    },
+    {
+      "check": "servo / wall bands only +10",
+      "ok": true,
+      "intentional_interference_mm3": 44.672184,
+      "outside_bands_mm3": 0.0
+    },
+    {
+      "check": "servo above rim +20",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "servo above rim +30",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -804,7 +847,7 @@
     {
       "check": "left M3 Y13 socket clearance / chassis",
       "ok": true,
-      "gap_mm": 4.0
+      "gap_mm": 5.0
     },
     {
       "check": "left M3 Y13 socket clearance / hub",
@@ -845,10 +888,10 @@
       "ok": true
     },
     {
-      "check": "left M3 Y13 through nylon",
+      "check": "left M3 Y13 tip flush with nut",
       "ok": true,
-      "foot_mm": 4.0,
-      "projection_mm": 1.0,
+      "foot_mm": 5.0,
+      "projection_mm": 0.0,
       "socket_od_mm": 11.0
     },
     {
@@ -975,10 +1018,10 @@
       "ok": true
     },
     {
-      "check": "left M3 Y55 through nylon",
+      "check": "left M3 Y55 tip flush with nut",
       "ok": true,
-      "foot_mm": 4.0,
-      "projection_mm": 1.0,
+      "foot_mm": 5.0,
+      "projection_mm": 0.0,
       "socket_od_mm": 11.0
     },
     {
@@ -1354,7 +1397,7 @@
     {
       "check": "right M3 Y13 socket clearance / chassis",
       "ok": true,
-      "gap_mm": 4.0
+      "gap_mm": 5.0
     },
     {
       "check": "right M3 Y13 socket clearance / hub",
@@ -1395,10 +1438,10 @@
       "ok": true
     },
     {
-      "check": "right M3 Y13 through nylon",
+      "check": "right M3 Y13 tip flush with nut",
       "ok": true,
-      "foot_mm": 4.0,
-      "projection_mm": 1.0,
+      "foot_mm": 5.0,
+      "projection_mm": 0.0,
       "socket_od_mm": 11.0
     },
     {
@@ -1525,10 +1568,10 @@
       "ok": true
     },
     {
-      "check": "right M3 Y55 through nylon",
+      "check": "right M3 Y55 tip flush with nut",
       "ok": true,
-      "foot_mm": 4.0,
-      "projection_mm": 1.0,
+      "foot_mm": 5.0,
+      "projection_mm": 0.0,
       "socket_od_mm": 11.0
     },
     {
@@ -8627,7 +8670,7 @@
     {
       "check": "Pi USB-C gauge 0 / right mount",
       "ok": true,
-      "gap_mm": 10.4072
+      "gap_mm": 9.5571
     },
     {
       "check": "Pi USB-C gauge 0 / right tread sweep",
@@ -8732,7 +8775,7 @@
     {
       "check": "Pi USB-C gauge 1 / right mount",
       "ok": true,
-      "gap_mm": 14.6772
+      "gap_mm": 13.9595
     },
     {
       "check": "Pi USB-C gauge 1 / right tread sweep",

@@ -3,15 +3,15 @@
   "cad/generated/current-model/exports/gemini-level-assembly/assembly.glb": "2367ce8913cbe9fa1002559dcd3c4a0cc6c57ecd82d4b0369906f0dbaeefe501",
   "cad/generated/hardware/hardware.glb": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
   "design/explorations/ups-cowl/review.py": "a86b026ea7059ad5df49d49c43729ed3a1f5a40195754f5c9ea7d575563514c8",
-  "tools/guide_steps.py": "aede814ddc6801e59dbc028ff1b23a0995dbffd8eac11cc5c7847deb43eaa619",
+  "tools/guide_steps.py": "6f30fc807b171dc5642dc3042e5bb559f2e3393cd8cf89eab8505e1288c81862",
   "tools/guide_study.py": "bac2adcdce816bfd61972caf8e636c6ab6e1c99be258f40af7ee2b43f0d016f8",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "928545cb0341e34e70324628321cf56c9d88b74200c6edd0ad1a7a976753e7a6",
+ "manifest_sha256": "6a44b33029fabbe9509211f939aabb662b731b4782b8d33982e03853a6ec9102",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "e5fb08a03981b6d176e16386ad51ca7a2ab189d11e5a954f8a456e8f11a7c841"
+   "sha256": "c1d99d589425d106fa5441f1553f0247fe0d4cd1b1e26dd4c839f67581d8e26c"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
@@ -30,12 +30,12 @@
   },
   "guide/data/ups-cowl/chassis.stl": {
    "frame": "bed",
-   "sha256": "f7ed56402bd1a5c13c9b1b3eec707bb21d792b1da993bbc39b55f6dbe722c030",
-   "source": "2d9db2ed981b4f19ed01a56f8b951920995369866b52252c2a5fddfaeea50a8d"
+   "sha256": "832c913768e82d959ea4b24eee07fc041c9f454f554381f47fc2de1361074f52",
+   "source": "e90c65c6673c341721641ab26401def03ca3185e4580b2d1a6b71f749f5f6b1d"
   },
   "guide/data/ups-cowl/hardware.glb": {
    "frame": "robot",
-   "sha256": "4e26291a37f92885209ff8d47baf2c4ef2f5a8d0ec3230796a431ee7453b7ab2"
+   "sha256": "42be4b0d20c3f7867d48646b5757c931e105230af4fdab0c5016cd9638fff83e"
   },
   "guide/data/ups-cowl/ups_adapter.stl": {
    "frame": "bed",
@@ -44,13 +44,13 @@
   },
   "guide/data/ups-cowl/wheel_mount_left.stl": {
    "frame": "bed",
-   "sha256": "78e1b68a6216d1c6059a4c5525dcbfc781a025facce5c8f223ac72cc3007876a",
-   "source": "862c225c87c95dab05945fbe5ebdd6027770b3a493b58b8756db806af7a26cdb"
+   "sha256": "f0cb6934075c301dd2d38468dcd09b11ac1b3dac5428bcd13126f688d07af263",
+   "source": "4a0a2a139cca92e211ef020a5a5048bf54fa400ef3eaf186a735a40b411bf1c0"
   },
   "guide/data/ups-cowl/wheel_mount_right.stl": {
    "frame": "bed",
-   "sha256": "2abc88770ad37a9fc4bdd99a0929386968fde3975c8de76b0cea2be9113d1cfa",
-   "source": "9eabac646f12d0aaadacd62eea52b1bdd18e3c95ffdc46b4da20f92892682ca0"
+   "sha256": "86f4b0fe189248b2da8ff706ab0f38c9633795c92220ebed4f282661c3cf284e",
+   "source": "982f2bfef754eb368a8d48b0328884f75c4b16259bb354e34c404dbaf8d0dc2b"
   }
  },
  "parts": {
@@ -3000,19 +3000,19 @@
     [
      -50.17543,
      10.25,
-     27.0
+     28.0
     ],
     [
      50.17543,
      57.75,
-     31.0
+     32.0
     ]
    ],
    "bom": "F-M3-LOCK",
    "c": [
     0.0,
     34.0,
-    29.0
+    30.0
    ],
    "color": "",
    "explode": [

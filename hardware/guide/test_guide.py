@@ -18,7 +18,7 @@ SHOTS = {'home': 'overview', 'print/camera_base': 'finned-base-print', 'print/ca
 
 
 SUB_SHOTS = {('G-05',0): 'ups.png', ('G-05',1): 'ups-controls.png', ('G-11',3): 'anchor.png', ('G-15',0): 'camera-clips.png', ('G-18',2): 'backplate.png', ('G-18',0): 'shell-off.png',
-             ('G-06',1):'kit.png',('G-10',1):'socket.png',('G-10',6):'guards.png',('G-11',1):'board-stack.png',('G-13',1):'tower-fixing.png',('G-13',2):'guard-fixings.png',('G-13',3):'wire-guards.png',
+             ('G-06',1):'kit.png',('G-10',1):'socket.png',('G-10',6):'guards.png',('G-11',0):'servo-seat.png',('G-11',1):'board-stack.png',('G-13',1):'tower-fixing.png',('G-13',2):'guard-fixings.png',('G-13',3):'wire-guards.png',
              ('G-14',1):'rear-clips.png',('G-14',2):'side-clips.png',
              ('G-14',3):'panel-holes.png',('G-14',4):'rear-ports.png',('G-08',2):'pi-power.png'}
 

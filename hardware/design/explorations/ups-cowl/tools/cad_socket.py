@@ -11,7 +11,7 @@ from params import (AXLE_Y,AXLE_Z,WHEEL_MOUNT_X,FLOOR_TOP,FLOOR_Z0,M3_CLEAR_R,
 
 FOOT_X=WHEEL_MOUNT_X-6.
 FOOT_Y=(AXLE_Y-21.,AXLE_Y+21.)
-FOOT_T=4.
+FOOT_T=5.  # 3 mm floor + 5 mm foot + 4 mm DIN 985 = 12 mm under the head
 NUT_Z=FLOOR_TOP+FOOT_T
 SOCKET_R=5.5
 

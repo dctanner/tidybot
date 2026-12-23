@@ -111,7 +111,7 @@ def download_allowlist(root=ROOT):
     for name in ('01-One-piece-shell.jpg','Fit-surround.mp4','02-Layout.jpg','03-Adapter.jpg','04-Service.jpg','06-Camera-house.jpg','UPS-removal.mp4',
                  '07-Tower-anchor.jpg','08-Wheel-wall.jpg','09-UPS-panels.jpg','10-Wire-guards.jpg','11-Low-stack.jpg',
                  '12-Rear-clips.jpg','Rear-clip.mp4','13-Rear-controls.jpg','14-Inward-USB.jpg','15-Tower-opening.jpg',
-                 '16-Socket-access.jpg'):
+                 '16-Socket-access.jpg','17-Servo-seat.jpg'):
         image=STUDY+'/'+name
         allow[image]=doc['generated']['sources'][image]
     fit=STUDY+'/cad/generated/orbbec-fit.json'

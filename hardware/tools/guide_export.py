@@ -35,7 +35,7 @@ GUIDE_INPUTS = ['cad/current-consumers.json', 'tools/textcad_paths.py', 'tools/g
                 study.STUDY+'/12-Rear-clips.jpg',study.STUDY+'/Rear-clip.mp4',
                 study.STUDY+'/tools/validate_orbbec.py',study.STUDY+'/cad/generated/orbbec-fit.json',
                 study.STUDY+'/13-Rear-controls.jpg',study.STUDY+'/14-Inward-USB.jpg',study.STUDY+'/15-Tower-opening.jpg',
-                study.STUDY+'/16-Socket-access.jpg']
+                study.STUDY+'/16-Socket-access.jpg',study.STUDY+'/17-Servo-seat.jpg']
 HOLD = ('Unpowered mechanical study. Verify kit insulation, panel thickness and M2.5 engagement. '
         'No live cells, charging, power or motion. Wrist mount on hold for servo clearance. '
         'Fit, stability, thread retention and cooling still require physical checks.')
@@ -140,12 +140,12 @@ def print_record(p, receipt, bambu_for_part):
         note = 'STEP file in print orientation. The preview is a mesh made from it.'
         if changed:
             notes = dict(
-                chassis='Floor down. Inspect the two continuous wheel webs, the tower junction, four spring slots, caster seat, Pi posts and both horizontal tower pilots.',
+                chassis='Floor down. Inspect the wheel webs, spring slots, caster seat and Pi posts. Check the 31.6 × 24.6 mm servo pocket and all four M2 lands. Trial-fit the unpowered servo without forcing it.',
                 body_shell='Broad exterior roof down. The cable notch is in the chassis tower only. Check the four clip hooks and round rear bores: Ø11.8 mm push-button and Ø7.55 mm DC5521 jack. Classic walls, 15% infill, no brim.',
                 camera_base='PCB lands and full rear edge down. V2.0 only. Trial: no supports, four Arachne walls and 25% infill. Check the shaped saddle pockets, front stops, side sockets, M3 recesses and 13 vents.',
                 camera_house='Front rim down. Gemini 335 V2.0 only. Inspect the two 2.25 mm lower fingers and both inside rear catches. Dry-fit on the matching holder before installing the camera.',
                 ups_adapter='Flat underside down. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the upright and its horizontal countersink 18 mm above the bed, plus four M2.5 underside seats.')
-            wheel='Recessed inboard face down, raised stops up. Check both 4 mm feet and open top nut seats. Use the 42 mm pitch chassis.'
+            wheel='Recessed inboard face down, raised stops up. Check both 5 mm feet and open nut seats. The 42 mm bolt spacing is unchanged.'
             note += ' '+(wheel if p['id'].startswith('wheel_mount_') else notes[p['id']])
         elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
         status = f"print-check on the STEP file: {check['status']}. Inspect the slice before printing."
@@ -225,6 +225,9 @@ def build(write=True):
             missing = [n for n in shown if n not in meta]
             if missing: raise ValueError(f'{sid} sub-step {key}: unknown parts {missing}')
             sub = dict(title=sub_title, html=sub_html, nodes=list(shown), az=view[0] if view else None)
+            if key=='**Shoulder:**':
+                sub.update(focus='chassis',az=145,el=62,hide_context=True,
+                           detail_box=[[-22,-15,75],[22,24,103]],at=0.)
             if key=='**Tower anchor:**':
                 sub.update(focus='hw_tower_screw',el=5,hide_context=True)
             if key=='**Clip guides:**':
@@ -300,7 +303,7 @@ def build(write=True):
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
                 hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
-                revision='left-stack-open-feet',arm_pose=assembly['pose']),
+                revision='snug-tower-flush-feet',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],

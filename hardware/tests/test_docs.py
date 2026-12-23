@@ -70,7 +70,7 @@ class Docs(unittest.TestCase):
         self.assertAlmostEqual(guide['parts']['hw_wheel_left']['c'][1],34.)
         self.assertEqual(guide['steps'][9]['substeps'][1]['title'],'Socket access')
         self.assertEqual(guide['parts']['hw_wheel_nuts']['bom'],'F-M3-LOCK')
-        self.assertEqual([p[2] for p in guide['parts']['hw_wheel_nuts']['bb']],[27.,31.])
+        self.assertEqual([p[2] for p in guide['parts']['hw_wheel_nuts']['bb']],[28.,32.])
         self.assertEqual(guide['parts']['hw_bolts_wheel']['bb'][1][2],32.)
         for side in ('left','right'):
             self.assertEqual([p[1] for p in guide['parts']['wheel_mount_'+side]['bb']],[8.,60.])

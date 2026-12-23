@@ -10,7 +10,7 @@ from cad_stack import pi_supports
 from cad_fixings import countersink
 from cad_pi5 import PI_SEAT
 from cad_hat_mount import PI_LAND,HEAD_POCKET_R,CLEAR_R
-from cad_shoulder import (tower_to_robot,servo_screw_axes,_teardrop_x,cable_notch,
+from cad_shoulder import (POCKET_X,POCKET_Y,tower_to_robot,servo_screw_axes,_teardrop_x,cable_notch,
                           truss_windows,housing_reliefs)
 from params import (HOUSING_R,SERVO_FLOOR_Z,CASTER_RECESS_R,TAP_PILOT_R,TAP_HEAD_R,SERVO_LAND_T)
 
@@ -41,8 +41,10 @@ def tower():
             replaced+=1
         else:cuts.append(tool)
     if replaced!=1:raise ValueError('Expected one central rear truss window')
-    left,right=-15.31,16.79
-    pocket=[box(left,right,1.45,26.55,SERVO_FLOOR_Z,130.),
+    # Use the stock STS3215 snug datums in the pitched tower frame.
+    # Tighten only the four case walls, not the cover, rib or cable reliefs.
+    left,right=POCKET_X
+    pocket=[box(left,right,*POCKET_Y,SERVO_FLOOR_Z,130.),
         box(16,18.3,6.5,21.5,SERVO_FLOOR_Z,130.),box(-17.4,-14.5,4.55,23.45,109.05,130.),
         cable_notch(),*housing_reliefs()]
     for s,y,z in servo_screw_axes():

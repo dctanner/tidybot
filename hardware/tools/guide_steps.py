@@ -57,7 +57,7 @@ SUBSTEPS={
      ('**Seat each hub:**',MOUNTS+HUBS+HUB_SCREWS),('**Route the lead:**',MOUNTS+HUBS+WHEEL_LEADS),
      ('**Bolt to the floor:**',['chassis']+MOUNTS+WHEELS),('**Check before power:**',MOUNTS+WHEELS),
      ('**Stiffening walls:**',['chassis']+MOUNTS+WHEEL_LEADS,28)],
- 11:[('**Shoulder:**',['chassis',ARM_SERVOS[0]]),('**Board stack:**',PI),
+ 11:[('**Shoulder:**',['chassis']),('**Board stack:**',PI),
      ('**Holder:**',PI+HOLDER[:3],130),('**Tower anchor:**',['chassis','camera_base','hw_tower_screw',ARM_SERVOS[0]]+PI+['hw_stack_screw'],169)],
  12:[('**Camera:**',HOLDER+CAMERA[:2],35),('**USB drop:**',['camera_base']+CAMERA,320),('**Other leads:**',PI+LEADS)],
  13:[('**Engage:**',['chassis']+TRAY,35),('**UPS anchor:**',['chassis','ups_adapter','hw_ups_anchor','hw_ups']+PANELS,6),

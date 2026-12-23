@@ -8,13 +8,13 @@ from cad_wheels import rotation_reservation
 import cad_wheels as hubs
 from cad_socket import wheel_mount,joints,FOOT_X,FOOT_Y,FOOT_T,NUT_Z,SOCKET_R
 from cad_leads import purchased_wheel,dressed_lead
-from cad_shoulder import placed_vendor
+from cad_shoulder import placed_vendor,POCKET_X,POCKET_Y
 from cad_wheel_braces import wheel_braces
 from cad_frame import wheel_wall,rear_wall
 from cad_controls import keepouts,visual
 from cad_custom import caster_envelopes
 from cad_fixings import self_tapper
-from params import TAP_D,TAP_L,TAP_PILOT_R
+from params import TAP_D,TAP_L,TAP_PILOT_R,SERVO_FLOOR_Z
 from validate_ddsm_hat import components,item,nearest
 from validate_step import overlap,tessellate
 from release_step import bounds,sha,placement_ok
@@ -57,9 +57,36 @@ def check(path,source=False):
     def gap(label,a,c,minimum=.01):
         d=a.distance_to(c);record(label,d>=minimum,gap_mm=round(d,4))
     def apart(a,c):return np.any(np.minimum(a.bb[1],c.bb[1])-np.maximum(a.bb[0],c.bb[0])<=1e-6)
+    def check_servo_seat():
+        # Designed interference, not free clearance. Reject *all* contact
+        # outside the four 0.10 mm bands (1 µm vendor alignment allowance).
+        frame=TILT@ref.ROBOT_FROM_TOWER
+        limits=(*POCKET_X,*POCKET_Y)
+        record('servo seat in tower axes',np.allclose(limits,(-15.06,16.54,1.70,26.30)),
+               opening_mm=[31.6,24.6],inward_per_side_mm=.25)
+        band=xf(box(-15.161,16.641,1.599,26.401,SERVO_FLOOR_Z,TOWER_RIM_Z+.001)
+                -box(*limits,SERVO_FLOOR_Z-1,TOWER_RIM_Z+1),frame)
+        prior=math.inf
+        for lift in (0,1,4,10,20,30):
+            moved=servo.translate(tuple(frame[:3,2]*lift))
+            if lift>=20:
+                clear(f'servo above rim +{lift}',moved,base)
+                continue
+            hit=base & moved
+            volume=hit.volume if hit else 0.
+            excess=abs(volume-overlap(hit,band)) if hit else 0.
+            record(f'servo / wall bands only +{lift}',0.<volume<prior and excess<1e-4,
+                   intentional_interference_mm3=round(volume,6),outside_bands_mm3=round(excess,6))
+            if not lift and hit:
+                lo,hi=bounds(xf(hit,np.linalg.inv(frame)))
+                record('servo contacts all four walls',np.allclose(
+                    (lo[0],hi[0],lo[1],hi[1]),(-15.16,16.64,1.60,26.40),atol=.001))
+            prior=volume
     def pairs(a,group):
         for c in group:
-            if not apart(a,c):clear(a.name+' / '+c.name,a.shape,c.shape)
+            if {a.name,c.name}=={'chassis','lift servo'}:
+                check_servo_seat()
+            elif not apart(a,c):clear(a.name+' / '+c.name,a.shape,c.shape)
     def screen(group,others):
         bb=np.stack([i.bb for i in group]);lo=bb[:,0,:].min(axis=0);hi=bb[:,1,:].max(axis=0)
         proxy=item(group[0].name.split('/')[0]+' envelope',box(*np.stack([lo,hi],axis=1).flatten()))
@@ -175,7 +202,7 @@ def check(path,source=False):
                 ring=cyl(3.2,z1-z0,at=(x,y,z0))-cyl(inner,z1-z0,at=(x,y,z0))
                 record(f'{tag} complete {label} bearing',abs(overlap(ring,part)-ring.volume)<1e-5)
             stickout=bounds(bolt)[1,2]-bounds(nut)[1,2]
-            record(tag+' through nylon',abs(stickout-1.)<1e-5 and
+            record(tag+' tip flush with nut',abs(stickout)<1e-5 and
                    overlap(nut.translate((0,0,-.1)),mount)>.2 and
                    overlap(bolt.translate((0,0,.1)),base)>.2,
                    foot_mm=FOOT_T,projection_mm=round(stickout,4),socket_od_mm=2*SOCKET_R)
@@ -491,7 +518,8 @@ def check(path,source=False):
               'Empty-bay driver access uses an illustrative holder floor. Confirm actual ribs, screw access, pillar engagement and stiffness physically. No load rating inferred.',
               'Rear and side snap contact is a geometric allowance only. Check release, retention, wear and spring recovery on prints.',
               '15 mm upper tier reported dry-fit by owner. Side-exit first-turn allowances are not measured cable routes.',
-              'Wheel sockets are Ø11 straight gauges before UPS installation. Check actual tool diameter, screw projection, collar engagement and printed bearing faces.',
+              'The servo pocket has intentional 0.10 mm interference per case wall. Rigid overlap does not establish acceptable insertion force or retention.',
+              'Wheel sockets are Ø11 straight gauges before UPS installation. Bolt tips are nominally flush; verify full nylon engagement on the actual hardware.',
               'Rearward dressed motor leads are constant-length design envelopes. Check the real four-wire bend, plug access and continuation before assembly.',
               'USB-C boot and cable are gauges. Check connector reach, jacket compression, flex and retention on real parts.',
               'Official module STEP omits underside component detail and panel hardware. Three 2 mm layers and 12 mm M2.5 overall length are unverified gauges. Measure engagement before assembly.',
