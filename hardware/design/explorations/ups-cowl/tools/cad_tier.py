@@ -37,8 +37,10 @@ def cable_gauges():
     groups['servo XT60'][1]=box(24.,43.,-56.,-50.,s+4.35,s+9.35)
     groups['servo Type_C1'][0]=box(10.65,29.,-41.6,-30.8,s-1.3,s+3.6)
     placed={k:[xf(q,STACK_TURN) for q in qs] for k,qs in groups.items()}
-    # A low-profile elbow exits towards the centreline, below the HATs.
+    # Illustrative lead only. The socket and boot follow the Pi; the
+    # inboard end of the free lead stays beside the stationary tower.
     x,y,z=PI_POWER
+    tower_side=25.3
     placed['Pi USB-C power']=[box(x-6,x+6,y,y+13,z-3.5,z+3.5),
-                              cyl(2.25,15.,'x',(x-20.,y+8.,z))]
+                              cyl(2.25,x-5.-tower_side,'x',(tower_side,y+8.,z))]
     return placed

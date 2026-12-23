@@ -18,9 +18,9 @@ The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI
 
 ## Pi and chassis
 
-- **Bottom screws:** With the caster off, place the Pi USB-C edge towards the tower and the USB-A banks on the −X side. Fit the four lower M2.5 × 6 screws from below into the female–female posts. Confirm the board bears evenly. Dry-fit the cooler and check header clearance.
-- **Access check:** The front screw at X−5 shares the caster opening. Check that its head seats completely and remains clear of the flange. Fit the caster only after this check.
-- **Pi USB-C:** The power socket faces inwards (+Y), beside the tower. Trial-fit a compact elbow before installing the wheel brackets. The orange gauge reserves 12 × 7 mm across the boot, 13 mm projection and a turn towards the centre. Check the actual plug, lead bend and strain relief. No electrical connection is approved.
+- **Bottom screws:** Viewed from the front, the complete stack is 4 mm farther left. Use the four mounting holes at X−9 and +49, USB-C towards the tower, USB-A and Ethernet towards −X. Leave the caster off. Fit the four lower M2.5 × 6 screws from below into the female–female posts. Confirm the board bears evenly. Dry-fit the cooler and check header clearance.
+- **Access check:** The front screw at X−9 shares the edge of the caster opening. Check that its head seats completely and remains clear of the flange. Fit the caster only after this check.
+- **Pi USB-C:** The power socket faces inwards (+Y), beside the tower. Use a slim or straight plug. The orange elbow is illustrative only. Check the actual plug, lead bend and strain relief. No electrical connection is approved.
 
 ## Front caster
 
@@ -30,10 +30,10 @@ The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI
 ## Wheel mounts
 
 - **Check the keys:** With a pilot pointing up and the lead pointing down, rest both raised ribs on the fixed hub flats. All three holes should line up without force.
-- **Load the locknuts:** Insert two DIN 985 M3 nuts per side from inboard, metal face down, nylon up. Keep the flats parallel to the slots.
+- **Socket access:** The two open feet are 42 mm apart on each side. Before fitting the UPS, check that a 5.5 mm socket reaches both M3 locknuts from above. The tool allowance is 11 mm outside diameter. Use the matching chassis; there are no captive nut slots.
 - **Seat each hub:** Test the KA2.5 × 12 countersunk self-tapping screws in the empty mount. Measure 5 mm projection including the point. Use a slim shaft, at most 4 mm for the final 8 mm. Start all three per side by hand and tighten evenly without pulling a misaligned hub into place.
 - **Route the lead:** Feed the lead from below. Guide it rearward into the open guard. The study leaves 3 mm straight after the fanout, then uses an R14 bend directed 55° rearwards from vertical. Do not force a bend, cut a lead or use the plug to support the UPS. Check the actual mating cable and keep it clear of the tyre.
-- **Bolt to the floor:** Slide each assembly in from outboard. Check the wall ends meet the stationary mounts, then fit two M3 × 12 screws upward per side. Confirm the threads reach through the nylon. Stop for distortion or loose nuts.
+- **Bolt to the floor:** Slide each assembly in from outboard. Check the wall ends meet the stationary mounts. Insert two M3 × 12 button heads per side from below. Fit DIN 985 nuts metal face down, nylon up. Hold each nut with a 5.5 mm socket and turn the 2 mm hex key below. Expect 1 mm of thread beyond the nylon without extra washers. Check actual engagement and stop for distortion or loose nuts.
 - **Stiffening walls:** The forward wall is fused to the tower across 32 mm. The rear wall runs continuously between the two guard posts. Check the junctions for cracks, inspect the chassis for bowing and keep the wheel cables in their open channels. Check the switch lead clears the rear wall.
 - **Check before power:** Turn both wheels by hand with and without the shell. Check clearance to the UPS and verify the front caster sits on the ground. Keep power disconnected.
 
@@ -41,8 +41,8 @@ The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI
 
 - **Shoulder:** Dry-fit the unpowered shoulder servo in the pitched tower. Route the lead down through the notch in the chassis tower, not over its rim. Check the seating faces and side screw access. Support the assembly; keep the moving arm off.
 - **Board stack:** Keep the four 20 mm female–female posts between Pi and servo HAT. Use four 15 mm M2.5 male–female posts between the servo HAT and inverted DDSM HAT. Keep the upper GPIO header unused. Dry-fit with the actual leads: the model leaves only 0.30 mm between J1 and TVS1. Check pin lengths, solder clearance and isolation.
-- **Holder:** Place the four 0.2 mm insulating shims. Start the one-piece finned `camera_base` 4 mm towards the nose to clear the servo. At 8 mm above the seats, slide back 4 mm and lower onto the four posts. Start the four M2.5 × 6 upper screws. Check that the full-height back and narrow ribs clear the PCB, solder tails and H1. Stop if the base rocks.
-- **Tower anchor:** With the camera and shell off, pass a slim driver through the −X peaked opening below the vents. Drive one 3 × 8 mm K30 horizontally from the front at X−12.25, Z86.25. The Ø2.5 × 6.4 mm pilot gives 4.5 mm nominal entry. Keep the head flush. Do not pull a bent PCB into place.
+- **Holder:** The 4 mm wide seats keep the camera centred above the offset stack. Place the four 0.2 mm insulating shims. Start the one-piece finned `camera_base` 4 mm towards the nose to clear the servo. At 8 mm above the seats, slide back 4 mm and lower onto the four posts. Start the four M2.5 × 6 upper screws. Check that the full-height back and narrow ribs clear the PCB and solder tails at J4, H1 and DC1. Stop if the base rocks.
+- **Tower anchor:** With the camera and shell off, pass a slim driver through the −X peaked opening below the vents. Drive one 3 × 8 mm K30 horizontally from the front at X−16.25, Z84.5. The Ø2.5 × 6.4 mm pilot gives 4.5 mm nominal entry. Keep the head flush. Do not pull a bent PCB into place.
 
 ## Gemini and USB
 

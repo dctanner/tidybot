@@ -9,7 +9,8 @@ from cad_frame import wheel_wall,guard,rear_wall,carrier_tower
 from cad_controls import keepouts
 from cad_fixings import self_tapper
 from cad_locks import SIDE_X, SIDE_THROW, SIDE_BOSS_Y
-from cad_wheels import wheel_mount,rotation_reservation
+from cad_wheels import rotation_reservation
+from cad_socket import wheel_mount,joints,FOOT_X,FOOT_Y,NUT_Z
 from cad_leads import dressed_lead
 from cad_pi5 import PI_SEAT
 from cad_tier import stack_fasteners,board_poses,cable_gauges
@@ -23,9 +24,10 @@ class Layout(unittest.TestCase):
     def setUpClass(cls):
         parts=load();cls.shell=parts['body_shell'];cls.floor=parts['chassis'];cls.plate=parts['ups_adapter']
         cls.house=parts['camera_house'];cls.cradle=parts['camera_base']
+        cls.mounts={side:parts['wheel_mount_'+side] for side in ('left','right')}
 
     def test_main_post_pattern(self):
-        self.assertEqual(PI_HOLES,((53.,-14.95),(53.,-63.95),(-5.,-14.95),(-5.,-63.95)))
+        self.assertEqual(PI_HOLES,((49.,-14.95),(49.,-63.95),(-9.,-14.95),(-9.,-63.95)))
         self.assertEqual(PI_SEAT,36.5)
         for x,y in PI_HOLES:
             land=cyl(2.45,.1,at=(x,y,36.4))-cyl(1.46,.3,at=(x,y,36.3))
@@ -141,9 +143,24 @@ class Layout(unittest.TestCase):
         self.assertAlmostEqual(bounds(self.plate)[0,2],SEAT_Z,places=4)
         self.assertEqual(len(bed.solids()),1)
 
+    def test_exposed_nuts_and_socket_path(self):
+        self.assertEqual((FOOT_X,FOOT_Y,NUT_Z),(47.,(13.,55.),27.))
+        for (x,y),(bolt,nut) in joints().items():
+            side='right' if x>0 else 'left'
+            mount=self.mounts[side]
+            gauge=cyl(5.5,80.,at=(x,y,27.))
+            for part in (self.floor,mount,dressed_lead(side),rotation_reservation(side)):
+                self.assertLess(overlap(gauge,part),1e-5)
+                self.assertLess(overlap(bolt,part),1e-5)
+                self.assertLess(overlap(nut,part),1e-5)
+            self.assertAlmostEqual(bounds(bolt)[1,2]-bounds(nut)[1,2],1.,places=5)
+            self.assertGreater(overlap(nut.translate((0,0,-.1)),mount),.2)
+            self.assertGreater(overlap(bolt.translate((0,0,.1)),self.floor),.2)
+            self.assertGreater(overlap(gauge.translate((0,0,-.1)),mount),1.)
+
     def test_hub_seating_and_driver_order(self):
         for side,sign in [('left',-1),('right',1)]:
-            mount=wheel_mount(side)
+            mount=self.mounts[side]
             self.assertLess(overlap(self.floor,mount),1e-5)
             self.assertGreater(overlap(self.floor,mount.translate((-.1*sign,0,0))),1.)
             # The revised R14 bend retains the flattened hub fanout.
@@ -172,7 +189,7 @@ class Layout(unittest.TestCase):
         self.assertAlmostEqual(outer.distance_to(inner),2.4,places=4)
         crown=self.floor & box(-26,26,-17,24,75,125)
         self.assertAlmostEqual(bounds(xf(crown,np.linalg.inv(move(z=MID)@PITCH_ROT)))[1,2],0.,places=4)
-        header=box(-1.744,49.556,-18.198,-11.597,76.076,81.176)
+        header=box(-5.744,45.556,-18.198,-11.597,76.076,81.176)
         self.assertGreater(self.house.distance_to(header),4.)
         self.assertGreater(self.cradle.distance_to(header),.4)
 
@@ -191,7 +208,7 @@ class Layout(unittest.TestCase):
     def test_whole_stack_turn_and_tier_heights(self):
         poses=board_poses()
         for name,original in stack_transforms().items():
-            expected=move(2.,-87.85,-5. if name=='ddsm_hat' else 0.)@np.diag([-1.,-1.,1.,1.])@original
+            expected=move(-2.,-87.85,-5. if name=='ddsm_hat' else 0.)@np.diag([-1.,-1.,1.,1.])@original
             np.testing.assert_allclose(poses[name],expected)
         np.testing.assert_allclose(poses['pi5'][:3,:3]@[0,-1,0],[0,1,0])
         boot,lead=cable_gauges()['Pi USB-C power']
@@ -227,11 +244,12 @@ class Layout(unittest.TestCase):
         self.assertGreater(max(f.area for f in lands),18000.)
 
     def test_v2_saddle_surfaces(self):
-        for x in (-25.5,25.5):
+        for x in (-26.5,26.5):
             pad,=[f for f in self.cradle.faces() if abs(f.center().X-x)<.01
                   and abs(f.center().Y+53.375)<.1 and f.normal_at().Z>.99]
             lo,hi=bounds(pad)
-            self.assertAlmostEqual(hi[0]-lo[0],6.,places=4)
+            self.assertAlmostEqual(hi[0]-lo[0],4.,places=4)
+            self.assertAlmostEqual(max(abs(lo[0]),abs(hi[0])),28.5,places=4)
             self.assertAlmostEqual(hi[1]-lo[1],15.75,places=4)
             self.assertAlmostEqual(hi[2]-lo[2],.82549,places=4)
             self.assertNotEqual(pad.geom_type,b.GeomType.PLANE)
@@ -245,10 +263,10 @@ class Layout(unittest.TestCase):
         strip=box(-45.,45.,-36.54,-33.96,BEARING,BEARING+1.95)
         self.assertAlmostEqual(overlap(strip,self.cradle),strip.volume,places=4)
         self.assertLess(self.cradle.volume,14000.)
-        # The -X PCB rail passes through two lower openings up to TOP.
+        # The shifted -X PCB rail crosses the edge of the driver opening.
         # Preserve that rail and verify the rest of each opening is clear.
-        rail=box(-7.8,-2.2,-37.,-33.,BEARING,TOP)
-        for x in (-11.75,0.,11.75):
+        rail=box(-11.8,-6.2,-37.,-33.,BEARING,TOP)
+        for x in (-16.25,0.,11.75):
             opening=box(x-4.7,x+4.7,-36.6,-33.9,78.2,88.)
             self.assertLess(overlap(self.cradle,opening-rail),1e-5)
             self.assertAlmostEqual(overlap(self.cradle,opening),overlap(rail,opening),places=5)
@@ -296,7 +314,7 @@ class Layout(unittest.TestCase):
         driver=cyl(4.,90.,'y',(x,GEM_FACE-GEM_GRIP-90.,z))
         self.assertGreater(driver.distance_to(self.floor),1.)
         self.assertLess(overlap(self.cradle,driver),1e-5)
-        self.assertLess(overlap(self.cradle,cyl(2.4,55.,at=(-5.,-14.95,HAT_SEAT))),1e-5)
+        self.assertLess(overlap(self.cradle,cyl(2.4,55.,at=(-9.,-14.95,HAT_SEAT))),1e-5)
         self.assertLess(overlap(self.shell,screw),1e-5)
         # Measured rim interference for the new off-centre anchor.
         self.assertAlmostEqual(overlap(self.cradle.translate((0,0,20)),self.floor),.273734,places=4)

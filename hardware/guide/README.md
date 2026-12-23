@@ -2,7 +2,7 @@
 
 This branch serves the [UPS-cowl study](../design/explorations/ups-cowl/README.md), not the level chassis. **Unpowered review only.** The Waveshare acrylic insulation is unresolved, the wrist saddle is on hold, and nothing has been physically qualified.
 
-Use the matching low shell and chassis. Four **15 mm** male–female upper posts carry the inverted DDSM HAT. Keep the four lower Pi posts at **20 mm**. The stack illustration, purchase schedule and G-11 include this distinction.
+Use the matching chassis, wheel brackets and camera base. Looking at the front, the PCB stack is 4 mm farther left; the camera stays centred on two 4 mm wide saddles. Use a [5.5 mm socket on the exposed nuts](http://127.0.0.1:8770/#/step/G-10/socket) before fitting the UPS. Four **15 mm** male–female upper posts carry the inverted DDSM HAT. Keep the four lower Pi posts at **20 mm**. The stack illustration, purchase schedule and G-11 include this distinction.
 
 Use the **Gemini 335 V2.0 without front rubber feet**. The guide illustrates a camera envelope; the [V2.0 fit report](../design/explorations/ups-cowl/cad/generated/orbbec-fit.json) binds the original Orbbec STEP to both camera prints. Regenerate the report after a study STEP export. The [engineering instructions](../design/explorations/ups-cowl/README.md) explain how to build a private review assembly with the actual camera.
 
@@ -23,7 +23,7 @@ Drag to orbit, right-drag to pan, wheel to zoom. Arrows change steps, brackets c
 
 ## Regeneration
 
-From the engineering checkout in `hardware/`, first regenerate the study exports and checks as described in its README. Keep the original catalogue and current-consumer receipts for the shared wheels, wrist reference and official arm. Do not select the study as a simulation export.
+From the engineering checkout in `hardware/`, first regenerate the study exports and checks as described in its README. Keep the original catalogue and current-consumer receipts for the wrist reference and official arm. The study supplies both wheel mounts. Do not select the study as a simulation export.
 
 ```sh
 export PYTHONPATH="$PWD/tools"
@@ -33,6 +33,6 @@ export PYTHONPATH="$PWD/tools"
 systemctl --user restart tidybot-guide.service # only when installed
 ```
 
-`tools/guide_study.py` verifies the study STEP manifest and all 13-rule reports, tessellates the five bed-oriented parts and assembles the display GLBs using the study placements. The other prints retain their selected downloads. The separate hardware layer uses illustrative shapes and connector endpoints only. `guide/data/ups-cowl/receipt.json` binds these derivatives. `tools/guide_export.py` generates `guide/data/guide.json` from those receipts, the [study guide sources](../design/explorations/ups-cowl/guide/Assembly.md), shared price rows and `tools/guide_steps.py`. `tools/guide_validate.py` verifies the generation, print inventory, 3D leaves, world bounds and documents. All guide files needed at runtime are tracked.
+`tools/guide_study.py` verifies the study STEP manifest and all 13-rule reports, tessellates the seven bed-oriented parts and assembles the display GLBs using the study placements. The other prints retain their selected downloads. The separate hardware layer uses illustrative shapes and connector endpoints only. `guide/data/ups-cowl/receipt.json` binds these derivatives. `tools/guide_export.py` generates `guide/data/guide.json` from those receipts, the [study guide sources](../design/explorations/ups-cowl/guide/Assembly.md), shared price rows and `tools/guide_steps.py`. `tools/guide_validate.py` verifies the generation, print inventory, 3D leaves, world bounds and documents. All guide files needed at runtime are tracked.
 
 SO-101 © TheRobotStudio (Apache-2.0); three.js (MIT). See [NOTICE.md](../NOTICE.md).

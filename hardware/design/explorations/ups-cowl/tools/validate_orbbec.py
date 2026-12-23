@@ -152,7 +152,7 @@ def report(path):
         contact=mount & base
         area=contact.area if contact else 0.
         add(f'back plane X{x}',area>70.,contact_mm2=round(area,4))
-        centre=np.sign(x)*25.5
+        centre=np.sign(x)*26.5
         seat,=[f for f in base.faces() if f.geom_type!=b.GeomType.PLANE and
                abs(f.center().X-centre)<.01 and abs(f.center().Y+53.375)<.1 and f.normal_at().Z>.99]
         gap,a,_=seat.distance_to_with_closest_points(case)
@@ -160,7 +160,7 @@ def report(path):
         cradle=scanner(seat)
         gaps=[]
         # The shaped pocket is below the saddle, leaving its full width.
-        for u in (22.6,24.,25.5,27.2,28.4):
+        for u in (24.6,25.5,26.5,27.5,28.4):
             for y in np.linspace(-61.23,-45.52,41):
                 start=(np.sign(x)*u,y,85.)
                 gaps.append(min(trace(sensor,start,(0,0,1)))-min(trace(cradle,start,(0,0,1))))

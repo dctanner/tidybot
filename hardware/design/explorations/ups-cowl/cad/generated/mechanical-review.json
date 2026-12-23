@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "fc85e475b9533711ed6f45769f01ac14811947385728eb20ebfcf1b122937721",
+  "manifest_sha256": "928545cb0341e34e70324628321cf56c9d88b74200c6edd0ad1a7a976753e7a6",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -25,6 +25,7 @@
     "Empty-bay driver access uses an illustrative holder floor. Confirm actual ribs, screw access, pillar engagement and stiffness physically. No load rating inferred.",
     "Rear and side snap contact is a geometric allowance only. Check release, retention, wear and spring recovery on prints.",
     "15 mm upper tier reported dry-fit by owner. Side-exit first-turn allowances are not measured cable routes.",
+    "Wheel sockets are \u00d811 straight gauges before UPS installation. Check actual tool diameter, screw projection, collar engagement and printed bearing faces.",
     "Rearward dressed motor leads are constant-length design envelopes. Check the real four-wire bend, plug access and continuation before assembly.",
     "USB-C boot and cable are gauges. Check connector reach, jacket compression, flex and retention on real parts.",
     "Official module STEP omits underside component detail and panel hardware. Three 2 mm layers and 12 mm M2.5 overall length are unverified gauges. Measure engagement before assembly.",
@@ -628,6 +629,359 @@
       "gap_mm": 0.5
     },
     {
+      "check": "left fixed hub and lead / bracket",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left rotating allowance / bracket",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left hub key -1 retained",
+      "ok": true
+    },
+    {
+      "check": "left key -1 to rotor",
+      "ok": true,
+      "gap_mm": 0.85
+    },
+    {
+      "check": "left key -1 bears on stationary flat",
+      "ok": true
+    },
+    {
+      "check": "left hub key 1 retained",
+      "ok": true
+    },
+    {
+      "check": "left key 1 to rotor",
+      "ok": true,
+      "gap_mm": 0.85
+    },
+    {
+      "check": "left key 1 bears on stationary flat",
+      "ok": true
+    },
+    {
+      "check": "left KA screw 0 / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left KA screw 0 seat and 5 mm projection",
+      "ok": true
+    },
+    {
+      "check": "left bench hub driver 0 / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left bench hub driver 0 / hub",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left KA screw 1 / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left KA screw 1 seat and 5 mm projection",
+      "ok": true
+    },
+    {
+      "check": "left bench hub driver 1 / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left bench hub driver 1 / hub",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left KA screw 2 / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left KA screw 2 seat and 5 mm projection",
+      "ok": true
+    },
+    {
+      "check": "left bench hub driver 2 / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left bench hub driver 2 / hub",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 bolt / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 nut / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 socket from above / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 key from below / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 bolt / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 nut / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 socket from above / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 key from below / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 bolt / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 nut / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 socket from above / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 key from below / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 bolt / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 nut / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 socket from above / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 key from below / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 socket clearance / chassis",
+      "ok": true,
+      "gap_mm": 4.0
+    },
+    {
+      "check": "left M3 Y13 socket clearance / hub",
+      "ok": true,
+      "gap_mm": 5.5154
+    },
+    {
+      "check": "left M3 Y13 socket clearance / rotor",
+      "ok": true,
+      "gap_mm": 3.35
+    },
+    {
+      "check": "left M3 Y13 socket shaft / web",
+      "ok": true,
+      "gap_mm": 1.0
+    },
+    {
+      "check": "left M3 Y13 installed nut / UPS tray",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 installed nut / base panels",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 installed nut / case",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y13 complete floor bearing",
+      "ok": true
+    },
+    {
+      "check": "left M3 Y13 complete foot bearing",
+      "ok": true
+    },
+    {
+      "check": "left M3 Y13 through nylon",
+      "ok": true,
+      "foot_mm": 4.0,
+      "projection_mm": 1.0,
+      "socket_od_mm": 11.0
+    },
+    {
+      "check": "left M3 Y55 bolt / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 nut / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 socket from above / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 key from below / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 bolt / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 nut / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 socket from above / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 key from below / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 bolt / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 nut / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 socket from above / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 key from below / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 bolt / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 nut / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 socket from above / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 key from below / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 socket clearance / chassis",
+      "ok": true,
+      "gap_mm": 0.5
+    },
+    {
+      "check": "left M3 Y55 socket clearance / hub",
+      "ok": true,
+      "gap_mm": 5.5154
+    },
+    {
+      "check": "left M3 Y55 socket clearance / rotor",
+      "ok": true,
+      "gap_mm": 3.35
+    },
+    {
+      "check": "left M3 Y55 socket shaft / web",
+      "ok": true,
+      "gap_mm": 1.0
+    },
+    {
+      "check": "left M3 Y55 installed nut / UPS tray",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 installed nut / base panels",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 installed nut / case",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left M3 Y55 complete floor bearing",
+      "ok": true
+    },
+    {
+      "check": "left M3 Y55 complete foot bearing",
+      "ok": true
+    },
+    {
+      "check": "left M3 Y55 through nylon",
+      "ok": true,
+      "foot_mm": 4.0,
+      "projection_mm": 1.0,
+      "socket_od_mm": 11.0
+    },
+    {
       "check": "left lead to floor",
       "ok": true,
       "gap_mm": 0.7005
@@ -710,7 +1064,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "left bracket insertion 0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "left lead insertion 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left bracket insertion 1",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -720,7 +1084,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "left bracket insertion 2",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "left lead insertion 3",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left bracket insertion 3",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -730,7 +1104,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "left bracket insertion 4",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "left lead insertion 5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left bracket insertion 5",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -740,7 +1124,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "left bracket insertion 6",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "left lead insertion 8",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left bracket insertion 8",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -750,7 +1144,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "left bracket insertion 10",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "left lead insertion 14",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "left bracket insertion 14",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -760,9 +1164,372 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "left bracket insertion 18",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "left lead insertion 24",
       "ok": true,
       "overlap_mm3": 0.0
+    },
+    {
+      "check": "left bracket insertion 24",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right fixed hub and lead / bracket",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right rotating allowance / bracket",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right hub key -1 retained",
+      "ok": true
+    },
+    {
+      "check": "right key -1 to rotor",
+      "ok": true,
+      "gap_mm": 0.85
+    },
+    {
+      "check": "right key -1 bears on stationary flat",
+      "ok": true
+    },
+    {
+      "check": "right hub key 1 retained",
+      "ok": true
+    },
+    {
+      "check": "right key 1 to rotor",
+      "ok": true,
+      "gap_mm": 0.85
+    },
+    {
+      "check": "right key 1 bears on stationary flat",
+      "ok": true
+    },
+    {
+      "check": "right KA screw 0 / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right KA screw 0 seat and 5 mm projection",
+      "ok": true
+    },
+    {
+      "check": "right bench hub driver 0 / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right bench hub driver 0 / hub",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right KA screw 1 / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right KA screw 1 seat and 5 mm projection",
+      "ok": true
+    },
+    {
+      "check": "right bench hub driver 1 / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right bench hub driver 1 / hub",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right KA screw 2 / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right KA screw 2 seat and 5 mm projection",
+      "ok": true
+    },
+    {
+      "check": "right bench hub driver 2 / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right bench hub driver 2 / hub",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 bolt / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 nut / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 socket from above / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 key from below / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 bolt / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 nut / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 socket from above / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 key from below / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 bolt / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 nut / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 socket from above / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 key from below / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 bolt / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 nut / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 socket from above / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 key from below / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 socket clearance / chassis",
+      "ok": true,
+      "gap_mm": 4.0
+    },
+    {
+      "check": "right M3 Y13 socket clearance / hub",
+      "ok": true,
+      "gap_mm": 5.5154
+    },
+    {
+      "check": "right M3 Y13 socket clearance / rotor",
+      "ok": true,
+      "gap_mm": 3.35
+    },
+    {
+      "check": "right M3 Y13 socket shaft / web",
+      "ok": true,
+      "gap_mm": 1.0
+    },
+    {
+      "check": "right M3 Y13 installed nut / UPS tray",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 installed nut / base panels",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 installed nut / case",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y13 complete floor bearing",
+      "ok": true
+    },
+    {
+      "check": "right M3 Y13 complete foot bearing",
+      "ok": true
+    },
+    {
+      "check": "right M3 Y13 through nylon",
+      "ok": true,
+      "foot_mm": 4.0,
+      "projection_mm": 1.0,
+      "socket_od_mm": 11.0
+    },
+    {
+      "check": "right M3 Y55 bolt / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 nut / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 socket from above / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 key from below / chassis",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 bolt / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 nut / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 socket from above / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 key from below / hub and lead",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 bolt / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 nut / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 socket from above / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 key from below / sweep",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 bolt / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 nut / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 socket from above / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 key from below / mount",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 socket clearance / chassis",
+      "ok": true,
+      "gap_mm": 0.5
+    },
+    {
+      "check": "right M3 Y55 socket clearance / hub",
+      "ok": true,
+      "gap_mm": 5.5154
+    },
+    {
+      "check": "right M3 Y55 socket clearance / rotor",
+      "ok": true,
+      "gap_mm": 3.35
+    },
+    {
+      "check": "right M3 Y55 socket shaft / web",
+      "ok": true,
+      "gap_mm": 1.0
+    },
+    {
+      "check": "right M3 Y55 installed nut / UPS tray",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 installed nut / base panels",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 installed nut / case",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right M3 Y55 complete floor bearing",
+      "ok": true
+    },
+    {
+      "check": "right M3 Y55 complete foot bearing",
+      "ok": true
+    },
+    {
+      "check": "right M3 Y55 through nylon",
+      "ok": true,
+      "foot_mm": 4.0,
+      "projection_mm": 1.0,
+      "socket_od_mm": 11.0
     },
     {
       "check": "right lead to floor",
@@ -847,7 +1614,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "right bracket insertion 0",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "right lead insertion 1",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right bracket insertion 1",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -857,7 +1634,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "right bracket insertion 2",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "right lead insertion 3",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right bracket insertion 3",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -867,7 +1654,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "right bracket insertion 4",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "right lead insertion 5",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right bracket insertion 5",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -877,7 +1674,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "right bracket insertion 6",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "right lead insertion 8",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right bracket insertion 8",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -887,7 +1694,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "right bracket insertion 10",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "right lead insertion 14",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right bracket insertion 14",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -897,7 +1714,17 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "right bracket insertion 18",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "right lead insertion 24",
+      "ok": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "right bracket insertion 24",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -4015,7 +4842,7 @@
     {
       "check": "arm -0.500 / camera_base",
       "ok": true,
-      "gap_mm": 18.4187
+      "gap_mm": 19.6881
     },
     {
       "check": "arm -0.500 / upper guard",
@@ -4045,7 +4872,7 @@
     {
       "check": "arm -0.283 / camera_base",
       "ok": true,
-      "gap_mm": 18.4187
+      "gap_mm": 19.6881
     },
     {
       "check": "arm -0.283 / upper guard",
@@ -4075,7 +4902,7 @@
     {
       "check": "arm -0.067 / camera_base",
       "ok": true,
-      "gap_mm": 18.4187
+      "gap_mm": 19.6881
     },
     {
       "check": "arm -0.067 / upper guard",
@@ -4105,7 +4932,7 @@
     {
       "check": "arm 0.150 / camera_base",
       "ok": true,
-      "gap_mm": 18.4187
+      "gap_mm": 19.688
     },
     {
       "check": "arm 0.150 / upper guard",
@@ -7777,7 +8604,7 @@
       "check": "Pi USB-C opening faces inward",
       "ok": true,
       "centre_mm": [
-        45.3,
+        41.3,
         -10.250000000000004,
         39.486
       ],
@@ -7800,17 +8627,17 @@
     {
       "check": "Pi USB-C gauge 0 / right mount",
       "ok": true,
-      "gap_mm": 12.1114
+      "gap_mm": 10.4072
     },
     {
       "check": "Pi USB-C gauge 0 / right tread sweep",
       "ok": true,
-      "gap_mm": 4.55
+      "gap_mm": 8.55
     },
     {
       "check": "Pi USB-C gauge 0 / right hub with lead",
       "ok": true,
-      "gap_mm": 19.4856
+      "gap_mm": 20.7425
     },
     {
       "check": "Pi USB-C feed 0 +1.0 / chassis",
@@ -7905,17 +8732,17 @@
     {
       "check": "Pi USB-C gauge 1 / right mount",
       "ok": true,
-      "gap_mm": 15.8718
+      "gap_mm": 14.6772
     },
     {
       "check": "Pi USB-C gauge 1 / right tread sweep",
       "ok": true,
-      "gap_mm": 15.5819
+      "gap_mm": 19.5754
     },
     {
       "check": "Pi USB-C gauge 1 / right hub with lead",
       "ok": true,
-      "gap_mm": 26.6841
+      "gap_mm": 28.8164
     },
     {
       "check": "Pi USB-C feed 1 +1.0 / chassis",
@@ -7998,17 +8825,11 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "front cable servo H2 arm0 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
+      "check": "front cable servo H2 arm0 envelope clear of body_shell",
+      "ok": true
     },
     {
       "check": "front cable servo H2 arm0 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "front cable servo H2 arm1 / body_shell",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -8018,17 +8839,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "front cable servo XT600 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "front cable servo XT600 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "front cable servo XT601 / body_shell",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -8038,17 +8849,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "front cable servo Type_C10 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "front cable servo Type_C10 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "front cable servo Type_C11 / body_shell",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -8058,17 +8859,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "front cable DDSM XT600 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "front cable DDSM XT600 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "front cable DDSM XT601 / body_shell",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -8078,17 +8869,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "front cable DDSM ESP32 Type_C20 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "front cable DDSM ESP32 Type_C20 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "front cable DDSM ESP32 Type_C21 / body_shell",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -8098,17 +8879,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "front cable DDSM P3 TTL0 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "front cable DDSM P3 TTL0 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "front cable DDSM P3 TTL1 / body_shell",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -8118,17 +8889,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "front cable DDSM P4 TTL0 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "front cable DDSM P4 TTL0 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "front cable DDSM P4 TTL1 / body_shell",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -8138,17 +8899,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "front cable DDSM P4 TTL2 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "front cable DDSM P4 TTL2 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "front cable Pi USB3 low0 / body_shell",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -8158,17 +8909,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "front cable Pi USB3 low1 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "front cable Pi USB3 low1 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "front cable Pi USB3 high0 / body_shell",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -8178,17 +8919,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "front cable Pi USB3 high1 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "front cable Pi USB3 high1 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "front cable Pi USB2 low0 / body_shell",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -8198,17 +8929,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "front cable Pi USB2 low1 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "front cable Pi USB2 low1 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "front cable Pi USB2 high0 / body_shell",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -8218,27 +8939,12 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "front cable Pi USB2 high1 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "front cable Pi USB2 high1 / chassis",
       "ok": true,
       "overlap_mm3": 0.0
     },
     {
-      "check": "front cable Pi USB-C power0 / body_shell",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "front cable Pi USB-C power0 / chassis",
-      "ok": true,
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "front cable Pi USB-C power1 / body_shell",
       "ok": true,
       "overlap_mm3": 0.0
     },
@@ -8287,6 +8993,14 @@
     },
     {
       "check": "ups_adapter closed tessellation",
+      "ok": true
+    },
+    {
+      "check": "wheel_mount_left closed tessellation",
+      "ok": true
+    },
+    {
+      "check": "wheel_mount_right closed tessellation",
       "ok": true
     }
   ]

@@ -68,7 +68,7 @@
         "stats": {
           "solids": 1,
           "extents_mm": [
-            105.0500001,
+            101.0500001,
             54.599999999999994,
             38.37400020000001
           ]
@@ -80,7 +80,7 @@
             "message": "0.33mm section, under the 1.00mm this printer lays down reliably",
             "value": 0.33,
             "where": [
-              127.58,
+              39.48,
               91.53,
               19.25
             ],
@@ -98,5 +98,5 @@
       }
     ]
   },
-  "step_sha256": "35dd8dca4743cfd38f095320d5f453640d75af6830fdad5eb9f87769a7273419"
+  "step_sha256": "e6f322ae8b9d8ab1b40ee86a00fb04bcd887374a7bf8f657e157ad21039631bb"
 }

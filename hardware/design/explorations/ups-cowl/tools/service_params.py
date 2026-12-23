@@ -11,7 +11,8 @@ from cad_common import box, cyl, xf, rrect_prism, rrect_wire, union, hull_points
 
 ROOT=Path(__file__).resolve().parents[1]
 HW=ROOT.parents[2]
-PARTS=('body_shell','chassis','camera_house','camera_base','ups_adapter')
+PARTS=('body_shell','chassis','camera_house','camera_base','ups_adapter',
+       'wheel_mount_left','wheel_mount_right')
 PITCH=math.asin(30/168)
 C,S=math.cos(PITCH),math.sin(PITCH)
 GRADE=S/C
@@ -28,15 +29,17 @@ NOSE=-85.55       # front plane in roof coordinates, perpendicular to the lid
 RAKE=PITCH
 STACK_SHIFT=9.2   # reference study offset before turning the stack
 # A proper 180° turn (no mirroring) of both populated HATs and Pi.
-# Centre the former Y span on -39.2, then move +2 in X and -.25 in Y.
-STACK_TURN=np.array([[-1.,0,0,2.],[0,-1.,0,-78.65],[0,0,1.,0],[0,0,0,1.]])
+# The previous turned stack had X translation +2 and Y translation −78.65.
+# Looking at the front along +Y, left is robot -X.
+STACK_DX=-4.
+STACK_TURN=np.array([[-1.,0,0,2.+STACK_DX],[0,-1.,0,-78.65],[0,0,1.,0],[0,0,0,1.]])
 STACK_POSE=STACK_TURN.copy()
 STACK_POSE[1,3]-=STACK_SHIFT
 PI_HOLES=tuple(tuple(np.round((STACK_POSE@np.array([x,y,0,1]))[:2],4))
                for x,y in ORIGINAL_HOLES)
-PI_POWER=(45.3,-10.25,39.486)
+PI_POWER=(45.3+STACK_DX,-10.25,39.486)
 CASTER_Y=-49.55
-CASTER_X=-3.       # keep the new -X front Pi recess inside the caster seat
+CASTER_X=-3.       # Pi screw access now straddles the caster recess edge
 CASTER_SHIFT=(CASTER_X,CASTER_Y+62.,0.)
 FLOOR_Y=-68.45
 HEM=20.
@@ -74,7 +77,7 @@ COWL_OFFSET=CAM_PLAY+COWL_WALL
 CAM_Z=CROWN_Z-CAM_HEIGHT/2-COWL_OFFSET
 CAM_BOTTOM=CAM_Z-CAM_HEIGHT/2
 # Keep the curved seating strips outboard for the existing hidden clips.
-SADDLE_WIDTH=6.
+SADDLE_WIDTH=4.
 PAD_END=-45.5
 SEAT_HEIGHTS=(90.34255,89.81016,89.68339,89.51706)
 
@@ -94,7 +97,7 @@ POST_BACK=BACK+CAM_GRIP+HEAD_RECESS
 BACK_PLAY=.4     # radial seam inside trim, not an axial setback
 BACK_SKIN=2.6
 BACK_SILL=BEARING+2.
-ARCH_CENTRES=(-11.75,0.,11.75)
+ARCH_CENTRES=(-16.25,0.,11.75)
 VENT_PITCH=4.75
 VENT_X=tuple(i*VENT_PITCH for i in range(-3,4))+tuple(
     sign*(30.5+i*VENT_PITCH) for sign in (-1,1) for i in range(3))
@@ -147,7 +150,7 @@ REAR_POINTS=((-51.25,65.5),(51.25,65.5))
 POST_R=3.3
 GEM_FACE=-14.5
 GEM_GRIP=3.5
-GEM_AXIS=(-12.25,91.25-DROP)
+GEM_AXIS=(-16.25,84.5)
 WALL_Y=26.3
 WALL_H=10.
 WALL_T=3.

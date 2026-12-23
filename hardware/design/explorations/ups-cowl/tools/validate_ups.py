@@ -4,7 +4,9 @@ import sys,json,math,itertools
 sys.path.insert(0,str(Path(__file__).resolve().parents[4]/'tools'))
 from service_params import *
 from cad_tier import board_poses,stack_fasteners,cable_gauges
-from cad_wheels import wheel_mount,rotation_reservation
+from cad_wheels import rotation_reservation
+import cad_wheels as hubs
+from cad_socket import wheel_mount,joints,FOOT_X,FOOT_Y,FOOT_T,NUT_Z,SOCKET_R
 from cad_leads import purchased_wheel,dressed_lead
 from cad_shoulder import placed_vendor
 from cad_wheel_braces import wheel_braces
@@ -25,7 +27,8 @@ def load(source=False):
         from cad_cowl import shell,camera_house
         from cad_frame import chassis,ups_adapter,camera_base
         return dict(chassis=chassis(),body_shell=shell(),camera_house=camera_house(),
-                    camera_base=camera_base(),ups_adapter=ups_adapter())
+                    camera_base=camera_base(),ups_adapter=ups_adapter(),
+                    wheel_mount_left=wheel_mount('left'),wheel_mount_right=wheel_mount('right'))
     m=json.loads((OUT/'step-manifest.json').read_text());shapes={}
     for n,h in m['generator_sources_sha256'].items():
         if sha(HW/n)!=h: raise RuntimeError('Stale CAD source '+n)
@@ -76,7 +79,7 @@ def check(path,source=False):
         'caster':next(iter(caster_envelopes().values())).translate(CASTER_SHIFT)}
     for side in ['left','right']:
         static[side+' tread sweep']=rotation_reservation(side)
-        static[side+' mount']=wheel_mount(side)
+        static[side+' mount']=static.pop('wheel_mount_'+side)
         static[side+' hub with lead']=purchased_wheel(side,'stationary')
     # Intentional overlaps within each bought wheel assembly and its own sweep
     # aren't joint checks. Every wheel is screened against the printed frame.
@@ -127,8 +130,55 @@ def check(path,source=False):
         clear('lower kit footprint / '+n,reserve,static[n])
     gap('UPS rear skin clearance',module,case,.3)
     gap('guard clearance',static['upper guard'],case,.3)
+    fasteners=joints()
     for side in ['left','right']:
         mount=static[side+' mount'];lead=dressed_lead(side)
+        sign=1 if side=='right' else -1
+        fixed=static[side+' hub with lead']
+        rotor=static[side+' tread sweep']
+        clear(side+' fixed hub and lead / bracket',fixed,mount)
+        clear(side+' rotating allowance / bracket',rotor,mount)
+        for direction in (-1,1):
+            stop=hubs.handed(hubs.hub_stop(direction),side)
+            record(f'{side} hub key {direction} retained',abs(overlap(stop,mount)-stop.volume)<1e-5)
+            gap(f'{side} key {direction} to rotor',stop,rotor,.849)
+            record(f'{side} key {direction} bears on stationary flat',
+                   overlap(stop.translate((0,0,-.02)),fixed.solids()[0])/.01>17.)
+        bench_hub=hubs.purchased_wheel(side,'vendor_straight')
+        for i,(y,z) in enumerate(hubs.MOUNT_YZ):
+            screw=hubs.handed(hubs.hub_screw(y,z),side)
+            clear(f'{side} KA screw {i} / mount',screw,mount)
+            record(f'{side} KA screw {i} seat and 5 mm projection',
+                   overlap(screw.translate((sign*.1,0,0)),mount)>.1 and
+                   abs(max(abs(bounds(screw)[:,0]))-hubs.WHEEL_MOUNT_X-5.)<1e-4)
+            shaft=hubs.handed(cyl(2.,8,'x',(hubs.KA_TOP_X-8,y,z))+
+                              cyl(3.,80,'x',(hubs.KA_TOP_X-88,y,z)),side)
+            clear(f'{side} bench hub driver {i} / mount',shaft,mount)
+            clear(f'{side} bench hub driver {i} / hub',shaft,bench_hub)
+        for y in FOOT_Y:
+            x=sign*FOOT_X
+            bolt,nut=fasteners[x,y]
+            tag=f'{side} M3 Y{y:g}'
+            socket=cyl(SOCKET_R,80,at=(x,y,NUT_Z))
+            key=cyl(3.,60,at=(x,y,20.-60))
+            for label,part in [('chassis',base),('hub and lead',fixed),('sweep',rotor),('mount',mount)]:
+                clear(f'{tag} bolt / {label}',bolt,part)
+                clear(f'{tag} nut / {label}',nut,part)
+                clear(f'{tag} socket from above / {label}',socket,part)
+                clear(f'{tag} key from below / {label}',key,part)
+            for label,part in [('chassis',base),('hub',fixed),('rotor',rotor)]:
+                gap(f'{tag} socket clearance / {label}',socket,part,.49)
+            gap(tag+' socket shaft / web',socket.translate((0,0,1.)),mount,.49)
+            for label,part in [('UPS tray',plate),('base panels',panels),('case',case)]:
+                clear(f'{tag} installed nut / {label}',nut,part)
+            for label,part,z0,z1,inner in [('floor',base,20.,23.,1.71),('foot',mount,23.,NUT_Z,2.41)]:
+                ring=cyl(3.2,z1-z0,at=(x,y,z0))-cyl(inner,z1-z0,at=(x,y,z0))
+                record(f'{tag} complete {label} bearing',abs(overlap(ring,part)-ring.volume)<1e-5)
+            stickout=bounds(bolt)[1,2]-bounds(nut)[1,2]
+            record(tag+' through nylon',abs(stickout-1.)<1e-5 and
+                   overlap(nut.translate((0,0,-.1)),mount)>.2 and
+                   overlap(bolt.translate((0,0,.1)),base)>.2,
+                   foot_mm=FOOT_T,projection_mm=round(stickout,4),socket_od_mm=2*SOCKET_R)
         gap(side+' lead to floor',lead,base,.65)
         gap(side+' lead to transverse wall',lead,wheel_wall(),2.95)
         gap(side+' lead to rear wall',lead,rear_wall(),5.)
@@ -140,7 +190,6 @@ def check(path,source=False):
         gap(side+' connector to lower shield',lead,layers[0],6.5)
         clear(side+' keepout / lead',reserve,lead)
         record(side+' bracket meets wall',mount.distance_to(wheel_wall())<1e-5)
-        sign=1 if side=='right' else -1
         fence=plate & box(*sorted((51*sign,54*sign)),26.,62.,PLATE_TOP+.01,77.)
         record(side+' continuous wire fence',len(fence.solids())==1 and
                abs(np.ptp(bounds(fence)[:,0])-1.4)<1e-4)
@@ -154,6 +203,7 @@ def check(path,source=False):
         # Check the original dressed elbow during axial engagement too.
         for shift in (0,1,2,3,4,5,6,8,10,14,18,24):
             clear(f'{side} lead insertion {shift}',lead.translate((shift*sign,0,0)),base)
+            clear(f'{side} bracket insertion {shift}',mount.translate((shift*sign,0,0)),base)
     for label,gauge in [('forward wall to tower',box(-15.,15.,22.7,27.7,23.,33.)),
                         ('rear continuous web',box(-50.,50.,62.05,64.15,23.,31.75))]:
         record(label,abs(overlap(gauge,base)-gauge.volume)<1e-4)
@@ -371,7 +421,7 @@ def check(path,source=False):
         for y in (-61.,-57.,-53.,-49.,-46.):
             # Check the changing height of the whole saddle rather than
             # measuring a chord which would pass through the curved face.
-            seat=box(*sorted([np.sign(x)*22.55,np.sign(x)*28.45]),
+            seat=box(*sorted([np.sign(x)*24.55,np.sign(x)*28.45]),
                      y-.05,y+.05,pad_top(y)-.11,pad_top(y)-.01)
             record(f'camera saddle X{x} Y{y}',abs(overlap(seat,carrier)-seat.volume)<1e-5
                    and overlap(seat.translate((0,0,.12)),carrier)<1e-5)
@@ -441,6 +491,7 @@ def check(path,source=False):
               'Empty-bay driver access uses an illustrative holder floor. Confirm actual ribs, screw access, pillar engagement and stiffness physically. No load rating inferred.',
               'Rear and side snap contact is a geometric allowance only. Check release, retention, wear and spring recovery on prints.',
               '15 mm upper tier reported dry-fit by owner. Side-exit first-turn allowances are not measured cable routes.',
+              'Wheel sockets are Ø11 straight gauges before UPS installation. Check actual tool diameter, screw projection, collar engagement and printed bearing faces.',
               'Rearward dressed motor leads are constant-length design envelopes. Check the real four-wire bend, plug access and continuation before assembly.',
               'USB-C boot and cable are gauges. Check connector reach, jacket compression, flex and retention on real parts.',
               'Official module STEP omits underside component detail and panel hardware. Three 2 mm layers and 12 mm M2.5 overall length are unverified gauges. Measure engagement before assembly.',

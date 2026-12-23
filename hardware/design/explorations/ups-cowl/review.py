@@ -7,7 +7,7 @@ from validate_ups import load, stack_fasteners
 from service_params import *
 from cad_fixings import self_tapper
 from cad_leads import placed_plug, BEND_R, robot_from_vendor
-from cad_wheels import wheel_mount
+from cad_socket import joints
 from cad_custom import caster_envelopes
 from cad_common import xf
 from cad_controls import visual
@@ -148,9 +148,13 @@ def design(source=False):
     for x,y in REAR_POINTS:
         add('guardFix','Rear guard post screw','brass',guard_screw(x,y))
     for side in ('left','right'):
+        add('drive','wheel_mount_'+side,'carbon',shapes['wheel_mount_'+side])
         tube,plug=wheel_lead_visual(side)
         add('wire','Wheel cable '+side,'ribbon',(tube.vertices,tube.faces))
         add('wire','Wheel plug '+side,'ribbon',plug)
+    for i,(bolt,nut) in enumerate(joints().values(),1):
+        add('drive',f'Foot bolt {i}','metal',bolt)
+        add('drive',f'Locknut {i}','brass',nut)
     module()
     for name,color,part in camera_visuals():add('camera',name,color,part)
     add('boards','Pi USB-C socket','metal',power_socket())
@@ -160,6 +164,7 @@ def design(source=False):
         for name,color,part in visual(port):add('switch',name,color,part)
     for name,g,c,v,f,metal in existing_review():
         if g in ('drive','mount','casterTap'):
+            if name.startswith('wheel_mount_') or name=='Wheel fixing':continue
             if name.startswith('Caster ') and v[:,1].mean()>0:continue
             if name.startswith('Caster ') or g=='casterTap':v=v+CASTER_SHIFT
             color='tire' if c==0x192734 else 'metal' if metal else 'carbon' if g=='mount' else f'{c:06x}'

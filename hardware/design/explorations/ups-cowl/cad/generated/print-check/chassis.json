@@ -77,14 +77,14 @@
           {
             "rule": "hole_ceiling",
             "severity": "warn",
-            "message": "a 5.4mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
-            "value": 5.4,
+            "message": "a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 2.9,
             "where": [
-              85.0,
+              81.0,
               19.73,
-              7.0
+              14.9
             ],
-            "plain": "the top of a 5.4mm hole starts in mid-air, with the pocket open underneath it",
+            "plain": "the top of a 2.9mm hole starts in mid-air, with the pocket open underneath it",
             "label": "hole on air"
           },
           {
@@ -132,7 +132,7 @@
             "message": "a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
             "value": 2.9,
             "where": [
-              85.0,
+              139.0,
               68.73,
               14.9
             ],
@@ -145,7 +145,7 @@
             "message": "a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
             "value": 2.9,
             "where": [
-              143.0,
+              139.0,
               19.73,
               14.9
             ],
@@ -158,21 +158,8 @@
             "message": "a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
             "value": 2.9,
             "where": [
-              143.0,
+              81.0,
               68.73,
-              14.9
-            ],
-            "plain": "the top of a 2.9mm hole starts in mid-air, with the pocket open underneath it",
-            "label": "hole on air"
-          },
-          {
-            "rule": "hole_ceiling",
-            "severity": "warn",
-            "message": "a 2.9mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
-            "value": 2.9,
-            "where": [
-              85.0,
-              19.73,
               14.9
             ],
             "plain": "the top of a 2.9mm hole starts in mid-air, with the pocket open underneath it",
@@ -194,11 +181,11 @@
           {
             "rule": "overhang",
             "severity": "warn",
-            "message": "35mm bridge over 935.5mm2, past the 30mm this printer spans",
+            "message": "35mm bridge over 937.4mm2, past the 30mm this printer spans",
             "value": 35.2,
             "where": [
-              87.05,
-              34.48,
+              87.13,
+              34.44,
               7.0
             ],
             "plain": "a 35mm gap to cross in mid-air; this printer holds a span up to 30mm",
@@ -228,5 +215,5 @@
       }
     ]
   },
-  "step_sha256": "3f3a2fdb460be9fa223ed1cb715e64a9ac0e6d70904812b756edb921891db968"
+  "step_sha256": "2d9db2ed981b4f19ed01a56f8b951920995369866b52252c2a5fddfaeea50a8d"
 }

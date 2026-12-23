@@ -2,16 +2,16 @@
  "inputs": {
   "cad/generated/current-model/exports/gemini-level-assembly/assembly.glb": "2367ce8913cbe9fa1002559dcd3c4a0cc6c57ecd82d4b0369906f0dbaeefe501",
   "cad/generated/hardware/hardware.glb": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
-  "design/explorations/ups-cowl/review.py": "b31aed8e29e271380798b7224dcaffa31595d655cf446be1b3569480380d159e",
-  "tools/guide_steps.py": "af2eaf44583d7cefdacbf098a00eafef7184ec846acbb2f09575c04129062102",
-  "tools/guide_study.py": "4e6692292662e4068f47efe20ade8d2fb391b7237507e99ad472f9e70f58d462",
+  "design/explorations/ups-cowl/review.py": "a86b026ea7059ad5df49d49c43729ed3a1f5a40195754f5c9ea7d575563514c8",
+  "tools/guide_steps.py": "aede814ddc6801e59dbc028ff1b23a0995dbffd8eac11cc5c7847deb43eaa619",
+  "tools/guide_study.py": "bac2adcdce816bfd61972caf8e636c6ab6e1c99be258f40af7ee2b43f0d016f8",
   "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "fc85e475b9533711ed6f45769f01ac14811947385728eb20ebfcf1b122937721",
+ "manifest_sha256": "928545cb0341e34e70324628321cf56c9d88b74200c6edd0ad1a7a976753e7a6",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "a175b1edab13a4ed5832ef36addf8b76c27348aa5f8048675c3417e4adf15360"
+   "sha256": "e5fb08a03981b6d176e16386ad51ca7a2ab189d11e5a954f8a456e8f11a7c841"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
@@ -20,8 +20,8 @@
   },
   "guide/data/ups-cowl/camera_base.stl": {
    "frame": "bed",
-   "sha256": "fbd97b495f330b6d34d177785f41826efd47c12bb116c795d34384a2e0373afd",
-   "source": "35dd8dca4743cfd38f095320d5f453640d75af6830fdad5eb9f87769a7273419"
+   "sha256": "923464efd02b931beb0cf869dce07c5e54842462b61e320310656e4e26042724",
+   "source": "e6f322ae8b9d8ab1b40ee86a00fb04bcd887374a7bf8f657e157ad21039631bb"
   },
   "guide/data/ups-cowl/camera_house.stl": {
    "frame": "bed",
@@ -30,17 +30,27 @@
   },
   "guide/data/ups-cowl/chassis.stl": {
    "frame": "bed",
-   "sha256": "73c999016934d0344331e04c6272668c33359b2d684f84bf28b315e34642ed33",
-   "source": "3f3a2fdb460be9fa223ed1cb715e64a9ac0e6d70904812b756edb921891db968"
+   "sha256": "f7ed56402bd1a5c13c9b1b3eec707bb21d792b1da993bbc39b55f6dbe722c030",
+   "source": "2d9db2ed981b4f19ed01a56f8b951920995369866b52252c2a5fddfaeea50a8d"
   },
   "guide/data/ups-cowl/hardware.glb": {
    "frame": "robot",
-   "sha256": "6616c19e1c747ef4b5643d902a641b53b6fc1aad078c752abce97b5e4b2d5749"
+   "sha256": "4e26291a37f92885209ff8d47baf2c4ef2f5a8d0ec3230796a431ee7453b7ab2"
   },
   "guide/data/ups-cowl/ups_adapter.stl": {
    "frame": "bed",
    "sha256": "0c19a3d28abb2331a69b9017afbf4108f796df970f660e3ded300b2af969c7d9",
    "source": "59f09a12eb4a69bb67a76c8094be683d49421ac070dd2ceacc69f9c73091de02"
+  },
+  "guide/data/ups-cowl/wheel_mount_left.stl": {
+   "frame": "bed",
+   "sha256": "78e1b68a6216d1c6059a4c5525dcbfc781a025facce5c8f223ac72cc3007876a",
+   "source": "862c225c87c95dab05945fbe5ebdd6027770b3a493b58b8756db806af7a26cdb"
+  },
+  "guide/data/ups-cowl/wheel_mount_right.stl": {
+   "frame": "bed",
+   "sha256": "2abc88770ad37a9fc4bdd99a0929386968fde3975c8de76b0cea2be9113d1cfa",
+   "source": "9eabac646f12d0aaadacd62eea52b1bdd18e3c95ffdc46b4da20f92892682ca0"
   }
  },
  "parts": {
@@ -459,13 +469,13 @@
      76.176
     ],
     [
-     60.0,
+     56.0,
      -12.15,
      114.55
     ]
    ],
    "c": [
-    7.475,
+    5.475,
     -39.45,
     95.363
    ],
@@ -1038,16 +1048,16 @@
    ]
   },
   "hw_bolts_wheel": {
-   "approx": "Nominal display envelope only. Check the actual part before fitting.",
+   "approx": "Illustrative envelope only. Check actual hardware before fitting.",
    "bb": [
     [
-     -49.17543,
-     16.15,
+     -49.85,
+     10.15,
      18.2
     ],
     [
-     49.17543,
-     51.85,
+     49.85,
+     57.85,
      32.0
     ]
    ],
@@ -1061,13 +1071,13 @@
    "explode": [
     0,
     0,
-    -30
+    -22
    ],
    "kind": "purchased",
-   "label": "Wheel feet \u00b7 M3 \u00d7 12 and DIN 985 locknuts",
+   "label": "Four M3 \u00d7 12 wheel bolts from below",
    "material": "",
    "placement_status": "display",
-   "provenance": "tools/guide_hardware.py",
+   "provenance": "tools/guide_study.py",
    "reference_only": false,
    "view_correction": [
     [
@@ -1100,19 +1110,19 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -7.3094,
+     -11.3094,
      -65.95,
      37.776
     ],
     [
-     55.3094,
+     51.3094,
      -12.95,
      57.776
     ]
    ],
    "bom": "F-PI-POST",
    "c": [
-    24.0,
+    20.0,
     -39.45,
     47.776
    ],
@@ -1159,19 +1169,19 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -7.3094,
+     -11.3094,
      -65.95,
      54.376
     ],
     [
-     55.3094,
+     51.3094,
      -12.95,
      74.376
     ]
    ],
    "bom": "F-HAT-POST",
    "c": [
-    24.0,
+    20.0,
     -39.45,
     64.376
    ],
@@ -1513,19 +1523,19 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -9.5,
+     -13.5,
      -61.45,
      37.9
     ],
     [
-     36.5,
+     32.5,
      -19.45,
      51.0
     ]
    ],
    "bom": "Active Cooler",
    "c": [
-    13.5,
+    9.5,
     -40.45,
     44.45
    ],
@@ -1572,19 +1582,19 @@
    "approx": "Inverted upper board, 15 mm posts. Verify the tight J1/TVS1 gap and lead exits.",
    "bb": [
     [
-     -28.5,
+     -32.5,
      -67.45,
      74.376
     ],
     [
-     56.5,
+     52.5,
      -10.45,
      81.176
     ]
    ],
    "bom": "Waveshare DDSM Driver",
    "c": [
-    14.0,
+    10.0,
     -38.95,
     77.776
    ],
@@ -1867,19 +1877,19 @@
    "approx": "Board outline only. Check header seating, isolation and both gaps.",
    "bb": [
     [
-     -8.5,
+     -12.5,
      -68.45,
      57.776
     ],
     [
-     56.5,
+     52.5,
      -11.45,
      59.376
     ]
    ],
    "bom": "Waveshare Bus Servo Driver",
    "c": [
-    24.0,
+    20.0,
     -39.95,
     58.576
    ],
@@ -2162,19 +2172,19 @@
    "approx": "Power socket marked on the inward edge. Board detail illustrative.",
    "bb": [
     [
-     -28.5,
+     -32.5,
      -67.45,
      36.5
     ],
     [
-     56.5,
+     52.5,
      -10.25,
      41.066
     ]
    ],
    "bom": "Raspberry Pi 5",
    "c": [
-    14.0,
+    10.0,
     -38.85,
     38.783
    ],
@@ -2226,14 +2236,14 @@
      35.986
     ],
     [
-     51.3,
+     47.3,
      2.75,
      42.986
     ]
    ],
    "bom": "Raspberry Pi 5",
    "c": [
-    38.3,
+    36.3,
     -3.75,
     39.486
    ],
@@ -2280,19 +2290,19 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -7.4,
+     -11.4,
      -66.35,
      33.3
     ],
     [
-     55.4,
+     51.4,
      -12.55,
      40.9
     ]
    ],
    "bom": "F-M25x6",
    "c": [
-    24.0,
+    20.0,
     -39.45,
     37.1
    ],
@@ -2339,19 +2349,19 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -7.4,
+     -11.4,
      -66.35,
      71.376
     ],
     [
-     55.4,
+     51.4,
      -12.55,
      78.976
     ]
    ],
    "bom": "F-M25x6",
    "c": [
-    24.0,
+    20.0,
     -39.45,
     75.176
    ],
@@ -2398,21 +2408,21 @@
    "approx": "Illustrative envelope only. Check actual hardware before fitting.",
    "bb": [
     [
-     -15.0,
+     -19.0,
      -18.0,
-     83.5
+     81.75
     ],
     [
-     -9.5,
+     -13.5,
      -10.0,
-     89.0
+     87.25
     ]
    ],
    "bom": "F-K30",
    "c": [
-    -12.25,
+    -16.25,
     -14.0,
-    86.25
+    84.5
    ],
    "color": "",
    "explode": [
@@ -2811,19 +2821,19 @@
    "approx": "Connector and first bend only. Measure plug bodies, slack and strain relief.",
    "bb": [
     [
-     -64.0,
+     -68.0,
      -65.45,
      37.8
     ],
     [
-     -31.5,
+     -35.5,
      -33.45,
      52.8
     ]
    ],
    "bom": "Short USB-A",
    "c": [
-    -47.75,
+    -51.75,
     -49.45,
     45.3
    ],
@@ -2870,19 +2880,19 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -7.5,
+     -11.5,
      -66.45,
      75.976
     ],
     [
-     55.5,
+     51.5,
      -12.45,
      76.176
     ]
    ],
    "bom": "F-SHIM",
    "c": [
-    24.0,
+    20.0,
     -39.45,
     76.076
    ],
@@ -2984,6 +2994,65 @@
     ]
    ]
   },
+  "hw_wheel_nuts": {
+   "approx": "Illustrative envelope only. Check actual hardware before fitting.",
+   "bb": [
+    [
+     -50.17543,
+     10.25,
+     27.0
+    ],
+    [
+     50.17543,
+     57.75,
+     31.0
+    ]
+   ],
+   "bom": "F-M3-LOCK",
+   "c": [
+    0.0,
+    34.0,
+    29.0
+   ],
+   "color": "",
+   "explode": [
+    0,
+    0,
+    36
+   ],
+   "kind": "purchased",
+   "label": "Exposed M3 locknuts \u00b7 5.5 mm socket",
+   "material": "",
+   "placement_status": "display",
+   "provenance": "tools/guide_study.py",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
   "hw_wheel_right": {
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
@@ -3047,19 +3116,19 @@
    "approx": "Compact side-exit allowance only. Verify the actual leads in the 15 mm upper tier.",
    "bb": [
     [
-     45.1,
+     41.1,
      -49.0,
      62.376
     ],
     [
-     67.0,
+     63.0,
      -35.85,
      69.876
     ]
    ],
    "bom": "Waveshare DDSM210",
    "c": [
-    56.05,
+    52.05,
     -42.425,
     66.126
    ],
@@ -3106,19 +3175,19 @@
    "approx": "Compact side-exit allowance only. Verify the actual leads in the 15 mm upper tier.",
    "bb": [
     [
-     45.0,
+     41.0,
      -31.55,
      65.276
     ],
     [
-     74.0,
+     70.0,
      -24.95,
      71.376
     ]
    ],
    "bom": "Feetech STS3215",
    "c": [
-    59.5,
+    55.5,
     -28.25,
     68.326
    ],
@@ -3165,19 +3234,19 @@
    "approx": "Compact side-exit allowance only. Verify the actual leads in the 15 mm upper tier.",
    "bb": [
     [
-     -41.0,
+     -45.0,
      -58.45,
      58.076
     ],
     [
-     -8.65,
+     -12.65,
      -11.85,
      75.676
     ]
    ],
    "bom": "Short USB-A",
    "c": [
-    -24.825,
+    -28.825,
     -35.15,
     66.876
    ],
@@ -3283,12 +3352,12 @@
    "bb": [
     [
      -55.0,
-     14.0,
+     8.0,
      23.0
     ],
     [
      -41.0,
-     54.0,
+     60.0,
      48.25
     ]
    ],
@@ -3297,7 +3366,7 @@
     34.0,
     35.625
    ],
-   "color": "graphite",
+   "color": "chalk",
    "explode": [
     -45,
     0,
@@ -3307,7 +3376,7 @@
    "label": "wheel_mount_left",
    "material": "PETG",
    "placement_status": "nominal_design",
-   "provenance": "cad/generated/step-manifest.json",
+   "provenance": "design/explorations/ups-cowl/cad/generated/step-manifest.json",
    "reference_only": false,
    "view_correction": [
     [
@@ -3341,12 +3410,12 @@
    "bb": [
     [
      41.0,
-     14.0,
+     8.0,
      23.0
     ],
     [
      55.0,
-     54.0,
+     60.0,
      48.25
     ]
    ],
@@ -3355,7 +3424,7 @@
     34.0,
     35.625
    ],
-   "color": "graphite",
+   "color": "chalk",
    "explode": [
     45,
     0,
@@ -3365,7 +3434,7 @@
    "label": "wheel_mount_right",
    "material": "PETG",
    "placement_status": "nominal_design",
-   "provenance": "cad/generated/step-manifest.json",
+   "provenance": "design/explorations/ups-cowl/cad/generated/step-manifest.json",
    "reference_only": false,
    "view_correction": [
     [

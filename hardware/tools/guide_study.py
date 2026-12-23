@@ -1,6 +1,6 @@
 """Compose the UPS-cowl branch guide without changing the simulator's selected exports.
 
-Only the five changed prints come from the study. Keep the selected file
+Only the seven changed prints come from the study. Keep the selected file
 identities of the other prints, not the dimensions of a different revision.
 CAD approval is explicitly not implied by these display derivatives.
 """
@@ -16,8 +16,9 @@ STUDY = 'design/explorations/ups-cowl'
 OUT = 'guide/data/ups-cowl'
 MANIFEST = STUDY+'/cad/generated/step-manifest.json'
 RECEIPT = OUT+'/receipt.json'
-CHANGED = ('chassis','camera_base','camera_house','ups_adapter','body_shell')
-REPLACE = {'chassis','body_shell','gemini_holder','body_front_panel'}
+CHANGED = ('chassis','camera_base','camera_house','ups_adapter','body_shell',
+           'wheel_mount_left','wheel_mount_right')
+REPLACE = set(CHANGED) | {'gemini_holder','body_front_panel'}
 
 
 def inventory(catalogue):
@@ -84,7 +85,7 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
     """Bake the nominal robot pose once, keeping individual selectable GLB leaves."""
     import build123d as b
     from validate_step import tessellate
-    from guide_hardware import paint, BRASS, DARK
+    from guide_hardware import paint, BRASS, DARK, METAL
     import datums
     sys.path.append(str(ROOT/STUDY/'tools'))
     sys.path.append(str(ROOT/STUDY))
@@ -137,7 +138,7 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
                  'lead_ddsm':('DDSM P3 TTL','DDSM P4 TTL'),'lead_servo_arm':('servo H2 arm',)}
     for name,record in hardware['parts'].items():
         group=record['group']
-        if group in ('battery','bay','camera','controls') or name in ('lead_pack','lead_pack_pos','hw_tower_screw','hw_caster_antitip','hw_xt60_ddsm','hw_xt60_hat'):
+        if group in ('battery','bay','camera','controls') or name in ('lead_pack','lead_pack_pos','hw_tower_screw','hw_caster_antitip','hw_xt60_ddsm','hw_xt60_hat','hw_bolts_wheel'):
             continue
         mesh=original_mesh(stock_hw,name)
         info=hw_meta[name].copy()
@@ -165,6 +166,12 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
         add('hardware',name,paint(pieces),dict(label=label,kind='purchased',material='',color='',
             reference_only=False,placement_status='display',explode=list(offset),provenance='tools/guide_study.py',approx=note,bom=key))
 
+    from cad_socket import joints
+    feet=list(joints().values())
+    purchased('hw_bolts_wheel','Four M3 × 12 wheel bolts from below','F-M3x12',
+              [(bolt,METAL) for bolt,nut in feet],(0,0,-22))
+    purchased('hw_wheel_nuts','Exposed M3 locknuts · 5.5 mm socket','F-M3-LOCK',
+              [(nut,BRASS) for bolt,nut in feet],(0,0,36))
     purchased('hw_pi_power','Pi USB-C · elbow clearance gauge','Raspberry Pi 5',
               [(part,'#db772d') for part in ports['Pi USB-C power']],(0,7,0),
               'Space for a compact side-exit plug, not a supplied cable or an approved power path.')

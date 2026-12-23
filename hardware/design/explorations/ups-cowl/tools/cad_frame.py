@@ -3,7 +3,8 @@ import build123d as b
 from service_params import *
 from cad_gemini_fit import back_panel,lower_cam,side_cam
 from cad_custom import rear_caster_boss
-from cad_wheels import wheel_floor_relief,FOOT_Y,FOOT_X
+from cad_wheels import wheel_floor_relief
+from cad_socket import FOOT_Y,FOOT_X
 from cad_locks import SIDE_X,SIDE_BOSS_Y
 from cad_stack import pi_supports
 from cad_fixings import countersink
@@ -99,8 +100,11 @@ def carrier_tower():
     x,z=GEM_AXIS
     # An inclined foot brings a small vertical land out to the rear PCB
     # rail without a separate post. Stop the pilot before the servo pocket.
-    out+=hull_points([(u,v,h) for u in (x-4,x+4) for v,h in
-        [(-8.,z-9.75),(GEM_FACE,z-3.25),(GEM_FACE,z+4.),(-10.,z+4.),(-7.6,z-8.25)]])
+    # Start within the rounded tower corner, flaring out to the full
+    # bearing width only above it. No isolated outer tip at the first layer.
+    out+=hull_points([(u,-7.8,z-11.) for u in (x+1.,x+4)] +
+        [(u,v,h) for u in (x-4,x+4) for v,h in
+         [(GEM_FACE,z-3.25),(GEM_FACE,z+4.),(-9.,z+4.)]])
     out-=cyl(TAP_PILOT_R,PILOT_DEPTH+1,'y',(x,GEM_FACE-1,z))
     return out
 
@@ -185,8 +189,14 @@ def vent_back():
     # Retain the full-width V2 bearing faces around the M3 bores. Grow
     # their lower edges out of the wall instead of suspending them.
     for x in CAM_SCREWS:
-        panel+=hull_points([(u,y,z) for u in (x-6.,x+6.) for y,z in
+        land=hull_points([(u,y,z) for u in (x-6.,x+6.) for y,z in
             [(front+.3,85.75),(BACK,CAM_BOTTOM-.55),(BACK,CAM_Z+5.5),(front+.3,CAM_Z+5.5)]])
+        if x<0:
+            # Grow the inner corner from the fixed web beside the moved
+            # driver opening, rather than starting it in mid-air.
+            land-=hull_points([(u,y,z) for y in (BACK-1.,front+1.) for u,z in
+                [(-23.25,85.75),(-16.,94.),(-16.,85.),(-23.25,85.)]])
+        panel+=land
     # True semicircles avoid tiny flats where a rounded rectangle would
     # leave hairline faces. The 1.85 mm strips between channels are fins.
     radius=VENT_W/2
@@ -205,7 +215,7 @@ def vent_back():
 def anchor_arm():
     # Return from the -X rear land on the clear side of the P2 header.
     x,z=GEM_AXIS
-    arm=box(x-4.,-5.,-21.,GEM_FACE,BEARING,TOP)
+    arm=box(x-4.,PI_HOLES[2][0],GEM_FACE-GEM_GRIP-3.,GEM_FACE,BEARING,TOP)
     arm+=box(x-4.,x+4.,GEM_FACE-GEM_GRIP,GEM_FACE,BEARING,z+4.)
     return arm-mounting_eye(x,z)
 
@@ -216,10 +226,10 @@ def stack_rails():
         return box(x0,x1,y0,y1,BEARING,TOP)
     x0,x1=sorted({x for x,y in PI_HOLES})
     front,rear=sorted({y for x,y in PI_HOLES})
-    bars=[rail(x0-2.8,x0+2.8,front,rear),rail(56.,60.,front,rear)]
-    bars.extend(rail(x1,60.,y-2.8,y+2.8) for y in (front,rear))
+    bars=[rail(x0-2.8,x0+2.8,front,rear),rail(x1+3.,x1+7.,front,rear)]
+    bars.extend(rail(x1,x1+7.,y-2.8,y+2.8) for y in (front,rear))
     bars.extend(cyl(2.8,CAP_T,at=(x,y,BEARING)) for x,y in PI_HOLES)
-    bars.extend([rail(-23.5,23.5,-50.,-45.),rail(26.,60.,-40.,POST_BACK-BACK_SKIN)])
+    bars.extend([rail(-26.,26.,-50.,-45.),rail(26.,x1+7.,-40.,POST_BACK-BACK_SKIN)])
     return union(bars)
 
 
@@ -244,14 +254,25 @@ def camera_base():
         shelf=hull_points([(a,y,z) for y in (-51.6,-44.15) for a,z in
                            [(28.,82.),(31.65,86.),(31.65,TRIM_BOTTOM),(28.,TRIM_BOTTOM)]])
         # Stop the surround on the front sill, not on the camera itself.
-        stop=box(22.5,27.,SILL_END,toe+.4,84.2,89.35)
+        stop=hull_points([(x,y,z) for x in (x0,27.5) for y,z in
+            [(SILL_END,84.2),(SILL_END,89.35),(toe,89.75),(toe,83.8)]])
         rib=(leg+shelf+stop)-lower_cam()
+        # Local underside relief for the shifted board's J4, DC1 and H1
+        # solder tails. Return to the full saddle width on a ramp.
+        def relief(x,y0,y1,z):
+            return hull_points([(u,v,h) for v in (y0,y1) for u,h in
+                [(x0-1.,BEARING-1.),(x,BEARING-1.),(x,z),(x0-1.,z+x-x0+1.2)]])
+        if sign>0:
+            rib-=relief(26.4,-56.4,-52.,79.)
+        else:
+            rib-=relief(26.55,-44.9,-41.,78.65)
+            rib-=relief(25.35,-52.,-50.2,77.3)
         base+=rib if sign>0 else rib.mirror(b.Plane.YZ)
     base+=vent_back()+anchor_arm()
     for x in CAM_SCREWS:
         base-=cyl(1.7,8.,'y',(x,BACK-1,CAM_Z))
         base-=cyl(COUNTER_R,HEAD_RECESS+1.,'y',(x,BACK+CAM_GRIP,CAM_Z))
-    # H1 and DC1 now sit in the open space between the ribs.
+    # Keep the stack screws accessible after shifting both post rows.
     for x,y in PI_HOLES:
         base-=cyl(CLEAR_R,7.,at=(x,y,BEARING-1))
         # Open-sided seats rather than circular rebates tangent to a rail.

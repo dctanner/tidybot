@@ -34,7 +34,8 @@ GUIDE_INPUTS = ['cad/current-consumers.json', 'tools/textcad_paths.py', 'tools/g
                 study.STUDY+'/10-Wire-guards.jpg',study.STUDY+'/11-Low-stack.jpg',study.STUDY+'/UPS-removal.mp4',
                 study.STUDY+'/12-Rear-clips.jpg',study.STUDY+'/Rear-clip.mp4',
                 study.STUDY+'/tools/validate_orbbec.py',study.STUDY+'/cad/generated/orbbec-fit.json',
-                study.STUDY+'/13-Rear-controls.jpg',study.STUDY+'/14-Inward-USB.jpg',study.STUDY+'/15-Tower-opening.jpg']
+                study.STUDY+'/13-Rear-controls.jpg',study.STUDY+'/14-Inward-USB.jpg',study.STUDY+'/15-Tower-opening.jpg',
+                study.STUDY+'/16-Socket-access.jpg']
 HOLD = ('Unpowered mechanical study. Verify kit insulation, panel thickness and M2.5 engagement. '
         'No live cells, charging, power or motion. Wrist mount on hold for servo clearance. '
         'Fit, stability, thread retention and cooling still require physical checks.')
@@ -144,9 +145,9 @@ def print_record(p, receipt, bambu_for_part):
                 camera_base='PCB lands and full rear edge down. V2.0 only. Trial: no supports, four Arachne walls and 25% infill. Check the shaped saddle pockets, front stops, side sockets, M3 recesses and 13 vents.',
                 camera_house='Front rim down. Gemini 335 V2.0 only. Inspect the two 2.25 mm lower fingers and both inside rear catches. Dry-fit on the matching holder before installing the camera.',
                 ups_adapter='Flat underside down. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the upright and its horizontal countersink 18 mm above the bed, plus four M2.5 underside seats.')
-            note += ' '+notes[p['id']]
+            wheel='Recessed inboard face down, raised stops up. Check both 4 mm feet and open top nut seats. Use the 42 mm pitch chassis.'
+            note += ' '+(wheel if p['id'].startswith('wheel_mount_') else notes[p['id']])
         elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
-        elif p['id'].startswith('wheel_mount_'): note += ' Recessed inboard face down, raised stops up. Check the countersinks, both locknut slots and flat foot seats.'
         status = f"print-check on the STEP file: {check['status']}. Inspect the slice before printing."
         if not changed and not receipt['checks'][p['id']]['mesh']['watertight']:
             status += ' The derived STL has an open edge: slice from the STEP file.'
@@ -237,6 +238,9 @@ def build(write=True):
             if key=='**Stiffening walls:**':
                 sub.update(focus='chassis',el=55,hide_context=True,
                            detail_box=[[-54,0,20],[54,75,53]])
+            if key=='**Socket access:**':
+                sub.update(focus='hw_wheel_nuts',az=65,el=54,hide_context=True,
+                           detail_box=[[38,6,20],[55,62,48.25]],at=3.15)
             if key=='**Bench screws:**':
                 sub.update(focus='hw_ups_fix',el=-55,hide_context=True)
             if key=='**Rear posts:**':
@@ -296,7 +300,7 @@ def build(write=True):
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
                 hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
-                revision='gemini-four-clips',arm_pose=assembly['pose']),
+                revision='left-stack-open-feet',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],
