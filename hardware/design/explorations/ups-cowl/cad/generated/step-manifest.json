@@ -51,7 +51,7 @@
     {
       "id": "chassis",
       "file": "cad/step/chassis.step",
-      "sha256": "e90c65c6673c341721641ab26401def03ca3185e4580b2d1a6b71f749f5f6b1d",
+      "sha256": "8f7aade64a93ee7bd7c59c46888bea03a5cdf8fbf15952480f37644ffe207b9c",
       "material": "petg",
       "qty": 1,
       "bed_from_source": [
@@ -85,7 +85,7 @@
         149.55000019726984,
         82.54803713505208
       ],
-      "volume_mm3": 107006.02345543599
+      "volume_mm3": 106871.62361218347
     },
     {
       "id": "camera_house",
@@ -286,7 +286,7 @@
   "generator_sources_sha256": {
     "design/explorations/ups-cowl/tools/cad_controls.py": "da29792add741fbfe2377701becbe28b8bde7111e7641c28f079511917301dde",
     "design/explorations/ups-cowl/tools/cad_cowl.py": "6d490b2fa16b5f6d3bb1ba0778fa00bd823c6cc97758c4a785bb51c2b70f7814",
-    "design/explorations/ups-cowl/tools/cad_frame.py": "a084b758bb8198afd90b43a3f361f660ec7d7c00a691b2d626c4b4f8d12f5f74",
+    "design/explorations/ups-cowl/tools/cad_frame.py": "4521fb882b87ee74e3a4b0dbe2282d3a31174b674dadca9bb6d5757a4867cd11",
     "design/explorations/ups-cowl/tools/cad_gemini_fit.py": "ba8b739defd5fce4bbb6cfda0275b5007e30b92364069001f4b1192d0eb3a134",
     "design/explorations/ups-cowl/tools/cad_leads.py": "39190049b4d52964d617106da34fc1b3adfa025ab25a3a79862276086adce332",
     "design/explorations/ups-cowl/tools/cad_socket.py": "a09541a8d0fac5386e9acedabf0cfb91ec59c81b57d5ebd48748668467da44c6",

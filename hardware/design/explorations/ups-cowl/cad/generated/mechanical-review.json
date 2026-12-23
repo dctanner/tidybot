@@ -1,6 +1,6 @@
 {
   "physical_release": false,
-  "manifest_sha256": "6a44b33029fabbe9509211f939aabb662b731b4782b8d33982e03853a6ec9102",
+  "manifest_sha256": "d00e7f3818be74ff17de68410594b0fb7bd64babdb166765c7e12bd9ee4624ac",
   "module_step_sha256": "7556ec677c398430626b7dad316dc6a7511cd54b8eb0c6e006c556535d16c7e1",
   "motor_axis_mm": [
     -19.440459241723573,
@@ -977,7 +977,7 @@
     {
       "check": "left M3 Y55 socket clearance / chassis",
       "ok": true,
-      "gap_mm": 0.5
+      "gap_mm": 1.5
     },
     {
       "check": "left M3 Y55 socket clearance / hub",
@@ -1100,6 +1100,20 @@
     {
       "check": "left wall end contact",
       "ok": true
+    },
+    {
+      "check": "left square rear foot brace",
+      "ok": true
+    },
+    {
+      "check": "left rear foot bearing",
+      "ok": true,
+      "contact_mm2": 15.0
+    },
+    {
+      "check": "left lead over square wall, 50 mm insertion",
+      "ok": true,
+      "gap_mm": 1.1637
     },
     {
       "check": "left lead insertion 0",
@@ -1527,7 +1541,7 @@
     {
       "check": "right M3 Y55 socket clearance / chassis",
       "ok": true,
-      "gap_mm": 0.5
+      "gap_mm": 1.5
     },
     {
       "check": "right M3 Y55 socket clearance / hub",
@@ -1650,6 +1664,20 @@
     {
       "check": "right wall end contact",
       "ok": true
+    },
+    {
+      "check": "right square rear foot brace",
+      "ok": true
+    },
+    {
+      "check": "right rear foot bearing",
+      "ok": true,
+      "contact_mm2": 15.0
+    },
+    {
+      "check": "right lead over square wall, 50 mm insertion",
+      "ok": true,
+      "gap_mm": 1.164
     },
     {
       "check": "right lead insertion 0",

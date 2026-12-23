@@ -10,7 +10,7 @@ from cad_socket import wheel_mount,joints,FOOT_X,FOOT_Y,FOOT_T,NUT_Z,SOCKET_R
 from cad_leads import purchased_wheel,dressed_lead
 from cad_shoulder import placed_vendor,POCKET_X,POCKET_Y
 from cad_wheel_braces import wheel_braces
-from cad_frame import wheel_wall,rear_wall
+from cad_frame import wheel_wall,rear_wall,rear_foot_brace
 from cad_controls import keepouts,visual
 from cad_custom import caster_envelopes
 from cad_fixings import self_tapper
@@ -227,6 +227,16 @@ def check(path,source=False):
         if sign<0:patch=patch.mirror(b.Plane.YZ)
         record(f'{side} wall end contact',abs(overlap(patch,base)-patch.volume)<1e-5 and
                abs(overlap(patch.translate((sign*.05,0,0)),mount)-patch.volume)<1e-5)
+        brace=rear_foot_brace()
+        if sign<0:brace=brace.mirror(b.Plane.YZ)
+        record(side+' square rear foot brace',abs(overlap(brace,base)-brace.volume)<1e-5)
+        face=box(*sorted((sign*41.,sign*41.05)),44.,47.,23.,28.)
+        area=overlap(face,mount)/.05
+        record(side+' rear foot bearing',abs(area-15.)<1e-4,contact_mm2=round(area,4))
+        # Sweep the fixed wall inwards in the wheel frame. This bounds
+        # the complete lateral approach, not just the seated wire bend.
+        swept=box(*sorted((sign*41.,-sign*9.)),44.,47.,23.,28.)
+        gap(side+' lead over square wall, 50 mm insertion',lead,swept,1.15)
         # Check the original dressed elbow during axial engagement too.
         for shift in (0,1,2,3,4,5,6,8,10,14,18,24):
             clear(f'{side} lead insertion {shift}',lead.translate((shift*sign,0,0)),base)

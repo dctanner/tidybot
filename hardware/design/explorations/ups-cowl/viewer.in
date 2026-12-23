@@ -17,7 +17,7 @@ const views=[
  ['UPS screw','One horizontal tower screw','Drive one 3 × 8 mm K30 from the rear through the small upright before fitting cells or the cover. The base stays on the adapter. Check driver access across the empty bays.','18 mm above underside · 5.2 mm entry',[.23,1,.43],[0,21,64],38],
  ['Rear posts','Access beside the UPS','The open wheel guards carry the two slim posts. Each takes a vertical K30 screw through a carrier ear. Confirm driver access and retention on a sample.','Ø6.6 mm posts · Ø2.5 mm pilots',[.68,1,1.4],[43,62,53],71],
  ['Rear wall','Centred Waveshare controls','Viewed from behind the jack sits 9 mm left of centre and the push-button 9 mm right. Check the actual retainers and leads on the loose shell.','Ø7.55 jack · Ø11.8 button · 18 mm centres',[0,1,.01],[0,86,49],88],
- ['Wheel guards','Two continuous cross-walls','The forward wall is fused to the foot of the tower. The back wall runs between the guard posts, dipping slightly to clear the switch lead. Check both wire paths and test stiffness under load.','32 mm tower junction · 8.8 mm rear web height',[.32,1,1.45],[0,36,39],148],
+ ['Wheel guards','Square braces beside the feet','The low rear brace meets the bracket at 90°, parallel to the forward wall. Each wheel lead passes over its flat top. Both long cross-walls remain continuous.','3 mm thick · 5 mm above the floor',[.32,1,1.45],[0,36,39],148],
  ['Roof on bed','Full roof down','The export cancels the 10.3° slope before inversion. The broad flat roof lies directly on the 180 mm bed. There is no camera bump or split front panel on this part.','168 × 169.81 × 93.58 mm · 10 mm grid',[.87,1,.55],[0,0,47],259],
  ['Adapter only','Flat deck, curved guards','The kit acrylic sits on flat rails. Both 1.4 mm side walls keep wiring inboard of the wheels. Rotate to inspect the four underside M2.5 countersinks.','Ø2.9 through · Ø5.2 × 90° countersink',[-.45,1,.9],[0,49,55],128],
  ['Bench fixings','Retain the kit acrylic','From below: printed carrier, solid insulating plate, two open spacer frames, then the UPS. Four kit screws enter from underneath. Check actual thickness, length and thread engagement before fitting.','86 × 46 mm · 2 mm per layer assumed',[.75,1,.8],[0,52,83],151],
@@ -35,7 +35,8 @@ const views=[
  ['Holder only','Narrower curved seats','Both seats are 4 mm wide and follow the V2 housing for 15.75 mm. Only the inner edges moved. The four hidden clips and outside faces remain in place. Inspect the underside reliefs for J4, H1 and DC1.','2 mm removed per seat · supports off',[.35,-1,.75],[4,-39,93],128],
  ['Tower opening','The cable notch stays in the chassis','The white roof has one rounded rectangular opening. Route the shoulder lead down through the notch in the teal tower. Keep it clear of the shell edge when lowering the roof. Servo and lead omitted.','0.55 mm side gap · no extra roof cutout',[.23,-.7,1.65],[0,3,99],64],
  ['Wheel nuts','Top access for a 5.5 mm socket','Hold each exposed DIN 985 locknut from above before fitting the UPS. Turn the M3 × 12 button head from below with a 2 mm hex key. Check full nylon engagement.','5 mm feet · nominally flush tips',[-.7,.24,1.2],[47,34,31],81],
- ['Servo seat','A snug fit on all four sides','The four straight case walls move inward by 0.25 mm each. The floor, rib relief, cover relief and lead notch stay in place. Dry-fit without force before inserting screws.','31.6 × 24.6 mm · 0.10 mm nominal squeeze per side',[.32,-.64,1.8],[0,3,94],60]
+ ['Servo seat','A snug fit on all four sides','The four straight case walls move inward by 0.25 mm each. The floor, rib relief, cover relief and lead notch stay in place. Dry-fit without force before inserting screws.','31.6 × 24.6 mm · 0.10 mm nominal squeeze per side',[.32,-.64,1.8],[0,3,94],60],
+ ['Rear foot','Square return at the rear foot','Wheel and lead hidden. The short rear wall runs out from the inner guard, not along the foot. Both sides have the same flat 3 × 5 mm end face.','Y44 to Y47 · rear nut at Y55',[.68,.25,1.5],[34,42,28],57]
 ];
 const $=id=>document.getElementById(id),canvas=$('stage'),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,4000);cam.up.set(0,0,1);const pieces=[];let renderer,view=0,theta,phi,zoom,span,target;
 function render(){if(!renderer||!target)return;const w=canvas.clientWidth,h=canvas.clientHeight,ratio=w/h;renderer.setSize(w,h,false);const r=.5*span/zoom*Math.max(1,1.17/ratio);Object.assign(cam,{left:-r*ratio,right:r*ratio,top:r,bottom:-r});cam.position.set(Math.sin(theta)*Math.cos(phi),Math.cos(theta)*Math.cos(phi),Math.sin(phi)).multiplyScalar(950).add(target);cam.lookAt(target);cam.updateProjectionMatrix();renderer.render(scene,cam)}
@@ -62,7 +63,7 @@ function layout(){
   if(view===23)o.visible=g==='cradle';
   if(view===24)o.visible=g==='shell'||g==='base';
   if(view===25)o.visible=['drive','wire','base'].includes(g);
-  if(view===26)o.visible=g==='base';
+  if(view===26||view===27)o.visible=g==='base';
   if(view===13)o.visible=g==='sleeve';
   if(view===14)o.visible=['boards','cradle','towerFix','base','motor'].includes(g);
   if((view===3||view===16)&&g==='sleeve')o.visible=false;

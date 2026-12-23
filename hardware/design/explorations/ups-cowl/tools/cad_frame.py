@@ -70,20 +70,24 @@ def rear_wall():
     return b.Solid.extrude(face,(0,2.2,0))
 
 
+def rear_foot_brace():
+    """Square return from the inboard guard to the rear of the wheel web."""
+    # Parallel to the forward cross-wall, perpendicular to the mount.
+    # The lead crosses above this flat top during outboard installation.
+    return box(25.,41.,44.,44.+WALL_T,22.8,28.)
+
+
 def guard():
-    # Right guard, open overhead for connection. The low outer cheek
-    # passes under the cable during axial installation of the wheel.
+    # Right guard, open overhead for connection.
     x,y=REAR_POINTS[1]
     inner=hull_points([(u,v,h) for u in (23.5,25.8) for v,h in
                        [(26.,22.8),(y-3.,22.8),(y-3.,39.),(48.,39.),(26.,33.)]])
-    outer=hull_points([(u,v,h) for u in (38.6,41.) for v,h in
-                       [(41.,22.8),(y,22.8),(y,34.),(50.,28.),(41.,25.)]])
     end=box(23.5,x,y-3.5,y-1.3,22.8,34.)
     # The seat and slim post share the guard's rear web.
     end+=box(38.6,x,y-1.55,y+.65,22.8,SEAT_Z)
     end+=cyl(POST_R,SEAT_Z-22.8,at=(x,y,22.8))
     end-=cyl(TAP_PILOT_R,PILOT_DEPTH+1,at=(x,y,SEAT_Z-PILOT_DEPTH))
-    return inner+end+outer
+    return inner+end+rear_foot_brace()
 
 
 def mounting_eye(x,z):

@@ -135,6 +135,22 @@ class Layout(unittest.TestCase):
             self.assertGreater(rotation_reservation(side).distance_to(self.plate),1.)
         self.assertGreater(wheel_wall().distance_to(self.plate),2.)
 
+    def test_square_brace_at_each_rear_foot(self):
+        for side,sign in [('left',-1),('right',1)]:
+            def patch(x0,x1,y0,y1,z0,z1):
+                return box(*sorted((sign*x0,sign*x1)),y0,y1,z0,z1)
+            # Solid transverse span, square end and flat top, no ramp
+            # continuing down the inboard side of the exposed rear nut.
+            web=patch(25.75,41.,44.,47.,23.,28.)
+            self.assertAlmostEqual(overlap(self.floor,web),web.volume,places=4)
+            self.assertLess(overlap(self.floor,patch(25.81,41.,44.,47.,28.01,34.)),1e-5)
+            self.assertLess(overlap(self.floor,patch(38.6,41.,47.01,61.99,23.01,34.)),1e-5)
+            end=patch(41.,41.05,44.,47.,23.,28.)
+            self.assertAlmostEqual(overlap(self.mounts[side],end),end.volume,places=4)
+            self.assertGreater(web.distance_to(dressed_lead(side)),1.15)
+            socket=cyl(5.5,80.,at=(sign*47.,55.,28.))
+            self.assertAlmostEqual(socket.distance_to(self.floor),1.5,places=4)
+
     def test_adapter_print_land(self):
         bed=b.import_step(ROOT/'cad/step/ups_adapter.step')
         lands=[f.area for f in bed.faces() if abs(f.center().Z)<1e-5 and f.normal_at().Z<-.999]

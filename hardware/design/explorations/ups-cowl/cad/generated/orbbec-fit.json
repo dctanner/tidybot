@@ -3,7 +3,7 @@
   "source": "https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip",
   "member": "[3D][STP]Gemini 2 Gemini 335 Asm with FOV_V2.0_20241107.stp",
   "step_sha256": "961a73e2a50331cdc291be19b2b395589f501903e730805591b2d34c1d1e0f81",
-  "manifest_sha256": "6a44b33029fabbe9509211f939aabb662b731b4782b8d33982e03853a6ec9102",
+  "manifest_sha256": "d00e7f3818be74ff17de68410594b0fb7bd64babdb166765c7e12bd9ee4624ac",
   "validator_sha256": "14ad782d85ec3329c65b0635e375138fc531e4f8d102c6a4329521337f2b222d",
   "pose_mm": [
     [

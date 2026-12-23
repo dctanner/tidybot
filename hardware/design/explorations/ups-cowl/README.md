@@ -1,4 +1,4 @@
-# TidyBot · Snug shoulder seat and flush wheel bolts
+# TidyBot · Square rear wheel braces, snug shoulder seat and flush wheel bolts
 
 **Mechanical review only. Not cleared for printing, charging or power-up.** The owner reports that the populated top board fits on 15 mm standoffs. This is a board fit check, not a complete robot or harness test.
 
@@ -12,7 +12,7 @@ The [wheel brackets](16-Socket-access.jpg) have exposed horizontal seats instead
 
 1. Fit the keyed bracket to its stationary hub on the bench. Secure the three countersunk hub screws before dressing the lead. Never substitute the M3 floor screws here.
 2. With the UPS and shell off, insert each wheel assembly from outboard and align its feet. Fit two **M3 × 12 button heads per side from below**. Fit the DIN 985 locknuts on top, metal bearing face down and nylon up.
-3. Hold each nut with a **5.5 mm socket** and turn the 2 mm hex key underneath. The model reserves Ø11 mm for 80 mm straight above each seat. The tightest lateral clearance to the chassis is 0.50 mm at the rear guard. The socket clears the tyre sweep by 3.35 mm. The 3 mm floor, 5 mm foot and 4 mm locknut use the full 12 mm screw length, without washers. The nut and tip end at Z32: **zero nominal projection**. There is no spare thread length for tolerances. Check actual thread reach, socket OD and that the nut sits flat. A flush end alone does not prove full threads engage the nylon, especially with a chamfered tip. Stop for incomplete nylon engagement or crushing of the foot. Remove the UPS for service access.
+3. Hold each nut with a **5.5 mm socket** and turn the 2 mm hex key underneath. The model reserves Ø11 mm for 80 mm straight above each seat. The tightest lateral clearance to the chassis is 1.50 mm at the rear guard. The socket clears the tyre sweep by 3.35 mm. The 3 mm floor, 5 mm foot and 4 mm locknut use the full 12 mm screw length, without washers. The nut and tip end at Z32: **zero nominal projection**. There is no spare thread length for tolerances. Check actual thread reach, socket OD and that the nut sits flat. A flush end alone does not prove full threads engage the nylon, especially with a chamfered tip. Stop for incomplete nylon engagement or crushing of the foot. Remove the UPS for service access.
 
 ## Shoulder servo fit
 
@@ -36,7 +36,9 @@ Use the [supplied panel stack](09-UPS-panels.jpg) in the order shown in the [Wav
 
 The four M2.5 holes on the 86 × 46 mm pattern are Ø2.9 through, countersunk from below to Ø5.2 × 90°. An assumed Ø5.0 × 90° head seats 0.10 mm below the bottom. **Check the actual kit screws before printing.** Estimate thread entry as overall countersunk length minus 2.9 mm of printed grip, the measured acrylic stack and the PCB thickness. A 12 mm example with 6 mm of acrylic and 1.6 mm PCB gives only 1.5 mm of entry; this is a geometry gauge, not confirmation of adequate retention. Do not clamp if engagement is insufficient or the screws bottom out. Keep the insulating layers in place.
 
-The [two wheel walls](08-Wheel-wall.jpg) are integral with the chassis. The forward 82 × 3 mm wall at Y26.3 rises 10 mm above the floor. It joins the stationary brackets and merges into the tower foot across 32 mm. The 2.2 mm thick rear wall runs continuously between the Ø6.6 mm posts. It rises 11 mm at the guard returns and 8.8 mm centrally, leaving 1.2 mm to the rear push-button allowance. Both walls are intended to resist floor flex; check actual deflection and layer integrity under load. Keep the plugs out of the load path.
+The [wheel braces](08-Wheel-wall.jpg) are part of the chassis, not the detachable brackets. Next to each rear foot, a flat-topped wall runs from the inner guard to the wheel bracket at 90°, parallel to the forward cross-wall. It spans Y44–47 and rises 5 mm above the floor to Z28. The end bears against 15 mm² of the bracket in CAD. Pass the lead **over** the brace; the dressed lead gauge has at least 1.16 mm of clearance throughout a 50 mm lateral approach. Check the real cable bend during installation.
+
+Both full-width walls are continuous. The forward 82 × 3 mm wall at Y26.3 rises 10 mm above the floor. It joins the stationary brackets and merges into the tower foot across 32 mm. The 2.2 mm thick rear wall runs continuously between the Ø6.6 mm posts. It rises 11 mm at the guard returns and 8.8 mm centrally, leaving 1.2 mm to the rear push-button allowance. Both walls are intended to resist floor flex; check actual deflection and layer integrity under load. Keep the plugs out of the load path.
 
 The 35 mm flexible lead allowance keeps 3 mm straight, then follows an R14 bend aimed 55° rearwards from vertical. The connector is rigidly rotated and translated, not scaled. The real wire fanout, bend radius, mating plug and remaining harness are not qualified. Check for freedom from pinching, jacket stress and tyre contact before fitting the UPS.
 
@@ -128,7 +130,7 @@ The [roof-down shell](05-Inverted-shell.jpg) has approximately 20,033 mm² of pl
 | `body_shell` | 168.00 × 169.81 × 93.58 | 188.57 g · 7 h 36 min | Off |
 | `camera_house` | 95.00 × 30.00 × 36.35 | 16.27 g · 47 min | Off |
 | `camera_base` | 101.05 × 54.60 × 38.37 | 14.36 g · 1 h 01 min | Off |
-| `chassis` | 162.20 × 149.55 × 82.55 | 101.96 g · 4 h 30 min | On |
+| `chassis` | 162.20 × 149.55 × 82.55 | 101.81 g · 4 h 30 min | On |
 | `wheel_mount_left` | 25.25 × 52.00 × 14.00 | 7.30 g · 24 min | Off |
 | `wheel_mount_right` | 25.25 × 52.00 × 14.00 | 7.29 g · 24 min | Off |
 | `ups_adapter` | 109.50 × 60.50 × 24.00 | 9.34 g · 41 min | Off |
@@ -141,7 +143,7 @@ Bambu Studio, A1 mini, textured PEI, 0.4 mm nozzle, 0.2 mm layers. Keep the shel
 
 **Do not energise this assembly.** The [Waveshare UPS Module 3S](https://www.waveshare.com/ups-module-3s.htm) study includes allowances for the lower kit panels. [Waveshare Note 5](https://www.waveshare.com/wiki/UPS_Module_3S#Interface_Definition) calls for its acrylic insulating board before use. Confirm actual panel fit, coverage, safe screw reach and insulation before use. The [manufacturer STEP](https://files.waveshare.com/upload/3/38/UPS_Module_3Sstep.zip) lacks full underside and wiring detail. Do not join regulator outputs.
 
-The [mechanical screen](cad/generated/mechanical-review.json) records nominal clearance and fastener checks. See the individual checks and 37 study tests, including fixed pad contact, lateral restraint, rear retention, spring spans and release gauges. The withdrawal screen samples 29 positions with the panel and board envelope and four kit screws, not a continuous sweep or a harness test. Model gaps include 0.70 mm under the lead, 0.79 mm from lead to bracket, 1.10 mm between carrier ear and reserved wheel sweep, 3.75 mm to the stationary bracket, 14.09 mm from connector to PCB and 0.50 mm to the rear shell. Check actual plugs, wire routing and tolerances. These are geometry checks, not validation of flex, torque, shock, fatigue, cooling, insulation, stability or operation.
+The [mechanical screen](cad/generated/mechanical-review.json) records nominal clearance and fastener checks. See the individual checks and 38 study tests, including fixed pad contact, lateral restraint, rear retention, spring spans and release gauges. The withdrawal screen samples 29 positions with the panel and board envelope and four kit screws, not a continuous sweep or a harness test. Model gaps include 0.70 mm under the lead, 0.79 mm from lead to bracket, 1.10 mm between carrier ear and reserved wheel sweep, 3.75 mm to the stationary bracket, 14.09 mm from connector to PCB and 0.50 mm to the rear shell. Check actual plugs, wire routing and tolerances. These are geometry checks, not validation of flex, torque, shock, fatigue, cooling, insulation, stability or operation.
 
 The [13-rule print report](Print-findings.md) records zero failures and 32 warnings. The shell has 17 including first-layer bevels and a 0.87 mm local section. The chassis has 10 including hole ceilings, a 35 mm bridge and a 0.62 mm section. The chassis also has a small-face warning. The adapter has four bed-bevel warnings at the underside M2.5 countersinks. Check for first-layer spread and confirm the heads seat flush. Both wheel brackets and the surround have no findings. The holder has one `min_wall` warning at bed XYZ (39.48, 91.53, 19.25). The reported 0.33 mm matches the side socket depth. At this station the STEP section behind that recess spans |X|42.45 to |X|44.72 in robot coordinates, leaving 2.27 mm of solid backing. Inspect both sockets and the small ramps on the actual print. Nothing has been physically printed or qualified.
 
@@ -156,9 +158,9 @@ D=design/explorations/ups-cowl
 .venv-cad/bin/python -B "$D/tools/validate_ups.py" /path/to/UPS_Module_3S.step
 .venv-cad/bin/python -B "$D/tools/validate_orbbec.py" /path/to/Orbbec-V2.zip
 .venv-cad/bin/python -B "$D/test_study.py" -v
-.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-Snug-Tower.step
+.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-Square-Braces.step
 # Optional, private only:
-.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-V2-Snug-Tower.step --gemini /path/to/Orbbec-V2.zip
+.venv-cad/bin/python -B "$D/assembly.py" /tmp/TidyBot-V2-Square-Braces.step --gemini /path/to/Orbbec-V2.zip
 .venv-cad/bin/python -B "$D/tools/sample_servo.py" /tmp/shoulder-fit
 .venv-cad/bin/python -B "$D/tools/sample_ports.py" /tmp/ups-port-fit
 .venv-cad/bin/python -B "$D/tools/sample_pair.py" /tmp/clip-fit --location rear

@@ -87,6 +87,11 @@ $('#country').onchange = e => {
 // counts and progress on the unchanged bolted wheels.
 const mountRevision = G.generated.revision;
 if (P.mountRevision !== mountRevision) {
+  delete P.printed.chassis;
+  for (const id of ['G-01','G-04','G-10','G-13','G-18']) delete P.steps[id];
+  if (P.mountRevision === 'snug-tower-flush-feet') P.mountRevision = mountRevision;
+}
+if (P.mountRevision !== mountRevision) {
   for (const id of ['chassis','wheel_mount_left','wheel_mount_right']) delete P.printed[id];
   for (const id of ['G-01','G-04','G-10','G-11','G-14','G-16','G-18']) delete P.steps[id];
   if (P.mountRevision === 'left-stack-open-feet') P.mountRevision = mountRevision;
@@ -695,7 +700,7 @@ function renderStep(id) {
     ${s.id==='G-11' ? `<a href="${study}11-Low-stack.jpg" target="_blank" rel="noopener"><img src="${study}11-Low-stack.jpg" style="width:100%" alt="20 mm lower and 15 mm upper posts">Enlarge the lower stack</a>` : ''}
     ${s.id==='G-06' ? `<a href="${study}09-UPS-panels.jpg" target="_blank" rel="noopener"><img src="${study}09-UPS-panels.jpg" style="width:100%" alt="Acrylic base panels and underside countersunk screws">Enlarge the kit assembly</a>` : ''}
     ${s.id==='G-10' ? `<a href="${study}16-Socket-access.jpg" target="_blank" rel="noopener"><img src="${study}16-Socket-access.jpg" style="width:100%" alt="Open wheel feet with 5.5 mm socket access and M3 × 12 floor screws">Inspect socket access</a>` : ''}
-    ${s.id==='G-10' ? `<a href="${study}08-Wheel-wall.jpg" target="_blank" rel="noopener"><img src="${study}08-Wheel-wall.jpg" style="width:100%" alt="Transverse chassis wall">Enlarge the wheel wall detail</a>` : ''}
+    ${s.id==='G-10' ? `<a href="${study}08-Wheel-wall.jpg" target="_blank" rel="noopener"><img src="${study}08-Wheel-wall.jpg" style="width:100%" alt="Low perpendicular rear foot brace and lead path">Inspect the square wheel braces</a>` : ''}
     ${s.id==='G-13' ? `<a href="${study}04-Service.jpg" target="_blank" rel="noopener"><img src="${study}04-Service.jpg" style="width:100%" alt="Access to the horizontal screw with the UPS base fitted">Enlarge the UPS screw sequence</a> · <a href="${study}UPS-removal.mp4" target="_blank" rel="noopener">Watch removal</a>
       <a href="${study}03-Adapter.jpg" target="_blank" rel="noopener"><img src="${study}03-Adapter.jpg" style="width:100%" alt="UPS upright and recessed horizontal screw">Enlarge the carrier detail</a>` : ''}
     ${s.id==='G-13' ? `<a href="${study}10-Wire-guards.jpg" target="_blank" rel="noopener"><img src="${study}10-Wire-guards.jpg" style="width:100%" alt="Curved cable guards between the UPS and wheels">Enlarge the wire channels</a>` : ''}
