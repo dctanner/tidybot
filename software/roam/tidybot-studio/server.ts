@@ -49,6 +49,8 @@ export default defineFacet((host) => {
 		Robot,
 		() => ({
 			status: () => call("status"),
+			// Passive refresh must not launch an SSH verification on every poll.
+			networkStatus: () => call("network"),
 			network: async () => verifyWifi(await call("network")),
 			scan: ({ country }) => call("scan", { country }),
 			wifiKey: () => call("wifiKey"),

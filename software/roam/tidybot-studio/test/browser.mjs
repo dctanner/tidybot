@@ -20,7 +20,9 @@ try {
 					? "test/cameras.sim.tsx"
 					: process.argv[2] === "wifi"
 						? "test/wifi.sim.tsx"
-						: "test/*.test.tsx";
+						: process.argv[2] === "network"
+							? "test/network.sim.tsx"
+							: "test/*.test.tsx";
 	const result = spawnSync(
 		process.execPath,
 		[

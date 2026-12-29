@@ -11,6 +11,7 @@ export const Robot = studioPlugin.remote("robot", {
 	state: {},
 	methods: {
 		status: method(obj({}), str()),
+		networkStatus: method(obj({}), str()),
 		network: method(obj({}), str()),
 		scan: method(obj({ country: str({ min: 2, max: 2 }) }), str()),
 		wifiKey: method(obj({}), str()),

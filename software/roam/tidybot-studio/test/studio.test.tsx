@@ -15,6 +15,7 @@ it("shows a monitor without robot commands with no tunnel", async () => {
 	page.render(<Studio />);
 	await page.screen.findByText("MONITOR");
 	await page.screen.findByText("Connect your Raspberry Pi");
+	page.screen.getByText(/Wi-Fi · Robot offline/);
 	assert.equal(page.screen.queryByText(/DDSM210|Raised wheel/), null);
 	assert.equal(
 		page.screen.queryByRole("button", { name: /plan test|inspect robot|stop test|confirm one wheel/i }),

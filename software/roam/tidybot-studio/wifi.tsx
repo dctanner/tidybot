@@ -1,5 +1,5 @@
 import { type Held, useAction } from "@earendil-works/pi-roam/v1/web";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Robot } from "./contract.ts";
 import css from "./studio.module.css";
 
@@ -29,6 +29,44 @@ export function Wifi({ held, online, locked }: { held: Held<typeof Robot>; onlin
 	const [busy, wait] = useState("");
 	const [problem, report] = useState("");
 	const { overlap } = useAction(held);
+	const [current, show] = useState<Network | null>();
+	useEffect(() => {
+		if (!online) {
+			show(undefined);
+			update(undefined);
+			expand(false);
+			return;
+		}
+		if (busy) return;
+		let closed = false;
+		let refreshing = false;
+		let timer: number;
+		async function refresh() {
+			if (document.hidden || refreshing) return;
+			refreshing = true;
+			try {
+				const result = await overlap((ctx) => held.plain.networkStatus({}, ctx));
+				const value = result.kind === "done" ? JSON.parse(result.value) : null;
+				if (!closed) show(typeof value?.ssid === "string" && typeof value.ip === "string" ? value : null);
+			} catch {
+				if (!closed) show(null);
+			} finally {
+				refreshing = false;
+				if (!closed && !document.hidden) timer = window.setTimeout(refresh, 15000);
+			}
+		}
+		function visibility() {
+			clearTimeout(timer);
+			if (!document.hidden) void refresh();
+		}
+		void refresh();
+		document.addEventListener("visibilitychange", visibility);
+		return () => {
+			closed = true;
+			clearTimeout(timer);
+			document.removeEventListener("visibilitychange", visibility);
+		};
+	}, [held, overlap, online, busy]);
 	async function request(op: "network" | "scan" | "join") {
 		if (busy || !online || locked) return;
 		wait(
@@ -85,6 +123,7 @@ export function Wifi({ held, online, locked }: { held: Held<typeof Robot>; onlin
 				return;
 			}
 			if (typeof value.ethernet !== "string") throw Error();
+			show(value);
 			update(value);
 			select(value.country);
 			if (op !== "join") choose(value.ssid || "");
@@ -114,88 +153,102 @@ export function Wifi({ held, online, locked }: { held: Held<typeof Robot>; onlin
 					{open ? "Close" : "Set up Wi-Fi"}
 				</button>
 			</div>
+			<p className={css.connection}>
+				Wi-Fi ·{" "}
+				{!online ? (
+					"Robot offline"
+				) : current === undefined ? (
+					"Checking…"
+				) : !current ? (
+					"Status unavailable"
+				) : current.ip ? (
+					<>
+						<strong>
+							<bdi>{current.ssid || "Hidden network"}</bdi>
+						</strong>{" "}
+						· {current.ip}
+					</>
+				) : (
+					"Not connected"
+				)}
+				{online && current && (open || current.ethernet) && (
+					<>
+						<br />
+						Ethernet · {current.ethernet || "Disconnected"}
+					</>
+				)}
+			</p>
 			{open && (
 				<>
-					{network && (
+					{network?.ethernet && current?.ethernet && (
 						<>
-							<p>
-								Ethernet · {network.ethernet || "Disconnected"}
-								<br />
-								Wi-Fi · {network.ip ? `${network.ssid} · ${network.ip}` : "Not connected"}
-							</p>
-							{network.ethernet && (
+							<label>
+								Country of operation
+								<select disabled={disabled} value={country} onChange={(e) => select(e.target.value)}>
+									<option value="">Select country</option>
+									{countries.map((c) => (
+										<option key={c.code} value={c.code}>
+											{c.name} ({c.code})
+										</option>
+									))}
+								</select>
+							</label>
+							<button type="button" disabled={!country || disabled} onClick={() => void request("scan")}>
+								Apply country & scan
+							</button>
+							{network.networks && network.country === country && (
 								<>
 									<label>
-										Country of operation
-										<select disabled={disabled} value={country} onChange={(e) => select(e.target.value)}>
-											<option value="">Select country</option>
-											{countries.map((c) => (
-												<option key={c.code} value={c.code}>
-													{c.name} ({c.code})
+										Wi-Fi network
+										<select
+											disabled={disabled}
+											value={ssid}
+											onChange={(e) => {
+												choose(e.target.value);
+												if (password.current) password.current.value = "";
+											}}
+										>
+											<option value="">Choose network</option>
+											{network.networks.map((n) => (
+												<option key={n} value={n}>
+													{n}
 												</option>
 											))}
 										</select>
 									</label>
-									<button type="button" disabled={!country || disabled} onClick={() => void request("scan")}>
-										Apply country & scan
+									<label>
+										Security
+										<select disabled={disabled} value={security} onChange={(e) => secure(e.target.value)}>
+											<option value="wpa-psk">WPA2 Personal</option>
+											<option value="sae">WPA3 Personal</option>
+										</select>
+									</label>
+									<label>
+										Wi-Fi password
+										<input
+											ref={password}
+											type="password"
+											autoComplete="off"
+											maxLength={63}
+											disabled={disabled}
+										/>
+									</label>
+									<button type="button" disabled={disabled || !ssid} onClick={() => void request("join")}>
+										Connect Wi-Fi
 									</button>
-									{network.networks && network.country === country && (
-										<>
-											<label>
-												Wi-Fi network
-												<select
-													disabled={disabled}
-													value={ssid}
-													onChange={(e) => {
-														choose(e.target.value);
-														if (password.current) password.current.value = "";
-													}}
-												>
-													<option value="">Choose network</option>
-													{network.networks.map((n) => (
-														<option key={n} value={n}>
-															{n}
-														</option>
-													))}
-												</select>
-											</label>
-											<label>
-												Security
-												<select
-													disabled={disabled}
-													value={security}
-													onChange={(e) => secure(e.target.value)}
-												>
-													<option value="wpa-psk">WPA2 Personal</option>
-													<option value="sae">WPA3 Personal</option>
-												</select>
-											</label>
-											<label>
-												Wi-Fi password
-												<input
-													ref={password}
-													type="password"
-													autoComplete="off"
-													maxLength={63}
-													disabled={disabled}
-												/>
-											</label>
-											<button
-												type="button"
-												disabled={disabled || !ssid}
-												onClick={() => void request("join")}
-											>
-												Connect Wi-Fi
-											</button>
-										</>
-									)}
-									<p>
-										{network.verified && !busy && !problem && online
-											? "SSH verified at the Wi-Fi address. Unplug Ethernet to switch; Studio may briefly reconnect."
-											: "Keep Ethernet plugged in until Wi-Fi is verified. Saved on the Pi for automatic reconnection."}
-									</p>
 								</>
 							)}
+							<p>
+								{network.verified &&
+								current?.ip === network.ip &&
+								current?.ssid === network.ssid &&
+								!!current.ip &&
+								!busy &&
+								!problem &&
+								online
+									? "SSH verified at the Wi-Fi address. Unplug Ethernet to switch; Studio may briefly reconnect."
+									: "Keep Ethernet plugged in until Wi-Fi is verified. Saved on the Pi for automatic reconnection."}
+							</p>
 						</>
 					)}
 					<button type="button" disabled={disabled} onClick={() => void request("network")}>
