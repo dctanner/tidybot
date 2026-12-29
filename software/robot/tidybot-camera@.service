@@ -1,0 +1,19 @@
+[Unit]
+Description=TidyBot %i camera preview (observation only)
+
+[Service]
+Type=simple
+RuntimeDirectory=tidybot-%i
+RuntimeDirectoryMode=0700
+WorkingDirectory=%t/tidybot-%i
+EnvironmentFile=%h/.config/tidybot/cameras.env
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=%h/.local/cameras/bin/python -I -B -u %h/tidybot/software/robot/camera.py %i
+UMask=0077
+NoNewPrivileges=yes
+LimitCORE=0
+Restart=on-failure
+RestartSec=8
+
+[Install]
+WantedBy=default.target
