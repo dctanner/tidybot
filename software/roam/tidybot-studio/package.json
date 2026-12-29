@@ -1,7 +1,7 @@
 {
 	"name": "tidybot-studio",
 	"version": "0.1.0",
-	"description": "Monitor a physical TidyBot and request supervised movements through a robot-local controller.",
+	"description": "Monitor TidyBot hardware over SSH or watch a MuJoCo simulation with opt-in Pi inference.",
 	"keywords": [
 		"pi-roam-plugin"
 	],
@@ -27,6 +27,7 @@
 		"format": "biome check --write .",
 		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
 		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 \"test/*.test.ts\"",
-		"test:page": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 --test-force-exit \"test/*.test.tsx\""
+		"test:page": "node test/browser.mjs",
+		"test:live": "node test/browser.mjs live"
 	}
 }

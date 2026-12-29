@@ -103,3 +103,13 @@
 	display: block;
 	padding: 12px 0;
 }
+.mode {
+	display: flex;
+	justify-content: center;
+	gap: 6px;
+	padding: 16px 0 0;
+}
+.mode button[aria-pressed="false"] {
+	background: #23303a;
+	color: #c3d1dd;
+}

@@ -1,13 +1,33 @@
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { appView, type Held, homePath, ShapesIcon, useAction, useHeld, useMe } from "@earendil-works/pi-roam/v1/web";
+import {
+	appView,
+	BuildIcon,
+	CheckRow,
+	type Held,
+	homePath,
+	ShapesIcon,
+	useAction,
+	useHeld,
+	useMe,
+} from "@earendil-works/pi-roam/v1/web";
+import { switchesPage } from "@earendil-works/pi-roam/v1/web/harness";
 import { type HomeTileProps, homePart } from "@earendil-works/pi-roam/v1/web/home";
 import { useEffect, useLayoutEffect, useState } from "react";
-import { App, Robot } from "./contract.ts";
+import { App, Robot, SIM_TOOLS, Simulation } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { studioPlugin } from "./plugin.ts";
 import css from "./studio.module.css";
 
 export default defineFacet((_host, self) => {
+	switchesPage(self, Simulation, {
+		title: messages.message("toolsTitle"),
+		icon: BuildIcon,
+		makeRow: CheckRow,
+		note: messages.message("toolsNote"),
+		hiddenLine: messages.message("toolsHidden"),
+		switches: SIM_TOOLS,
+		labels: { turn: { label: messages.message("turn") } },
+	});
 	appView(self, { id: App, title: messages.message("title"), icon: ShapesIcon, component: Studio });
 	homePart(self, { slot: "tile", part: studioPlugin.id("tile"), component: Tile });
 	self.contribute(Translations, messages.translations);
@@ -51,15 +71,32 @@ function Tile({ onTile }: HomeTileProps) {
 }
 export function Studio() {
 	const owner = useOwner();
+	const [sim, choose] = useState(false);
 	const connection = useHeld(Robot, owner ? {} : undefined, []);
 	return connection.kind === "ready" ? (
-		<Console held={connection.held} />
+		<div className={css.shell}>
+			<nav className={css.mode} aria-label="Target">
+				{["Physical robot", "Simulation"].map((label, i) => (
+					<button key={label} type="button" aria-pressed={Boolean(i) === sim} onClick={() => choose(Boolean(i))}>
+						{label}
+					</button>
+				))}
+			</nav>
+			<Console key={String(sim)} sim={sim} held={connection.held} />
+		</div>
 	) : (
 		<p>{owner ? "Connecting to Studio…" : "Owner access required."}</p>
 	);
 }
 
 type Status = {
+	transport?: string;
+	seq?: number;
+	episode?: string;
+	geometry?: string;
+	profile?: string;
+	scenario?: string;
+	captured?: number;
 	robot?: string;
 	model?: string;
 	state: string;
@@ -73,7 +110,7 @@ type Status = {
 	approval?: string;
 	busy?: boolean;
 };
-function Console({ held }: { held: Held<typeof Robot> }) {
+function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 	const { overlap } = useAction(held);
 	const action = useAction(held);
 	const stop = useAction(held);
@@ -87,7 +124,7 @@ function Console({ held }: { held: Held<typeof Robot> }) {
 		let timer: number;
 		async function poll() {
 			if (!document.hidden) {
-				const result = await overlap((ctx) => held.plain.status({}, ctx));
+				const result = await overlap((ctx) => (sim ? held.plain.simulator({}, ctx) : held.plain.status({}, ctx)));
 				if (closed) return;
 				set(result.kind === "done" ? { data: JSON.parse(result.value), at: Date.now() } : undefined);
 			}
@@ -100,16 +137,16 @@ function Console({ held }: { held: Held<typeof Robot> }) {
 			clearTimeout(timer);
 			clearInterval(clock);
 		};
-	}, [held, overlap]);
+	}, [held, overlap, sim]);
 	const data = sample && now - sample.at < 2300 ? sample.data : undefined;
-	const online = !!data?.robot;
+	const online = sim ? data?.state === "live" : !!data?.robot;
 	const stand = data?.stand;
 	const token = answer.token && answer.token === data?.approval ? answer.token : undefined;
 	const ready = online && data?.model && !action.pending && !stop.pending && !data.busy;
 	const live = data?.state === "live" && data.timestamp && Math.abs(now - data.timestamp * 1000) < 2000;
 	const busy = action.pending;
 	function request(which: "inspect" | "plan" | "confirm") {
-		if (!ready || (which === "confirm" && (!token || confirmed !== token))) return;
+		if (sim || !ready || (which === "confirm" && (!token || confirmed !== token))) return;
 		confirm(undefined);
 		setHalt("");
 		say({ text: "" });
@@ -124,120 +161,163 @@ function Console({ held }: { held: Held<typeof Robot> }) {
 			);
 	}
 	return (
-		<div className={css.shell}>
-			<div className={css.content}>
+		<div className={css.content}>
+			{sim ? (
 				<header>
 					<div>
-						<small>PHYSICAL ROBOT / {online ? "CONNECTED" : "OFFLINE"}</small>
-						<h1>{data?.robot ?? "TidyBot Studio"}</h1>
+						<small>MUJOCO / {online ? "LIVE" : "IDLE"}</small>
+						<h1>Simulation monitor</h1>
 					</div>
-					<button
-						type="button"
-						className={css.stop}
-						disabled={stop.pending}
-						onClick={() => {
-							confirm(undefined);
-							setHalt("Stop requested…");
-							void stop
-								.run((ctx) => held.plain.stop({}, ctx))
-								.then((r) =>
-									setHalt(
-										r.kind === "done"
-											? JSON.parse(r.value).text
-											: "Stop not confirmed. Use physical disconnect.",
-									),
-								);
-						}}
-					>
-						Stop test
-					</button>
+					<small>READ ONLY</small>
 				</header>
-				{halt && <output>{halt}</output>}
-				<p>Software stop only · Keep the physical power disconnect within reach.</p>
-				{!online && (
-					<section>
-						<h2>Connect your Raspberry Pi</h2>
-						<p>
-							Start the TidyBot service, then open the private SSH tunnel from the Roam computer. Studio
-							reconnects automatically.
-						</p>
-						<code>~/tidybot/software/robot/README.md</code>
-					</section>
-				)}
-				<div className={css.grid}>
-					<div>
-						{(["front", "wrist"] as const).map((view) => {
-							const image = live && data?.[view];
-							return (
-								<section key={view}>
-									<small>
-										{view.toUpperCase()} / {image ? "SNAPSHOT" : "NO FRESH FRAME"}
-									</small>
-									{image ? (
-										<img
-											alt={view}
-											src={`data:image/${image.startsWith("iVBOR") ? "png" : "jpeg"};base64,${image}`}
-										/>
-									) : (
-										<div className={css.blank}>{online ? "Waiting for sensor data" : "Not connected"}</div>
-									)}
-								</section>
-							);
-						})}
-					</div>
-					<div>
+			) : (
+				<>
+					<header>
+						<div>
+							<small>PHYSICAL ROBOT / {online ? "CONNECTED" : "OFFLINE"}</small>
+							<h1>{data?.robot ?? "TidyBot Studio"}</h1>
+						</div>
+						<button
+							type="button"
+							className={css.stop}
+							disabled={stop.pending}
+							onClick={() => {
+								confirm(undefined);
+								setHalt("Stop requested…");
+								void stop
+									.run((ctx) => held.plain.stop({}, ctx))
+									.then((r) =>
+										setHalt(
+											r.kind === "done"
+												? JSON.parse(r.value).text
+												: "Stop not confirmed. Use physical disconnect.",
+										),
+									);
+							}}
+						>
+							Stop test
+						</button>
+					</header>
+					{halt && <output>{halt}</output>}
+					<p>Software stop only · Keep the physical power disconnect within reach.</p>
+					{!online && (
 						<section>
-							<small>ONBOARD AGENT</small>
-							<h2>Pi</h2>
-							<p>{data?.model || "Model not configured"}</p>
-							<button type="button" disabled={!ready} onClick={() => request("inspect")}>
-								Inspect robot
-							</button>
-							<output>{busy ? "Waiting for robot…" : answer.text}</output>
-						</section>
-						<section>
-							<small>DDSM210 / SINGLE HUB</small>
-							<h2>{stand ? `Raised wheel ${stand.wheel}` : "Motion locked"}</h2>
+							<h2>Connect your Raspberry Pi</h2>
 							<p>
-								{stand
-									? "One positive 3 rpm pulse · 150 ms. Only with the selected wheel raised and the other disconnected."
-									: "Requires a local, single-use test permit on the Raspberry Pi. No drive or arm control."}
+								Start the TidyBot service, then open the private SSH tunnel from the Roam computer. Studio
+								reconnects automatically.
 							</p>
-							{token && (
-								<label className={css.verify}>
-									<input
-										type="checkbox"
-										checked={confirmed === token}
-										onChange={(e) => confirm(e.target.checked ? token : undefined)}
-									/>{" "}
-									I see the isolated, raised hub and have the cutoff ready.
-								</label>
+							<code>~/tidybot/software/robot/README.md</code>
+						</section>
+					)}
+				</>
+			)}
+			{sim && !online && (
+				<section>
+					<h2>Waiting for a simulation</h2>
+					<p>
+						Start a trial with <code>--publish</code> on the computer running Roam.
+					</p>
+				</section>
+			)}
+			<div className={css.grid}>
+				<div>
+					{(["front", "wrist"] as const).map((view) => {
+						const image = live && data?.[view];
+						return (
+							<section key={view}>
+								<small>
+									{view.toUpperCase()} / {image ? "SNAPSHOT" : "NO FRESH FRAME"}
+									{image && sim && data?.captured
+										? ` · ${Math.max(0, now / 1000 - data.captured).toFixed(1)} s ago`
+										: ""}
+								</small>
+								{image ? (
+									<img
+										alt={view}
+										src={`data:image/${image.startsWith("iVBOR") ? "png" : "jpeg"};base64,${image}`}
+									/>
+								) : (
+									<div className={css.blank}>{online ? "Waiting for sensor data" : "Not connected"}</div>
+								)}
+							</section>
+						);
+					})}
+				</div>
+				<div>
+					{sim ? (
+						<section>
+							<small>SIMULATED / {data?.transport ?? "IDLE"}</small>
+							<h2>{data?.model ?? "No active episode"}</h2>
+							{online && (
+								<>
+									<p>
+										{data?.profile} · {data?.geometry} · {data?.scenario}
+									</p>
+									<p>Sample {data?.seq}</p>
+									<small>JOINT POSITION / RAD</small>
+									<p>{data?.q?.map((n) => n.toFixed(3)).join(" / ")}</p>
+									<small>EPISODE</small>
+									<p>{data?.episode}</p>
+								</>
 							)}
-							<button
-								type="button"
-								disabled={!ready || !stand || (!!token && confirmed !== token)}
-								onClick={() => request(token ? "confirm" : "plan")}
-							>
-								{token ? "Confirm one wheel pulse" : "Ask Pi to plan test"}
-							</button>
+							<p>Decision snapshots update after each tool result. The robot is not connected to this view.</p>
 						</section>
-						<section>
-							<small>HARDWARE</small>
-							<h2>{data?.host?.temperature != null ? `${data.host.temperature} °C` : "Host inventory"}</h2>
-							<p>{data?.host?.adapters.join(" · ") || "No serial adapters reported"}</p>
-							<p>
-								{data?.host?.uvc.length ?? 0} video devices · {data?.host?.orbbec.length ?? 0} Orbbec devices
-							</p>
-							<p>
-								Arm ·{" "}
-								{live && data.q
-									? `${data.q.map((n) => n.toFixed(2)).join(" / ")} rad`
-									: live && data.ticks
-										? `${data.ticks.join(" / ")} ticks`
-										: "No fresh sample"}
-							</p>
-						</section>
-					</div>
+					) : (
+						<>
+							<section>
+								<small>ONBOARD AGENT</small>
+								<h2>Pi</h2>
+								<p>{data?.model || "Model not configured"}</p>
+								<button type="button" disabled={!ready} onClick={() => request("inspect")}>
+									Inspect robot
+								</button>
+								<output>{busy ? "Waiting for robot…" : answer.text}</output>
+							</section>
+							<section>
+								<small>DDSM210 / SINGLE HUB</small>
+								<h2>{stand ? `Raised wheel ${stand.wheel}` : "Motion locked"}</h2>
+								<p>
+									{stand
+										? "One positive 3 rpm pulse · 150 ms. Only with the selected wheel raised and the other disconnected."
+										: "Requires a local, single-use test permit on the Raspberry Pi. No drive or arm control."}
+								</p>
+								{token && (
+									<label className={css.verify}>
+										<input
+											type="checkbox"
+											checked={confirmed === token}
+											onChange={(e) => confirm(e.target.checked ? token : undefined)}
+										/>{" "}
+										I see the isolated, raised hub and have the cutoff ready.
+									</label>
+								)}
+								<button
+									type="button"
+									disabled={!ready || !stand || (!!token && confirmed !== token)}
+									onClick={() => request(token ? "confirm" : "plan")}
+								>
+									{token ? "Confirm one wheel pulse" : "Ask Pi to plan test"}
+								</button>
+							</section>
+							<section>
+								<small>HARDWARE</small>
+								<h2>{data?.host?.temperature != null ? `${data.host.temperature} °C` : "Host inventory"}</h2>
+								<p>{data?.host?.adapters.join(" · ") || "No serial adapters reported"}</p>
+								<p>
+									{data?.host?.uvc.length ?? 0} video devices · {data?.host?.orbbec.length ?? 0} Orbbec devices
+								</p>
+								<p>
+									Arm ·{" "}
+									{live && data.q
+										? `${data.q.map((n) => n.toFixed(2)).join(" / ")} rad`
+										: live && data.ticks
+											? `${data.ticks.join(" / ")} ticks`
+											: "No fresh sample"}
+								</p>
+							</section>
+						</>
+					)}
 				</div>
 			</div>
 		</div>

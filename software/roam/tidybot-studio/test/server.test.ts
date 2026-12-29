@@ -26,3 +26,28 @@ it("handles an absent tunnel and forwards only the selected action", async () =>
 		await rm(dir, { recursive: true, force: true });
 	}
 });
+
+import { symlink, writeFile } from "node:fs/promises";
+import { simulation } from "../simulation.ts";
+
+it("never substitutes a stale or linked feed for a live simulation", async () => {
+	const dir = await mkdtemp(join(tmpdir(), "tidy-"));
+	const path = join(dir, "sim.json");
+	const sample = {
+		version: 1,
+		seq: 2,
+		q: [0, 0, 0, 0, 0],
+		meta: { scenario: "block", transport: "pi-roam" },
+		timestamp: Date.now() / 1000,
+	};
+	try {
+		await writeFile(path, JSON.stringify(sample), { mode: 0o600 });
+		assert.equal(JSON.parse(await simulation(path)).state, "live");
+		await symlink(path, `${path}.link`);
+		assert.equal(JSON.parse(await simulation(`${path}.link`)).state, "idle");
+		await writeFile(path, JSON.stringify({ ...sample, timestamp: sample.timestamp - 3 }));
+		assert.equal(JSON.parse(await simulation(path)).state, "idle");
+	} finally {
+		await rm(dir, { recursive: true, force: true });
+	}
+});
