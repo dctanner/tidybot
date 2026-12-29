@@ -6,14 +6,14 @@ import { waitFor } from "@testing-library/dom";
 import { Studio } from "../web.tsx";
 
 for (const phone of [false, true]) {
-	it(`decodes advancing front, wrist and depth previews with motion locked (${phone ? "phone" : "desktop"})`, async () => {
+	it(`decodes advancing front, wrist and depth previews without robot controls (${phone ? "phone" : "desktop"})`, async () => {
 		const page = await componentPage({
 			as: "owner",
 			viewport: { phone, width: phone ? 390 : 1360, height: phone ? 844 : 960 },
 		});
 		page.render(<Studio />);
 		await page.screen.findByText(/2 \/ 2 camera feeds/, {}, { timeout: 8000 });
-		page.screen.getByText("Motion locked");
+		page.screen.getByText("MONITOR");
 		const check = async (view: string, prior?: string) => {
 			await waitFor(
 				() => {
@@ -34,6 +34,10 @@ for (const phone of [false, true]) {
 		await check("depth", depth);
 		await page.user.click(page.screen.getByRole("button", { name: "Show RGB" }));
 		await check("front", depth);
-		assert.ok(page.screen.getByRole("button", { name: "Ask Pi to plan test" }).hasAttribute("disabled"));
+		assert.equal(page.screen.queryByText(/DDSM210|Raised wheel/), null);
+		assert.equal(
+			page.screen.queryByRole("button", { name: /plan test|inspect robot|stop test|confirm one wheel/i }),
+			null,
+		);
 	});
 }

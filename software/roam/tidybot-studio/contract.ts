@@ -1,10 +1,10 @@
-import { int, method, obj, Server, str } from "@earendil-works/pi-roam/v1";
+import { method, obj, Server, str } from "@earendil-works/pi-roam/v1";
 import { toolSwitches } from "@earendil-works/pi-roam/v1/harness";
 import { studioPlugin } from "./plugin.ts";
 
 export const App = studioPlugin.app("app");
 export const Robot = studioPlugin.remote("robot", {
-	version: 1,
+	version: 2,
 	params: {},
 	hostAddress: () => Server(),
 	admission: obj({}),
@@ -18,10 +18,6 @@ export const Robot = studioPlugin.remote("robot", {
 		simulator: method(obj({}), str()),
 		workbench: method(obj({}), str()),
 		readStudio: method(obj({ path: str({ max: 4300 }) }), str()),
-		inspect: method(obj({}), str()),
-		plan: method(obj({ wheel: int() }), str()),
-		confirm: method(obj({ wheel: int(), token: str(), ticket: str() }), str()),
-		stop: method(obj({}), str()),
 	},
 });
 

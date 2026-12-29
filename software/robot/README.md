@@ -2,7 +2,7 @@
 
 The goal is **two tabs on the Roam computer**: a private **TidyBot Robot** session for prompts and **TidyBot Studio → Physical robot** for cameras and diagnostics. Start on Ethernet. Only remove the cable after checking SSH over Wi-Fi. You don't need a monitor on the Pi, MuJoCo, or an API key on the robot.
 
-**Keep actuator power disconnected throughout.** Use a suitable independent Pi supply. Do not backfeed the robot or energise an unverified power assembly. None of these setup steps needs a motor command, a serial connection or a wheel permit. A remote shell has the SSH account's permissions, potentially including `sudo`. Studio's **Motion locked** describes the test supervisor, not an electrical interlock or a sandbox.
+**Keep actuator power disconnected throughout.** Use a suitable independent Pi supply. Do not backfeed the robot or energise an unverified power assembly. None of these setup steps needs a motor command, a serial connection or a wheel permit. A remote shell has the SSH account's permissions, potentially including `sudo`. Studio is a monitor, not an electrical interlock. Keep a physical power disconnect within reach.
 
 | Where | What you need |
 |---|---|
@@ -166,7 +166,7 @@ systemctl --user status tidybot-tunnel.service --no-pager
 
 The user service reconnects while the desktop user manager runs. For a headless desktop that must keep forwarding after logout, enable lingering on the **desktop** too (`sudo loginctl enable-linger "$USER"`). It forwards `~/.local/state/tidybot/roam.sock` to the Pi's `~/.local/state/tidybot/server.sock`, not a TCP port. A process running as either user can access its socket. For one-off wired testing **instead**, run `./connect.sh robot@tidybot-01.local` in the foreground and leave it open. The Wi-Fi address check needs the `tunnel-target` file above.
 
-**Checkpoint:** As an owner, open **Home → TidyBot Studio → Physical robot**. Check the hostname, **Motion locked**, temperature and serial adapter count. With both cameras enabled, look for **2 / 2 camera feeds**, advancing images, and **Show depth**. Multiple video nodes do not mean multiple cameras. No model request is needed. To add the 3D view, start the optional [Studio workspace](../roam/tidybot-studio/README.md#open-the-full-workspace) on the desktop and select **Raspberry Pi**. Without measured joints the pose is a reference only.
+**Checkpoint:** As an owner, open **Home → TidyBot Studio → Physical robot**. Look for **MONITOR** and check the hostname, temperature and serial adapter count. With both cameras enabled, look for **2 / 2 camera feeds**, advancing images, and **Show depth**. Multiple video nodes do not mean multiple cameras. No model request is needed. To add the 3D view, start the optional [Studio workspace](../roam/tidybot-studio/README.md#open-the-full-workspace) on the desktop and select **Raspberry Pi**. Without measured joints the pose is a reference only.
 
 ## 6. Switch to Wi-Fi
 
@@ -185,7 +185,7 @@ ssh robot@tidybot-01.local 'ip -4 -o addr show scope global; cd ~/tidybot/softwa
 
 ## 7. Create the remote operator session
 
-**Pi Roam on the desktop.** This is a separate SSH connection, not the Studio tunnel. A working camera view does not prove that Roam has an SSH host or a model provider.
+**Pi Roam on the desktop.** Use this session for all robot commands. Studio shows telemetry and handles Wi-Fi setup, but cannot issue robot commands. The session uses a separate SSH connection, not the Studio tunnel. A working camera view does not prove that Roam has an SSH host or a model provider.
 
 1. Create or open a **TidyBot** project restricted to trusted operators. In the project's **Settings → New → Machines → SSH host**, use these settings:
 
@@ -225,21 +225,6 @@ To update, review local changes and align both checkouts at the same revision. O
 
 To stop capture and disable its automatic startup on the **Pi**, run `systemctl --user disable --now tidybot-camera@front.service tidybot-camera@wrist.service`. To disable network setup use `sudo systemctl disable --now tidybot-wifi.socket` (does not forget saved networks). To disable the monitor use `systemctl --user disable --now tidybot.service`. On the **desktop**, `systemctl --user disable --now tidybot-tunnel.service` stops forwarding. None of these is an emergency motor cutoff.
 
----
+## Control limits
 
-## Appendix: experimental test stand only
-
-**Not a setup step.** The instructions above leave **Ask Pi to plan test** disabled. The procedure below describes a separate lab configuration with an independently authorised onboard SDK session. The native Roam operator cannot supply that session or replace the local supervisor. Do not copy provider credentials onto the Pi or change the operating setup to try this.
-
-`commission.py` is opt-in hardware bring-up, **not for an assembled robot on the floor**. It is not installed as a service. It implements one short positive command to one isolated DDSM210 via the separate Waveshare DDSM Driver HAT (A). No torque commands to the arm, ID writes, changes of motor mode, simultaneous wheels, auto-repeat or autonomous drive. See [assembly](../../hardware/docs/ASSEMBLY.md), [electronics](../../hardware/docs/ELECTRONICS.md) and the [Waveshare command documentation](https://www.waveshare.com/wiki/DDSM_Driver_HAT_(A)).
-
-**Do not proceed without independent physical checks.** Confirm the actual controller and firmware, 115200 ESP32-USB setting, unique serial alias, previously verified speed mode (not position/current), hub ID, independent current limit, safe support, tested power cutoff and verified board heartbeat stopping on host loss. The protocol does not prove speed mode or physical isolation. Disable competing interfaces/control clients. Power down before any wiring changes. Keep the arm isolated and physically disconnect the second hub; ID queries are for one connected motor only. Secure the chassis with the wheel free of the ground and keep everyone clear. Have a local operator at the physical disconnect. Software stop, short commands and zero feedback are not a safety system. If any property is unknown, stay in monitor mode.
-
-Only after review, an unprivileged operator with appropriate serial permissions may run in a foreground Pi terminal:
-
-```sh
-cd ~/tidybot/software/robot
-python3 commission.py --wheel 1 --port /dev/serial/by-id/REPLACE_WITH_VERIFIED_DDSM_ALIAS
-```
-
-The terminal asks for consent before opening the port, selecting DDSM210, checking identity and exercising the 300 ms heartbeat with a zero command. A matching `Heartbeat Stop` message is necessary, not proof of a physical stop. If firmware responses differ, abort and review; do not bypass checks. The permit lasts at most 60 s. In Studio choose **Ask Pi to plan test**. Only a matching Pi tool proposal creates a 15 s operator approval; **Confirm one wheel pulse** requests +3 rpm for 150 ms, followed by a zero command and a stationary feedback check. Timing is nominal, not hard real time. One permit, one attempt. Ctrl-C revokes the stand. On fault, loss of contact or unexpected behavior, use the physical cutoff immediately. Never infer stop from loss of the UI. Test code against a mock first; no physical performance or controller compatibility is certified.
+The Roam operator can check status, manage individual previews on request and request a best-effort software stop. It cannot authorise motion. In an emergency use the physical power disconnect immediately, not a prompt or the network. The experimental [single-hub stand supervisor](commission.py) is separate lab code, not part of this setup. Neither Studio nor the remote operator provides a wheel-test approval workflow.

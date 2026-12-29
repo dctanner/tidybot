@@ -29,7 +29,7 @@ Confirm `tidybot.studio` is loaded. Open **Home → TidyBot Studio** as the owne
 | **Simulation** | A [MuJoCo trial with `--publish`](../../docs/PI_HARNESS.md) on this computer. The plugin reads the latest decision snapshots from `~/.local/state/tidybot/sim.json`. No motor controls. |
 | **Studio workspace** | The [full read-only debugger](#open-the-full-workspace) running on this computer, with its own private socket. This service is optional for the first two modes. |
 
-**For prompts**, open [TidyBot Robot in a second Roam tab](../../robot/README.md#7-create-the-remote-operator-session). The native SSH session and the Studio tunnel are independent. Setting up the SSH host doesn't start the tunnel, and a live picture doesn't sign you in to the SSH host. The operator uses OpenAI `gpt-6.3-astra` via Roam; the Pi monitor normally reports **model not configured**. Don't enable simulation inference to fix a physical connection. Software stop is not a physical power cutoff.
+**For all robot commands**, open [TidyBot Robot in a second Roam tab](../../robot/README.md#7-create-the-remote-operator-session). The native SSH session and the Studio tunnel are independent. Setting up the SSH host doesn't start the tunnel, and a live picture doesn't sign you in to the SSH host. The operator uses OpenAI `gpt-6.3-astra` via Roam; the Pi monitor normally reports **model not configured**. Don't enable simulation inference to fix a physical connection. Studio has no robot command or approval endpoints. For emergencies use the physical power disconnect, not a prompt.
 
 ## Missing Linux ARM64 daemon
 
@@ -84,7 +84,7 @@ The service listens on a private `~/.local/state/tidybot/studio.sock`, not TCP. 
 
 **Development:** With Node ≥26.15.1, from this folder, `npm ci --ignore-scripts`, `npm run format`, `npm run check`, `npm test`, `npm run test:page` (Chrome or Chromium, without a robot tunnel). `npm run test:live` requires a currently published `pi-roam` trial. It opens a Roam test server in Chrome and checks actual images and advancing samples. The test runner stages a clean source copy outside its host dependencies to reproduce the installed plugin layout.
 
-**Physical checks (opt in):** From this folder after the development install, `node test/browser.mjs cameras` checks advancing RGB and depth images with real hardware on desktop and phone layouts. Use it only with the tunnel live, both 640 × 480 cameras running and motion locked. `node test/browser.mjs wifi` requires both cameras and runs **Apply country & scan** for GB. Use it **only in the UK**, already configured for GB and connected by Ethernet. It does not join a network or submit credentials.
+**Physical checks (opt in):** From this folder after the development install, `node test/browser.mjs cameras` checks advancing RGB and depth images with real hardware on desktop and phone layouts. Use it only with the tunnel live, both 640 × 480 cameras running and motor power disconnected. `node test/browser.mjs wifi` requires both cameras and runs **Apply country & scan** for GB. Use it **only in the UK**, already configured for GB and connected by Ethernet. It does not join a network or submit credentials.
 
 **Parity check:** After the npm install above, run the same end-to-end Chrome workflow against both interfaces from `software/models/astra_amp`. Each uses a temporary profile, a real offline MuJoCo trial and synthetic device feeds. The Roam variant starts a temporary plugin host and service; it does not use the installed instance.
 

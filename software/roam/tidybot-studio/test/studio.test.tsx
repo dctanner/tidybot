@@ -10,9 +10,14 @@ it("does not offer hardware to a non-owner", async () => {
 	assert.equal(page.screen.queryByRole("button", { name: "Studio workspace" }), null);
 });
 
-it("shows a locked console with no tunnel", async () => {
+it("shows a monitor without robot commands with no tunnel", async () => {
 	const page = await componentPage({ as: "owner" });
 	page.render(<Studio />);
-	await page.screen.findByText("Motion locked");
+	await page.screen.findByText("MONITOR");
 	await page.screen.findByText("Connect your Raspberry Pi");
+	assert.equal(page.screen.queryByText(/DDSM210|Raised wheel/), null);
+	assert.equal(
+		page.screen.queryByRole("button", { name: /plan test|inspect robot|stop test|confirm one wheel/i }),
+		null,
+	);
 });

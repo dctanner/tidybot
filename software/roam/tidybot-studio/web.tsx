@@ -114,20 +114,13 @@ type Status = {
 	ticks?: number[];
 	q?: number[];
 	host?: { temperature?: number; load?: number; adapters: string[]; uvc: string[]; orbbec: string[] };
-	stand?: { wheel: number; ticket: string };
-	approval?: string;
-	busy?: boolean;
+	networkLocked?: boolean;
 };
 function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 	const { overlap } = useAction(held);
-	const action = useAction(held);
-	const stop = useAction(held);
-	const [confirmed, confirm] = useState<string>();
 	const [sample, set] = useState<{ data: Status; at: number }>();
 	const [depth, showDepth] = useState(false);
 	const [now, tick] = useState(Date.now());
-	const [halt, setHalt] = useState("");
-	const [answer, say] = useState<{ text: string; token?: string }>({ text: "" });
 	useEffect(() => {
 		let closed = false;
 		let timer: number;
@@ -150,9 +143,6 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 	}, [held, overlap, sim]);
 	const data = sample && now - sample.at < 2300 ? sample.data : undefined;
 	const online = sim ? data?.state === "live" : !!data?.robot;
-	const stand = data?.stand;
-	const token = answer.token && answer.token === data?.approval ? answer.token : undefined;
-	const ready = online && data?.model && !action.pending && !stop.pending && !data.busy;
 	// Use Pi-reported age plus transit time: the viewer may have an unsynchronized clock.
 	const age =
 		data?.age != null && sample
@@ -161,22 +151,6 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 	const live = data?.state === "live" && age < 2;
 	const haveDepth = !sim && live && !!data.depth;
 	const count = live ? [data.front, data.wrist].filter(Boolean).length : 0;
-	const busy = action.pending;
-	function request(which: "inspect" | "plan" | "confirm") {
-		if (sim || !ready || (which === "confirm" && (!token || confirmed !== token))) return;
-		confirm(undefined);
-		setHalt("");
-		say({ text: "" });
-		void action
-			.run((ctx) => {
-				if (which === "confirm" && stand && token) return held.plain.confirm({ ...stand, token }, ctx);
-				if (which === "plan" && stand) return held.plain.plan({ wheel: stand.wheel }, ctx);
-				return held.plain.inspect({}, ctx);
-			})
-			.then((result) =>
-				say(result.kind === "done" ? JSON.parse(result.value) : { text: "No acknowledgement. State unknown." }),
-			);
-	}
 	return (
 		<div className={css.content}>
 			{sim ? (
@@ -194,29 +168,8 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 							<small>PHYSICAL ROBOT / {online ? "CONNECTED" : "OFFLINE"}</small>
 							<h1>{data?.robot ?? "TidyBot Studio"}</h1>
 						</div>
-						<button
-							type="button"
-							className={css.stop}
-							disabled={stop.pending}
-							onClick={() => {
-								confirm(undefined);
-								setHalt("Stop requested…");
-								void stop
-									.run((ctx) => held.plain.stop({}, ctx))
-									.then((r) =>
-										setHalt(
-											r.kind === "done"
-												? JSON.parse(r.value).text
-												: "Stop not confirmed. Use physical disconnect.",
-										),
-									);
-							}}
-						>
-							Stop test
-						</button>
+						<small>MONITOR</small>
 					</header>
-					{halt && <output>{halt}</output>}
-					<p>Software stop only · Keep the physical power disconnect within reach.</p>
 					{!online && (
 						<section>
 							<h2>Connect your Raspberry Pi</h2>
@@ -310,43 +263,7 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 						</section>
 					) : (
 						<>
-							<Wifi held={held} online={online} locked={!!stand || !!data?.busy} />
-							{data?.model && (
-								<section>
-									<small>ONBOARD INSPECTION</small>
-									<p>{data.model}</p>
-									<button type="button" disabled={!ready} onClick={() => request("inspect")}>
-										Inspect robot
-									</button>
-									<output>{busy ? "Waiting for robot…" : answer.text}</output>
-								</section>
-							)}
-							<section>
-								<small>DDSM210 / SINGLE HUB</small>
-								<h2>{stand ? `Raised wheel ${stand.wheel}` : "Motion locked"}</h2>
-								<p>
-									{stand
-										? "One positive 3 rpm pulse · 150 ms. Only with the selected wheel raised and the other disconnected."
-										: "Requires a local, single-use test permit on the Raspberry Pi. No drive or arm control."}
-								</p>
-								{token && (
-									<label className={css.verify}>
-										<input
-											type="checkbox"
-											checked={confirmed === token}
-											onChange={(e) => confirm(e.target.checked ? token : undefined)}
-										/>{" "}
-										I see the isolated, raised hub and have the cutoff ready.
-									</label>
-								)}
-								<button
-									type="button"
-									disabled={!ready || !stand || (!!token && confirmed !== token)}
-									onClick={() => request(token ? "confirm" : "plan")}
-								>
-									{token ? "Confirm one wheel pulse" : "Ask Pi to plan test"}
-								</button>
-							</section>
+							<Wifi held={held} online={online} locked={!!data?.networkLocked} />
 							<section>
 								<small>HARDWARE</small>
 								<h2>{data?.host?.temperature != null ? `${data.host.temperature} °C` : "Host inventory"}</h2>

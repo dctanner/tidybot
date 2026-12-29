@@ -21,5 +21,5 @@ it("owner can scan UK networks and see cameras without submitting any credential
 	assert.ok(list.options.length > 1 && list.getBoundingClientRect().right <= window.innerWidth);
 	assert.equal(page.screen.getByLabelText("Wi-Fi password").getAttribute("type"), "password");
 	assert.ok(page.screen.getByRole("button", { name: "Connect Wi-Fi" }).hasAttribute("disabled"));
-	page.screen.getByText("Motion locked");
+	page.screen.getByText("MONITOR");
 });

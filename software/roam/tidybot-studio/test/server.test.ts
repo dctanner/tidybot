@@ -7,20 +7,27 @@ import { join } from "node:path";
 import { it } from "node:test";
 import { call } from "../bridge.ts";
 
-it("handles an absent tunnel and forwards only the selected action", async () => {
+it("keeps robot commands and approval tickets out of the physical console", async () => {
 	const dir = await mkdtemp(join(tmpdir(), "studio-"));
 	const path = join(dir, "test.sock");
 	const srv = createServer((s) =>
 		s.once("data", (bytes) => {
 			assert.equal(JSON.parse(String(bytes)).op, "status");
-			s.end('{"version":1,"robot":"stand"}\n');
+			s.end('{"version":1,"robot":"stand","stand":{"ticket":"private"},"approval":"token"}\n');
 		}),
 	);
 	try {
 		assert.equal(JSON.parse(await call("status", {}, path)).state, "offline");
 		srv.listen(path);
 		await once(srv, "listening");
-		assert.equal(JSON.parse(await call("status", { op: "confirm" }, path)).robot, "stand");
+		assert.deepEqual(JSON.parse(await call("status", { op: "confirm" }, path)), {
+			robot: "stand",
+			networkLocked: true,
+		});
+		for (const op of ["plan", "confirm", "inspect", "stop"]) {
+			// Simulate a stale client even if it bypasses the TypeScript contract.
+			await assert.rejects(call(op as never, {}, path), /Unsupported Studio operation/);
+		}
 	} finally {
 		srv.close();
 		await rm(dir, { recursive: true, force: true });

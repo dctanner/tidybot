@@ -202,7 +202,11 @@ export function Wifi({ held, online, locked }: { held: Held<typeof Robot>; onlin
 						Check connection
 					</button>
 					<output>
-						{!online ? "Robot offline" : locked ? "Close the wheel test before network setup." : busy || problem}
+						{!online
+							? "Robot offline"
+							: locked
+								? "Network setup is unavailable while the robot is busy."
+								: busy || problem}
 					</output>
 				</>
 			)}

@@ -30,7 +30,7 @@ When you're done, open these side by side:
 | Roam tab | What to do there |
 |---|---|
 | **TidyBot Robot** | Prompt OpenAI `gpt-6.3-astra` in a private [remote SSH session](software/robot/README.md#7-create-the-remote-operator-session). Its tools run in `/home/robot/tidybot/software/robot`. The model credentials stay on the Roam computer. |
-| **TidyBot Studio → Physical robot** | Check live front and wrist images, toggle depth, see host health and [switch to Wi-Fi](software/robot/README.md#6-switch-to-wi-fi). The monitor works without a model. |
+| **TidyBot Studio → Physical robot** | Check live front and wrist images, toggle depth, see host health and [switch to Wi-Fi](software/robot/README.md#6-switch-to-wi-fi). Studio does not issue robot commands. |
 
 The [setup guide](software/robot/README.md) covers [SSH keys and flashing](software/robot/README.md#1-prepare-the-sd-card-and-ssh), [camera binding](software/robot/README.md#3-enable-camera-previews), the [reconnecting Studio tunnel](software/robot/README.md#5-connect-studio) and [troubleshooting](software/robot/README.md#troubleshooting). Neither tab requires running the simulator. For the full 3D debugger, run history and calibration pages, add the optional [Studio workspace](software/roam/tidybot-studio/README.md#open-the-full-workspace).
 

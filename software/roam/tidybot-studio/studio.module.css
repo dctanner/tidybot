@@ -79,11 +79,6 @@
 	padding: 10px 16px;
 	cursor: pointer;
 }
-.shell .stop {
-	background: #ff847b;
-	color: #381410;
-	white-space: nowrap;
-}
 .shell button:disabled {
 	opacity: 0.5;
 	cursor: not-allowed;
@@ -98,7 +93,6 @@
 		font-size: 23px;
 	}
 }
-.verify,
 .shell output {
 	display: block;
 	padding: 12px 0;

@@ -72,10 +72,6 @@ export default defineFacet((host) => {
 					return "";
 				}
 			},
-			inspect: () => call("inspect"),
-			stop: () => call("stop"),
-			plan: ({ wheel }) => call("plan", { wheel }),
-			confirm: ({ wheel, token, ticket }) => call("confirm", { wheel, token, ticket }),
 		}),
 		{ admit: admitOwner },
 	);
