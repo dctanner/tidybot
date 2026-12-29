@@ -17,6 +17,7 @@ import { App, Robot, SIM_TOOLS, Simulation } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { studioPlugin } from "./plugin.ts";
 import css from "./studio.module.css";
+import { Wifi } from "./wifi.tsx";
 import { Workbench } from "./workspace.tsx";
 
 export default defineFacet((_host, self) => {
@@ -106,6 +107,8 @@ type Status = {
 	model?: string;
 	state: string;
 	timestamp?: number;
+	age?: number;
+	depth?: string;
 	front?: string;
 	wrist?: string;
 	ticks?: number[];
@@ -121,6 +124,7 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 	const stop = useAction(held);
 	const [confirmed, confirm] = useState<string>();
 	const [sample, set] = useState<{ data: Status; at: number }>();
+	const [depth, showDepth] = useState(false);
 	const [now, tick] = useState(Date.now());
 	const [halt, setHalt] = useState("");
 	const [answer, say] = useState<{ text: string; token?: string }>({ text: "" });
@@ -129,11 +133,12 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 		let timer: number;
 		async function poll() {
 			if (!document.hidden) {
+				const at = Date.now();
 				const result = await overlap((ctx) => (sim ? held.plain.simulator({}, ctx) : held.plain.status({}, ctx)));
 				if (closed) return;
-				set(result.kind === "done" ? { data: JSON.parse(result.value), at: Date.now() } : undefined);
+				set(result.kind === "done" ? { data: JSON.parse(result.value), at } : undefined);
 			}
-			timer = window.setTimeout(poll, 750);
+			timer = window.setTimeout(poll, sim ? 750 : 220);
 		}
 		void poll();
 		const clock = window.setInterval(() => tick(Date.now()), 200);
@@ -148,7 +153,14 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 	const stand = data?.stand;
 	const token = answer.token && answer.token === data?.approval ? answer.token : undefined;
 	const ready = online && data?.model && !action.pending && !stop.pending && !data.busy;
-	const live = data?.state === "live" && data.timestamp && Math.abs(now - data.timestamp * 1000) < 2000;
+	// Use Pi-reported age plus transit time: the viewer may have an unsynchronized clock.
+	const age =
+		data?.age != null && sample
+			? data.age + Math.max(0, now - sample.at) / 1000
+			: Math.abs(now / 1000 - (data?.timestamp ?? 0));
+	const live = data?.state === "live" && age < 2;
+	const haveDepth = !sim && live && !!data.depth;
+	const count = live ? [data.front, data.wrist].filter(Boolean).length : 0;
 	const busy = action.pending;
 	function request(which: "inspect" | "plan" | "confirm") {
 		if (sim || !ready || (which === "confirm" && (!token || confirmed !== token))) return;
@@ -227,23 +239,51 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 			)}
 			<div className={css.grid}>
 				<div>
+					{!sim && online && (
+						<p className={css.fresh}>
+							{count} / 2 camera feeds ·{" "}
+							{count
+								? `Preview age ${age.toFixed(1)} s`
+								: data?.state === "stale"
+									? "Stream expired"
+									: "Waiting for frames"}
+						</p>
+					)}
 					{(["front", "wrist"] as const).map((view) => {
-						const image = live && data?.[view];
+						const channel = view === "front" && haveDepth && depth ? "depth" : view;
+						const image = live && data[channel];
 						return (
-							<section key={view}>
-								<small>
-									{view.toUpperCase()} / {image ? "SNAPSHOT" : "NO FRESH FRAME"}
-									{image && sim && data?.captured
-										? ` · ${Math.max(0, now / 1000 - data.captured).toFixed(1)} s ago`
-										: ""}
-								</small>
+							<section key={view} className={css.camera}>
+								<div className={css.legend}>
+									<small>
+										{view.toUpperCase()} /{" "}
+										{image ? (sim ? "SNAPSHOT" : channel === "depth" ? "DEPTH" : "RGB") : "NO FRESH FRAME"}
+										{image && sim && data?.captured
+											? ` · ${Math.max(0, now / 1000 - data.captured).toFixed(1)} s ago`
+											: ""}
+									</small>
+									{view === "front" && haveDepth && (
+										<button type="button" onClick={() => showDepth(!depth)}>
+											{depth ? "Show RGB" : "Show depth"}
+										</button>
+									)}
+								</div>
 								{image ? (
 									<img
-										alt={view}
+										alt={channel}
 										src={`data:image/${image.startsWith("iVBOR") ? "png" : "jpeg"};base64,${image}`}
 									/>
 								) : (
-									<div className={css.blank}>{online ? "Waiting for sensor data" : "Not connected"}</div>
+									<div className={css.blank}>
+										{!online
+											? "Not connected"
+											: sim
+												? "Waiting for sensor data"
+												: `No fresh ${view} image · check camera service`}
+									</div>
+								)}
+								{channel === "depth" && (
+									<p>Near: red · 1.5 m and beyond: blue · No return: black. Preview only.</p>
 								)}
 							</section>
 						);
@@ -270,15 +310,17 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 						</section>
 					) : (
 						<>
-							<section>
-								<small>ONBOARD AGENT</small>
-								<h2>Pi</h2>
-								<p>{data?.model || "Model not configured"}</p>
-								<button type="button" disabled={!ready} onClick={() => request("inspect")}>
-									Inspect robot
-								</button>
-								<output>{busy ? "Waiting for robot…" : answer.text}</output>
-							</section>
+							<Wifi held={held} online={online} locked={!!stand || !!data?.busy} />
+							{data?.model && (
+								<section>
+									<small>ONBOARD INSPECTION</small>
+									<p>{data.model}</p>
+									<button type="button" disabled={!ready} onClick={() => request("inspect")}>
+										Inspect robot
+									</button>
+									<output>{busy ? "Waiting for robot…" : answer.text}</output>
+								</section>
+							)}
 							<section>
 								<small>DDSM210 / SINGLE HUB</small>
 								<h2>{stand ? `Raised wheel ${stand.wheel}` : "Motion locked"}</h2>
@@ -310,7 +352,12 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 								<h2>{data?.host?.temperature != null ? `${data.host.temperature} °C` : "Host inventory"}</h2>
 								<p>{data?.host?.adapters.join(" · ") || "No serial adapters reported"}</p>
 								<p>
-									{data?.host?.uvc.length ?? 0} video devices · {data?.host?.orbbec.length ?? 0} Orbbec devices
+									{data?.host?.orbbec.join(" · ") || "No Orbbec detected"}
+									{data?.host?.uvc.some((name) => name.includes("Xitech")) && " · Xitech USB Camera"}
+								</p>
+								<p>
+									{data?.host?.uvc.length ?? 0} video nodes · {data?.host?.adapters.length ?? 0} serial
+									adapters
 								</p>
 								<p>
 									Arm ·{" "}

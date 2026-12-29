@@ -91,7 +91,7 @@
 @media (max-width: 720px) {
 	.grid {
 		display: flex;
-		flex-direction: column-reverse;
+		flex-direction: column;
 		gap: 0;
 	}
 	.shell h1 {
@@ -145,4 +145,49 @@
 		padding: 6px 8px;
 		font-size: 12px;
 	}
+}
+.shell .fresh {
+	margin: 0 0 12px;
+	font-variant-numeric: tabular-nums;
+}
+.legend {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	align-items: center;
+}
+.shell .camera {
+	padding: 14px;
+}
+.camera img {
+	margin-top: 10px;
+}
+.legend button {
+	background: #28403f;
+	color: #9cf6dc;
+	padding: 6px 10px;
+	min-height: 36px;
+	font-size: 13px;
+}
+.wifi label {
+	display: block;
+	color: #bdcbd2;
+	margin: 14px 0;
+	font-size: 14px;
+}
+.wifi input,
+.wifi select {
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 42px;
+	background: #10161c;
+	color: #eff5f7;
+	border-radius: 8px;
+	border: 1px solid #465965;
+	padding: 8px;
+	margin-top: 6px;
+	font: inherit;
+}
+.wifi output:empty {
+	display: none;
 }

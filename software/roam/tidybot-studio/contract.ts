@@ -11,6 +11,10 @@ export const Robot = studioPlugin.remote("robot", {
 	state: {},
 	methods: {
 		status: method(obj({}), str()),
+		network: method(obj({}), str()),
+		scan: method(obj({ country: str({ min: 2, max: 2 }) }), str()),
+		wifiKey: method(obj({}), str()),
+		join: method(obj({ box: str({ min: 512, max: 512 }) }), str()),
 		simulator: method(obj({}), str()),
 		workbench: method(obj({}), str()),
 		readStudio: method(obj({ path: str({ max: 4300 }) }), str()),

@@ -7,6 +7,7 @@ import { call } from "./bridge.ts";
 import { Robot, SIM_TOOLS, Simulation } from "./contract.ts";
 import { studioPlugin } from "./plugin.ts";
 import { simulation } from "./simulation.ts";
+import { verifyWifi } from "./verify.ts";
 import { allowed, framePath, resource, studioSocket } from "./workbench.ts";
 
 export default defineFacet((host) => {
@@ -48,6 +49,10 @@ export default defineFacet((host) => {
 		Robot,
 		() => ({
 			status: () => call("status"),
+			network: async () => verifyWifi(await call("network")),
+			scan: ({ country }) => call("scan", { country }),
+			wifiKey: () => call("wifiKey"),
+			join: async ({ box }) => verifyWifi(await call("join", { box })),
 			simulator: () => simulation(),
 			workbench: async (_, ctx) => {
 				const person = ctx.principal;
