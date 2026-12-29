@@ -12,7 +12,7 @@ const labels: Record<string, string> = {
 type Motor = { id: number; name: string; last: "unchecked" | "incomplete" | "checked"; at: number | null };
 export type Motors = { step: string; prompt: string; connected?: number; arm?: Motor[]; wheels?: Motor[] };
 
-function Boards({ remove }: { remove: boolean }) {
+export function Boards({ stage }: { stage: "remove" | "restore" | "identify" }) {
 	return (
 		<svg
 			viewBox="0 0 340 150"
@@ -43,20 +43,28 @@ function Boards({ remove }: { remove: boolean }) {
 					Leave in
 				</text>
 				<text x="189" y="69" fill="#ffce79">
-					{remove ? "Unplug" : "Reconnect"}
+					{stage === "restore" ? "Same cable" : "Arm cable"}
 				</text>
 			</g>
 		</svg>
 	);
 }
-export function MotorCard({ motors: m, locked }: { motors: Motors; locked: boolean }) {
-	const cable = m.step === "remove" || m.step === "restore";
+export function MotorCard({
+	motors: m,
+	locked,
+	guided = false,
+}: {
+	motors: Motors;
+	locked: boolean;
+	guided?: boolean;
+}) {
+	const cable = !guided && (m.step === "remove" || m.step === "restore");
 	return (
 		<section aria-label="Motor setup">
 			<small>MOTOR SETUP · NO MOVEMENT CONTROLS</small>
 			<h2>{cable ? "Identify the arm cable" : "Arm & wheels"}</h2>
-			{cable && !locked && <Boards remove={m.step === "remove"} />}
-			<p>{locked ? "Finish the active test before setup." : m.prompt}</p>
+			{cable && !locked && <Boards stage={m.step === "remove" ? "remove" : "restore"} />}
+			{!guided && <p>{locked ? "Finish the active test before setup." : m.prompt}</p>}
 			{m.arm && m.wheels && (
 				<details open={cable}>
 					<summary>5 arm motors · 2 wheels · {m.connected} USB adapters</summary>

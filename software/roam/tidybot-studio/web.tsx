@@ -16,7 +16,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { App, Robot, SIM_TOOLS, Simulation } from "./contract.ts";
 import { Aim, type Calibration, Guide, order } from "./guide.tsx";
 import { messages } from "./messages.ts";
-import { MotorCard, type Motors } from "./motors.tsx";
+import { Boards, MotorCard, type Motors } from "./motors.tsx";
 import { studioPlugin } from "./plugin.ts";
 import css from "./studio.module.css";
 import { Wifi } from "./wifi.tsx";
@@ -123,6 +123,8 @@ type Status = {
 function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 	const { overlap } = useAction(held);
 	const [sample, set] = useState<{ data: Status; at: number }>();
+	// Remember only the diagram during the planned disconnect, never stale telemetry.
+	const [cableStep, rememberCable] = useState<"remove" | "restore">();
 	const [depth, showDepth] = useState(false);
 	const [now, tick] = useState(Date.now());
 	useEffect(() => {
@@ -133,7 +135,12 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 				const at = Date.now();
 				const result = await overlap((ctx) => (sim ? held.plain.simulator({}, ctx) : held.plain.status({}, ctx)));
 				if (closed) return;
-				set(result.kind === "done" ? { data: JSON.parse(result.value), at } : undefined);
+				const data: Status | undefined = result.kind === "done" ? JSON.parse(result.value) : undefined;
+				if (!sim && data?.robot) {
+					const step = data.calibration?.step;
+					rememberCable(!data.networkLocked && (step === "remove" || step === "restore") ? step : undefined);
+				}
+				set(data ? { data, at } : undefined);
 			}
 			timer = window.setTimeout(poll, sim ? 750 : 220);
 		}
@@ -176,7 +183,21 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 						</div>
 						<small>MONITOR</small>
 					</header>
-					{!online && (
+					{!online && cableStep && (
+						<section>
+							<h2>Waiting for the Pi to reconnect</h2>
+							<p>
+								The cable check is saved. Offline doesn’t mean power is off. Disconnect all power before
+								changing any cable.
+							</p>
+							<Boards stage={cableStep} />
+							<p>
+								Keep motor power disconnected. When the Pi is back online, return to TidyBot Robot and confirm
+								what you did.
+							</p>
+						</section>
+					)}
+					{!online && !cableStep && (
 						<section>
 							<h2>Connect your Raspberry Pi</h2>
 							<p>
@@ -273,7 +294,13 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 						</section>
 					) : (
 						<>
-							{online && data?.motors && <MotorCard motors={data.motors} locked={!!data.networkLocked} />}
+							{online && data?.motors && (
+								<MotorCard
+									guided={guide?.part === "cables"}
+									motors={data.motors}
+									locked={!!data.networkLocked}
+								/>
+							)}
 							<Wifi held={held} online={online} locked={!!data?.networkLocked} />
 							<section>
 								<small>HARDWARE</small>

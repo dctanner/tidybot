@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import lens_scan as lens
+import motor_setup as motors
 import robotctl
 import setup_guide as guide
 from read_status import status
@@ -19,8 +20,56 @@ class FirstUse(unittest.TestCase):
         self.root = Path(temp.name)
         self.enterContext(patch.object(guide, "FILE", self.root / "record.json"))
 
+        self.enterContext(patch.object(motors, "FILE", self.root / "motors.json"))
+        self.devices = self.enterContext(
+            patch.object(motors, "devices", return_value={"usbA": 1, "usbB": 2})
+        )
+        self.boot = self.enterContext(
+            patch.object(motors, "boot_id", return_value="boot1")
+        )
+
+    def test_new_and_staged_robots_resume_after_each_reboot(self):
+        for staged in (False, True):
+            with self.subTest(staged=staged):
+                motors.FILE.unlink(missing_ok=True)
+                guide.FILE.unlink(missing_ok=True)
+                self.boot.return_value = "boot1"
+                self.devices.return_value = {"usbA": 1, "usbB": 2}
+                if staged:
+                    motors.command("stage")
+                self.assertEqual(guide.report({})["needs"], list(guide.PARTS))
+                guide.command("begin", "needed")
+                self.assertEqual(guide.report({})["part"], "cables")
+                self.assertEqual(guide.report({})["step"], "safety")
+                guide.command("safe", None)
+                self.assertEqual(guide.report({})["step"], "remove")
+                self.devices.return_value = {"usbB": 2}
+                with self.assertRaises(ValueError):
+                    guide.command("removed", None)
+                self.boot.return_value = "boot2"
+                self.assertIn("One adapter", guide.report({})["prompt"])
+                guide.command("removed", None)
+                self.assertEqual(guide.report({})["step"], "restore")
+                guide.command("pause", None)
+                self.assertTrue(guide.report({})["paused"])
+                self.boot.return_value = "boot3"
+                self.devices.return_value = {"usbA": 2, "usbB": 1}
+                guide.command("safe", None)
+                self.assertIn("Both adapters", guide.report({})["prompt"])
+                guide.command("restored", None)
+                self.assertEqual(guide.report({})["parts"]["cables"], "paired")
+                self.assertEqual(guide.report({})["part"], "arm")
+                self.assertEqual(guide.report({})["step"], "safety")
+                self.assertEqual(motors.load()["checks"], {})
+                guide.command("safe", None)
+                self.assertEqual(guide.report({})["step"], "reach")
+                guide.command("begin", "all")
+                self.assertEqual(guide.report({})["part"], "arm")
+
     def test_first_contact_measure_pause_resume_and_targeted_redo(self):
-        self.assertEqual(guide.report({})["needs"], list(guide.PARTS))
+        self.enterContext(
+            patch.object(motors, "report", return_value={"step": "paired"})
+        )
         guide.command("begin", "all")
         self.assertEqual(guide.report({})["step"], "safety")
         with self.assertRaises(ValueError):

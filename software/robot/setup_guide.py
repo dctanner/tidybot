@@ -1,7 +1,6 @@
 """Pi session's first-use guide. No device APIs. Studio only sees describe()."""
 
 import fcntl
-import hashlib
 import json
 import math
 import os
@@ -9,17 +8,16 @@ import re
 import secrets
 import socket
 import subprocess
-import sys
 import time
 from contextlib import contextmanager
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "models/astra_amp"))
-from astra_amp import telemetry
+import motor_setup
+from setup_store import checksum, read_record, telemetry
 
 FILE = telemetry.STATE_DIR / "first-use.json"
 RUNTIME = Path("/run/user") / str(os.getuid())
-PARTS = ("arm", "front", "wrist")
+PARTS = ("cables", "arm", "front", "wrist")
 MEASURES = ("reach", "rise", "gap")
 VIEWS = 13  # 12 for fitting, one independent check
 
@@ -64,25 +62,6 @@ def empty():
     }
 
 
-def checksum(state):
-    return hashlib.sha256(
-        json.dumps(state, sort_keys=True, allow_nan=False).encode()
-    ).hexdigest()
-
-
-def read_record(path, default):
-    try:
-        with path.open("rb") as f:
-            state = json.loads(f.read(telemetry.MAX_FRAME + 1))
-    except FileNotFoundError:
-        return default
-    if not isinstance(state, dict) or state.pop("checksum", None) != checksum(state):
-        raise ValueError("Damaged setup record. Keep it for inspection.")
-    if state["version"] != 1 or state["robot"] != socket.gethostname():
-        raise ValueError("Unknown setup record or different robot.")
-    return state
-
-
 def load():
     state = read_record(FILE, empty())
     if (
@@ -105,12 +84,17 @@ def edit():
         telemetry.publish(FILE, dict(state, checksum=checksum(state)))
 
 
-def step(state):
+def step(state, motors=None):
     if not state["todo"]:
         return "idle"
+    if state["todo"][0] == "cables":
+        phase = (motors or motor_setup.report())["step"]
+        if phase in ("remove", "restore") and not state.get("paused"):
+            return phase
+        return "safety"
     now = time.time()
     if (
-        state.get("boot") != Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+        state.get("boot") != motor_setup.boot_id()
         or not 0 <= now - state.get("confirmed", 0) < 900
     ):
         return "safety"
@@ -134,11 +118,24 @@ PROMPTS = {
 }
 
 
-def describe(state, sources):
+def describe(state, sources, motors=None):
+    motors = motors or motor_setup.report()
     todo, saved, work = state["todo"], state["saved"], state["work"]
     parts = {}
     for part in PARTS:
-        if part in todo:
+        if part == "cables":
+            phase = motors["step"]
+            if phase in ("error", "mismatch"):
+                parts[part] = "recheck"
+            elif phase == "paired":
+                parts[part] = "paired"
+            else:
+                parts[part] = (
+                    "pending"
+                    if part in todo or phase in ("remove", "restore")
+                    else "missing"
+                )
+        elif part in todo:
             parts[part] = "pending"
         elif part not in saved:
             parts[part] = "missing"
@@ -152,12 +149,15 @@ def describe(state, sources):
             parts[part] = "changed"
         else:
             parts[part] = "fitted"
-    current = step(state)
+    current = step(state, motors)
+    prompt = PROMPTS.get(current, "")
+    if current in ("remove", "restore") or todo and todo[0] == "cables" and motors["step"] in ("error", "mismatch"):
+        prompt = motors["prompt"]
     return {
         "parts": parts,
         "part": todo[0] if todo else None,
         "step": current,
-        "prompt": PROMPTS.get(current, ""),
+        "prompt": prompt,
         "count": len(work.get("samples", [])),
         "total": 1 if state.get("checking") else VIEWS,
         "hint": state.get("hint", "") if current != "safety" else "",
@@ -168,9 +168,9 @@ def describe(state, sources):
     }
 
 
-def report(sources):
+def report(sources, motors=None):
     try:
-        return describe(load(), sources)
+        return describe(load(), sources, motors)
     except (
         OSError,
         ValueError,
@@ -231,8 +231,14 @@ def update(state, action, arg=None):
                 raise ValueError("Nothing missing. Choose which part to redo.")
         elif arg in (*PARTS, "all"):
             todo = list(PARTS) if arg == "all" else [arg]
+            if "cables" in todo and motor_setup.report()["step"] == "paired":
+                todo.remove("cables")
+                if not todo:
+                    raise ValueError(
+                        "Cables already identified. Restart pairing only if the wiring changed."
+                    )
         else:
-            raise ValueError("Choose needed, all, arm, front or wrist.")
+            raise ValueError("Choose needed, all, cables, arm, front or wrist.")
         # Starting over replaces the active draft. Keep prior results until success.
         state.update(
             todo=todo,
@@ -245,9 +251,27 @@ def update(state, action, arg=None):
         )
     elif action == "pause" and current != "idle":
         state.update(confirmed=0, run=None, paused=True, hint="")
+    elif action == "safe" and current == "safety" and state["todo"][0] == "cables":
+        # Pairing is independently durable across the two Pi shutdowns. A paired
+        # record here also recovers a power loss just before saving the queue.
+        phase = motor_setup.report()["step"]
+        if phase in ("new", "staged"):
+            motor_setup.command("begin")
+        elif phase == "paired":
+            state["todo"].pop(0)
+        elif phase not in ("remove", "restore"):
+            raise ValueError(
+                "Cannot verify both USB controllers. Check the cables first."
+            )
+        state.update(confirmed=0, paused=False)
+    elif (current, action) in (("remove", "removed"), ("restore", "restored")):
+        motor_setup.command(action)
+        if action == "restored":
+            state["todo"].pop(0)
+            state.update(confirmed=0, paused=False)
     elif action == "safe" and current == "safety":
         state.update(
-            boot=Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
+            boot=motor_setup.boot_id(),
             confirmed=time.time(),
             paused=False,
             run=None,

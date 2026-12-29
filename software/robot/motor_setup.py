@@ -8,9 +8,9 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
-import setup_guide as guide
+from setup_store import checksum, read_record, telemetry
 
-FILE = guide.telemetry.STATE_DIR / "motors.json"
+FILE = telemetry.STATE_DIR / "motors.json"
 ALIASES = Path("/dev/serial/by-id")
 BRIDGE = re.compile(r"usb-1a86_USB_Single_Serial_([0-9A-Fa-f]+)-if00")
 ARM = ("shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
@@ -46,7 +46,7 @@ def devices():
 
 
 def load():
-    return guide.read_record(
+    return read_record(
         FILE, {"step": "new", "robot": socket.gethostname(), "version": 1, "checks": {}}
     )
 
@@ -60,7 +60,7 @@ def locked():
 
 
 def save(state):
-    guide.telemetry.publish(FILE, dict(state, checksum=guide.checksum(state)))
+    telemetry.publish(FILE, dict(state, checksum=checksum(state)))
 
 
 def paired(state, connected):
@@ -73,22 +73,30 @@ def paired(state, connected):
     )
 
 
+def boot_id():
+    return Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+
+
 def advance(state, action, connected):
     step = state["step"]
+    if action in ("removed", "restored") and state.get("boot") == boot_id():
+        raise ValueError(
+            "A new Pi boot is required after each fully powered-off cable change."
+        )
     if action == "restart" or (action == "stage" and step == "new"):
         if len(connected) != 2:
             raise ValueError(
                 "Connect exactly two supported controller USB cables before starting."
             )
         state.update(step="staged", candidates=sorted(connected), checks={})
-        for key in ("arm", "wheels"):
+        for key in ("arm", "wheels", "boot"):
             state.pop(key, None)
     elif (
         action == "begin"
         and step == "staged"
         and sorted(connected) == state["candidates"]
     ):
-        state["step"] = "remove"
+        state.update(step="remove", boot=boot_id())
     elif (
         action == "removed"
         and step == "remove"
@@ -97,13 +105,14 @@ def advance(state, action, connected):
     ):
         state["wheels"] = next(iter(connected))
         state["arm"] = next(iter(set(state["candidates"]) - set(connected)))
-        state["step"] = "restore"
+        state.update(step="restore", boot=boot_id())
     elif (
         action == "restored"
         and step == "restore"
         and sorted(connected) == state["candidates"]
     ):
         state["step"] = "paired"
+        state.pop("boot", None)
     else:
         raise ValueError(
             "Cable check did not match. Recheck status and the cable before continuing."
@@ -112,15 +121,18 @@ def advance(state, action, connected):
 
 def command(action):
     with locked() as state:
-        advance(state, action, devices())
+        connected = devices()
+        if action == "begin" and state["step"] == "new":
+            advance(state, "stage", connected)
+        advance(state, action, connected)
         save(state)
 
 
 PROMPT = {
-    "new": "Ask TidyBot Robot to set up the motor cables.",
-    "staged": "Two USB adapters found. Ask TidyBot Robot to identify the arm cable. No motors have been tested.",
-    "remove": "With all power off, disconnect only the lower arm board’s USB data cable at the Pi. Keep the wheel cable connected. Restart on Pi-only power and tell chat.",
-    "restore": "With all power off, reconnect the same arm USB cable. Restart on Pi-only power and tell chat.",
+    "new": "Start calibration in TidyBot Robot to identify the USB cables.",
+    "staged": "Two USB adapters found. Calibration starts by identifying the arm cable.",
+    "remove": "Shut down the Pi normally, then disconnect all power. Unplug only the lower arm board’s USB data cable at the Pi. Keep the wheel cable connected. Restart on Pi-only power and tell chat.",
+    "restore": "Shut down the Pi normally, then disconnect all power. Reconnect the same arm USB cable. Restart on Pi-only power and tell chat.",
     "paired": "Cables identified. A qualified person can now check feedback on the stand. This does not enable movement.",
     "mismatch": "Expected USB adapters not present. Stop and check the cables. Do not guess which is which.",
     "error": "Cannot verify controller identities. Check the USB connections and saved record.",
@@ -136,7 +148,13 @@ def describe(state, connected):
     if step in ("remove", "restore") and not set(connected) <= set(state["candidates"]):
         step = "mismatch"
     prompt = PROMPT[step]
-    if step == "remove" and len(connected) == 1:
+    if step in ("remove", "restore") and not connected:
+        prompt = "Neither adapter is visible. Stop and check both connections before continuing."
+    elif (step, len(connected)) in (("remove", 1), ("restore", 2)) and state.get(
+        "boot"
+    ) == boot_id():
+        prompt = "Stop. The Pi has not restarted. Shut down normally and isolate all power before changing cables."
+    elif step == "remove" and len(connected) == 1:
         prompt = "One adapter left. Tell chat if you removed only the lower arm board’s USB cable."
     elif step == "restore" and len(connected) == 2:
         prompt = (

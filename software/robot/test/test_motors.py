@@ -14,6 +14,7 @@ class PairingTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.enterContext(patch.object(motors, "FILE", Path(tmp.name) / "motors.json"))
+        self.boot = self.enterContext(patch.object(motors, "boot_id", return_value="a"))
         self.devices = self.enterContext(
             patch.object(motors, "devices", return_value={"z": 1, "a": 2})
         )
@@ -22,8 +23,10 @@ class PairingTests(unittest.TestCase):
         motors.command("stage")
         motors.command("begin")
         self.devices.return_value = {"a": 2}
+        self.boot.return_value = "b"
         motors.command("removed")
         self.devices.return_value = {"z": 2, "a": 1}
+        self.boot.return_value = "c"
         motors.command("restored")
 
     def test_separate_buses_and_historical_checks(self):
@@ -41,7 +44,7 @@ class PairingTests(unittest.TestCase):
         self.assertEqual(
             [r["last"] for r in report["wheels"]], ["checked", "unchecked"]
         )
-        self.assertNotIn("2011", json.dumps(report))
+        self.assertTrue(all("ticks" not in row for row in report["arm"]))
         self.devices.return_value = {"a": 1, "swap": 2}
         self.assertEqual(motors.report()["step"], "mismatch")
         self.assertNotIn('"checked"', json.dumps(motors.report()))
@@ -56,12 +59,14 @@ class PairingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             feedback.require_bound(motors.load())
         motors.command("begin")
+        self.boot.return_value = "b"
         for devices in ({}, {"a": 2, "z": 1}, {"other": 1}):
             self.devices.return_value = devices
             with self.assertRaises(ValueError):
                 motors.command("removed")
         self.devices.return_value = {"z": 2}
         motors.command("removed")
+        self.boot.return_value = "c"
         self.devices.return_value = {"z": 1, "other": 2}
         with self.assertRaises(ValueError):
             motors.command("restored")

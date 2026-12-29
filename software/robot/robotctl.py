@@ -58,7 +58,16 @@ def main():
     guide = ops.add_parser("calibrate")
     guide.add_argument(
         "action",
-        choices=("begin", "check", "safe", "pause", "scan", *setup_guide.MEASURES),
+        choices=(
+            "begin",
+            "check",
+            "safe",
+            "removed",
+            "restored",
+            "pause",
+            "scan",
+            *setup_guide.MEASURES,
+        ),
     )
     guide.add_argument("value", nargs="?")
     args = parser.parse_args()
@@ -83,11 +92,17 @@ def main():
             args.value is not None
         ):
             parser.error(
-                "begin needs needed|all|arm|front|wrist; check needs front|wrist; measurements need a number in mm"
+                "begin needs needed|all|cables|arm|front|wrist; check needs front|wrist; measurements need a number in mm"
             )
         if args.action != "pause":
             before = summary()
-            if (before.get("motors") or {}).get("step") in ("remove", "restore"):
+            if (
+                (before.get("motors") or {}).get("step") in ("remove", "restore")
+                and args.action not in ("removed", "restored", "safe")
+                and not (
+                    args.action == "begin" and args.value in ("needed", "all", "cables")
+                )
+            ):
                 parser.error("Finish identifying controller cables first.")
             if (
                 before["busy"]
@@ -100,7 +115,7 @@ def main():
                 )
         try:
             setup_guide.command(args.action, args.value)
-        except ValueError as exc:
+        except (ValueError, OSError) as exc:
             parser.error(str(exc))
     elif args.operation == "preview":
         before = summary()

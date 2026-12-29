@@ -28,8 +28,8 @@ import { Aim, type Calibration, Guide, order } from "../guide.tsx";
 const calibration: Calibration = {
 	step: "idle",
 	part: null,
-	parts: { arm: "missing", front: "missing", wrist: "missing" },
-	needs: ["arm", "front", "wrist"],
+	parts: { cables: "missing", arm: "missing", front: "missing", wrist: "missing" },
+	needs: ["cables", "arm", "front", "wrist"],
 	count: 0,
 	total: 13,
 	hint: "",
@@ -94,4 +94,19 @@ it("shows separate arm and wheel numbers without motor controls", async () => {
 	page.screen.getByText("2 · Right wheel");
 	assert.equal(page.screen.getAllByText("Not tested").length, 7);
 	assert.equal(page.screen.queryByRole("button"), null);
+});
+
+it("places cable identification in the main guide before arm measurements", async () => {
+	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
+	page.render(
+		<Guide
+			guide={{ ...calibration, part: "cables", step: "remove", prompt: "Shut down the Pi normally first." }}
+			locked={false}
+		/>,
+	);
+	await page.screen.findByText("Identify the arm cable");
+	assert.equal(page.screen.getByText("USB cables").getAttribute("aria-current"), "step");
+	page.screen.getByRole("img", { name: /Lower board/ });
+	page.screen.getByText(/Shut down/);
+	assert.equal(page.screen.queryByText(/Line up the elbow/), null);
 });

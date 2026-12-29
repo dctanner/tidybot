@@ -1,10 +1,11 @@
+import { Boards } from "./motors.tsx";
 import css from "./studio.module.css";
 
-const names = { arm: "Arm", front: "Front camera", wrist: "Hand camera" };
+const names = { cables: "USB cables", arm: "Arm", front: "Front camera", wrist: "Hand camera" };
 type Part = keyof typeof names;
 export type Calibration = {
-	step: "idle" | "safety" | "reach" | "rise" | "gap" | "paper" | "scanning" | "error";
-	parts: Record<Part, "missing" | "changed" | "recheck" | "offline" | "pending" | "measured" | "fitted">;
+	step: "remove" | "restore" | "idle" | "safety" | "reach" | "rise" | "gap" | "paper" | "scanning" | "error";
+	parts: Record<Part, "paired" | "missing" | "changed" | "recheck" | "offline" | "pending" | "measured" | "fitted">;
 	part: Part | null;
 	needs: Part[];
 	count: number;
@@ -123,6 +124,8 @@ function Arm({ step }: { step: Calibration["step"] }) {
 }
 
 const titles = {
+	remove: "Identify the arm cable",
+	restore: "Reconnect the arm cable",
 	reach: "Line up the elbow",
 	rise: "Check the long section",
 	gap: "Measure the opening",
@@ -147,13 +150,17 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 		);
 	const idle = g.step === "idle";
 	const scan = g.step === "scanning";
-	const changed = g.needs.find((part) => g.parts[part] === "changed" || g.parts[part] === "recheck");
+	const changed = g.needs.find(
+		(part) => part !== "cables" && (g.parts[part] === "changed" || g.parts[part] === "recheck"),
+	);
+	const cables = g.part === "cables";
+	const wiringIssue = g.parts.cables === "recheck";
 	const offline = order(g).find((part) => g.parts[part] === "offline");
 	return (
 		<section className={css.guide} aria-label="Calibration guide">
 			<small>FIRST USE / {g.part ? names[g.part].toUpperCase() : "CALIBRATION"}</small>
 			<div className={css.steps}>
-				{(["arm", "front", "wrist"] as const).map((p) => (
+				{(["cables", "arm", "front", "wrist"] as const).map((p) => (
 					<span key={p} aria-current={g.part === p ? "step" : undefined}>
 						{names[p]}
 						<b>{g.parts[p]}</b>
@@ -164,29 +171,52 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 				<>
 					{g.hint && <output className={css.hint}>{g.hint}</output>}
 					<h2>
-						{changed
-							? g.parts[changed] === "changed"
-								? "Camera changed"
-								: "Check this camera"
-							: g.needs.length
-								? "Let’s set up TidyBot"
-								: offline
-									? "Camera offline"
-									: "First-use checks saved"}
+						{wiringIssue
+							? "Check the USB cables"
+							: changed
+								? g.parts[changed] === "changed"
+									? "Camera changed"
+									: "Check this camera"
+								: g.needs.length
+									? "Let’s set up TidyBot"
+									: offline
+										? "Camera offline"
+										: "First-use checks saved"}
 					</h2>
 					<p>
-						{changed
-							? `Ask to redo just the ${names[changed].toLowerCase()}.`
-							: g.needs.length
-								? "Open your TidyBot Robot chat and say “Guide me through calibration”. Keep this tab open for pictures. You’ll need a ruler and a printed sheet."
-								: offline
-									? `Check the ${names[offline].toLowerCase()} connection before repeating setup.`
-									: "Something looks off? Ask TidyBot Robot to redo one part or start over."}
+						{wiringIssue
+							? "The saved controllers could not be verified. Ask TidyBot Robot to check the connections."
+							: changed
+								? `Ask to redo just the ${names[changed].toLowerCase()}.`
+								: g.needs.length
+									? `Open TidyBot Robot and say “Guide me through calibration”. ${g.needs.includes("cables") ? "First we’ll identify the arm and wheel cables. Then we’ll check the arm and cameras." : "Keep this tab open for pictures."}`
+									: offline
+										? `Check the ${names[offline].toLowerCase()} connection before repeating setup.`
+										: "Something looks off? Ask TidyBot Robot to redo one part or start over."}
 					</p>
 				</>
 			) : (
 				<>
-					<h2>{g.paused ? "Paused · check again" : titles[g.step]}</h2>
+					<h2>
+						{g.paused
+							? "Paused · check again"
+							: cables && g.step === "safety"
+								? wiringIssue
+									? "Check the USB cables"
+									: "First, identify the cables"
+								: titles[g.step]}
+					</h2>
+					{cables && !wiringIssue && !g.paused && (
+						<>
+							<Boards stage={g.step === "remove" || g.step === "restore" ? g.step : "identify"} />
+							{g.step === "safety" && (
+								<p>
+									Leave both cables in place for now. This check takes two restarts. Come back to this chat
+									each time.
+								</p>
+							)}
+						</>
+					)}
 					{["reach", "rise", "gap"].includes(g.step) && <Arm step={g.step} />}
 					{scan && (
 						<div aria-live="polite">
@@ -215,7 +245,7 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 			)}
 			<footer>
 				{idle
-					? "Arm measurements and camera lenses only. Not cleared for movement."
+					? "Cable pairing, arm measurements and camera lenses only. Not cleared for movement."
 					: "Keep motor power disconnected and arm supported. Never force a joint."}
 			</footer>
 		</section>

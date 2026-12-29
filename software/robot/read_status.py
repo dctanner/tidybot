@@ -16,7 +16,7 @@ def status(feed, runtime):
     result = telemetry.state(feed)
     result["motors"] = motor_setup.report()
     if result["state"] not in ("idle", "stale"):
-        return dict(result, calibration=report({}))
+        return dict(result, calibration=report({}, result["motors"]))
     sources = {}
     images = {}
     stamps = []
@@ -30,12 +30,12 @@ def status(feed, runtime):
         if view == "front" and sample.get("depth"):
             images["depth"] = sample["depth"]
     if not stamps:
-        return dict(result, calibration=report({}))
+        return dict(result, calibration=report({}, result["motors"]))
     # Use the oldest included capture for expiry; refresh on either camera.
     return dict(
         host=result["host"],
         motors=result["motors"],
-        calibration=report(sources),
+        calibration=report(sources, result["motors"]),
         version=1,
         state="live",
         timestamp=min(stamps),
