@@ -1,0 +1,16 @@
+[Unit]
+Description=TidyBot robot server (Pi agent)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/tidybot/software/robot
+EnvironmentFile=-%h/.config/tidybot/robot.env
+ExecStart=%h/.local/bin/tidybot-node server.mjs
+UMask=0077
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
