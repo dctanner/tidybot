@@ -1,0 +1,93 @@
+import css from "./studio.module.css";
+
+const labels: Record<string, string> = {
+	shoulder_lift: "Shoulder",
+	elbow_flex: "Elbow",
+	wrist_flex: "Wrist bend",
+	wrist_roll: "Wrist turn",
+	gripper: "Fingers",
+	left: "Left wheel",
+	right: "Right wheel",
+};
+type Motor = { id: number; name: string; last: "unchecked" | "incomplete" | "checked"; at: number | null };
+export type Motors = { step: string; prompt: string; connected?: number; arm?: Motor[]; wheels?: Motor[] };
+
+function Boards({ remove }: { remove: boolean }) {
+	return (
+		<svg
+			viewBox="0 0 340 150"
+			role="img"
+			aria-label="Lower board is the arm. Upper board is the wheels. Only change the lower USB cable at the Pi with all power off."
+			className={css.arm}
+		>
+			<g fill="#263c47" stroke="#7396a4" strokeWidth="2">
+				<rect x="14" y="14" width="154" height="32" rx="6" />
+				<rect x="14" y="63" width="154" height="32" rx="6" stroke="#ffce79" />
+				<rect x="14" y="111" width="154" height="28" rx="6" />
+			</g>
+			<g fill="none" strokeWidth="4">
+				<path stroke="#7cdec7" d="M168 30 H312 V130 H168" />
+				<path stroke="#ffce79" strokeDasharray="6 3" d="M168 79 H218 V119 H183" />
+			</g>
+			<g fill="#eff5f7" fontSize="13" fontWeight="600">
+				<text x="25" y="35">
+					Wheels · upper
+				</text>
+				<text x="25" y="84">
+					Arm · lower
+				</text>
+				<text x="25" y="130">
+					Pi
+				</text>
+				<text x="199" y="21" fill="#7cdec7">
+					Leave in
+				</text>
+				<text x="189" y="69" fill="#ffce79">
+					{remove ? "Unplug" : "Reconnect"}
+				</text>
+			</g>
+		</svg>
+	);
+}
+export function MotorCard({ motors: m, locked }: { motors: Motors; locked: boolean }) {
+	const cable = m.step === "remove" || m.step === "restore";
+	return (
+		<section aria-label="Motor setup">
+			<small>MOTOR SETUP · NO MOVEMENT CONTROLS</small>
+			<h2>{cable ? "Identify the arm cable" : "Arm & wheels"}</h2>
+			{cable && !locked && <Boards remove={m.step === "remove"} />}
+			<p>{locked ? "Finish the active test before setup." : m.prompt}</p>
+			{m.arm && m.wheels && (
+				<details open={cable}>
+					<summary>5 arm motors · 2 wheels · {m.connected} USB adapters</summary>
+					{(
+						[
+							["Arm", m.arm],
+							["Wheels", m.wheels],
+						] as const
+					).map(([name, rows]) => (
+						<div key={name} className={css.checks}>
+							<small>{name.toUpperCase()} / LAST CHECK</small>
+							{rows.map((row) => (
+								<div key={row.name}>
+									<span>
+										{row.id} · {labels[row.name]}
+									</span>
+									<span>
+										{row.last === "unchecked"
+											? "Not tested"
+											: row.last === "incomplete"
+												? "Check failed"
+												: "Checked"}
+										{row.at && ` · ${new Date(row.at * 1000).toLocaleDateString()}`}
+									</span>
+								</div>
+							))}
+						</div>
+					))}
+					<p>Expected numbers on two separate boards. Saved checks are not live readings or calibration.</p>
+				</details>
+			)}
+		</section>
+	);
+}

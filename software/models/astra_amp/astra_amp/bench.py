@@ -10,11 +10,15 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-import serial
 
 from .calibration import fingerprint
 from .kinematics import LIMITS
 from .model import NAMES
+from .servo_feedback import (
+    open_bus,
+    read_packet,  # noqa: F401 - public bench API
+    read_ticks,
+)
 
 
 def inventory():
@@ -66,37 +70,6 @@ def endpoints(cfg, devices, mode="pose"):
         raise ValueError("support arm and verify torque disabled before sampling")
 
 
-def read_packet(port, servo, register):
-    # Direct Feetech bus. Restrict both the addresses and the opcode.
-    if servo not in range(1, 6) or register not in (40, 56):
-        raise ValueError("not a permitted feedback register")
-    length = 1 if register == 40 else 2
-    body = bytes([servo, 4, 2, register, length])
-    packet = b"\xff\xff" + body + bytes([~sum(body) & 255])
-    if port.write(packet) != len(packet):
-        raise ValueError("feedback request incomplete")
-    reply = port.read(6 + length)
-    if (
-        len(reply) != 6 + length
-        or reply[:5] != bytes([255, 255, servo, length + 2, 0])
-        or sum(reply[2:]) & 255 != 255
-    ):
-        raise ValueError("servo fault, checksum, identity or timeout")
-    return int.from_bytes(reply[5:-1], "little")
-
-
-def read_ticks(port):
-    result = []
-    for servo in range(1, 6):
-        if read_packet(port, servo, 40) != 0:
-            raise ValueError("torque enabled: abort read-only session")
-        value = read_packet(port, servo, 56)
-        if not 0 <= value < 4096:
-            raise ValueError("invalid single-turn position")
-        result.append(value)
-    return result
-
-
 def angles(cfg, ticks):
     zero = cfg["zero_ticks"]
     direction = cfg["directions"]
@@ -115,18 +88,6 @@ def angles(cfg, ticks):
     if not all(lo <= a <= hi for a, (lo, hi) in zip(q, LIMITS, strict=True)):
         raise ValueError("feedback outside joint limits")
     return q
-
-
-def open_bus(cfg):
-    path = cfg["arm"]
-    if not Path(path).resolve().name.startswith(("ttyUSB", "ttyACM")):
-        raise ValueError("not USB serial")
-    port = serial.Serial(None, 1_000_000, timeout=0.035, write_timeout=0.035, exclusive=True)
-    port.dtr = False
-    port.rts = False
-    port.port = path
-    port.open()
-    return port
 
 
 def open_front(cfg):

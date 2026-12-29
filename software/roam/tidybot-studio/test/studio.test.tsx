@@ -67,3 +67,31 @@ it("prioritises the hand camera and gives live feedback during a scan", async ()
 	page.screen.getByRole("img", { name: /Suggested position/ });
 	assert.equal((page.screen.getByRole("progressbar") as HTMLProgressElement).value, 12);
 });
+
+import { MotorCard } from "../motors.tsx";
+
+it("shows separate arm and wheel numbers without motor controls", async () => {
+	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
+	const rows = (parts: string[]) =>
+		parts.map((name, i) => ({ name, id: i + 1, at: null, last: "unchecked" as const }));
+	page.render(
+		<MotorCard
+			locked={false}
+			motors={{
+				step: "remove",
+				prompt: "Turn off all power.",
+				connected: 2,
+				arm: rows(["shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]),
+				wheels: rows(["left", "right"]),
+			}}
+		/>,
+	);
+	const diagram = await page.screen.findByRole("img", { name: /Lower board/ });
+	assert.ok(diagram.getBoundingClientRect().right <= window.innerWidth);
+	page.screen.getByText("1 · Shoulder");
+	page.screen.getByText("5 · Fingers");
+	page.screen.getByText("1 · Left wheel");
+	page.screen.getByText("2 · Right wheel");
+	assert.equal(page.screen.getAllByText("Not tested").length, 7);
+	assert.equal(page.screen.queryByRole("button"), null);
+});

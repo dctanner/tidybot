@@ -29,6 +29,7 @@ export async function episode(dir, modelName, observe, wheel) {
 					q,
 					ticks,
 					calibration: observed.calibration,
+					motors: observed.motors,
 					raisedWheel: stand?.wheel ?? null,
 				};
 			},

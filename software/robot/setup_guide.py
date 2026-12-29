@@ -70,18 +70,23 @@ def checksum(state):
     ).hexdigest()
 
 
-def load():
+def read_record(path, default):
     try:
-        with FILE.open("rb") as f:
+        with path.open("rb") as f:
             state = json.loads(f.read(telemetry.MAX_FRAME + 1))
     except FileNotFoundError:
-        return empty()
+        return default
     if not isinstance(state, dict) or state.pop("checksum", None) != checksum(state):
         raise ValueError("Damaged setup record. Keep it for inspection.")
+    if state["version"] != 1 or state["robot"] != socket.gethostname():
+        raise ValueError("Unknown setup record or different robot.")
+    return state
+
+
+def load():
+    state = read_record(FILE, empty())
     if (
-        state["version"] != 1
-        or state["robot"] != socket.gethostname()
-        or not isinstance(state["saved"], dict)
+        not isinstance(state["saved"], dict)
         or not isinstance(state["work"], dict)
         or not isinstance(state["todo"], list)
         or any(p not in PARTS for p in state["todo"])

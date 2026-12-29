@@ -16,6 +16,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { App, Robot, SIM_TOOLS, Simulation } from "./contract.ts";
 import { Aim, type Calibration, Guide, order } from "./guide.tsx";
 import { messages } from "./messages.ts";
+import { MotorCard, type Motors } from "./motors.tsx";
 import { studioPlugin } from "./plugin.ts";
 import css from "./studio.module.css";
 import { Wifi } from "./wifi.tsx";
@@ -117,6 +118,7 @@ type Status = {
 	host?: { temperature?: number; load?: number; adapters: string[]; uvc: string[]; orbbec: string[] };
 	networkLocked?: boolean;
 	calibration?: Calibration;
+	motors?: Motors;
 };
 function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 	const { overlap } = useAction(held);
@@ -271,6 +273,7 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 						</section>
 					) : (
 						<>
+							{online && data?.motors && <MotorCard motors={data.motors} locked={!!data.networkLocked} />}
 							<Wifi held={held} online={online} locked={!!data?.networkLocked} />
 							<section>
 								<small>HARDWARE</small>

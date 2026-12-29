@@ -2,7 +2,7 @@
 
 The goal is **two tabs on the Roam computer**: a private **TidyBot Robot** session for prompts and **TidyBot Studio → Physical robot** for cameras and diagnostics. Start on Ethernet. Only remove the cable after checking SSH over Wi-Fi. You don't need a monitor on the Pi, MuJoCo, or an API key on the robot.
 
-**Keep actuator power disconnected throughout.** Use a suitable independent Pi supply. Do not backfeed the robot or energise an unverified power assembly. None of these setup steps needs a motor command, a serial connection or a wheel permit. A remote shell has the SSH account's permissions, potentially including `sudo`. Studio is a monitor, not an electrical interlock. Keep a physical power disconnect within reach.
+**Keep actuator power disconnected throughout.** Use a suitable independent Pi supply. Do not backfeed the robot or energise an unverified power assembly. The chat setup needs no motor command, serial connection or wheel permit. The optional technician checks below are separate. A remote shell has the SSH account's permissions, potentially including `sudo`. Studio is a monitor, not an electrical interlock. Keep a physical power disconnect within reach.
 
 | Where | What you need |
 |---|---|
@@ -12,7 +12,7 @@ The goal is **two tabs on the Roam computer**: a private **TidyBot Robot** sessi
 
 Use two terminals, one local and one SSH. The commands assume a clone at `~/tidybot` on **each** computer, Pi account `robot` and hostname `tidybot-01`. `robot` is also the account in the Wi-Fi socket unit and camera rule. Use a unique `tidybot-…` hostname for each additional robot. Connect only one robot to Studio at a time.
 
-[1. Flash and SSH](#1-prepare-the-sd-card-and-ssh) → [2. Monitor](#2-install-the-monitor) → [3. Cameras](#3-enable-camera-previews) → [4. Wi-Fi helper](#4-install-the-wi-fi-helper) → [5. Studio](#5-connect-studio) → [6. Wireless handoff](#6-switch-to-wi-fi) → [7. Roam session](#7-create-the-remote-operator-session) → [8. First-use calibration](#8-first-use-calibration) · [Troubleshooting](#troubleshooting)
+[1. Flash and SSH](#1-prepare-the-sd-card-and-ssh) → [2. Monitor](#2-install-the-monitor) → [3. Cameras](#3-enable-camera-previews) → [4. Wi-Fi helper](#4-install-the-wi-fi-helper) → [5. Studio](#5-connect-studio) → [6. Wireless handoff](#6-switch-to-wi-fi) → [7. Roam session](#7-create-the-remote-operator-session) → [8. First-use calibration](#8-first-use-calibration) → [9. Motor cables](#9-identify-the-arm-and-wheel-controllers) · [Troubleshooting](#troubleshooting)
 
 ## 1. Prepare the SD card and SSH
 
@@ -217,6 +217,30 @@ Compare the reply with Studio. The [operator command](robotctl.py) reports statu
 **What gets saved:** The Pi keeps a private `~/.local/state/tidybot/first-use.json` with ruler readings, in-progress pattern points and fitted preview lenses. The scan uses the existing camera services, not a new device connection. No image history or model vision calls. If time runs out after three minutes, resume with the same camera. A different camera binding needs new pictures. A bad fit asks for a repeat rather than accepting an inaccurate result. Try indirect light, avoid glare, and vary the tilt both up/down and left/right. If this keeps failing, leave the part unfinished.
 
 **Limits:** This checks the arm's physical reference and fits the two 640 × 480 camera lenses. It does not read the motor positions, determine camera placement, calibrate depth, or authorise movement. The separate [USB bench process](../models/astra_amp/BENCH.md) is still needed for a measured motor and camera-to-arm profile. A saved reference isn't a live pose.
+
+## 9. Identify the arm and wheel controllers
+
+Ask **“Help me identify the motor cables”** in TidyBot Robot, with **Studio → Physical robot → Arm & wheels** open. Leave the motor supply physically disconnected. Block the wheels, support the empty arm and use a suitable independent Pi supply. The drawing shows the boards in their stacked order, not the exact connector locations. If you're unsure about the wiring or can't safely shut down and isolate power, stop here.
+
+1. Start with both USB data cables in place. The chat remembers the pair of adapters, without sending anything through them. Both may have the same product name. Never infer the board from the order or a `/dev/ttyACM` number.
+2. When prompted, trace the USB cable from the **lower board just above the Pi**. Shut the Pi down normally and disconnect **all power** before unplugging just that cable at the Pi. Leave the upper board connected. Restart with only Pi power. Reopen the chat and say which cable you removed.
+3. When prompted, repeat the shutdown and isolation before putting that cable back. Restart on Pi power alone and tell chat. The Pi requires the original pair to return. The wheel cable is the one that stayed connected. If the wrong cable was removed, **do not proceed**; ask to start cable identification over.
+
+`paired` identifies USB cables, not motor IDs. This step uses the two distinct 1a86:55d3 adapters with stable by-ID names and `dialout` access, and checks the current USB identities even after port renumbering. A missing, ambiguous or replacement adapter blocks feedback. Starting pairing over discards the previous motor checks. Saved data lives in `~/.local/state/tidybot/motors.json`, outside the repository. The first-use ruler and lens guide stays separate.
+
+### Qualified stand technician only: stationary feedback
+
+**Not a first-use or remote chat command.** No calibration, heartbeat test or drive permit is granted by this check. Review [electrical limits](../../hardware/docs/ELECTRONICS.md) and [assembly](../../hardware/docs/ASSEMBLY.md) first. The design is not power-qualified. Do not energise an unverified build, backfeed a Pi supply, or connect/disconnect motor leads under power. Require independent electrical qualification, a current-limited fixture, physical cutoff in reach, no competing controllers, and an operator at the stand. Opening USB can reset a controller. Verify the actual board, switch, firmware and cable against the pairing. If any condition is unknown, stop. No service opens a motor port automatically.
+
+Use an interactive unprivileged terminal in `~/tidybot/software/robot` on the Pi, **one fixture at a time**. Close the setup guide and any tests or permits first. The terminal requires a separate typed acknowledgement per sample. The code never sets a motor ID, EEPROM, torque, target or speed. Factory duplicates or unknown configurations must be addressed individually with the manufacturer's isolated setup process before joining a bus.
+
+| Isolated fixture | One-shot command | What is checked |
+|---|---|---|
+| Supported arm, wheels electrically isolated, lower board Type_C1 / SW1 USB, each motor independently verified with torque off | `python3 -I motor_feedback.py arm` | Direct 1 Mbaud STS3215, model 777, baud index 0, position mode, ID 1 shoulder lift, 2 elbow, 3 wrist bend, 4 wrist turn, 5 gripper. Two stationary readings across all five; store the second set of raw ticks only on success. Not encoder zeros. |
+| Arm isolated, **only left wheel** connected to upper board, raised and secured, speed mode independently verified | `python3 -I motor_feedback.py left` | ESP32-USB 115200, volatile DDSM210 selection, single-hub query, ID 1, no reported fault, zero speed, temperature below 50 °C. |
+| After full power isolation, **only right wheel** connected, same stand conditions | `python3 -I motor_feedback.py right` | As above, ID 2. Never issue the identity query with both wheels connected. |
+
+Left/right are from the robot's perspective facing forward. Studio shows the last check, not live motor telemetry. After a change repeat the affected check. For the arm register definitions see the [STS table](https://github.com/huggingface/lerobot/blob/v0.4.3/src/lerobot/motors/feetech/tables.py). An unsupported variant, missing reply, torque-on reading, wrong mode, motion or fault means **stop**, not a reason to bypass a check. Direction, joint limits, true zeroes, gripper mapping, wheel scale, stopping and watchdog validation remain separate work.
 
 ## Troubleshooting
 

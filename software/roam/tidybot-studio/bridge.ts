@@ -29,7 +29,8 @@ export function call(
 						if (reply.wifi) return resolve(JSON.stringify(reply.wifi));
 					} else if (reply.version === 1) {
 						// Keep approvals, stand tickets and onboard agent details out of the browser.
-						const { robot, state, host, timestamp, age, front, wrist, depth, ticks, q, calibration } = reply;
+						const { robot, state, host, timestamp, age, front, wrist, depth, ticks, q, calibration, motors } =
+							reply;
 						return resolve(
 							JSON.stringify({
 								robot,
@@ -43,6 +44,7 @@ export function call(
 								ticks,
 								q,
 								calibration,
+								motors,
 								networkLocked: !!(reply.stand || reply.busy),
 							}),
 						);

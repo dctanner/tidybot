@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import motor_setup
 import setup_guide
 
 
@@ -30,6 +31,7 @@ def summary():
         "state": data.get("state"),
         "age_s": data.get("age"),
         "calibration": data.get("calibration"),
+        "motors": data.get("motors"),
         "previews": [k for k in ("front", "wrist", "depth") if data.get(k)],
         "temperature_c": host.get("temperature"),
         "load": host.get("load"),
@@ -49,6 +51,10 @@ def main():
     preview = ops.add_parser("preview")
     preview.add_argument("camera", choices=("front", "wrist"))
     preview.add_argument("action", choices=("start", "stop", "restart"))
+    motors = ops.add_parser("motors")
+    motors.add_argument(
+        "action", choices=("stage", "begin", "removed", "restored", "restart")
+    )
     guide = ops.add_parser("calibrate")
     guide.add_argument(
         "action",
@@ -56,7 +62,23 @@ def main():
     )
     guide.add_argument("value", nargs="?")
     args = parser.parse_args()
-    if args.operation == "calibrate":
+    if args.operation == "motors":
+        before = summary()
+        if (
+            before["busy"]
+            or before["wheel_permit"]
+            or not before.get("motors")
+            or not before.get("calibration")
+            or before["calibration"]["step"] not in ("idle", "safety")
+        ):
+            parser.error(
+                "Pause calibration and finish any tests before identifying cables."
+            )
+        try:
+            motor_setup.command(args.action)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+    elif args.operation == "calibrate":
         if (args.action in ("begin", "check", *setup_guide.MEASURES)) != (
             args.value is not None
         ):
@@ -65,6 +87,8 @@ def main():
             )
         if args.action != "pause":
             before = summary()
+            if (before.get("motors") or {}).get("step") in ("remove", "restore"):
+                parser.error("Finish identifying controller cables first.")
             if (
                 before["busy"]
                 or before["wheel_permit"]

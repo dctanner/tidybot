@@ -276,3 +276,22 @@
 	pointer-events: none;
 	filter: drop-shadow(0 1px 2px #000);
 }
+.checks {
+	margin-top: 16px;
+}
+.checks > div {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 7px 0;
+	border-bottom: 1px solid #344651;
+	font-size: 14px;
+}
+.checks > div span:last-child {
+	color: #b4c2ca;
+}
+.shell summary {
+	color: #90ebd5;
+	cursor: pointer;
+}

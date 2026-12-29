@@ -7,12 +7,14 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import motor_setup
 from setup_guide import preview, report, telemetry
 
 
 def status(feed, runtime):
     # Never mix asynchronous previews with a calibrated/arm observation.
     result = telemetry.state(feed)
+    result["motors"] = motor_setup.report()
     if result["state"] not in ("idle", "stale"):
         return dict(result, calibration=report({}))
     sources = {}
@@ -32,6 +34,7 @@ def status(feed, runtime):
     # Use the oldest included capture for expiry; refresh on either camera.
     return dict(
         host=result["host"],
+        motors=result["motors"],
         calibration=report(sources),
         version=1,
         state="live",
