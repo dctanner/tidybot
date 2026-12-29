@@ -1,6 +1,8 @@
 # Pi agent harness: run and verify
 
-**Pi** is the standalone `@earendil-works/pi-coding-agent` SDK. **Raspberry Pi** is the robot computer. **Pi Roam** hosts the optional Studio interface. The robot has no Roam dependency. The desktop simulator does not need a Raspberry Pi, an SSH tunnel or a hardware service.
+**Setting up a physical robot?** Use the [Raspberry Pi 5 setup guide](../robot/README.md). The recommended operator is a private **Pi Roam SSH session** with OpenAI `gpt-6.3-astra`, alongside Studio. Its tools run with the SSH account’s permissions. The monitoring service does not need a model or a Roam installation. Do not enable the simulation relay or copy provider credentials to the Pi for this setup.
+
+This page covers the **standalone Pi SDK** (`@earendil-works/pi-coding-agent`) used by the desktop simulator and the separate optional onboard inspection path. Its tool restrictions below apply to those SDK sessions, **not** to the native Roam SSH session. Simulation does not require a Raspberry Pi, an SSH tunnel or a hardware service.
 
 ## One harness, different tools
 

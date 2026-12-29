@@ -1,85 +1,237 @@
-# Install TidyBot on a Raspberry Pi 5
+# Set up a physical TidyBot
 
-**First boot: leave actuator power isolated.** This is a commissioning build, not a qualified driver for driving on the floor, moving an arm or cleaning a room. Installing, restarting, connecting and inspecting do not open a serial port. There is no Roam installation on the robot.
+The goal is **two tabs on the Roam computer**: a private **TidyBot Robot** session for prompts and **TidyBot Studio → Physical robot** for cameras and diagnostics. Start on Ethernet. Only remove the cable after checking SSH over Wi-Fi. You don't need a monitor on the Pi, MuJoCo, or an API key on the robot.
 
-This package also contains the [shared Pi agent harness and simulator adapter](../docs/PI_HARNESS.md). `server.mjs` starts only the hardware-facing service, not the simulator. Installing the npm package for simulation does **not** require `install.sh`.
+**Keep actuator power disconnected throughout.** Use a suitable independent Pi supply. Do not backfeed the robot or energise an unverified power assembly. None of these setup steps needs a motor command, a serial connection or a wheel permit. A remote shell has the SSH account's permissions, potentially including `sudo`. Studio's **Motion locked** describes the test supervisor, not an electrical interlock or a sandbox.
 
-## 1. Flash the microSD
+| Where | What you need |
+|---|---|
+| **Desktop** (the computer running Pi Roam, not a phone viewing it) | Linux with systemd user services, Git, OpenSSH, Python 3, mDNS, Node ≥26.15.1 and npm. Use the same OS account for SSH, the tunnel and Roam. Tested with Roam 1.12.0. |
+| **Pi** | Raspberry Pi 5, microSD, Raspberry Pi OS Lite 64-bit (Trixie), Ethernet to the same trusted LAN. Optional: USB 3 Orbbec Gemini 335 and a UVC wrist camera supporting MJPG at 640 × 480. |
+| **Roam** | Owner access to install the plugin and use the desktop's SSH setup. OpenAI access to `gpt-6.3-astra` for prompts. The camera console works without OpenAI. |
 
-On your computer open [Raspberry Pi Imager](https://www.raspberrypi.com/software/). Select **Raspberry Pi 5 → Raspberry Pi OS Lite (64-bit)**. Check the target card's capacity and device carefully; writing erases it. Customize:
+Use two terminals, one local and one SSH. The commands assume a clone at `~/tidybot` on **each** computer, Pi account `robot` and hostname `tidybot-01`. `robot` is also the account in the Wi-Fi socket unit and camera rule. Use a unique `tidybot-…` hostname for each additional robot. Connect only one robot to Studio at a time.
 
-- Hostname `tidybot-01`, user `robot`, unique password. Set locale and time zone. Configure Wi-Fi and country or use Ethernet.
-- Enable SSH with your public key. Keep your private key on the desktop.
-- Write, verify, eject, insert with the Pi off. Power the Pi from an appropriate independent supply for setup, with motor electronics disconnected. Avoid backfeeding the assembled board stack.
+[1. Flash and SSH](#1-prepare-the-sd-card-and-ssh) → [2. Monitor](#2-install-the-monitor) → [3. Cameras](#3-enable-camera-previews) → [4. Wi-Fi helper](#4-install-the-wi-fi-helper) → [5. Studio](#5-connect-studio) → [6. Wireless handoff](#6-switch-to-wi-fi) → [7. Roam session](#7-create-the-remote-operator-session) · [Troubleshooting](#troubleshooting)
 
-Verify the SSH host key on first connection. Use the Pi's address if mDNS isn't available. On the Pi:
+## 1. Prepare the SD card and SSH
+
+**Desktop.** Clone the [repository](https://github.com/dctanner/tidybot) if needed. Create a dedicated key **only if it does not exist**. Never overwrite an existing key. The tunnel starts unattended: use a key available to the desktop user service without a prompt. A passphrase needs an unlocked SSH agent available to that service; protect any unencrypted key as an account credential.
 
 ```sh
-ssh robot@tidybot-01.local
-uname -m                 # aarch64
-sudo apt update
-sudo apt install -y git ca-certificates curl xz-utils python3 python3-serial rsync
-sudo loginctl enable-linger "$USER"   # start the user service at boot without a login
 git clone https://github.com/dctanner/tidybot.git ~/tidybot
-cd ~/tidybot
-git rev-parse HEAD
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_tidybot -C robot@tidybot-01
+cat ~/.ssh/id_ed25519_tidybot.pub
 ```
 
-Use the reviewed revision containing `software/robot`. **Optional local development only:** a GitHub clone does not include unpushed changes. After cloning, from the desktop checkout root run the following to overlay this server and its read-only dependency (review any existing Pi edits first):
+Add this block near the top of `~/.ssh/config` (create the file if absent; **don't replace other hosts**). Use `chmod 600 ~/.ssh/config`. Only the `.pub` line goes to the Pi.
+
+```sshconfig
+Host tidybot-01.local tidybot-01
+    HostName tidybot-01.local
+    User robot
+    IdentityFile ~/.ssh/id_ed25519_tidybot
+    IdentitiesOnly yes
+```
+
+1. In [Raspberry Pi Imager](https://www.raspberrypi.com/software/) choose **Raspberry Pi 5 → Raspberry Pi OS Lite (64-bit)**. Verify the SD card's device and capacity. **Writing erases the selected card.**
+2. Customise hostname `tidybot-01` (no `.local`), user `robot`, a unique local password, locale and time zone. Enable SSH with **public-key authentication only** and paste the full `ssh-ed25519 …` public line. Skip Wi-Fi for now.
+3. Write, verify and safely eject. With the Pi off, insert the card, plug in Ethernet and power on. Allow several minutes for first boot. Confirm the Pi's wired address in the router's DHCP list if discovery is slow.
+4. Run `ssh robot@tidybot-01.local`. Verify the host fingerprint before accepting it. For an independent check run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` at a trusted Pi console if available. Otherwise make first contact on an isolated trusted network and verify the device identity. Stop if the key unexpectedly changes. **Do not disable host-key checks.**
+
+**Pi, in the SSH terminal.** Check that `hostname` is `tidybot-01`, `whoami` is `robot` and `uname -m` is `aarch64`. Check the server settings with `sudo sshd -T | grep -E '^(pubkeyauthentication|passwordauthentication|kbdinteractiveauthentication|permitrootlogin) '`. Expect `pubkeyauthentication yes`, password and keyboard-interactive authentication both `no`, and no root password login. Keep this terminal open. On the **desktop**, check a second connection without an interactive password:
 
 ```sh
-rsync -avR --exclude=node_modules --exclude=__pycache__ --exclude=.env \
-  software/robot/ software/models/astra_amp/astra_amp/telemetry.py \
-  robot@tidybot-01.local:tidybot/
+ssh -o BatchMode=yes -o StrictHostKeyChecking=yes robot@tidybot-01.local 'hostname; uname -m'
 ```
 
-## 2. Install the robot service
+If password login is still enabled, first confirm the key works in the second terminal. On the Pi, use `sudoedit /etc/ssh/sshd_config.d/00-tidybot.conf` to set these lines:
 
-On the Pi as `robot`, **not root**:
+```text
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+```
+
+Run `sudo sshd -t && sudo systemctl reload ssh` and repeat both checks before closing the original connection. Enter any `sudo` password only at a trusted terminal prompt.
+
+## 2. Install the monitor
+
+**Pi.** Install the OS dependencies and enable the user service manager at boot. On an image already containing `~/tidybot`, skip the clone. Check that both clones have the same reviewed revision (`git -C ~/tidybot rev-parse HEAD`). Keep the **whole** checkout: the service imports Python modules from `software/models/astra_amp`, but it doesn't install the simulator.
+
+```sh
+sudo apt update
+sudo apt install -y git ca-certificates curl xz-utils python3 python3-serial python3-venv \
+  python3-dbus usbutils libusb-1.0-0 libgomp1 v4l-utils iw network-manager raspi-config avahi-daemon tzdata
+sudo loginctl enable-linger robot
+git clone https://github.com/dctanner/tidybot.git ~/tidybot
+cd ~/tidybot/software/robot
+./node-arm64.sh
+export PATH="$HOME/.local/opt/tidybot-node/bin:$PATH"
+./install.sh
+python3 -I robotctl.py status
+```
+
+If you reconnect later, repeat the `export PATH` line before using `node`, `npm` or `./install.sh`. Run both scripts **without sudo**. `node-arm64.sh` verifies the official Node 24 ARM64 download against Node's checksum list. `install.sh` installs locked dependencies, runs offline tests, enables `tidybot.service` and checks its private socket. It does not install any motor service. Leave `PI_MODEL` unset and do not create `robot.env` for this setup.
+
+**Checkpoint:** `systemctl --user is-active tidybot.service` prints `active`. Expect `model: not configured`, `no wheel permit`, and an `idle` sensor feed until a producer starts. This is correct: the OpenAI session is configured in step 7, not in this service.
+
+## 3. Enable camera previews
+
+**Pi — optional.** Skip this step for inventory only. Plug the Gemini into a USB 3 port. Use `lsusb -t` to check its link (`5000M` on our Pi). The wrist camera may use USB 2. Identify the cameras before granting access:
 
 ```sh
 cd ~/tidybot/software/robot
-./node-arm64.sh   # optional if Node >=22.19 and npm are already available
-export PATH="$HOME/.local/opt/tidybot-node/bin:$PATH"
-./install.sh
-systemctl --user is-active tidybot.service
-journalctl --user -u tidybot.service -n 20 --no-pager
+lsusb -d 2bc5:0800
+grep -H 'Gemini 335' /sys/bus/usb/devices/*/product
+ls -l /dev/v4l/by-id/
+id -nG
 ```
 
-`node-arm64.sh` downloads Node 24 for Linux ARM64 and verifies the archive against Node's HTTPS checksum list. The install script uses the lockfile, runs offline tests, installs a user unit, checks the local socket with `node check.mjs` after startup and runs `server.mjs` in `~/tidybot/software/robot`. It neither installs desktop simulation dependencies nor adds a motor service. Expect a `monitor only` log and a private `~/.local/state/tidybot/server.sock`, not a TCP port. Reboot with actuators disconnected and check `is-active` again. To stop and disable: `systemctl --user disable --now tidybot.service`. To update, review changes, check out the intended revision on the Pi and rerun `./install.sh` with Node on PATH.
+If `grep` shows `/sys/bus/usb/devices/2-1/product`, read `cat /sys/bus/usb/devices/2-1/serial` (substitute the actual device directory). For the wrist, choose the **other** camera's `…-video-index0` symlink, not one of the Gemini's nodes or a changing `/dev/videoN` number. The `robot` user needs the `video` group; if missing, run `sudo usermod -aG video robot` and reboot before continuing.
 
-## 3. Connect Studio
-
-On the **computer running Roam**, install the folder `software/roam/tidybot-studio` via Plugins if it isn't installed. Then, from the checkout root:
+Install the preview dependencies in a dedicated Pi virtual environment, not in the OS Python or the desktop simulator environment. The versions below were used with Python 3.13 on Trixie:
 
 ```sh
-software/robot/connect.sh robot@tidybot-01.local
+python3 -m venv ~/.local/cameras
+~/.local/cameras/bin/pip install --only-binary=:all: \
+  pyorbbecsdk2==2.1.4 numpy==2.6.0 opencv-python-headless==5.1.0.95 pillow==13.0.0
 ```
 
-Leave this SSH process running. It forwards one private Unix socket, not a LAN port. Requires OpenSSH stream-local forwarding. Only use a trusted dedicated account on both ends: any process running as either account can access its socket. One robot at a time. Close the tunnel with Ctrl-C before switching. Open **Home → TidyBot Studio → Physical robot** as a Roam owner. Confirm the expected host, inventory and **Motion locked**. An offline console means check the tunnel, socket and service; don't change permissions to make the socket public.
+Check the imports with `~/.local/cameras/bin/python -I -c 'import cv2, numpy, pyorbbecsdk'`. If a wheel is unavailable check `uname -m` and `python3 --version`; do not install the desktop x86 SDK.
 
-The server reads host inventory and `~/.local/state/tidybot/robot.json` through Studio's `telemetry.py`. This works without a sensor producer; frames and joint values require a separate validated producer, not started by this installer. Keep clocks synchronized. Treat a missing image as unavailable, not evidence of a clear area. Camera SDK installation and the desktop USB watcher on ARM64 are **not validated** by this procedure.
+**Bind only your camera.** For a Gemini 335 with USB ID `2bc5:0800`, use `sudoedit /etc/udev/rules.d/91-tidybot-camera.rules`. Put the following on **one line**, replacing `SERIAL` with the value above. Do not grant access to every USB device.
 
-## 4. Enable the standalone Pi agent (optional; paid inference)
+```text
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2bc5", ATTR{idProduct}=="0800", ATTR{serial}=="SERIAL", OWNER="robot", MODE="0600"
+```
 
-On the Pi, put credentials only in the service account's private file. Do not put them in Git, Roam chat, shell history or the SD image.
+Run `sudo udevadm control --reload-rules`, then unplug and reconnect **only the Gemini**. Edit `~/.config/tidybot/cameras.env` as `robot`. Replace `SERIAL` again and use the exact wrist path from `ls`:
+
+```text
+GEMINI_SERIAL=SERIAL
+WRIST_CAMERA=/dev/v4l/by-id/REPLACE_WITH_WRIST_ALIAS-video-index0
+```
+
+Start the two independent services. With only one camera, install the same template but enable just the corresponding instance.
 
 ```sh
+cd ~/tidybot/software/robot
+chmod 600 ~/.config/tidybot/cameras.env
+install -m 600 tidybot-camera@.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now tidybot-camera@front.service tidybot-camera@wrist.service
+# Allow a few seconds for warm-up, then check:
+python3 -I robotctl.py status
+```
+
+**Checkpoint:** `state` is `live`, `previews` includes `front`, `wrist` and, when available, `depth`. `measured_joints_rad` and `ticks` can be `null`. The service does not read the servo bus. A live `~/.local/state/tidybot/robot.json` from a separate producer takes priority; it is never combined with asynchronous camera previews.
+
+These are **640 × 480 previews**, not calibration or control frames. The Gemini uses passive stereo with its projector off. Active depth caused USB disconnects on our setup; do not raise USB current limits to compensate. Black depth pixels are unknown, not clear space. Capture continues with Studio closed, including after reboot. Only the latest previews are kept in private runtime files. See [stopping services](#maintenance) before using any other camera tool.
+
+## 4. Install the Wi-Fi helper
+
+**Pi — optional.** Skip steps 4 and 6 to stay wired. Requires NetworkManager with `eth0` and `wlan0`. `nmcli device` should show Ethernet connected. Wi-Fi may be unavailable until a country is selected. The helper runs as root on demand; review [wifi.py](wifi.py) and both unit files before installing. The monitor remains unprivileged. Only the `robot` account and root can access `/run/tidybot-wifi.sock`.
+
+```sh
+cd ~/tidybot/software/robot
+sudo install -d -m 755 /usr/local/lib/tidybot
+sudo install -o root -g root -m 644 wifi.py /usr/local/lib/tidybot/
+sudo install -m 644 tidybot-wifi.socket tidybot-wifi@.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now tidybot-wifi.socket
+systemctl is-active tidybot-wifi.socket
+```
+
+Expect `active` for the **socket**. There is no permanently running Wi-Fi process. Keep Ethernet connected.
+
+## 5. Connect Studio
+
+**Desktop.** [Install Pi Roam and the Studio plugin](../roam/tidybot-studio/README.md#install-on-the-roam-computer) as the same user who passed the SSH check. Confirm `pi-roam status` works. Install the reconnecting tunnel below. Stop any foreground `connect.sh` first. Use only one tunnel. The `printf` command sets the current target; check the file first if this computer already controls another Pi.
+
+```sh
+cd ~/tidybot/software/robot
 umask 077
-touch ~/.config/tidybot/robot.env
-chmod 600 ~/.config/tidybot/robot.env
-nano ~/.config/tidybot/robot.env
-# Example contents, with a real provider key and model supported by your account:
-# PI_MODEL=openai/gpt-4.1-mini
-# OPENAI_API_KEY=...
-systemctl --user restart tidybot.service
+mkdir -p ~/.config/tidybot ~/.local/bin ~/.config/systemd/user
+printf '%s\n' robot@tidybot-01.local > ~/.config/tidybot/tunnel-target
+install -m 700 connect.sh ~/.local/bin/tidybot-connect
+install -m 600 tidybot-tunnel.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now tidybot-tunnel.service
+systemctl --user status tidybot-tunnel.service --no-pager
 ```
 
-Use actual `KEY=value` lines without `#`. **Inspect robot** starts an in-memory `@earendil-works/pi-coding-agent` SDK session on the Pi using the explicit provider/model. The provider receives the fixed request and compact numeric observations (including joint values when present), not images. No shell, arbitrary code, file tools, Pi extensions, Roam agent or model credentials in the browser. There is no automatic model request, provider fallback or motion on model failure. Test with motor power disconnected first. Monitor-only mode needs no keys.
+The user service reconnects while the desktop user manager runs. For a headless desktop that must keep forwarding after logout, enable lingering on the **desktop** too (`sudo loginctl enable-linger "$USER"`). It forwards `~/.local/state/tidybot/roam.sock` to the Pi's `~/.local/state/tidybot/server.sock`, not a TCP port. A process running as either user can access its socket. For one-off wired testing **instead**, run `./connect.sh robot@tidybot-01.local` in the foreground and leave it open. The Wi-Fi address check needs the `tunnel-target` file above.
 
-## 5. Separate experimental test stand only
+**Checkpoint:** As an owner, open **Home → TidyBot Studio → Physical robot**. Check the hostname, **Motion locked**, temperature and serial adapter count. With both cameras enabled, look for **2 / 2 camera feeds**, advancing images, and **Show depth**. Multiple video nodes do not mean multiple cameras. No model request is needed. To add the 3D view, start the optional [Studio workspace](../roam/tidybot-studio/README.md#open-the-full-workspace) on the desktop and select **Raspberry Pi**. Without measured joints the pose is a reference only.
 
-`commission.py` is opt-in hardware bring-up, **not for an assembled robot on the floor**. It is not installed as a service. It implements one short positive command to one isolated DDSM210 via the separate Waveshare DDSM Driver HAT (A). No torque commands to the arm, ID writes, changes of motor mode, simultaneous wheels, auto-repeat or autonomous drive. See `hardware/docs/ASSEMBLY.md`, `hardware/docs/ELECTRONICS.md` and the [Waveshare command documentation](https://www.waveshare.com/wiki/DDSM_Driver_HAT_(A)).
+## 6. Switch to Wi-Fi
+
+**Roam browser.** Use HTTPS or localhost. Keep the robot on Ethernet, with no wheel permit or active test. Have the Ethernet cable handy for recovery.
+
+1. Under **Physical robot → Network → Set up Wi-Fi**, select the country where the robot is operating. For the UK choose **United Kingdom (GB)**. Click **Apply country & scan**. This sets the Pi's regulatory country and enables its radio.
+2. Pick a visible network, choose **WPA2 Personal** or **WPA3 Personal**, enter the password (8–63 bytes) and click **Connect Wi-Fi**. Use the password field, never agent chat. Studio encrypts the password for the Pi; NetworkManager saves the profile after association and DHCP succeed.
+3. Note the new wireless IPv4 address. Wait for **SSH verified at the Wi-Fi address**. Use **Check connection** to retry. The desktop checks the enrolled SSH host key at the wireless address while Ethernet is still available. It needs a reachable private IPv4 address and the hostname pattern `robot@tidybot-….local`.
+4. Unplug Ethernet. The old SSH terminal may drop. Allow the tunnel to reconnect and `.local` to update. In a **new desktop terminal**, verify the actual wireless path:
+
+```sh
+ssh robot@tidybot-01.local 'ip -4 -o addr show scope global; cd ~/tidybot/software/robot && python3 -I robotctl.py status'
+```
+
+**Checkpoint:** `wlan0` has the lease, Ethernet is disconnected, and Studio is receiving fresh images again. The pre-unplug check alone cannot prove this. If it fails, reconnect Ethernet and see [troubleshooting](#troubleshooting). Setup deliberately requires Ethernet for subsequent network changes too.
+
+## 7. Create the remote operator session
+
+**Pi Roam on the desktop.** This is a separate SSH connection, not the Studio tunnel. A working camera view does not prove that Roam has an SSH host or a model provider.
+
+1. Create or open a **TidyBot** project restricted to trusted operators. In the project's **Settings → New → Machines → SSH host**, use these settings:
+
+   | Field | Value |
+   |---|---|
+   | Host | `tidybot-01.local` (not the changing DHCP address) |
+   | Port / User | `22` / `robot` |
+   | How Pi signs in | **This machine's SSH setup** (owner only), not **Pi's key** |
+   | Identity file | Leave blank to use step 1's SSH config, or enter the absolute private key **path on the desktop**, not its contents. |
+
+2. Click **Test connection**. Compare the fingerprint with the host key verified in step 1, then **Trust this key** only if it matches. Wait for sign-in **and** the Pi-on-host step to pass, then save. Roam automatically deploys its small `pi-env` helper. Do not install a second Roam server on the Pi. For `linux-arm64` errors see the [matching daemon fix](../roam/tidybot-studio/README.md#missing-linux-arm64-daemon).
+3. In project Settings, use an existing authorised **OpenAI** provider or **New → Model provider → OpenAI** and sign in. Confirm the account offers `gpt-6.3-astra`. If unavailable, resolve access rather than substituting another model. Do not put credentials on the Pi, in chat, in the repo or on the SD card.
+4. Start a **private** session (sharing off) in that project. In the folder picker select **robot@tidybot-01.local**, not **This device**, then `/home/robot/tidybot/software/robot`. Choose OpenAI **`gpt-6.3-astra`**, thinking **High**, and name the session **TidyBot Robot**. Check the header before sending. No simulation `turn` tool, local model or second inference service is required.
+5. Open **TidyBot Studio** in a second tab alongside the session. Try this first prompt (uses OpenAI quota):
+
+   > Run `python3 -I robotctl.py status` and report the hostname, fresh camera previews and missing measurements. Do not open any device ports, change settings or move anything.
+
+Compare the reply with Studio. The [operator command](robotctl.py) reports status without images or approval tokens. On explicit request it can restart an individual preview (`python3 -I robotctl.py preview wrist restart`). Neither [the operator instructions](AGENTS.md) nor this command restricts the SSH account's shell privileges. The Roam session uses OpenAI for prompts; the monitor and cameras can keep working without inference. The optional onboard SDK path is separate and rejects models other than `openai/gpt-6.3-astra`.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| `.local` won't resolve | Confirm the lease in the router, `avahi-daemon` on the Pi and mDNS on the desktop. On Debian/Ubuntu check `libnss-mdns` and `getent hosts tidybot-01.local`. Avoid isolated guest networks. After reflashing, independently verify the new host key before replacing the old trust entry. |
+| `Permission denied (publickey)` but the host key matches | Host identity and login are separate. Repeat the desktop `BatchMode` check. If it passes, edit the Roam SSH host → **How Pi signs in → Replace key → This machine's SSH setup**, then test and save. **Pi's key** generates a different login key. Never paste the private key into chat. |
+| `Pi can't run on this host's system (linux-arm64)` | SSH succeeded. The Roam **desktop installation** lacks a matching ARM64 helper. [Repair that installation](../roam/tidybot-studio/README.md#missing-linux-arm64-daemon), then retest. |
+| Studio offline | Desktop: `journalctl --user -u tidybot-tunnel.service -n 30 --no-pager`. Pi: `systemctl --user status tidybot.service` and `~/.local/bin/tidybot-node check.mjs` from `~/tidybot/software/robot`. Check user lingering, key availability and clocks. A socket file or a briefly active tunnel unit alone does not prove the Pi is online. Don't expose the socket on the LAN. |
+| Cameras listed but blank | On the Pi check `systemctl --user status tidybot-camera@front.service tidybot-camera@wrist.service`. After a cold boot, allow time for USB enumeration and clock sync (`timedatectl status`). For logs use `sudo journalctl -b _SYSTEMD_USER_UNIT=tidybot-camera@wrist.service -n 20` (or `front`). Check the serial, UVC alias, udev rule and group membership; close competing watchers. USB inventory alone does not start capture. Check cabling and power if `journalctl -k` shows USB disconnects. |
+| Wi-Fi unavailable or unverified | Keep Ethernet connected. Check `nmcli device`, `/usr/sbin/iw reg get`, `systemctl status tidybot-wifi.socket`, the desktop `tunnel-target` and that the browser uses HTTPS or localhost. Check network isolation and the Wi-Fi lease. Don't force a route or disconnect Ethernet remotely. |
+| Python fails importing `operator` or `collections` | Early development copies had `software/robot/operator.py`, shadowing Python's standard library. Review and move any leftover copy outside this directory before installing. The command is now `robotctl.py`. |
+
+## Maintenance
+
+Reboot the Pi once with actuator power isolated and repeat the status and Studio checks. Confirm `loginctl show-user robot -p Linger` reports `Linger=yes`. After a restart the desktop tunnel needs the desktop user manager; the optional full workspace needs its own process.
+
+To update, review local changes and align both checkouts at the same revision. On the Pi repeat step 2's `export PATH` and `./install.sh`. Reinstall any changed camera, Wi-Fi or tunnel unit/helper **on its own machine**; `git pull` alone does not update installed copies. Restart the affected service. Apply plugin changes on the Roam computer with `pi-roam apply`.
+
+To stop capture and disable its automatic startup on the **Pi**, run `systemctl --user disable --now tidybot-camera@front.service tidybot-camera@wrist.service`. To disable network setup use `sudo systemctl disable --now tidybot-wifi.socket` (does not forget saved networks). To disable the monitor use `systemctl --user disable --now tidybot.service`. On the **desktop**, `systemctl --user disable --now tidybot-tunnel.service` stops forwarding. None of these is an emergency motor cutoff.
+
+---
+
+## Appendix: experimental test stand only
+
+**Not a setup step.** The instructions above leave **Ask Pi to plan test** disabled. The procedure below describes a separate lab configuration with an independently authorised onboard SDK session. The native Roam operator cannot supply that session or replace the local supervisor. Do not copy provider credentials onto the Pi or change the operating setup to try this.
+
+`commission.py` is opt-in hardware bring-up, **not for an assembled robot on the floor**. It is not installed as a service. It implements one short positive command to one isolated DDSM210 via the separate Waveshare DDSM Driver HAT (A). No torque commands to the arm, ID writes, changes of motor mode, simultaneous wheels, auto-repeat or autonomous drive. See [assembly](../../hardware/docs/ASSEMBLY.md), [electronics](../../hardware/docs/ELECTRONICS.md) and the [Waveshare command documentation](https://www.waveshare.com/wiki/DDSM_Driver_HAT_(A)).
 
 **Do not proceed without independent physical checks.** Confirm the actual controller and firmware, 115200 ESP32-USB setting, unique serial alias, previously verified speed mode (not position/current), hub ID, independent current limit, safe support, tested power cutoff and verified board heartbeat stopping on host loss. The protocol does not prove speed mode or physical isolation. Disable competing interfaces/control clients. Power down before any wiring changes. Keep the arm isolated and physically disconnect the second hub; ID queries are for one connected motor only. Secure the chassis with the wheel free of the ground and keep everyone clear. Have a local operator at the physical disconnect. Software stop, short commands and zero feedback are not a safety system. If any property is unknown, stay in monitor mode.
 

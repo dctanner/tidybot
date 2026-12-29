@@ -6,7 +6,7 @@
 
 TidyBot is a small Raspberry Pi robot designed to pick up toys and put them away. You can try a pickup on your computer before buying a single part.
 
-[Pi agent and Roam](#pi-agent-and-roam) · [Run a simulation](#run-tidybot-in-studio) · [Navigate a playroom](#navigate-a-playroom) · [Plan your build](#plan-your-build) · [How the brain works](#how-the-tidybot-brain-works) · [Future TODOs](#future-todos)
+[Set up a physical robot](#pi-agent-and-roam) · [Run a simulation](#run-tidybot-in-studio) · [Navigate a playroom](#navigate-a-playroom) · [Plan your build](#plan-your-build) · [How the brain works](#how-the-tidybot-brain-works) · [Future TODOs](#future-todos)
 
 **Commissioning status:** Simulated pick-and-place works with the Pi agent. The Raspberry Pi service starts with monitoring only. A separate experimental test is limited to one isolated, raised wheel. Physical driving, arm motion and autonomous cleanup are not qualified.
 
@@ -19,15 +19,22 @@ git clone https://github.com/dctanner/tidybot.git
 cd tidybot
 ```
 
-Start either app from the `tidybot` folder. Leave its terminal open while you use the app in your browser. Press **Ctrl+C** to stop it.
+For the offline demo, skip to [Run TidyBot in Studio](#run-tidybot-in-studio). For a physical robot, start here.
 
 ## Pi agent and Roam
 
-TidyBot uses the **standalone Pi agent SDK** on the robot and in live simulation. Pi Roam is the optional operator interface, not the robot runtime.
+**[Set up a Raspberry Pi 5 from a blank SD card →](software/robot/README.md)** Start on Ethernet with motor power disconnected. The guide uses a Linux computer running Pi Roam and a headless Pi running Raspberry Pi OS Lite 64-bit. No display on the robot is needed.
 
-- **On the robot:** [Flash Raspberry Pi OS Lite, clone TidyBot and install the service](software/robot/README.md). Start with actuator power disconnected.
-- **On the desktop:** [Install TidyBot Studio in Roam](software/roam/tidybot-studio/README.md). Select **Physical robot** for telemetry over SSH or **Simulation** for a published MuJoCo trial. They never switch automatically. Choose [**Studio workspace**](software/roam/tidybot-studio/README.md#open-the-full-workspace) for the full 3D debugger, run history, playroom maps, USB diagnostics and calibration tools.
-- **To try the agent:** [Run a live OpenAI smoke check and scored pickup](software/docs/PI_HARNESS.md). Two ElRobot CAD trials on the same development seed passed on the first attempt and replayed with zero joint error. These are simulations, not hardware validation. The scripted demo below needs no provider.
+When you're done, open these side by side:
+
+| Roam tab | What to do there |
+|---|---|
+| **TidyBot Robot** | Prompt OpenAI `gpt-6.3-astra` in a private [remote SSH session](software/robot/README.md#7-create-the-remote-operator-session). Its tools run in `/home/robot/tidybot/software/robot`. The model credentials stay on the Roam computer. |
+| **TidyBot Studio → Physical robot** | Check live front and wrist images, toggle depth, see host health and [switch to Wi-Fi](software/robot/README.md#6-switch-to-wi-fi). The monitor works without a model. |
+
+The [setup guide](software/robot/README.md) covers [SSH keys and flashing](software/robot/README.md#1-prepare-the-sd-card-and-ssh), [camera binding](software/robot/README.md#3-enable-camera-previews), the [reconnecting Studio tunnel](software/robot/README.md#5-connect-studio) and [troubleshooting](software/robot/README.md#troubleshooting). Neither tab requires running the simulator. For the full 3D debugger, run history and calibration pages, add the optional [Studio workspace](software/roam/tidybot-studio/README.md#open-the-full-workspace).
+
+**Simulation is separate.** To try Astra on a simulated pickup, follow the [Pi SDK harness guide](software/docs/PI_HARNESS.md). Two ElRobot CAD trials on the same development seed passed on the first attempt and replayed with zero joint error. These are simulations, not hardware validation.
 
 ## Run TidyBot in Studio
 
@@ -117,7 +124,7 @@ The front camera measures distance. The wrist camera gives a close-up as the fin
 
 ## How the TidyBot brain works
 
-**A planner proposes a move. A separate controller on your computer decides whether to run it.** The demo uses a script. In an optional live Pi session, a cloud AI model called Astra receives camera images and measurements and writes a short Python program for the next move. That program runs in isolation and can only propose movements, not control motors.
+**A planner proposes a move. A separate controller on your computer decides whether to run it.** The demo uses a script. In an optional live **simulation** session, a cloud AI model called Astra receives camera images and measurements and writes a short Python program for the next move. That program runs in isolation and can only propose movements, not control motors.
 
 ![Observe the cube and tray, propose a short move, check its path and joint limits, then move in simulation and observe again. A failed check blocks the move.](docs/img/brain.svg)
 
