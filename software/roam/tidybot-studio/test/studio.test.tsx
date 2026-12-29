@@ -28,7 +28,14 @@ import { Aim, type Calibration, Guide, order } from "../guide.tsx";
 const calibration: Calibration = {
 	step: "idle",
 	part: null,
-	parts: { cables: "missing", arm: "missing", front: "missing", wrist: "missing" },
+	parts: {
+		cables: "missing",
+		arm: "missing",
+		front: "missing",
+		wrist: "missing",
+		powered: "pending",
+		qualification: "pending",
+	},
 	needs: ["cables", "arm", "front", "wrist"],
 	count: 0,
 	total: 13,
@@ -109,4 +116,24 @@ it("places cable identification in the main guide before arm measurements", asyn
 	page.screen.getByRole("img", { name: /Lower board/ });
 	page.screen.getByText(/Shut down/);
 	assert.equal(page.screen.queryByText(/Line up the elbow/), null);
+});
+
+it("shows powered verification as a technician stage, not a motor control or a pass", async () => {
+	const page = await componentPage({ as: "owner" });
+	page.render(
+		<Guide
+			locked={false}
+			guide={{
+				...calibration,
+				part: "powered",
+				step: "stand",
+				stand: { stage: "right", verified: ["arm", "left"], prompt: "Only the right wheel." },
+			}}
+		/>,
+	);
+	await page.screen.findByText("Verify the right wheel");
+	assert.equal(page.screen.getAllByText("Verified").length, 2);
+	page.screen.getByText(/A chat reply cannot pass/);
+	assert.equal(page.screen.queryByRole("button"), null);
+	assert.equal(page.screen.queryByText("Qualification review recorded"), null);
 });

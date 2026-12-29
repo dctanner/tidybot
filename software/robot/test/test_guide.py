@@ -37,7 +37,10 @@ class FirstUse(unittest.TestCase):
                 self.devices.return_value = {"usbA": 1, "usbB": 2}
                 if staged:
                     motors.command("stage")
-                self.assertEqual(guide.report({})["needs"], list(guide.PARTS))
+                self.assertEqual(
+                    guide.report({})["needs"],
+                    [*guide.PARTS, "powered", "qualification"],
+                )
                 guide.command("begin", "needed")
                 self.assertEqual(guide.report({})["part"], "cables")
                 self.assertEqual(guide.report({})["step"], "safety")
@@ -100,7 +103,9 @@ class FirstUse(unittest.TestCase):
                 guide.finish(state, source=name * 2)
         self.assertEqual(guide.report({})["parts"]["front"], "offline")
         sources = {"front": "frontfront", "wrist": "other"}
-        self.assertEqual(guide.report(sources)["needs"], ["wrist"])
+        self.assertEqual(
+            guide.report(sources)["needs"], ["wrist", "powered", "qualification"]
+        )
         guide.command("begin", "wrist")
         self.assertEqual(guide.report(sources)["parts"]["arm"], "measured")
         self.assertEqual(guide.report(sources)["parts"]["front"], "fitted")

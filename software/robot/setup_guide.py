@@ -13,6 +13,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import motor_setup
+import qualification
 from setup_store import checksum, read_record, telemetry
 
 FILE = telemetry.STATE_DIR / "first-use.json"
@@ -151,20 +152,47 @@ def describe(state, sources, motors=None):
             parts[part] = "fitted"
     current = step(state, motors)
     prompt = PROMPTS.get(current, "")
-    if current in ("remove", "restore") or todo and todo[0] == "cables" and motors["step"] in ("error", "mismatch"):
+    if (
+        current in ("remove", "restore")
+        or todo
+        and todo[0] == "cables"
+        and motors["step"] in ("error", "mismatch")
+    ):
         prompt = motors["prompt"]
+    # Derive the final two stages from live prerequisites and persisted stand
+    # evidence. Old first-use queues also flow into them without a migration.
+    needs = [
+        p for p in PARTS if parts[p] in ("missing", "changed", "pending", "recheck")
+    ]
+    part = todo[0] if todo else None
+    stand = None
+    powered = review = "pending"
+    if not todo and not needs and "offline" not in parts.values():
+        stand = qualification.progress(saved["arm"])
+        phase = stand["stage"]
+        if phase in ("review", "reviewed"):
+            powered = "verified"
+        if phase == "reviewed":
+            review = "reviewed"
+        else:
+            current = "stand"
+            part = "qualification" if phase == "review" else "powered"
+            prompt = stand["prompt"]
+    parts.update(powered=powered, qualification=review)
+    needs.extend(p for p in ("powered", "qualification") if parts[p] == "pending")
     return {
         "parts": parts,
-        "part": todo[0] if todo else None,
+        "stand": stand,
+        "part": part,
         "step": current,
         "prompt": prompt,
         "count": len(work.get("samples", [])),
         "total": 1 if state.get("checking") else VIEWS,
         "hint": state.get("hint", "") if current != "safety" else "",
-        "needs": [
-            p for p in PARTS if parts[p] in ("missing", "changed", "pending", "recheck")
-        ],
-        "paused": state.get("paused", False),
+        "needs": needs,
+        "paused": state.get("stand_paused", False)
+        if current == "stand"
+        else state.get("paused", False),
     }
 
 
@@ -226,7 +254,11 @@ def update(state, action, arg=None):
             raise ValueError("Choose a previously fitted front or wrist camera.")
         if arg == "needed":
             sources = {p: preview(p).get("source") for p in ("front", "wrist")}
-            todo = describe(state, sources)["needs"]
+            status = describe(state, sources)
+            todo = [part for part in status["needs"] if part in PARTS]
+            if status["step"] == "stand":
+                state["stand_paused"] = False
+                return
             if not todo:
                 raise ValueError("Nothing missing. Choose which part to redo.")
         elif arg in (*PARTS, "all"):
@@ -249,6 +281,9 @@ def update(state, action, arg=None):
             hint="",
             paused=False,
         )
+    elif action in ("pause", "resume") and current == "idle":
+        # The stand has no chat-driven advance or sign-off action.
+        state["stand_paused"] = action == "pause"
     elif action == "pause" and current != "idle":
         state.update(confirmed=0, run=None, paused=True, hint="")
     elif action == "safe" and current == "safety" and state["todo"][0] == "cables":
@@ -299,6 +334,8 @@ def update(state, action, arg=None):
 
 def command(action, arg):
     with edit() as state:
+        if action not in ("pause", "resume") and motor_setup.check_in_progress():
+            raise ValueError("Wait for the technician to finish and isolate power.")
         update(state, action, arg)
         run = state.get("run")
     if action == "scan":

@@ -1,12 +1,36 @@
 import { Boards } from "./motors.tsx";
 import css from "./studio.module.css";
 
-const names = { cables: "USB cables", arm: "Arm", front: "Front camera", wrist: "Hand camera" };
+const names = {
+	cables: "USB cables",
+	arm: "Arm",
+	front: "Front camera",
+	wrist: "Hand camera",
+	powered: "Powered checks",
+	qualification: "Qualification",
+};
 type Part = keyof typeof names;
 export type Calibration = {
-	step: "remove" | "restore" | "idle" | "safety" | "reach" | "rise" | "gap" | "paper" | "scanning" | "error";
-	parts: Record<Part, "paired" | "missing" | "changed" | "recheck" | "offline" | "pending" | "measured" | "fitted">;
+	step: "stand" | "remove" | "restore" | "idle" | "safety" | "reach" | "rise" | "gap" | "paper" | "scanning" | "error";
+	parts: Record<
+		Part,
+		| "verified"
+		| "reviewed"
+		| "paired"
+		| "missing"
+		| "changed"
+		| "recheck"
+		| "offline"
+		| "pending"
+		| "measured"
+		| "fitted"
+	>;
 	part: Part | null;
+	stand?: {
+		stage: "electrical" | "arm" | "left" | "right" | "hold" | "sampling" | "review" | "reviewed";
+		verified: ("arm" | "left" | "right")[];
+		prompt: string;
+	} | null;
 	needs: Part[];
 	count: number;
 	total: number;
@@ -123,6 +147,53 @@ function Arm({ step }: { step: Calibration["step"] }) {
 	);
 }
 
+function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; paused: boolean }) {
+	const headings = {
+		electrical: "Review the electrical supply and stand",
+		arm: "Verify the arm",
+		left: "Verify the left wheel",
+		right: "Verify the right wheel",
+		hold: "Checks on hold",
+		sampling: "Stand check in progress",
+		review: "Review qualification reports",
+		reviewed: "Qualification recorded",
+	};
+	return (
+		<div aria-live="polite">
+			<small>QUALIFIED TECHNICIAN ONLY</small>
+			<h2>{paused ? "Guide paused" : headings[stand.stage]}</h2>
+			<p>{stand.prompt}</p>
+			<div className={css.checks}>
+				{(
+					[
+						["arm", "Five arm motors"],
+						["left", "Left wheel"],
+						["right", "Right wheel"],
+					] as const
+				).map(([key, name]) => (
+					<div key={key}>
+						<span>{name}</span>
+						<span>{stand.verified.includes(key) ? "Verified" : stand.stage === key ? "Next" : "Pending"}</span>
+					</div>
+				))}
+			</div>
+			{stand.stage === "review" && (
+				<ul>
+					<li>Arm directions, zero points, safe travel and finger opening</li>
+					<li>Wheel directions, distance, braking and stability</li>
+					<li>Emergency cutoff and automatic stop if control is lost</li>
+				</ul>
+			)}
+			<p>
+				{paused
+					? "Pausing the guide does not cut power. Return to chat to resume."
+					: "Studio updates from the technician’s stand checks. A chat reply cannot pass this step."}
+			</p>
+			<strong>Keep clear of the robot. Never rely on chat to stop a motor.</strong>
+		</div>
+	);
+}
+
 const titles = {
 	remove: "Identify the arm cable",
 	restore: "Reconnect the arm cable",
@@ -160,40 +231,47 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 		<section className={css.guide} aria-label="Calibration guide">
 			<small>FIRST USE / {g.part ? names[g.part].toUpperCase() : "CALIBRATION"}</small>
 			<div className={css.steps}>
-				{(["cables", "arm", "front", "wrist"] as const).map((p) => (
+				{(["cables", "arm", "front", "wrist", "powered", "qualification"] as const).map((p) => (
 					<span key={p} aria-current={g.part === p ? "step" : undefined}>
 						{names[p]}
 						<b>{g.parts[p]}</b>
 					</span>
 				))}
 			</div>
-			{g.step === "idle" ? (
+			{g.step === "stand" ? (
+				g.stand && <Stand stand={g.stand} paused={g.paused} />
+			) : g.step === "idle" ? (
 				<>
 					{g.hint && <output className={css.hint}>{g.hint}</output>}
-					<h2>
-						{wiringIssue
-							? "Check the USB cables"
-							: changed
-								? g.parts[changed] === "changed"
-									? "Camera changed"
-									: "Check this camera"
-								: g.needs.length
-									? "Let’s set up TidyBot"
-									: offline
-										? "Camera offline"
-										: "First-use checks saved"}
-					</h2>
-					<p>
-						{wiringIssue
-							? "The saved controllers could not be verified. Ask TidyBot Robot to check the connections."
-							: changed
-								? `Ask to redo just the ${names[changed].toLowerCase()}.`
-								: g.needs.length
-									? `Open TidyBot Robot and say “Guide me through calibration”. ${g.needs.includes("cables") ? "First we’ll identify the arm and wheel cables. Then we’ll check the arm and cameras." : "Keep this tab open for pictures."}`
-									: offline
-										? `Check the ${names[offline].toLowerCase()} connection before repeating setup.`
-										: "Something looks off? Ask TidyBot Robot to redo one part or start over."}
-					</p>
+					{wiringIssue ? (
+						<>
+							<h2>Check the USB cables</h2>
+							<p>The saved controllers could not be verified. Ask TidyBot Robot to check the connections.</p>
+						</>
+					) : changed ? (
+						<>
+							<h2>{g.parts[changed] === "changed" ? "Camera changed" : "Check this camera"}</h2>
+							<p>Ask to redo just the {names[changed].toLowerCase()}.</p>
+						</>
+					) : offline ? (
+						<>
+							<h2>Camera offline</h2>
+							<p>Check the {names[offline].toLowerCase()} connection before continuing.</p>
+						</>
+					) : g.stand?.stage === "reviewed" ? (
+						<>
+							<h2>Qualification review recorded</h2>
+							<p>{g.stand.prompt}</p>
+						</>
+					) : (
+						<>
+							<h2>Let’s set up TidyBot</h2>
+							<p>
+								Open TidyBot Robot and say “Guide me through calibration”. We’ll check the cables, arm and
+								cameras together. A qualified technician must complete the powered checks and review.
+							</p>
+						</>
+					)}
 				</>
 			) : (
 				<>
@@ -238,14 +316,14 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 					)}
 				</>
 			)}
-			{(g.step === "paper" || (idle && g.needs.length > 0)) && (
+			{(g.step === "paper" || (idle && (g.needs.includes("front") || g.needs.includes("wrist")))) && (
 				<a href={pdf} target="_blank" rel="noreferrer">
 					Open A4 pattern · print page 1 ↗
 				</a>
 			)}
 			<footer>
-				{idle
-					? "Cable pairing, arm measurements and camera lenses only. Not cleared for movement."
+				{idle || g.step === "stand"
+					? "Setup does not authorise motion."
 					: "Keep motor power disconnected and arm supported. Never force a joint."}
 			</footer>
 		</section>

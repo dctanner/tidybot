@@ -9,7 +9,7 @@ const labels: Record<string, string> = {
 	left: "Left wheel",
 	right: "Right wheel",
 };
-type Motor = { id: number; name: string; last: "unchecked" | "incomplete" | "checked"; at: number | null };
+type Motor = { id: number; name: string; last: "sampling" | "unchecked" | "incomplete" | "checked"; at: number | null };
 export type Motors = { step: string; prompt: string; connected?: number; arm?: Motor[]; wheels?: Motor[] };
 
 export function Boards({ stage }: { stage: "remove" | "restore" | "identify" }) {
@@ -82,11 +82,15 @@ export function MotorCard({
 										{row.id} · {labels[row.name]}
 									</span>
 									<span>
-										{row.last === "unchecked"
-											? "Not tested"
-											: row.last === "incomplete"
-												? "Check failed"
-												: "Checked"}
+										{row.last === "sampling"
+											? "Checking"
+											: row.last === "unchecked"
+												? "Not tested"
+												: row.last === "incomplete"
+													? "Check failed"
+													: row.last === "checked"
+														? "Checked"
+														: "Unknown"}
 										{row.at && ` · ${new Date(row.at * 1000).toLocaleDateString()}`}
 									</span>
 								</div>

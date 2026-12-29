@@ -59,6 +59,17 @@ def locked():
         yield load()
 
 
+def check_in_progress():
+    try:
+        with FILE.with_suffix(".lock").open("rb") as lock:
+            fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return True
+    except FileNotFoundError:
+        pass
+    return False
+
+
 def save(state):
     telemetry.publish(FILE, dict(state, checksum=checksum(state)))
 
@@ -89,7 +100,7 @@ def advance(state, action, connected):
                 "Connect exactly two supported controller USB cables before starting."
             )
         state.update(step="staged", candidates=sorted(connected), checks={})
-        for key in ("arm", "wheels", "boot"):
+        for key in ("arm", "wheels", "boot", "electrical", "review"):
             state.pop(key, None)
     elif (
         action == "begin"
@@ -133,7 +144,7 @@ PROMPT = {
     "staged": "Two USB adapters found. Calibration starts by identifying the arm cable.",
     "remove": "Shut down the Pi normally, then disconnect all power. Unplug only the lower arm board’s USB data cable at the Pi. Keep the wheel cable connected. Restart on Pi-only power and tell chat.",
     "restore": "Shut down the Pi normally, then disconnect all power. Reconnect the same arm USB cable. Restart on Pi-only power and tell chat.",
-    "paired": "Cables identified. A qualified person can now check feedback on the stand. This does not enable movement.",
+    "paired": "Cables identified. Finish the unpowered checks before the technician stages.",
     "mismatch": "Expected USB adapters not present. Stop and check the cables. Do not guess which is which.",
     "error": "Cannot verify controller identities. Check the USB connections and saved record.",
 }
@@ -168,10 +179,13 @@ def describe(state, connected):
 
     def row(name, number, key):
         result = results.get(key, {})
+        last = result.get("result", "unchecked")
+        if last == "sampling":
+            last = "incomplete" if not check_in_progress() else "sampling"
         return {
             "name": name,
             "id": number,
-            "last": result.get("result", "unchecked"),
+            "last": last,
             "at": result.get("at"),
         }
 
@@ -192,5 +206,6 @@ def report():
 
 
 def record(state, target, result, **data):
+    state.pop("review", None)
     state["checks"][target] = {"result": result, "at": time.time(), **data}
     save(state)

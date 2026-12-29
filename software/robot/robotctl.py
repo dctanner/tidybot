@@ -65,6 +65,7 @@ def main():
             "removed",
             "restored",
             "pause",
+            "resume",
             "scan",
             *setup_guide.MEASURES,
         ),

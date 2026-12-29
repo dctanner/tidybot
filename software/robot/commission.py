@@ -2,13 +2,14 @@
 
 import argparse
 import collections
+import fcntl
 import json
 import os
-from pathlib import Path
 import secrets
 import select
 import socket
 import time
+from pathlib import Path
 
 
 def send(port, **fields):
@@ -38,11 +39,17 @@ def receive(port, expected=None, timeout=0.12):
 def check(port, wheel):
     send(port, T=10031)  # Only safe with a single connected hub.
     row = receive(port)
-    expected = dict(T=20010, typ=210, id=wheel, err=0, spd=0)
+    expected = {"T": 20010, "typ": 210, "id": wheel, "err": 0, "spd": 0}
     if any(type(row.get(k)) is not int or row[k] != v for k, v in expected.items()):
         raise RuntimeError("expected a stationary, fault-free DDSM210 with matching ID")
     if type(row.get("tep")) is not int or not 0 <= row["tep"] < 50:
         raise RuntimeError("invalid or elevated temperature")
+    return {
+        "id": row["id"],
+        "speed": row["spd"],
+        "temperature_c": row["tep"],
+        "fault": row["err"],
+    }
 
 
 def prepare(port, wheel):
@@ -94,7 +101,7 @@ def supervise(listener, port, wheel):
             if req["op"] == "status":
                 ticket = secrets.token_hex(16)
                 tickets.append((ticket, now + 2))
-                data = dict(wheel=wheel, id=identity, ticket=ticket)
+                data = {"wheel": wheel, "id": identity, "ticket": ticket}
                 client.sendall(json.dumps(data).encode())
                 continue
             if req["op"] == "stop":
@@ -119,7 +126,7 @@ def supervise(listener, port, wheel):
 
             text = pulse(port, wheel, cancel)
             print(text)
-            client.sendall(json.dumps(dict(text=text)).encode())
+            client.sendall(json.dumps({"text": text}).encode())
             return
 
 
@@ -146,7 +153,13 @@ def main():
         != f"STAND {a.wheel}"
     ):
         return
-    with socket.socket(socket.AF_UNIX) as listener:
+    # Share the same exclusion lock as pairing and the guided stand checks.
+    # Take it before binding/opening so simultaneous starts fail closed.
+    with (
+        (sock.parent / "motors.lock").open("a") as lock,
+        socket.socket(socket.AF_UNIX) as listener,
+    ):
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         listener.bind(str(sock))
         try:
             with serial.Serial(
