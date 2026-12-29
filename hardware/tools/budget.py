@@ -16,7 +16,7 @@ CUSTOM_PRINT_VOLUME_CM3 = sum(p["volume_mm3"] for p in json.loads((Path(__file__
 MASS_G = {
     # High = solid PETG at the CAD volume; planning = 80 % of solid; low = 60 %.
     "custom_prints": tuple(round(CUSTOM_PRINT_VOLUME_CM3*PETG_G_PER_CM3*k) for k in (.6,.8,1.)),
-    "arm_links_and_five_servos": (430, 485, 540),  # SO-101 URDF link inertials, which include the servos
+    "arm_links_and_five_servos": (430, 485, 540),  # provisional SO-101 + ElRobot allowance, including ID 5; reweigh
     "two_ddsm210_hubs_with_tyres": (520, 520, 520),  # listed 260 g each
     "gemini_335": (97, 97, 97),                    # datasheet
     "sample_pack": (180, 180, 180),  # planning allowance only; pack and harness unweighed

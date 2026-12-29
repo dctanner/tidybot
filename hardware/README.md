@@ -16,8 +16,9 @@ Inspired by [MOSS](https://github.com/metrox-eth/moss/) by [metrox-eth](https://
 |---|---|
 | Form | Warm chalk shell, level roof at Z122.5, a horizontal camera window and close-fitting shoulder opening |
 | Size | Body 168 × 168 mm; roof 124.5 mm above nominal ground. Equipped mass and tipping margin unmeasured |
-| Printer | Bambu A1 mini, 180 mm bed. 13 prints: 7 custom PETG parts and 6 official SO-101 parts |
-| Arm | Official **SO-101 follower** ([TheRobotStudio](https://github.com/TheRobotStudio/SO-ARM100), Apache-2.0) mounted at its shoulder_lift joint in a flush roof insert. No base or pan servo: the wheels give heading. Shoulder limited to −29° to +46° |
+| Printer | Bambu A1 mini, 180 mm bed. 18 prints: 7 PETG parts, 4 SO-101 links and 7 ElRobot parts |
+| Gripper | [NormaCore ElRobot](docs/ASSEMBLY.md#arm), two opposing racks driven by servo 5. Nominal 54 mm opening. Unbuilt. |
+| Arm | Official **SO-101 links through wrist pitch** ([TheRobotStudio](https://github.com/TheRobotStudio/SO-ARM100), Apache-2.0) mounted at its shoulder_lift joint in a flush roof insert. No base or pan servo: the wheels give heading. Shoulder limited to −29° to +46° |
 | Drive | 2 × [Waveshare **DDSM210** hub motors](docs/WHEEL_LINERS.md), Ø74.5 mm on 135 mm track, a front ball caster and rear anti-tip caster |
 | Main camera | **Orbbec Gemini 335** facing forward at 0° pitch on the [low holder](docs/GEMINI_MOUNT.md) |
 | Wrist camera | [Waveshare IMX335 5MP USB Camera (B)](https://www.waveshare.com/imx335-5mp-usb-camera-b.htm) on the [compact PETG holder](docs/WRIST_CAMERA.md) |

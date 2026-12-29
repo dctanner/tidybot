@@ -1,9 +1,9 @@
 """Branch guide: step geometry, document headings and installation offsets in mm."""
-from textcad_catalog import OPTIONAL
+from textcad_catalog import OPTIONAL, STOCK
+from cad_elrobot import COMPONENTS
 from guide_data import GUIDE
 
-ARM=['Upper_arm_SO101','Under_arm_SO101','Motor_holder_SO101_Wrist','Wrist_Roll_Pitch_SO101',
-     'Wrist_Roll_Follower_SO101','Moving_Jaw_SO101']
+ARM=[*STOCK, *COMPONENTS]
 ARM_SERVOS=['hw_arm_servo_'+j for j in ('shoulder','upper_arm','lower_arm','wrist','gripper')]
 MOUNTS=['wheel_mount_left','wheel_mount_right']
 HUBS=['hw_wheel_left','hw_wheel_right']
@@ -29,7 +29,7 @@ POWER=GUIDE+'/Power.md'
 WRIST_DOC='docs/WRIST_CAMERA.md'
 STEPS=[
  ('Print the custom parts',PRINTING,'Custom parts',[],'custom'),
- ('Print the official SO-101 arm parts',PRINTING,'Official SO-101 parts',ARM,'preview'),
+ ('Print the SO-101 links and ElRobot gripper',PRINTING,'SO-101 and ElRobot',ARM,'preview'),
  ('Print the compact wrist camera mount',WRIST_DOC,'Printing the mount',[OPTIONAL],'reference'),
  ('Check the parts, power isolated',ASSEMBLY,'Dry fit',['chassis']+PI+HOLDER,'bench'),
  ('Check the UPS isolation hold',POWER,'Power hold',PANELS+['hw_ups','hw_guard','hw_hat','hw_ddsm_hat']+CONTROLS,'preview'),
@@ -43,7 +43,7 @@ STEPS=[
  ('Secure the low UPS carrier',ASSEMBLY,'Carrier installation',UPS,'add'),
  ('Lower the shell and check rear controls',ASSEMBLY,'Shell and rear controls',['body_shell']+CONTROLS,'add'),
  ('Clip on the Gemini surround',ASSEMBLY,'Front surround',['camera_house'],'add'),
- ('Official arm',ASSEMBLY,'Arm',ARM+ARM_SERVOS[1:],'add'),
+ ('Fit the arm and ElRobot gripper',ASSEMBLY,'Arm',ARM+ARM_SERVOS[1:],'add'),
  ('Fit the Waveshare IMX335-B to the wrist mount',WRIST_DOC,'Fitting the camera',[OPTIONAL],'reference'),
  ('Review the assembly, unpowered',ASSEMBLY,'Review',[],'final'),
 ]

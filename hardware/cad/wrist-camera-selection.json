@@ -21,7 +21,7 @@
     "file": "cad/step/wrist_camera_mount.step",
     "source": "tools/cad_wrist.py",
     "orientation": "as exported, side down",
-    "attachment": "SO-101 hex nut recesses, two M3 x 8 button heads on 8.1 mm centres",
+    "attachment": "ElRobot idler horn, two M3 x 6 button heads on 14 mm centres; measure thread depth",
     "camera_fasteners": "Four M2 x 8 into tapped flush PETG rails; connector at free end",
     "component_clearance": "23 x 9.5 mm through-slot, 17 mm wide pocket up to 4 mm deep open to connector end"
   },

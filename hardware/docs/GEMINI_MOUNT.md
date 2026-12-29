@@ -15,4 +15,4 @@ The two L-shaped supports are joined at PCB level by a 4 × 3.5 mm rib. Each 19 
 
 ## Cable hold
 
-Turn the USB elbow inward. Check the glass, plug, lead bend and strain relief through shell descent. The [digital screen](../cad/generated/validation/gemini.json) found 132 failures in 180 plug cases. No specific cable is qualified. Verify lens clearance, visibility and [calibration](CAMERA_CALIBRATION.md) with the real assembly.
+Fit one Cable Matters 201313 right-angle adapter in the recessed USB-C socket, facing inward. Connect the 20 cm kenable MCA-013638 to the adapter and a Pi USB 3 port. Check the glass, plug, lead bend and strain relief through shell descent. The [digital screen](../cad/generated/validation/gemini.json) found 132 failures in 180 plug cases; it did not test this adapter and cable pair. Verify lens clearance, visibility and [calibration](CAMERA_CALIBRATION.md) with the real assembly.

@@ -18,8 +18,6 @@ STOCK = {
     'Upper_arm_SO101': ('upper_arm_link', 'upper_arm_so101_v1'),
     'Under_arm_SO101': ('lower_arm_link', 'under_arm_so101_v1'),
     'Wrist_Roll_Pitch_SO101': ('wrist_link', 'wrist_roll_pitch_so101_v2'),
-    'Wrist_Roll_Follower_SO101': ('gripper_link', 'wrist_roll_follower_so101_v1'),
-    'Moving_Jaw_SO101': ('moving_jaw_so101_v1_link', 'moving_jaw_so101_v1'),
 }
 OPTIONAL = 'wrist_camera_mount'   # custom holder, still isolated until physical fit
 # Upstream GLB is +X right, +Y up, -Z forward, metres. Not the controller frame.
@@ -90,12 +88,15 @@ def link_poses(catalogue, pose=None):
         for name, j in list(pending.items()):
             if j['parent'] not in result:
                 continue
-            angle = float(pose.get(name, 0))
+            slide = j['type'] == 'prismatic'
+            angle = (float(pose.get(j['driver'], 0)) * j['mm_per_rad'] if slide else float(pose.get(name, 0)))
             if not np.isfinite(angle):
                 raise ValueError('Non-finite joint value')
             if j['limit'] and not j['limit'][0] <= angle <= j['limit'][1]:
                 raise ValueError(f'Joint outside limits: {name}')
             motion = axis_rotation(j['axis'], angle) if j['type'] == 'revolute' else np.eye(4)
+            if slide:
+                motion[:3,3] = np.asarray(j['axis']) * angle
             result[j['child']] = result[j['parent']] @ rigid(j['origin']) @ motion
             del pending[name]
             progress = True
@@ -173,7 +174,7 @@ def build_catalogue(root=ROOT, frames_path=FRAMES):
                          scope='print-check report for this STEP file; all 13 rules')
         f = frames['parts'][name]
         parts.append(dict(id=name, qty=p['qty'], kind='official' if stock else 'custom',
-                          material='PLA+' if stock else 'PETG', color='chalk' if stock or 'chalk' in p['material_label'] else 'graphite',
+                          material='PLA+' if stock else p['material'].upper(), color='chalk' if stock or 'chalk' in p['material_label'] else 'graphite',
                           selected=deliverable, reference=ref, reference_frame='bed',
                           source_frame=p['source_frame'], source_from_reference=np.linalg.inv(rigid(p['bed_from_source'])).tolist(),
                           bed_from_source=p['bed_from_source'], **f,

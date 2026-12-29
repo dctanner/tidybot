@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 import numpy as np
 import trimesh as tr
-from textcad_catalog import ROOT, VIEW_FROM_ROBOT, STOCK, OPTIONAL, sha, verify_hashes
+from textcad_catalog import ROOT, VIEW_FROM_ROBOT, OPTIONAL, sha, verify_hashes
 
 STUDY = 'design/explorations/ups-cowl'
 OUT = 'guide/data/ups-cowl'
@@ -128,7 +128,7 @@ def generate(parts, assembly_file, original, hardware, hw_meta):
         else:
             info=original[name]
             mesh=original_mesh(assembly,name,np.array(info['view_correction']))
-            if name in STOCK:mesh.apply_transform(arm_shift)
+            if name in GS.ARM:mesh.apply_transform(arm_shift)
         add('assembly',name,mesh,info)
 
     from cad_tier import stack_fasteners,cable_gauges

@@ -221,6 +221,11 @@ export class Viewer {
         }
         continue;
       }
+      if (b.rack_m_per_rad !== undefined) {
+        const travel = qpos?.[j] ?? (q?.[4] ?? 0) * b.rack_m_per_rad;
+        o.position.addScaledVector(axis.clone().applyQuaternion(rot), travel);
+        continue;
+      }
       const a = qpos?.[j] ?? q?.[j - (this.fixed ? 0 : 7)] ?? 0;
       o.quaternion.multiply(new T.Quaternion().setFromAxisAngle(axis, a));
       if (pivot.lengthSq() > 0)

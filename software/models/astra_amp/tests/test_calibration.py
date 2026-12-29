@@ -10,6 +10,7 @@ import pytest
 
 from astra_amp import cad, calibrate, grid_sim, target
 from astra_amp import calibration as cal
+from astra_amp import kinematics as k
 
 
 def test_print_pdf_both_pages(tmp_path):
@@ -51,13 +52,14 @@ def solve(data, lens):
         lens,
         0.285,
         {"sim": cad.fingerprint()},
-        [(0.012, 0.01636), (0.21, 0.03), (0.50, 0.05)],
+        [(k.angle(gap) - grid_sim.OFFSETS[4], gap) for gap in (0.015, 0.030, 0.050)],
     )
 
 
 def test_recover_injected_encoder_errors_and_hand_eye(observations):
     data, lens = observations
     result = solve(data, lens)
+    assert result["joint_add_rad"][4] == pytest.approx(grid_sim.OFFSETS[4])
     assert not result["motion_enabled"] and result["poses"] >= 10
     assert max(result["validation_p95"].values()) < 1.5
     np.testing.assert_allclose(result["joint_add_rad"][:3], grid_sim.OFFSETS[:3], atol=0.0015)
@@ -68,6 +70,11 @@ def test_recover_injected_encoder_errors_and_hand_eye(observations):
     cal.checked_transforms(result, identity, data[0].q)
     with pytest.raises(ValueError, match="wrong device"):
         cal.checked_transforms(result, {"sim": "moved"}, data[0].q)
+    old = {**result, "schema": 1}
+    del old["sha256"]
+    old["sha256"] = cal.fingerprint(old)
+    with pytest.raises(ValueError, match="profile changed"):
+        cal.checked_transforms(old, identity, data[0].q)
     result["joint_add_rad"][1] += 0.05
     with pytest.raises(ValueError, match="changed"):
         cal.checked_transforms(result, identity, data[0].q)

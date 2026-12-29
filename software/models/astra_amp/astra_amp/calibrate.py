@@ -212,7 +212,7 @@ def overlay(cfg, record, frame, out):
             err = cal.p95(np.linalg.norm(uv - d.uv, axis=1))
             for p in uv:
                 cv2.circle(im, tuple(p.round().astype(int)), 3, (0, 255, 0), 1)
-            for key, color in [("fixed", (255, 255, 0)), ("moving", (0, 255, 255))]:
+            for key, color in [("jaw_a", (255, 255, 0)), ("jaw_b", (0, 255, 255))]:
                 p = lens.project(T, [k.jaws(q)[key][:3]])[0]
                 cv2.drawMarker(im, tuple(p.round().astype(int)), color, markerSize=22, thickness=2)
             cv2.imwrite(str(out / (name + ".png")), im)

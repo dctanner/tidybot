@@ -4,9 +4,9 @@
 
 Use the matching chassis, Gemini mount and UPS adapter. The tower has separate horizontal pilots for the Gemini in front and UPS behind. The two UPS guard-post pilots are vertical. The front surround is cosmetic. Inspect the [print checks](../Print-findings.md) and actual toolpaths first.
 
-## Official SO-101 parts
+## SO-101 and ElRobot
 
-Use the six original PLA+ follower STL files as supplied. Start from the [official guide](https://github.com/TheRobotStudio/SO-ARM100). Inspect every layer, including servo and horn holes. The wrist camera mount is an isolated bench reference, not part of this set.
+Use four original PLA+ links through wrist pitch. Print one each of the seven ElRobot entries in PLA, four walls. A and B are the two copies, not alternatives. Keep the supplied orientations. Use ElRobot Diagonal PLA for the base and both jaws, ElRobot PLA for the four small parts. Review support access, tooth detail, bed adhesion and rail finishes before printing. The wrist camera mount is a separate bench reference.
 
 ## Print inventory
 
@@ -24,5 +24,10 @@ Use the six original PLA+ follower STL files as supplied. Start from the [offici
 | `Under_arm_SO101` | Official STL as supplied. |
 | `Motor_holder_SO101_Wrist` | Official STL as supplied. |
 | `Wrist_Roll_Pitch_SO101` | Official STL as supplied. |
-| `Wrist_Roll_Follower_SO101` | Official STL as supplied. |
-| `Moving_Jaw_SO101` | Official STL as supplied. |
+| `ElRobot_Base` | Long rail flat down, not the horn. Automatic trees at 40°, 8 mm outer brim. Stop if the narrow foot lifts. |
+| `ElRobot_Gear` | Horn face down. Check all 18 teeth and four counterbores. |
+| `ElRobot_Jaw_A` | Three heel flats down, rack and finger rising in a V. Automatic trees at 40°, 8 mm outer brim. |
+| `ElRobot_Jaw_B` | Same as A. Remove brim and support residue from all sliding surfaces. |
+| `ElRobot_Shield_A` | Inspect the screw seat. |
+| `ElRobot_Shield_B` | Inspect the screw seat. |
+| `ElRobot_Bracket` | Side down. Inspect first-layer grip. |

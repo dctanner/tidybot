@@ -1,0 +1,141 @@
+{
+  "id": "ElRobot_Shield_A",
+  "command": [
+    "print-check",
+    "check",
+    "cad/step/elrobot/ElRobot_Shield_A.step",
+    "--printer",
+    "bambu_a1_mini",
+    "--material",
+    "pla",
+    "--up",
+    "0",
+    "0",
+    "1",
+    "--format",
+    "json"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "report": {
+    "schema_version": 1,
+    "tool_version": "0.1.0",
+    "exit_code": 0,
+    "results": [
+      {
+        "path": "cad/step/elrobot/ElRobot_Shield_A.step",
+        "mode": "solid",
+        "status": "warn",
+        "rules_run": [
+          "solids",
+          "sliver",
+          "build_volume",
+          "overhang",
+          "floating",
+          "hole_ceiling",
+          "stability",
+          "warp_risk",
+          "pin",
+          "projection_ratio",
+          "bed_bevel",
+          "concave_cosmetic",
+          "min_wall"
+        ],
+        "context": {
+          "bed": [
+            180.0,
+            180.0,
+            180.0
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "overhang_limit": 45.0,
+          "bridge_limit": 30.0,
+          "overhang_reach": 1.0,
+          "forward": null,
+          "projection_limit": 2.5,
+          "cosmetic_chamfer": 1.0,
+          "min_wall": 1.0,
+          "sliver_area": 1.0,
+          "warp_area": 20000.0,
+          "warp_radius": 8.0,
+          "material": "pla",
+          "accepted": {}
+        },
+        "stats": {
+          "solids": 1,
+          "extents_mm": [
+            35.277173105128284,
+            30.500000000014168,
+            17.00000000001522
+          ]
+        },
+        "findings": [
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "22deg face meets the build plate over 36.4mm2, which is polish on the first layer",
+            "value": 36.37,
+            "where": [
+              88.59,
+              90.0,
+              1.25
+            ],
+            "plain": "a chamfer along 36mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "hole_ceiling",
+            "severity": "warn",
+            "message": "a 2.2mm hole rim would print on air over the opening below; stepped bridging layers are the fix",
+            "value": 2.2,
+            "where": [
+              90.74,
+              90.0,
+              2.5
+            ],
+            "plain": "the top of a 2.2mm hole starts in mid-air, with the pocket open underneath it",
+            "label": "hole on air"
+          },
+          {
+            "rule": "min_wall",
+            "severity": "warn",
+            "message": "0.50mm section, under the 1.00mm this printer lays down reliably",
+            "value": 0.5,
+            "where": [
+              79.93,
+              90.17,
+              2.0
+            ],
+            "plain": "0.50mm section, under the 1.00mm this printer lays down reliably",
+            "label": "thin wall"
+          },
+          {
+            "rule": "sliver",
+            "severity": "warn",
+            "message": "15 faces under 1.0mm2, 0 accounted for",
+            "value": 0.075,
+            "where": [
+              82.88,
+              92.79,
+              1.75
+            ],
+            "plain": "15 details too small to print cleanly, coming out as smears rather than shapes",
+            "label": "tiny detail"
+          }
+        ],
+        "limitations": [
+          "Heuristic findings, not proof of printability or mechanical safety.",
+          "Curved faces and wall thickness are sampled; local defects can be missed.",
+          "build_volume may find another orientation while other rules use the requested up axis.",
+          "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+          "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+        ]
+      }
+    ]
+  },
+  "step_sha256": "044729643725d25fd4ccad0f14218dad52c00cb626280d2ed554c6921557e5d6"
+}

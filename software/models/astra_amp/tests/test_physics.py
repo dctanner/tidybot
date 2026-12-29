@@ -25,10 +25,10 @@ def interpolate(sim, goal, ticks):
 @pytest.mark.parametrize("profile", ["fixed", "mobile"])
 def test_seated_mechanical_control_then_drop(profile):
     with Sim(profile) as sim:
-        x = sim.grader.start[0] - 0.015
+        x = sim.grader.start[0]
         # Evaluator-only initialization, not a weld. Leave the object free.
         pose = k.ik(x, 0.016, math.pi / 2, 0)
-        sim.d.qpos[sim.arm] = [*pose.q, k.SEAT]
+        sim.d.qpos[sim.arm.start : sim.arm.start + 7] = k.arm_positions((*pose.q, k.SEAT))
         sim.d.ctrl[:5] = [*pose.q, k.angle(0.012)]
         mj.mj_forward(sim.m, sim.d)
         for _ in range(20):
@@ -43,10 +43,10 @@ def test_seated_mechanical_control_then_drop(profile):
             goal[5:] = [-0.35, 0.35]
             interpolate(sim, goal, 30)
             interpolate(sim, goal, 60)
-            assert sim.d.qpos[6] > 0.05 and sim.d.qpos[13] > sim.d.qpos[12]
+            assert sim.d.qpos[6] > 0.05 and sim.odometry()[1] > 0
             assert sim.grader.both and not sim.grader.unstable
             goal[5:] = 0
-        goal[4] = k.angle(0.055)
+        goal[4] = k.angle(k.MAX_GAP)
         interpolate(sim, goal, 30)
         assert sim.grader.report().dropped and not sim.grader.report().success
 

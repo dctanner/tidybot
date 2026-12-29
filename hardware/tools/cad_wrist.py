@@ -1,11 +1,10 @@
-"""Flat-faced IMX335-B frame in the SO-101 wrist attachment frame (mm)."""
+"""Side-printed Waveshare 26719 holder for the ElRobot idler horn (mm)."""
 import build123d as b
 
-from cad_common import box, xf, hull_points
+from cad_common import box, xf
 from cad_shoulder import _teardrop_x
 from datums import MOUNT_FROM_BOARD
-from params import (WRIST_ARM_Y, WRIST_ARM_Z, WRIST_BOARD_ORIGIN, WRIST_PITCH,
-                    M3_PILOT_R, WRIST_SADDLE_T, WRIST_SCREW_LAND,
+from params import (WRIST_ARM_Y, WRIST_ARM_Z, WRIST_PITCH, WRIST_SCREW_LAND,
                     WRIST_PLATE, WRIST_POCKET, WRIST_WINDOW, WRIST_WIDTH)
 
 
@@ -24,41 +23,31 @@ def component_cutout():
 
 
 def build_wrist_mount():
-    # Extrude the folded profile on its side; keep the full web on the bed.
-    # u runs from the lens towards the arm, depth behind the PCB.
-    lower = WRIST_BOARD_ORIGIN[2] - WRIST_WIDTH / 2
-
     def face(u, depth):
         x, y, *_ = MOUNT_FROM_BOARD @ [0, -u, -depth, 1]
         return x, y
 
+    # The locating flange enters the opening around the idler. Keep a clear
+    # straight driver path parallel to the arm of the bracket, below the web.
     end = -WRIST_PITCH[1] / 2 - 2.75
-    profile = [(0, 5.85), (-WRIST_SADDLE_T, 5.85), (-WRIST_SADDLE_T, -21.4), (-12, -21.4),
-               face(11, 0), face(end, 0), face(end, WRIST_PLATE),
-               face(12.5, WRIST_PLATE), (-11, -24.6), (0, -24.6)]
-    wire = b.Wire.make_polygon([(x, y, lower) for x, y in profile], close=True)
+    profile = [(0, 2.6), (-WRIST_SCREW_LAND, 2.6), (-WRIST_SCREW_LAND, -4),
+               (-10,-4), face(11, 0), face(end, 0), face(end, WRIST_PLATE),
+               face(12.5, WRIST_PLATE), (-10,-8.5), (0,-8.5)]
+    wire = b.Wire.make_polygon([(x, y, -WRIST_WIDTH/2) for x, y in profile])
     part = b.Solid.extrude(b.Face(wire), (0, 0, WRIST_WIDTH))
-    # Keep the PCB seating edge square. Round only the opposite corner
-    # at the cable end and the outside bends in the arm.
     tip = face(end, 0)[0]
     part = part.fillet(.5, [e for e in part.edges().filter_by(b.Axis.Z) if e.center().X < tip-.01])
-    part = part.fillet(1, [e for e in part.edges().filter_by(b.Axis.Z) if e.center().X > tip+1])
-    # Stop the mounting ear above the top screw, clear of the moving jaw.
-    part -= box(-6, 1, -20, 10, 22, 35)
-    part -= box(-6, 1, -4, 10, 15.9, 23)
-    # Slide this integral J over the fixed follower lip from +Y. A ramp
-    # builds the short return without a support in the servo clearance.
-    part += box(-WRIST_SADDLE_T,0,4,6,lower,15.9)
-    part += box(-WRIST_SADDLE_T,11,5.85,8.35,lower,15.9)
-    part += hull_points([(x,y,z) for x in (8.3,11) for y,z in
-                         [(5.85,9.9),(4.75,11.2),(4.75,15.9),(5.85,15.9)]])
-    # Lighten the solid web between the screw lands and the bend.
-    part -= _teardrop_x(3.25,-6,8,-15.6,12.5)
-    # The open-ended channel seats both heads 1 mm deeper. Preserve
-    # the full web at the hook root and form threads only in the saddle.
-    part -= box(-5,-WRIST_SCREW_LAND,WRIST_ARM_Y-3.2,WRIST_ARM_Y+3.2,lower-1,23)
+    # Flange clears the 21 mm slot. Ramp back out to the full bed width.
+    for sign in (-1, 1):
+        edge = [(1,9.9),(-3,9.9),(-8,14.9),(1,14.9)]
+        cut = b.Face(b.Wire.make_polygon([(x,-12,sign*z) for x,z in edge]))
+        part -= b.Solid.extrude(cut,(0,16,0))
+        # Relieve the tapered sides of the 1.5 mm high idler lip.
+        relief = [(-10,7.75),(4,10.15),(4,11),(-10,11)]
+        cut = b.Face(b.Wire.make_polygon([(-1.85,y,sign*z) for y,z in relief]))
+        part -= b.Solid.extrude(cut,(3,0,0))
     for z in WRIST_ARM_Z:
-        part -= _teardrop_x(M3_PILOT_R, -5, 6, WRIST_ARM_Y, z)
+        part -= _teardrop_x(1.65, -4, 5, WRIST_ARM_Y, z)
     part -= xf(component_cutout(), MOUNT_FROM_BOARD)
     for i in (-.5, .5):
         for j in (-.5, .5):

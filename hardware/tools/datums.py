@@ -63,6 +63,8 @@ class URDF:
                 if j['parent'] in T and j['child'] not in T:
                     M = T[j['parent']] @ j['origin']
                     if j['type'] == 'revolute': M = M @ axis_rot(j['axis'], q.get(n, 0.0))
+                    if j['type'] == 'prismatic':
+                        M = M @ _tr(j['axis'] * q.get(j['driver'], 0.) * j['mm_per_rad'])
                     T[j['child']] = M; changed = True
         return T
 
@@ -88,6 +90,25 @@ def _R(*cols):
 
 def _tr(v):
     T = np.eye(4); T[:3, 3] = v; return T
+
+
+# Index the roll horn so the opening is vertical at the new zero. This is
+# a calibration target, not the SO-101 follower's spline index or encoder zero.
+U.joints['wrist_roll']['origin'][:3,:3] = _R([-1,0,0], [0,0,1], [0,1,0])[:3,:3]
+U.joints['wrist_roll']['limit'] = (math.radians(-100), math.radians(130))
+U.links.pop(U.joints['gripper']['child'])
+U.links['gripper_link'] = []
+U.joints['gripper_frame_joint']['origin'] = _tr([0,0,EL_TIP_Z]) @ _R([-1,0,0],[0,1,0],[0,0,-1])
+U.joints['gripper'] = dict(parent='gripper_link', child='pinion', type='revolute',
+    axis=np.array([0.,0.,1.]), origin=_tr([0,0,EL_PINION_Z]), limit=(0., EL_STROKE_MM/EL_MM_PER_RAD))
+U.links['pinion'] = []
+for child, sign in [('jaw_a',-1), ('jaw_b',1)]:
+    U.links[child] = []
+    U.joints[child + '_slide'] = dict(parent='gripper_link', child=child, type='prismatic',
+        axis=np.array([float(sign),0.,0.]), origin=np.eye(4), limit=(0.,EL_STROKE_MM),
+        driver='gripper', mm_per_rad=EL_MM_PER_RAD)
+# Clock the rear stop away from the SO wrist pitch tab; do not cut either stop.
+GRIPPER_FROM_EL = _R([0,1,0],[-1,0,0],[0,0,1]) @ _tr(-np.array(EL_HORN))
 
 
 # All tower features, the motor, roof return and arm use this placement.
@@ -132,10 +153,8 @@ PANEL_FRAME = _tr([0,SHELL_Y1-SHELL_T-.8,PANEL_CZ]) @ _R([1,0,0],[0,0,1],[0,1,0]
 _s, _c = math.sin(GEMINI_TILT), math.cos(GEMINI_TILT)
 CAMT = _tr(GEMINI_FACE) @ _R([-1, 0, 0], [0, -_s, _c], [0, -_c, -_s])
 
-# Keep the SO-101 attachment datum, not the vendor camera pose.
-_CAMERA_URDF = {j.get('name'): rpy_xyz(j.find('origin'))
-                for j in ET.parse(VEND / 'so101_new_calib_camera.urdf').getroot().findall('joint')}
-WRIST_MOUNT_JOINT = _CAMERA_URDF['wrist_camera_mount_joint']
+# Centre of the two camera bolt holes at the ElRobot idler access face.
+WRIST_MOUNT_JOINT = _tr([0,-15.25,-25.125]) @ _R([0,1,0],[0,0,-1],[-1,0,0])
 # Board frame: +Y towards the USB tail (away from the web), +Z out
 # through the lens. This mechanical datum is not an optical calibration.
 _s, _c = math.sin(WRIST_TILT), math.cos(WRIST_TILT)

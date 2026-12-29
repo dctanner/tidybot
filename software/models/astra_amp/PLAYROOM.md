@@ -1,6 +1,6 @@
 # Navigate one bounded playroom
 
-**Simulation only.** This mode uses the full mobile CAD model, a stowed empty arm, wheel feedback and depth from the simulated Gemini mount. It needs neither cloud inference nor a physical device. The permitted rectangle applies to `tidybot-nav`. The older corridor and manipulation fixtures are separate experiments; they do not inherit a map just because it was drawn in Studio.
+**Simulation only.** This mode uses the full mobile CAD model, a stowed empty arm, wheel feedback and depth from the [virtual downward-facing camera](README.md), not the level Gemini mount. It needs neither cloud inference nor a physical device. The permitted rectangle applies to `tidybot-nav`. The older corridor and manipulation fixtures are separate experiments; they do not inherit a map just because it was drawn in Studio.
 
 ## Survey, draw, drive
 
@@ -45,7 +45,9 @@ Each `go` starts a **new** MuJoCo world at the same marked reference pose. Choos
 - `playroom.py` runs clearance-weighted eight-neighbor A* with no diagonal corner cutting and checks line-of-sight shortcuts. Occupied and unknown cells are inflated by the robot envelope, margin and discretization allowance. The route is rechecked at each settled view and replanned if blocked. Turns are in place; forward segments are at most 10 cm. A separate 50 Hz permit checks the allowed wheel sequence, encoder progress, arm pose and next projected position. No global pose, room geometry or test ID is supplied to the estimator or planner.
 - The evaluator independently measures simulator pose and checks a conservative sphere around **every robot geometry** at every 1 ms physics step. It records clearance, contacts and goal errors in `navigation.json`; `physics.npz` contains sampled evaluator poses for rendering. The blue footprint is not a guarantee for an extended arm, payload, unmodeled sensor mount or humans moving into the blind spot. No drop-offs, glass or overhead hazards are supported.
 
-## Verification on the development desktop
+## Historical verification on the development desktop
+
+These scores predate ElRobot and the changed axle and arm datums. Survey a new map and repeat the checks before evaluating this revision.
 
 ```sh
 .venv/bin/python tools/check_navigation.py --prefix my-check --jobs 4

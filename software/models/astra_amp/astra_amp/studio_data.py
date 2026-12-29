@@ -74,6 +74,8 @@ def describe(m):
         }
         if m.body_jntnum[i]:
             j = m.joint(int(m.body_jntadr[i]))
+            if j.type[0] == mj.mjtJoint.mjJNT_SLIDE:
+                part["rack_m_per_rad"] = k.RACK_M_PER_RAD
             part.update(
                 joint=j.name, axis=j.axis.tolist(), pivot=j.pos.tolist(), address=int(j.qposadr[0])
             )
@@ -148,7 +150,8 @@ def series(sim, folder, config):
     if not matches:
         poses[:] = m.qpos0
     poses[:, sim.arm] = q
-    width = np.array([k.width(v) * 1000 for v in q[:, 4]])
+    # A trace from the old hinged gripper is not an ElRobot gap measurement.
+    width = 1000 * k.width(q[:, 4]) if matches else np.full(len(q), np.nan)
     # time | q | goal | motor effort | aperture (mm) | complete qpos
     data = np.column_stack((rows[:, 0] - rows[0, 0], q, rows[:, 1:6], rows[:, -5:], width, poses))
     return {
@@ -224,6 +227,7 @@ class Library:
             "runs": runs,
             "model": MODEL,
             "limits": k.LIMITS,
+            "home": model.HOME,
             "joints": model.NAMES,
             "mujoco": mj.__version__,
         }

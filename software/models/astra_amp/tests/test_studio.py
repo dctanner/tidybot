@@ -115,7 +115,7 @@ def test_relay_separates_local_remote_and_expires_on_loss(tmp_path, monkeypatch)
             t.publish(tmp_path / "usb.json", packet(seq=4))
             remote = get(server, "/api/state/pi")
             assert remote["seq"] == 17 and remote["state"] == "live" and remote["wrist"] == img
-            assert 54 < remote["aperture"] < 56 and "other" not in remote
+            assert remote["aperture"] == pytest.approx(50) and "other" not in remote
             assert get(server, "/api/state/usb")["seq"] == 4
             t.publish(relay.feed, packet(timestamp=time.time() - 3, wrist=img))
             lost = get(server, "/api/state/pi")
@@ -158,7 +158,12 @@ def test_real_sim_stream_replay_and_depth(tmp_path, monkeypatch):
             state = get(server, "/api/state/sim")
             assert state["state"] == "live" and state["meta"]["id"] == sim.episode
             assert len(state["qpos"]) == sim.m.nq and state["q"] == list(sim.q)
-            assert len(get(server, "/api/live-scene")["scene"]["meshes"]) == 31
+            scene = get(server, "/api/live-scene")["scene"]
+            assert len(scene["meshes"]) == sim.m.nmesh
+            slides = [b for b in scene["bodies"] if "rack_m_per_rad" in b]
+            assert [b["joint"] for b in slides] == ["jaw_a_slide", "jaw_b_slide"]
+            for b in slides:
+                assert b["rack_m_per_rad"] * sim.q[4] == pytest.approx(0.025)
         stream.thread.join(1)
         trial(Mock("hover"), "fixed", "block", 0, 15, folder, geometry="cad")
         key = get(server, "/api/index")["runs"][0]["key"]

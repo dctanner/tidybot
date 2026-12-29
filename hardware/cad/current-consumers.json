@@ -1,6 +1,6 @@
 {
-  "links": "cad/generated/current-model/exports/gemini-level-links",
-  "prints": "cad/generated/current-model/exports/gemini-level-prints",
-  "assembly": "cad/generated/current-model/exports/gemini-level-assembly",
-  "mechanism": "cad/generated/current-model/exports/gemini-level-mechanism"
+  "links": "cad/generated/current-model/exports/elrobot-lean-links",
+  "prints": "cad/generated/current-model/exports/elrobot-lean-prints",
+  "assembly": "cad/generated/current-model/exports/elrobot-lean-assembly",
+  "mechanism": "cad/generated/current-model/exports/elrobot-lean-mechanism"
 }

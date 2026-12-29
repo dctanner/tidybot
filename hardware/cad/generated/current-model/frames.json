@@ -4,7 +4,8 @@
     "tools/cad_common.py": "8c498f46bbbace1d85c2e611c650bcd7e2301ab5142b9fd9fc02062d4d27d7bc",
     "tools/cad_custom.py": "9771bf74140e13d5d8eff76d906fa4d3d2ea6700a0add6505f953cb567bc45f7",
     "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",
-    "tools/cad_fixings.py": "fdd792cf6228671355201728055b6a16dbc18328370c7609ed98a8875fa93a99",
+    "tools/cad_elrobot.py": "178a2a37a912d5d9077d45148e720034e4bd3612ca5adce92eed80057eee7edf",
+    "tools/cad_fixings.py": "1763c5b33263718973c2461e2f3be62a0918c5225caddb112719e4c109cfc6eb",
     "tools/cad_front_panel.py": "118a41132258cbf1828a651efbb968199ebb6f9a8cba9e3d2f5b525bbedd51c7",
     "tools/cad_gemini.py": "087650c53ccec55147265f33131916143fe4420afe225bb492f0d08822fe5e3e",
     "tools/cad_hat_mount.py": "cfd0093e952079c95a7a5ac6ffe78a063a6497d415b76e94b42c8266fb9036c1",
@@ -18,14 +19,15 @@
     "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
     "tools/cad_wheel_braces.py": "a3379287f381ce1dffc684d280f521a401b2a56c3834b1cb44e6a431b0482c97",
     "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
-    "tools/cad_wrist.py": "0590a8cad534edb2653afe96939fd516fa8ada7f42926aa99779ddf4db9b32c0",
-    "tools/datums.py": "9d7a31b12c57154b414f3f13365a4f320b9a6b35151c53bc4f5ae5861ec89dfc",
-    "tools/params.py": "0a5c979b3dbb2c696b6b60500cae7ec4ebc03e1f768c598a5f3ea5e0522d41ef",
+    "tools/cad_wrist.py": "4af530a81f545fbfbb96fed22d6bde4a5d6f3b47824e5141c5f9965052a828ef",
+    "tools/datums.py": "c5afa18cd215fad4d685c466929f6462f2d72b430a9e0dae65c2886391e4aa3d",
+    "tools/params.py": "a5cee466df3e04cb392baf12c9f5d9e2d60717dc8671fc9a8e0f1b01e4a8f49f",
     "tools/panel_envelopes.py": "e56b4ecb8f2c3a3d864393931c02c66dfb80b6d1046dd4b90ad4027a9a377506",
-    "tools/release_step.py": "83c98a4a64205ee67eb598722a7538a5af20f50bb8e52c30234240cf8b41da24",
-    "tools/textcad_frames.py": "aab38d0d2979459b99ff5afae26d370f02cfa055f016f7a58e2a6391ee5cfe57",
+    "tools/release_step.py": "90d148782e957019817c4d29757553a613995ba0a58136b2b6806aa53a637afb",
+    "cad/sources/normacore/STEP/Gripper.stp": "4c12c156b34d9027ab94c674f4932430fcbccd3caed15d9f5254cb0e79953955",
+    "cad/sources/normacore/STEP/individual/Gripper_Gear.stp": "dd22a2ef3e5c031b5d92ad4b78c2d9aa58e1338c3b424e0ca6a3bf3203a19b99",
+    "tools/textcad_frames.py": "47c3a6ddd9d5ae462913dd3b059bda642e599ece385422976f145d5e5f1ead16",
     "cad/vendor/so101/so101_new_calib.urdf": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
-    "cad/vendor/so101/so101_new_calib_camera.urdf": "4bc858e08883abfd6d5febeb07d5c4b7f682a4cd34c0ec35f821c5feac166060",
     "cad/vendor/so101/assets/motor_holder_so101_base_v1.stl": "31242ae6fb59d8b15c66617b88ad8e9bded62d57c35d11c0c43a70d2f4caa95b"
   },
   "parts": {
@@ -207,22 +209,22 @@
       "link": "gripper_link",
       "link_from_source": [
         [
-          -3.6732039279210033e-06,
-          -3.6761436670910043e-06,
-          0.9999999999864967,
-          -15.0
+          0.0,
+          0.0,
+          -1.0,
+          0.0
         ],
         [
-          -0.9999996799932708,
-          -0.0007999999011634397,
-          -3.6761436670910043e-06,
-          24.0
+          1.0,
+          0.0,
+          0.0,
+          -15.25
         ],
         [
-          0.0007999999146666695,
-          -0.9999996799932708,
-          -3.6732039279210033e-06,
-          -31.5
+          0.0,
+          -1.0,
+          0.0,
+          -25.125
         ],
         [
           0.0,
@@ -348,26 +350,26 @@
         ]
       ]
     },
-    "Wrist_Roll_Follower_SO101": {
+    "ElRobot_Base": {
       "link": "gripper_link",
       "link_from_source": [
         [
           1.0,
-          1.4730395373676205e-22,
-          5.551119999980455e-17,
-          8.32667e-14
+          0.0,
+          0.0,
+          0.0
         ],
         [
           0.0,
-          -0.9999999999964793,
-          2.65358979335273e-06,
-          -0.218214
+          1.0,
+          0.0,
+          0.0
         ],
         [
-          5.55112e-17,
-          -2.65358979335273e-06,
-          -0.9999999999964793,
-          0.949706
+          0.0,
+          0.0,
+          1.0,
+          0.0
         ],
         [
           0.0,
@@ -377,26 +379,171 @@
         ]
       ]
     },
-    "Moving_Jaw_SO101": {
-      "link": "moving_jaw_so101_v1_link",
+    "ElRobot_Shield_A": {
+      "link": "gripper_link",
       "link_from_source": [
         [
           1.0,
-          -1.2407699993386232e-24,
-          6.93889e-18,
-          -5.5511199999999994e-14
+          0.0,
+          0.0,
+          0.0
         ],
         [
-          1.24077e-24,
+          0.0,
           1.0,
-          -9.53145e-17,
-          -5.5511199999999994e-14
+          0.0,
+          0.0
         ],
         [
-          -6.93889e-18,
-          9.53145e-17,
+          0.0,
+          0.0,
           1.0,
-          18.9
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "ElRobot_Shield_B": {
+      "link": "gripper_link",
+      "link_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "ElRobot_Bracket": {
+      "link": "gripper_link",
+      "link_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "ElRobot_Gear": {
+      "link": "pinion",
+      "link_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "ElRobot_Jaw_A": {
+      "link": "jaw_a",
+      "link_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "ElRobot_Jaw_B": {
+      "link": "jaw_b",
+      "link_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
         ],
         [
           0.0,
@@ -489,22 +636,22 @@
   },
   "gripper_from_wrist_camera": [
     [
-      -0.9999999999864967,
-      1.775447876753334e-06,
-      -4.884080690787127e-06,
-      2.500279257333869
+      1.0,
+      0.0,
+      0.0,
+      0.0
     ],
     [
-      3.6761436670910043e-06,
-      0.9059694024444369,
-      -0.42334317264006477,
-      68.02552158402698
+      0.0,
+      -0.7771459614569709,
+      0.6293203910498374,
+      -66.25
     ],
     [
-      3.6732039279210033e-06,
-      -0.42334317265230287,
-      -0.9059694024387303,
-      0.46472548247059464
+      0.0,
+      -0.6293203910498374,
+      -0.7771459614569709,
+      -11.125
     ],
     [
       0.0,
@@ -519,22 +666,22 @@
       "child": "gripper_frame_link",
       "origin": [
         [
-          -0.9999999999964793,
+          -1.0,
           0.0,
-          2.65358979335273e-06,
-          -7.9
+          0.0,
+          0.0
         ],
         [
-          -0.0,
+          0.0,
           1.0,
           0.0,
-          -0.21812099999999998
+          0.0
         ],
         [
-          -2.65358979335273e-06,
-          -0.0,
-          -0.9999999999964793,
-          -98.12740000000001
+          0.0,
+          0.0,
+          -1.0,
+          -103.45
         ],
         [
           0.0,
@@ -553,25 +700,25 @@
     },
     "gripper": {
       "parent": "gripper_link",
-      "child": "moving_jaw_so101_v1_link",
+      "child": "pinion",
       "origin": [
         [
-          0.9999999999999987,
-          -5.242839999965148e-08,
-          1.9116473644030497e-13,
-          20.2
+          1.0,
+          0.0,
+          0.0,
+          0.0
         ],
         [
-          -1.415529999999998e-15,
-          -3.673205103346574e-06,
-          -0.9999999999932537,
-          18.8
+          0.0,
+          1.0,
+          0.0,
+          0.0
         ],
         [
-          5.2428399999999973e-08,
-          0.9999999999932524,
-          -3.673205103346569e-06,
-          -23.400000000000002
+          0.0,
+          0.0,
+          1.0,
+          -48.45
         ],
         [
           0.0,
@@ -587,8 +734,8 @@
         1.0
       ],
       "limit": [
-        -0.174533,
-        1.74533
+        0.0,
+        2.2710308339203324
       ]
     },
     "wrist_roll": {
@@ -596,21 +743,21 @@
       "child": "gripper_link",
       "origin": [
         [
-          -0.9988153870948911,
-          -0.04866027635002569,
-          2.832328968791006e-06,
+          -1.0,
+          0.0,
+          0.0,
           5.5511199999999994e-14
         ],
         [
-          2.6504463166479907e-06,
-          3.8023295160241124e-06,
-          0.9999999999892587,
+          0.0,
+          0.0,
+          1.0,
           -61.1
         ],
         [
-          -0.04866027636027247,
-          0.9988153870916694,
-          -3.6688537771909548e-06,
+          0.0,
+          1.0,
+          0.0,
           18.1
         ],
         [
@@ -627,8 +774,8 @@
         1.0
       ],
       "limit": [
-        -2.74385,
-        2.84121
+        -1.7453292519943295,
+        2.2689280275926285
       ]
     },
     "wrist_flex": {
@@ -791,6 +938,90 @@
         1.91986
       ]
     },
+    "jaw_a_slide": {
+      "parent": "gripper_link",
+      "child": "jaw_a",
+      "origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "type": "prismatic",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "limit": [
+        0.0,
+        27.0
+      ],
+      "driver": "gripper",
+      "mm_per_rad": 11.888874248964582
+    },
+    "jaw_b_slide": {
+      "parent": "gripper_link",
+      "child": "jaw_b",
+      "origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "type": "prismatic",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limit": [
+        0.0,
+        27.0
+      ],
+      "driver": "gripper",
+      "mm_per_rad": 11.888874248964582
+    },
     "wheel_left": {
       "parent": "robot",
       "child": "wheel_left",
@@ -867,7 +1098,7 @@
     }
   },
   "shoulder_pan": "Locked at zero: not an actuated TidyBot joint",
-  "limits_scope": "Mechanical URDF limits with the forward-only shoulder_lift range; runtime limits are set in software",
+  "limits_scope": "SO-101 with forward-only lift, nominal roll stops and ElRobot pinion in radians; driven slides in mm. Not calibrated.",
   "wheel_radius_mm": 37.25,
   "wheel_track_mm": 135.0,
   "ground_z_mm": -2.0

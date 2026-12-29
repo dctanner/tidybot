@@ -239,6 +239,7 @@ class Audit:
             ]
         )
         self.radii = sim.m.geom_rbound[self.robot]
+        self.wheel_ids = [sim.m.joint(name).id for name in ("left", "right")]
         self.max_error = self.max_yaw = self.raw_max = 0.0
         self.trace = []
         self.frames = []
@@ -255,7 +256,7 @@ class Audit:
         b = self.bounds
         gaps = np.minimum(pts - [b.xmin, b.ymin], [b.xmax, b.ymax] - pts) - self.radii[:, None]
         self.minimum = min(self.minimum, float(gaps.min()))
-        center = (d.xanchor[6, :2] + d.xanchor[7, :2]) * 0.5
+        center = d.xanchor[self.wheel_ids, :2].mean(axis=0)
         dist = d.geom_xpos[self.robot, :2] - center
         self.radius = max(
             self.radius, float((np.sqrt((dist * dist).sum(axis=1)) + self.radii).max())

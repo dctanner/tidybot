@@ -70,7 +70,8 @@ def preflight(name):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--parts',nargs='+',choices=PARTS,required=True)
+    # With no --parts, revalidate the existing exports and refresh only source hashes.
+    p=argparse.ArgumentParser();p.add_argument('--parts',nargs='+',choices=PARTS,default=[])
     p.add_argument('--preflight',action='store_true');args=p.parse_args()
     cache=HW/'.tmp/ups-cowl';cache.mkdir(exist_ok=True,parents=True)
     OUT.mkdir(exist_ok=True,parents=True);MANIFEST.parent.mkdir(exist_ok=True,parents=True)

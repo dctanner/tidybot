@@ -14,7 +14,8 @@ Read the [print-check skill](../.pi/skills/print-check/SKILL.md) before changing
 | Exported print files | `cad/step/*.step` (custom), `cad/step/so101/*.step` (CAD copies of the official arm parts, for assembly checks only) |
 | Manifest | `cad/generated/step-manifest.json`: every STEP file, its hash, bed placement and source hashes |
 | Official print files | `cad/print/so101/*.stl`, unmodified |
-| Wrist camera | `cad/wrist-camera-selection.json` (Waveshare outline and part number), `tools/cad_wrist.py` (holder in the SO-101 attachment frame), `tests/test_wrist.py` (fit gauges) |
+| Hand | `cad/sources/normacore/`, `tools/cad_elrobot.py`, `cad/step/elrobot/*.step` (seven PLA prints), `tests/test_elrobot.py` (opening, gear clearance, roll stops) |
+| Wrist camera | `cad/wrist-camera-selection.json` (Waveshare outline and part number), `tools/cad_wrist.py` (holder in the ElRobot idler frame), `tests/test_wrist.py` (fit gauges) |
 | Vendor originals | `cad/vendor/` (SO-101, DDSM210, Pi, both HATs and reference documents). Never edit these. Display meshes of other purchased parts sit beside them, made by `tools/vendor_meshes.py`, each with a `provenance.json`. |
 | Purchased parts and leads in the guide | `tools/guide_hardware.py` → `cad/generated/hardware/` (display only, not a fit check) |
 | Check results | `cad/generated/print-check/`, `cad/generated/validation/`, `docs/PRINT_CHECK_FINDINGS.md` |

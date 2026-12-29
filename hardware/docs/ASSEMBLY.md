@@ -10,7 +10,9 @@ Count **five** 12 V arm servos, **two DDSM210** motor wheels, a Pi 5, Active Coo
 
 Fit the Active Cooler. Dry-fit the Pi on its four hollow posts and verify that both [brass standoff tiers](DDSM_STACK.md) leave 20 mm clear. The supplied header must engage the servo HAT without bending a board. DDSM goes components down with GPIO **unmated**. Check electrical isolation under the camera holder. Confirm the 0.2 mm shims, 6 mm M2.5 buttons and countersunk anchors against the [chassis review](../design/review/Review.md).
 
-Dry-fit the rocker, insulated spades and both Y ends. Check the XT60 side exit, inward camera USB elbow, lead bends and [rear battery access](REAR_CONTROLS.md). Keep power disconnected.
+Dry-fit the rocker, insulated spades and both Y ends. Check the XT60 side exit, lead bends and [rear battery access](REAR_CONTROLS.md). Keep power disconnected.
+
+Label three **kenable MCA-013638** cables (USB-A to USB-C, 20 cm, 5 Gbps): lower Bus Servo HAT Type_C1, upper DDSM HAT ESP32-USB Type_C2 and Gemini 335. Connect each HAT directly to its own Pi USB-A port. Check the upper plug clears the insulated switch terminals. Keep the wrist camera’s supplied cable separate.
 
 ## 2. Build the power harness, all sources disconnected
 
@@ -63,7 +65,8 @@ Work unpowered. Forward is −Y, toward the camera. Use [matching hardware](../B
 - **Shoulder:** Check the [servo pocket](SHOULDER_INSERT.md) and lead exit before fitting the upper boards. There is nominal interference; do not force the case. Verify screw access, retention and free movement with the arm supported.
 - **Board stack:** Seat the servo HAT face up on the supplied 2×20 coupler. Secure it with four 20 mm male–female brass posts, 5 mm studs down. Check lead access, then place the DDSM HAT components down, GPIO unmated. Verify [both gaps](DDSM_STACK.md).
 - **Holder:** Put four 0.2 mm insulating shims on the upper board. Start four M2.5 × 6 buttons through the one-piece holder, shims and PCB into the brass posts. Start the countersunk K30 3 × 8 at the tower. Check the head sits flush and the feet bear evenly without bowing the boards.
-- **Camera:** Fit it last because it blocks the holder screws. Slide it straight in from the front on both level pads. Check that the P2 pin tips clear the housing (1.024 mm nominal) and the camera sits level without loading the header. Use two M3 × 6 screws from behind. Measure [projection](GEMINI_MOUNT.md) first: **3 mm maximum**. Face the USB elbow inward. Check the [rear controls](REAR_CONTROLS.md) and [harness](ELECTRONICS.md) before closing.
+- **Camera:** Fit it last because it blocks the holder screws. Slide it straight in from the front on both level pads. Check that the P2 pin tips clear the housing (1.024 mm nominal) and the camera sits level without loading the header. Use two M3 × 6 screws from behind. Measure [projection](GEMINI_MOUNT.md) first: **3 mm maximum**.
+- **Gemini USB:** Fit one inward-facing 90° USB-C adapter from the **Cable Matters 201313** kit (40 Gbps) at the camera. Run the third kenable cable from the adapter to a Pi USB 3 port. Check the [rear controls](REAR_CONTROLS.md) and [harness](ELECTRONICS.md) before closing.
 
 ### Fit the shell
 
@@ -76,9 +79,18 @@ Leave the rear cover off and all power disconnected. Fit the rocker, dress the i
 
 ### Arm
 
-Assemble the official SO-101 follower from the upper arm outward, following the [official guide](https://github.com/TheRobotStudio/SO-ARM100) but leaving out the base and shoulder-pan parts. The shoulder_lift servo is already in the shoulder insert; fit the upper arm to it after the shell is on. The shell cannot be lifted off again until the upper arm is removed. Keep the arm supported whenever servo torque is off.
+Support the unpowered arm. Fit the upper arm after closing the shell. Follow [SO-101](https://github.com/TheRobotStudio/SO-ARM100) from joint 2 through the wrist roll horn only. Omit the pan assembly, wrist roll follower and hinged jaw. Remove the upper arm before lifting the shell.
 
-**Wrist hold:** test the [IMX335-B saddle](WRIST_CAMERA.md) off the arm first. The target 3 mm projection into the follower conflicts with the modeled servo clearance requirement. Do not seat the screws on the robot until the clearance check passes. Do not use the follower allowance for the Gemini.
+![ElRobot mounted on the SO-101 wrist and rack detail; display colours only](img/TidyBot-ElRobot.png)
+
+Use the [NormaCore manual](../cad/sources/normacore/Gripper_ElRobot.pdf), SO-101 column, with the [matched ElRobot prints](../PRINTING.md#elrobot-parallel-gripper).
+
+1. Secure the wrist roll horn to ID 4 first. At nominal zero the jaws open vertically, the idler faces robot −X and the rear stop is opposite the pitch tab. Attach the base with four M3 × 8 on the 14 mm bolt circle. Never file off either stop.
+2. Seat the idler as drawn. Plug the lead into ID 5, seat the motor, and secure the motor and wire bracket with two M2 × 6 self-tappers each. Check for trapped wires.
+3. Secure the drive horn with one M3 × 8. Mesh both racks at equal extension on the pinion. Fasten the pinion with four M3 × 8. Check both jaw rims move equally about the axis. If they bind, skip teeth or reach the ends at different times, stop and recheck indexing, support residue and pitch.
+4. Skip the camera steps. Fit both shields with one M2 × 6 self-tapper each. The [IMX335-B holder](WRIST_CAMERA.md) is a bench reference only; its screws fail the servo clearance requirement.
+
+The model uses a **0–54 mm** rim gap and a **−100° to +130°** roll window. These are not hardware commands. With power isolated, check every stop, cable loop and fastener, including the small pitch-tab clearance. Recheck mass, stability, backlash and load limits. Before any motion qualification, measure IDs 4 and 5 again: direction, zero, soft limits inside the stops, safe torque and aperture versus feedback. Do not replay stock calibration or earlier trajectories.
 
 ## 6. Tests before closing or operating
 

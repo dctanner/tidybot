@@ -1,23 +1,23 @@
 {
  "by": "tools/guide_hardware.py",
  "glb": "cad/generated/hardware/hardware.glb",
- "glb_sha256": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
+ "glb_sha256": "30d9222236853c4da59cc18bece2bc2574d77c28e09b249df71f6affecc8ced9",
  "inputs_sha256": {
-  "tools/guide_hardware.py": "bbd00ee9f76a61430907456faf3bdbb3084a4e6404514e89ab839cb55999b961",
+  "tools/guide_hardware.py": "5b0613202245bc08c9bcf8ef2f04d75855a13fa3c4c86d010b50e5aba9400ae9",
   "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",
-  "tools/cad_fixings.py": "fdd792cf6228671355201728055b6a16dbc18328370c7609ed98a8875fa93a99",
+  "tools/cad_fixings.py": "1763c5b33263718973c2461e2f3be62a0918c5225caddb112719e4c109cfc6eb",
   "tools/cad_hat_mount.py": "cfd0093e952079c95a7a5ac6ffe78a063a6497d415b76e94b42c8266fb9036c1",
   "tools/cad_gemini.py": "087650c53ccec55147265f33131916143fe4420afe225bb492f0d08822fe5e3e",
   "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
   "tools/cad_custom.py": "9771bf74140e13d5d8eff76d906fa4d3d2ea6700a0add6505f953cb567bc45f7",
   "tools/cad_hatch.py": "50f607738090b9720725679865a885700191a1caf54dc1f40a124b0492306a9d",
   "tools/cad_pi5.py": "1ff5e858872275d0fcbfefc571af7757978e434bc9ac18fbb1da888a4a6a9109",
-  "tools/params.py": "0a5c979b3dbb2c696b6b60500cae7ec4ebc03e1f768c598a5f3ea5e0522d41ef",
-  "tools/datums.py": "9d7a31b12c57154b414f3f13365a4f320b9a6b35151c53bc4f5ae5861ec89dfc",
+  "tools/params.py": "a5cee466df3e04cb392baf12c9f5d9e2d60717dc8671fc9a8e0f1b01e4a8f49f",
+  "tools/datums.py": "c5afa18cd215fad4d685c466929f6462f2d72b430a9e0dae65c2886391e4aa3d",
   "tools/panel_envelopes.py": "e56b4ecb8f2c3a3d864393931c02c66dfb80b6d1046dd4b90ad4027a9a377506",
-  "cad/current-consumers.json": "7bd67c3cc05bfb32995f3e675f77c8ff04ccc47b889db6f64ff6eb2e0fa7d801",
-  "cad/generated/current-model/catalogue.json": "583c3746d3cda96a675bd0e9fe45ee870fb408a0982d79f1d720dfa7f6dd2f7c",
-  "cad/generated/current-model/exports/gemini-level-assembly/receipt.json": "3ddb5998c3a59422776a9f77d20beb595aedc2cc71056d8be90772f45906757b"
+  "cad/current-consumers.json": "eeea8d74156c50ddeae0f11f83b8f1b390a108fe9e0b3d4394e1b002dd26257e",
+  "cad/generated/current-model/catalogue.json": "f8a0b0d2d570fc833ec5fee2e206fba36962c12f6990b8f05410a81e70b5686a",
+  "cad/generated/current-model/exports/elrobot-lean-assembly/receipt.json": "9ade4a44ac784b43ca95324ece11f0284e3d2401c1a6b2b11b70ecc2d8498411"
  },
  "note": "Build the public guide's purchased-part layer. Coordinates: robot mm, nose \u2212Y.\n\nIllustrative envelopes and connector endpoints only. No routed harness, qualified\nassembly paths or vendor component triangulations are distributed.",
  "parts": {
@@ -1162,7 +1162,7 @@
    "product": ""
   },
   "hw_arm_servo_gripper": {
-   "label": "STS3215 \u00b7 ID 5 \u00b7 gripper",
+   "label": "ST3215 \u00b7 ID 5 \u00b7 ElRobot",
    "bom": "Feetech STS3215",
    "group": "arm",
    "explode": [
@@ -1173,20 +1173,20 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -22.0954,
-     -231.6245,
-     95.9164
+     -11.3392,
+     -220.2136,
+     91.155
     ],
     [
-     19.6668,
-     -178.5224,
-     142.7174
+     33.6611,
+     -179.7291,
+     134.948
     ]
    ],
    "c": [
-    -1.2143,
-    -205.0735,
-    119.3169
+    11.1609,
+    -199.9714,
+    113.0515
    ],
    "provenance": "tools/guide_hardware.py",
    "product": ""

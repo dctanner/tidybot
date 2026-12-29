@@ -6,10 +6,11 @@ from itertools import product
 import numpy as np
 
 from . import docking, shapes
-from .model import ZONE
+from .kinematics import SEAT, angle
+from .model import JAWS, PAD_NAMES, ZONE
 
 PLACEMENTS = (0.190, 0.180, 0.202, 0.184, 0.194, 0.188, 0.198, 0.182, 0.192, 0.200)
-PADS = {"fixed_pad", "moving_pad"}
+PADS = [{name for name in PAD_NAMES if name.startswith(jaw)} for jaw in JAWS]
 SUPPORT = {"left", "right", "caster", "anti_tip"}
 CORNERS = np.array(list(product([-0.015, 0.015], repeat=3)))
 
@@ -90,7 +91,7 @@ class Grader:
             if a in self.item or b in self.item:
                 other = b if a in self.item else a
                 contacts.add(other)
-                if other in PADS or other in ("floor", "tray_base"):
+                if other in PAD_NAMES or other in ("floor", "tray_base"):
                     continue
             if "floor" in (a, b) and {a, b} & SUPPORT:
                 continue
@@ -101,10 +102,10 @@ class Grader:
         obj = d.body("item")
         rise = float(obj.xpos[2] - self.start[2])
         self.peak = max(self.peak, rise)
-        if d.ctrl[4] < 0.198 and not self.closing:
+        if d.ctrl[4] < SEAT and not self.closing:
             self.attempts += 1
-        self.closing = d.ctrl[4] < 0.198
-        both = PADS <= contacts
+        self.closing = d.ctrl[4] < SEAT
+        both = all(pad & contacts for pad in PADS)
         if both and rise >= 0.03 and "floor" not in contacts:
             if self.since is None:
                 self.events.append((t, "lift"))
@@ -118,7 +119,12 @@ class Grader:
                 self.dropped = True
                 self.events.append((t, "drop"))
             self.airborne = False
-        if self.lifted and not contacts & PADS and d.ctrl[4] > 0.3 and not self.released:
+        if (
+            self.lifted
+            and not contacts & PAD_NAMES
+            and d.ctrl[4] >= angle(0.038)
+            and not self.released
+        ):
             self.released = True
             self.events.append((t, "released"))
         self.both = both

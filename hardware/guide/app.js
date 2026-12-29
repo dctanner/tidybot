@@ -86,6 +86,16 @@ $('#country').onchange = e => {
 // Recheck only the affected assemblies. Keep paid amounts, measured spare
 // counts and progress on the unchanged bolted wheels.
 const mountRevision = G.generated.revision;
+if (P.mountRevision === 'elrobot-parallel' && P.mountRevision !== mountRevision) {
+  for (const id of ['ElRobot_Base','ElRobot_Jaw_A','ElRobot_Jaw_B']) delete P.printed[id];
+  for (const id of ['G-02','G-16','G-18']) delete P.steps[id];
+  P.mountRevision = mountRevision;
+}
+if (P.mountRevision !== mountRevision) {
+  for (const id of ['Wrist_Roll_Follower_SO101','Moving_Jaw_SO101','wrist_camera_mount']) delete P.printed[id];
+  for (const id of ['G-02','G-03','G-16','G-17','G-18']) delete P.steps[id];
+  if (P.mountRevision === 'square-rear-wheel-braces') P.mountRevision = mountRevision;
+}
 if (P.mountRevision !== mountRevision) {
   delete P.printed.chassis;
   for (const id of ['G-01','G-04','G-10','G-13','G-18']) delete P.steps[id];
@@ -626,14 +636,14 @@ function renderBuy() {
     <label>Verified spare M3 × 6 horn screws
       <select id="horn-spares">${Array.from({length:horn.qty+1},(_,n)=>`<option ${n===P.hornSpares?'selected':''}>${n}</option>`).join('')}</select>
     </label>
-    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 2 wrist saddle (on hold), 2 Gemini. The caster, tower and UPS use seven separate K30 thread-formers, not M3 machine screws.</p>
+    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 2 wrist idler (on hold), 2 Gemini. The caster, tower and UPS use seven separate K30 thread-formers, not M3 machine screws.</p>
     <p>Reserve the arm set first. <a href="#/power/review">Measure camera head size and screw projection</a> before counting spares.</p>
     ${partsTable(hw)}
     ${supplied.length ? `<details id="included-parts" open class="box ok"><summary>Included in kits (${supplied.length}) · already checked, no separate order</summary>
       ${supplied.map(p => `<label style="display:block;margin-top:8px"><input type="checkbox" data-supplied="${esc(p.code || p.id)}" checked disabled>
         ${estimate(p)} · <b>${esc(p.qty_text)} · ${p.item_html}</b> — ${p.use_html || p.notes_html}</label>`).join('')}</details>` : ''}
     ${extras.length ? `<h3 style="margin-top:18px">Optional or replacement only (${extras.length})</h3>
-      <p>Unit prices below are excluded from the estimate. Each Waveshare HAT already includes a USB cable.</p>${partsTable(extras, true)}` : ''}
+      <p>Unit prices below are excluded from the estimate.</p>${partsTable(extras, true)}` : ''}
   </div>`;
   $('#bq').oninput = e => { buyQ = e.target.value; renderBuy(); const i = $('#bq'); i.focus(); i.setSelectionRange(buyQ.length, buyQ.length); };
   $('#bh').onchange = e => { buyHide = e.target.checked; renderBuy(); };

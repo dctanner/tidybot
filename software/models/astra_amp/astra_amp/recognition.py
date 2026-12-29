@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from . import cad, model, shapes
 from . import perception as p
+from .kinematics import arm_positions
 from .session import save
 from .subscription import MODEL, bridge
 
@@ -131,7 +132,7 @@ def view(labels, seed, start):
     m.vis.global_.offwidth = 1280
     m.vis.global_.offheight = 960
     d = mj.MjData(m)
-    d.qpos[:5] = model.HOME
+    d.qpos[:] = arm_positions(model.HOME)
     mj.mj_forward(m, d)
     with mj.Renderer(m, 960, 1280) as renderer:
         renderer.update_scene(d, camera="front")
@@ -145,7 +146,7 @@ def view(labels, seed, start):
     # A second, independently posed exposure for this static screen. No
     # simulator labels are used to aim it or associate the two views.
     wrist_q = (-0.10, -0.36, 1.25, 0.75, 0.60)
-    d.qpos[:5] = wrist_q
+    d.qpos[:] = arm_positions(wrist_q)
     mj.mj_forward(m, d)
     if d.ncon:
         raise ValueError("invalid screen camera pose")

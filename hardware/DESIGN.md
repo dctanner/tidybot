@@ -29,11 +29,12 @@ The #2692 ground caster at Y−62 covers one Pi screw, so fit the Pi first. Its 
 
 ## Arm: SO-101 mounted at its first real joint, flush with the roof
 
-The official SO-101 follower links from TheRobotStudio SO-ARM100 (`a758567`) are unscaled and unmodified. The base, `shoulder_pan`, mounting plate, `Rotation_Pitch_SO101` and `Motor_holder_SO101_Base` are omitted. The wheels provide heading. Five 12 V 1:345 servos drive shoulder lift, elbow, wrist flex, wrist roll and gripper (IDs 1–5).
+The four SO-101 links through wrist pitch from TheRobotStudio SO-ARM100 (`a758567`) are unscaled and unmodified. The base, `shoulder_pan`, mounting plate, `Rotation_Pitch_SO101` and `Motor_holder_SO101_Base` are omitted. The wheels provide heading. Five 12 V 1:345 servos drive shoulder lift, elbow, wrist flex, wrist roll and gripper (IDs 1–5).
 
 - **Load path:** a vaulted seat and braced hollow stem carry the lift servo to the floor. The [41.7 × 31.4 surround](docs/SHOULDER_INSERT.md) and the arm datum are independent of shell height. The lift axis runs along X at Y4, Z139.2.
 - **Roof opening:** 42.6 × 32.3 around the case, 0.45 nominal clearance per side and a 4.9 local relief at the +X lead exit. Check the 6.2 mm tower notch, both cables, bend radii and slack through travel.
 - **Fit hold:** pocket floor Z103.9, depth 18.05. The nominal 0.1 interference per wall requires measurement. Do not force the servo. Four supplied M2 screws bear on 2.2 mm clamp lands with Ø4.6 teardrop access bores.
+- **Hand:** [NormaCore ElRobot](docs/ASSEMBLY.md#arm), driven by ID 5. Each opposed rack travels 27 mm nominally. The pinion uses the original hub, with an 11.25 mm root radius to clear the 11.50 mm rack tips, a 13.45 mm outer radius and matching terminal flank relief. The base prints on an 80 mm rail flat and each jaw on three heel flats. These diagonal cuts replace edge contact on the bed without moving the bolt pattern, rack teeth or fingertips. The wrist-to-tip distance is 164.55 mm from flex, including 61.1 mm to the horn. Roll is indexed with the stops opposed. Neither motion nor grip force has been qualified.
 - **Travel:** `LIFT_RANGE = (−0.50, 0.80)` rad, approximately −29° to +46°. Enforce in software and servo limits. Seven sampled positions give minimum upper-arm clearance of 4.70 to the shell and 5.25 to the chassis. This is not a continuous motion check. Confirm load, cable and wrist clearance over the whole working range. Support the arm when torque is disabled.
 
 ## Electronics and cameras
@@ -45,9 +46,9 @@ The [Pi and driver stack](docs/DDSM_STACK.md) sits on integral posts, with two 2
 - **Pose:** 0° pitch; housing face centre (0, −79.5, 99.7). The glass is 4.5 behind the outer wall plane. The top at Z112.2 is 7.9 below the flat inner roof. Calibrate the real optics and verify close-floor coverage; see [sensing](SENSING.md).
 - **Height constraint:** the PCB top is at Z80.976. P2 reaches Z86.176. The housing bottom at Z87.2 leaves a nominal 1.024 to the header through insertion and when seated. Verify actual pins and solder tails before fitting.
 - **Mount:** `gemini_holder.step` has two 19 mm feet and level 12 × 8 pads on 45 mm centres. The pads stop behind P2. The two M3 × 6 buttons enter horizontally from behind through 3 mm lands. Measure tip projection through each seat before assembly: 3 mm maximum. See the [holder procedure](docs/GEMINI_MOUNT.md).
-- **USB:** the outward full-size elbow hits the shell. Use an inward-facing candidate and check fit before closing. Cable selection and routing remain open.
+- **USB:** use one inward-facing Cable Matters 201313 adapter at the Gemini and a 20 cm kenable MCA-013638 cable to the Pi. The outward full-size elbow hits the shell. Check the [three USB cable routes](docs/ELECTRONICS.md) before closing.
 
-**Wrist:** Waveshare IMX335 5MP USB Camera (B) on a PETG saddle. Installation is on hold because of [servo clearance](docs/WRIST_CAMERA.md). The guide shows this print separately.
+**Wrist:** Waveshare IMX335 5MP USB Camera (B) on a PETG idler bracket. Installation is on hold because of [servo clearance](docs/WRIST_CAMERA.md). The guide shows this print separately.
 
 ## Battery, mass and stability
 

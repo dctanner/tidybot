@@ -1,0 +1,674 @@
+{
+  "id": "ElRobot_Jaw_B",
+  "command": [
+    "print-check",
+    "check",
+    "cad/step/elrobot/ElRobot_Jaw_B.step",
+    "--printer",
+    "bambu_a1_mini",
+    "--material",
+    "pla",
+    "--up",
+    "0",
+    "0",
+    "1",
+    "--format",
+    "json"
+  ],
+  "returncode": 1,
+  "stderr": "",
+  "report": {
+    "schema_version": 1,
+    "tool_version": "0.1.0",
+    "exit_code": 1,
+    "results": [
+      {
+        "path": "cad/step/elrobot/ElRobot_Jaw_B.step",
+        "mode": "solid",
+        "status": "fail",
+        "rules_run": [
+          "solids",
+          "sliver",
+          "build_volume",
+          "overhang",
+          "floating",
+          "hole_ceiling",
+          "stability",
+          "warp_risk",
+          "pin",
+          "projection_ratio",
+          "bed_bevel",
+          "concave_cosmetic",
+          "min_wall"
+        ],
+        "context": {
+          "bed": [
+            180.0,
+            180.0,
+            180.0
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "overhang_limit": 45.0,
+          "bridge_limit": 30.0,
+          "overhang_reach": 1.0,
+          "forward": null,
+          "projection_limit": 2.5,
+          "cosmetic_chamfer": 1.0,
+          "min_wall": 1.0,
+          "sliver_area": 1.0,
+          "warp_area": 20000.0,
+          "warp_radius": 8.0,
+          "material": "pla",
+          "accepted": {}
+        },
+        "stats": {
+          "solids": 1,
+          "extents_mm": [
+            66.87162331543607,
+            63.08946638476886,
+            48.93159910573805
+          ]
+        },
+        "findings": [
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 8.8mm up with nothing below",
+            "value": 8.8,
+            "where": [
+              101.66,
+              107.18,
+              8.8
+            ],
+            "plain": "a region's first layer sits on air, 8.8mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 8.8mm up with nothing below",
+            "value": 8.8,
+            "where": [
+              101.66,
+              72.82,
+              8.8
+            ],
+            "plain": "a region's first layer sits on air, 8.8mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 18.9mm up with nothing below",
+            "value": 18.9,
+            "where": [
+              96.23,
+              84.03,
+              18.88
+            ],
+            "plain": "a region's first layer sits on air, 18.9mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 18.9mm up with nothing below",
+            "value": 18.9,
+            "where": [
+              96.22,
+              98.28,
+              18.87
+            ],
+            "plain": "a region's first layer sits on air, 18.9mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 8.6mm up with nothing below",
+            "value": 8.6,
+            "where": [
+              101.56,
+              109.35,
+              8.62
+            ],
+            "plain": "a region's first layer sits on air, 8.6mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 8.6mm up with nothing below",
+            "value": 8.6,
+            "where": [
+              101.56,
+              70.65,
+              8.62
+            ],
+            "plain": "a region's first layer sits on air, 8.6mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 4.2mm up with nothing below",
+            "value": 4.2,
+            "where": [
+              97.47,
+              71.15,
+              4.23
+            ],
+            "plain": "a region's first layer sits on air, 4.2mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 4.5mm up with nothing below",
+            "value": 4.5,
+            "where": [
+              97.74,
+              74.75,
+              4.52
+            ],
+            "plain": "a region's first layer sits on air, 4.5mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 2.8mm up with nothing below",
+            "value": 2.8,
+            "where": [
+              96.1,
+              82.3,
+              2.77
+            ],
+            "plain": "a region's first layer sits on air, 2.8mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 4.2mm up with nothing below",
+            "value": 4.2,
+            "where": [
+              97.47,
+              108.85,
+              4.23
+            ],
+            "plain": "a region's first layer sits on air, 4.2mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 7.0mm up with nothing below",
+            "value": 7.0,
+            "where": [
+              91.55,
+              99.76,
+              7.01
+            ],
+            "plain": "a region's first layer sits on air, 7.0mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 9.7mm up with nothing below",
+            "value": 9.7,
+            "where": [
+              88.71,
+              98.12,
+              9.66
+            ],
+            "plain": "a region's first layer sits on air, 9.7mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 9.7mm up with nothing below",
+            "value": 9.7,
+            "where": [
+              88.71,
+              93.94,
+              9.66
+            ],
+            "plain": "a region's first layer sits on air, 9.7mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "value": 4.3,
+            "where": [
+              94.46,
+              97.18,
+              4.3
+            ],
+            "plain": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "value": 4.3,
+            "where": [
+              94.46,
+              95.85,
+              4.3
+            ],
+            "plain": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "value": 4.3,
+            "where": [
+              94.46,
+              93.01,
+              4.3
+            ],
+            "plain": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "value": 4.3,
+            "where": [
+              94.46,
+              90.02,
+              4.3
+            ],
+            "plain": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 7.0mm up with nothing below",
+            "value": 7.0,
+            "where": [
+              91.55,
+              91.41,
+              7.01
+            ],
+            "plain": "a region's first layer sits on air, 7.0mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 7.0mm up with nothing below",
+            "value": 7.0,
+            "where": [
+              91.55,
+              95.59,
+              7.01
+            ],
+            "plain": "a region's first layer sits on air, 7.0mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "value": 4.3,
+            "where": [
+              94.46,
+              86.45,
+              4.3
+            ],
+            "plain": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "value": 4.3,
+            "where": [
+              94.46,
+              88.83,
+              4.3
+            ],
+            "plain": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "value": 4.3,
+            "where": [
+              94.46,
+              98.37,
+              4.3
+            ],
+            "plain": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "value": 4.3,
+            "where": [
+              94.46,
+              101.5,
+              4.3
+            ],
+            "plain": "a region's first layer sits on air, 4.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 1.2mm up with nothing below",
+            "value": 1.2,
+            "where": [
+              90.5,
+              117.75,
+              1.16
+            ],
+            "plain": "a region's first layer sits on air, 1.2mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 1.2mm up with nothing below",
+            "value": 1.2,
+            "where": [
+              90.5,
+              62.25,
+              1.16
+            ],
+            "plain": "a region's first layer sits on air, 1.2mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "47deg unsupported over 271.2mm2, limit 45deg",
+            "value": 47.0,
+            "where": [
+              87.79,
+              96.2,
+              10.52
+            ],
+            "plain": "an underside leaning 47 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "47deg unsupported over 138.5mm2, limit 45deg",
+            "value": 47.0,
+            "where": [
+              72.69,
+              105.18,
+              15.71
+            ],
+            "plain": "an underside leaning 47 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.1mm strip sitting in a concave junction over 7.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.1,
+            "where": [
+              90.38,
+              99.34,
+              11.52
+            ],
+            "plain": "a 1.1mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.2mm strip sitting in a concave junction over 8.2mm2, which is polish where a structural chamfer belongs",
+            "value": 1.24,
+            "where": [
+              93.15,
+              101.05,
+              8.94
+            ],
+            "plain": "a 1.2mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.7mm strip sitting in a concave junction over 3.8mm2, which is polish where a structural chamfer belongs",
+            "value": 0.66,
+            "where": [
+              94.75,
+              101.18,
+              7.45
+            ],
+            "plain": "a 0.7mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.1mm strip sitting in a concave junction over 7.1mm2, which is polish where a structural chamfer belongs",
+            "value": 1.1,
+            "where": [
+              90.38,
+              95.16,
+              11.52
+            ],
+            "plain": "a 1.1mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.7mm strip sitting in a concave junction over 3.8mm2, which is polish where a structural chamfer belongs",
+            "value": 0.66,
+            "where": [
+              90.18,
+              98.32,
+              11.71
+            ],
+            "plain": "a 0.7mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "0.7mm strip sitting in a concave junction over 3.8mm2, which is polish where a structural chamfer belongs",
+            "value": 0.66,
+            "where": [
+              90.18,
+              94.15,
+              11.71
+            ],
+            "plain": "a 0.7mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.6mm strip sitting in a concave junction over 11.9mm2, which is polish where a structural chamfer belongs",
+            "value": 1.61,
+            "where": [
+              89.95,
+              93.16,
+              11.93
+            ],
+            "plain": "a 1.6mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.1mm strip sitting in a concave junction over 6.7mm2, which is polish where a structural chamfer belongs",
+            "value": 1.05,
+            "where": [
+              96.16,
+              96.52,
+              6.13
+            ],
+            "plain": "a 1.1mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.4mm strip sitting in a concave junction over 9.6mm2, which is polish where a structural chamfer belongs",
+            "value": 1.38,
+            "where": [
+              95.58,
+              97.7,
+              6.68
+            ],
+            "plain": "a 1.4mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.0mm strip sitting in a concave junction over 6.3mm2, which is polish where a structural chamfer belongs",
+            "value": 1.01,
+            "where": [
+              95.78,
+              90.37,
+              6.49
+            ],
+            "plain": "a 1.0mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.3mm strip sitting in a concave junction over 9.0mm2, which is polish where a structural chamfer belongs",
+            "value": 1.33,
+            "where": [
+              92.7,
+              91.91,
+              9.36
+            ],
+            "plain": "a 1.3mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.3mm strip sitting in a concave junction over 9.0mm2, which is polish where a structural chamfer belongs",
+            "value": 1.33,
+            "where": [
+              93.1,
+              92.75,
+              8.99
+            ],
+            "plain": "a 1.3mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.6mm strip sitting in a concave junction over 11.9mm2, which is polish where a structural chamfer belongs",
+            "value": 1.61,
+            "where": [
+              96.16,
+              87.64,
+              6.13
+            ],
+            "plain": "a 1.6mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.4mm strip sitting in a concave junction over 9.6mm2, which is polish where a structural chamfer belongs",
+            "value": 1.38,
+            "where": [
+              95.58,
+              89.35,
+              6.68
+            ],
+            "plain": "a 1.4mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.1mm strip sitting in a concave junction over 7.2mm2, which is polish where a structural chamfer belongs",
+            "value": 1.11,
+            "where": [
+              95.49,
+              100.9,
+              6.75
+            ],
+            "plain": "a 1.1mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "concave_cosmetic",
+            "severity": "warn",
+            "message": "1.0mm strip sitting in a concave junction over 6.3mm2, which is polish where a structural chamfer belongs",
+            "value": 1.01,
+            "where": [
+              95.78,
+              98.72,
+              6.49
+            ],
+            "plain": "a 1.0mm cosmetic chamfer tucked into an inside corner, where it thins the joint instead of tidying an edge",
+            "label": "inside corner"
+          },
+          {
+            "rule": "min_wall",
+            "severity": "warn",
+            "message": "0.60mm section, under the 1.00mm this printer lays down reliably",
+            "value": 0.6,
+            "where": [
+              98.99,
+              90.15,
+              21.85
+            ],
+            "plain": "0.60mm section, under the 1.00mm this printer lays down reliably",
+            "label": "thin wall"
+          },
+          {
+            "rule": "sliver",
+            "severity": "warn",
+            "message": "1 faces under 1.0mm2, 0 accounted for",
+            "value": 0.527,
+            "where": [
+              73.87,
+              101.81,
+              23.5
+            ],
+            "plain": "1 detail too small to print cleanly, coming out as smears rather than shapes",
+            "label": "tiny detail"
+          }
+        ],
+        "limitations": [
+          "Heuristic findings, not proof of printability or mechanical safety.",
+          "Curved faces and wall thickness are sampled; local defects can be missed.",
+          "build_volume may find another orientation while other rules use the requested up axis.",
+          "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+          "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+        ]
+      }
+    ]
+  },
+  "step_sha256": "984e75d298a2bcf68dce3d7e90058fb7dcdb4a0050d5cbbd146a96a96bed8c97"
+}

@@ -43,11 +43,11 @@ def frames(seam=target.SEAM):
     data = mj.MjData(model)
     with mj.Renderer(model, 720, 960, max_geom=3000) as renderer:
         for q in POSES:
-            data.qpos[:] = [*q, 0.57]
+            data.qpos[:] = k.arm_positions((*q, k.angle(0.04)))
             mj.mj_forward(model, data)
             if (
                 data.ncon
-                or max(k.jaws(data.qpos)[key].x for key in ("moving", "fixed")) > seam - 0.01
+                or max(k.jaws(data.qpos)[key].x for key in ("jaw_a", "jaw_b")) > seam - 0.01
             ):
                 continue
 
@@ -61,7 +61,7 @@ def frames(seam=target.SEAM):
             depth = renderer.render()
             renderer.disable_depth_rendering()
             wrist = render("wrist")
-            yield data.qpos.copy() - OFFSETS, front, wrist, depth
+            yield data.qpos[:5].copy() - OFFSETS, front, wrist, depth
 
 
 def demo(out, guide=None):

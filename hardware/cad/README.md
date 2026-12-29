@@ -4,10 +4,11 @@ Prototype, revision `tidybot-r1`. Not a print or assembly approval; see [status]
 
 | Path | Contents |
 |---|---|
-| `step/*.step` | The 14 custom parts including `wrist_camera_mount`, one per file, in print orientation on a 180 mm bed. **Print these.** |
-| `step/so101/*.step` | CAD copies of the six official SO-101 arm parts, used for assembly checks. Do not print these. |
-| `print/so101/*.stl` | The six official SO-101 arm print files, unmodified. **Print these.** |
-| `bambu/` | Importable Bambu Studio JSON process and filament settings for the A1 mini (`0.4 mm` nozzle), including PETG and PLA options for every custom part. |
+| `step/*.step` | Seven PETG parts including the separate `wrist_camera_mount` reference. |
+| `step/elrobot/*.step` | Seven matched PLA prints; one per file. Source and manual in `sources/normacore/`. |
+| `step/so101/*.step` | CAD copies of the four official SO-101 arm parts, used for assembly checks. Do not print these. |
+| `print/so101/*.stl` | The four official SO-101 arm print files, unmodified. **Print these.** |
+| `bambu/` | Importable Bambu Studio JSON process and filament settings for the A1 mini (`0.4 mm` nozzle), including PETG and PLA options for the PETG parts and a dedicated ElRobot PLA profile. |
 | `generated/step-manifest.json` | Index of every STEP file: hash, bed placement, material, source hashes. |
 | `generated/print-check/` | print-check results per custom part. |
 | `generated/validation/` | Assembly check results. |

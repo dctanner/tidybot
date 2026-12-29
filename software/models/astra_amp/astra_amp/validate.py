@@ -41,10 +41,11 @@ def bind(snapshot, task="block"):
 
 
 def payload_face(candidate):
-    # At close range a one-pixel change can expose a sliver of the top
-    # surface. The far x extremum is then not a stable pose measurement.
+    # The flared near jaw can hide the entire top edge between frames.
+    # Track the near face, lateral bounds and bottom (also in image space).
+    # The full depth silhouette and any new occluder are checked separately.
     x = np.asarray(candidate.points)[:, 0]
-    return (*np.percentile(x, [10, 50, 85]), *candidate.low[1:], *candidate.high[1:])
+    return (*np.percentile(x, [10, 50, 85]), *candidate.low[1:], candidate.high[1])
 
 
 def payload_pixels(snapshot, depth):
@@ -80,7 +81,7 @@ def unchanged(a, b, held=False):
     for x, y in zip(a.objects, b.objects):
         if held:
             same = np.allclose(payload_face(x), payload_face(y), atol=0.002) and np.allclose(
-                x.bbox, y.bbox, atol=5
+                x.bbox[:1] + x.bbox[2:], y.bbox[:1] + y.bbox[2:], atol=5
             )
         else:
             same = np.allclose(x.low + x.high, y.low + y.high, atol=0.003)
@@ -102,7 +103,7 @@ def unchanged(a, b, held=False):
         raise ValueError("depth_changed")
 
 
-def preview(snapshot, held, retention=False):
+def preview(snapshot, held):
     boxes = docking.tray(*snapshot.dock) if snapshot.dock is not None else ""
     for o in snapshot.objects:
         if held and o.id == 1:
@@ -111,13 +112,7 @@ def preview(snapshot, held, retention=False):
         high = np.array(o.high)
         # Front depth often sees only the near face of the assigned 30 mm
         # cube. Include the hidden far edge when checking the closing jaw.
-        if (
-            o.id == 1
-            and snapshot.calibration in (CAD_CALIBRATION, FULL_CALIBRATION)
-            and not retention
-        ):
-            high[0] = max(high[0], low[0] + 0.030)
-        if retention and o.id == 1:
+        if o.id == 1:
             high[0] = max(high[0], low[0] + 0.030)
         center = (high + low) / 2
         half = np.maximum(0.002, (high - low) / 2)
@@ -130,42 +125,39 @@ def preview(snapshot, held, retention=False):
     offset = 7 if snapshot.profile == "mobile" else 0
     names = [m.geom(i).name for i in range(m.ngeom)]
 
-    def check(q, loaded, base=(0, 0), empty=False, approach=False, closing=False):
-        d.qpos[offset : offset + 5] = q
+    pads = [m.geom(name).id for name in sorted(model.PAD_NAMES)]
+    guides = [m.geom(jaw + "_link").id for jaw in model.JAWS]
+    floor = m.geom("floor").id
+    target = None if held else m.geom("observed1").id
+
+    def check(q, loaded, base=(0, 0), approach=False, closing=False):
+        d.qpos[offset : offset + 7] = k.arm_positions(q)
         if offset:
             dx, yaw = base
             d.qpos[0] = dx
             d.qpos[3:7] = (math.cos(yaw / 2), 0, 0, math.sin(yaw / 2))
         mj.mj_fwdPosition(m, d)
-        if closing and geometry in ("cad", "full") and not held:
-            # As the moving pad seats, the free cube translates toward the
-            # fixed pad. Discount only the pad's own penetration into the
-            # original static estimate. A proximal link must never lead it.
-            target = m.geom("observed1").id
-            pad = mj.mj_geomDistance(m, d, m.geom("moving_pad").id, target, 0.010, None)
-            link = mj.mj_geomDistance(m, d, m.geom("moving_link").id, target, 0.010, None)
-            if link - min(0.0, pad) < 0.0004:
-                raise ValueError(
-                    "jaw_link_clearance: moving link too close to cube top; increase pad height "
-                    "but keep its center within 4 mm of cube mid-height for hold verification"
-                )
+        if closing and not held:
+            for guide in guides:
+                link = mj.mj_geomDistance(m, d, guide, target, 0.010, None)
+                if link < 0.0004:
+                    raise ValueError("jaw_link_clearance: guide too close to cube top")
         for contact in d.contact:
             pair = {names[i] for i in contact.geom}
             if "floor" in pair and pair & {"left", "right", "caster", "anti_tip"}:
                 continue
-            if "observed1" in pair and (empty or loaded or pair & {"fixed_pad", "moving_pad"}):
+            if "observed1" in pair and (loaded or pair & model.PAD_NAMES):
                 continue
             raise ValueError("collision:" + ",".join(sorted(pair)))
-        for name in ("fixed_pad", "moving_pad"):
-            geom = d.geom(name)
+        for pad in pads:
             if approach and not held and not loaded:
-                gap = mj.mj_geomDistance(m, d, m.geom(name).id, m.geom("observed1").id, 0.003, None)
+                gap = mj.mj_geomDistance(m, d, pad, target, 0.003, None)
                 if gap < 0.0015:
                     raise ValueError(
-                        f"approach_clearance: {name} within 1.5 mm of cube before closure; allow for curved arm sweep"
+                        f"approach_clearance: {names[pad]} within 1.5 mm of cube before closure; allow for curved arm sweep"
                     )
-            bottom = mj.mj_geomDistance(m, d, m.geom(name).id, m.geom("floor").id, 0.01, None)
-            x, y, z = geom.xpos
+            bottom = mj.mj_geomDistance(m, d, pad, floor, 0.01, None)
+            x, y, z = d.geom_xpos[pad]
             # Only the surveyed, clear bench envelope is modeled. Never infer
             # permission outside it from an empty depth image.
             if bottom < 0.0015 or x < 0.085 or x > 0.32 or abs(y) > 0.09 or z > 0.26:
@@ -223,7 +215,7 @@ def validate(proposal, binding, old, fresh, commands, deadline):
         raise ValueError("step_limit")
     q = np.array(fresh.q)
     cmd = np.array(commands, dtype=float)
-    check = preview(fresh, loaded, retention)
+    check = preview(fresh, loaded)
     frames = deque()
     for step in proposal.steps:
         kind = step[0]
@@ -312,10 +304,10 @@ def validate(proposal, binding, old, fresh, commands, deadline):
             if retention and closing:
                 # Rotation can make the observed footprint wider than the
                 # block lane. Still require the pad to lead the moving link.
-                span = max(span, fresh.objects[0].high[0] - k.fk(q).x + 0.001)
+                span = max(span, 2 * (fresh.objects[0].high[0] - k.fk(q).x + 0.001))
             seating = closing and k.width(q[4]) < span
             if seating:
-                check(q, False, empty=True)
+                check(q, False, closing=True)
                 q[4] = max(q[4], k.SEAT)
             check(q, loaded or seating, approach=kind == "arm", closing=closing)
             if i % 4 == 0:
@@ -324,7 +316,7 @@ def validate(proposal, binding, old, fresh, commands, deadline):
             o = fresh.objects[0]
             tip = k.fk(q)
             if (
-                abs(tip.x - o.low[0]) > 0.012
+                abs(tip.x - (o.low[0] + 0.015)) > 0.010
                 or abs(tip.y - (o.low[1] + o.high[1]) / 2) > 0.005
                 or not 0.0145 <= tip.z < o.high[2]
             ):

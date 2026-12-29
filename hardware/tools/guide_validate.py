@@ -83,7 +83,7 @@ def check(doc):
         need(p['print_check'] == source['print_check'] and bool(p['status']), 'findings/provenance lost: ' + p['id'])
         need(np.all(np.array(p['extents']) <= [170.001, 170.001, 175.001]), 'as-supplied print bounds exceed project envelope: ' + p['id'])
         bambu = p.get('bambu') or {}
-        need('pla' in bambu and (source['kind'] != 'custom' or 'petg' in bambu), 'missing Bambu Studio profile: ' + p['id'])
+        need('pla' in bambu and (source['material'] != 'PETG' or 'petg' in bambu), 'missing Bambu Studio profile: ' + p['id'])
         for mat in ('petg', 'pla'):
             if mat in bambu:
                 for kind in ('process', 'filament'):

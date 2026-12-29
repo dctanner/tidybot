@@ -140,8 +140,6 @@ def study_bom():
             p['notes_html'] += ' No power connection is approved.'
         if p['item'].startswith('Raspberry Pi 5'):
             p['notes_html'] = '85 × 56 mm Pi 5, 4 GB. Dry assembly only; do not connect a power source.'
-        if p['item'].startswith('Short USB-A'):
-            p['notes_html'] = 'Check the USB leads supplied with both HATs first. No full cable route has been qualified.'
     for h in hardware:
         if h['code']=='F-HAT-POST':
             h['item']=h['item_html']='M2.5 male–female brass standoff, 15 mm'
@@ -153,7 +151,7 @@ def study_bom():
         elif h['code']=='F-M3x12':
             h['use_html']='Two per wheel from below, 2 mm hex key. Nominally flush with the 4 mm locknut; confirm full nylon engagement.'
         elif h['code']=='F-M3x6':
-            h['use_html']='Two slim button heads for the Gemini, two for the wrist (on hold). Check head Ø5.7 × 1.65 mm and camera projection ≤3 mm.'
+            h['use_html']='Two slim button heads for the Gemini, two for the wrist (on hold). Check head Ø5.7 × 1.65 mm and Gemini projection ≤3 mm.'
     required=[p for p in purchases+hardware if p['supply']=='buy']
     totals={k:sum(p['qty']*(p['offers'][k]['unit'] or 0) for p in required) for k in ('UK','US')}
     return dict(purchased=purchases,hardware=hardware,totals=totals,notes=extra['notes'])

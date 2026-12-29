@@ -3,9 +3,9 @@
 import math
 from dataclasses import dataclass
 
-CALIBRATION = "cad-proxy-v1"
-CAD_CALIBRATION = "common-so101-v1"
-FULL_CALIBRATION = "common-mobile-v1"
+CALIBRATION = "elrobot-proxy-v1"
+CAD_CALIBRATION = "elrobot-cad-v1"
+FULL_CALIBRATION = "elrobot-full-v1"
 VIEWS = ("front", "depth", "wrist", "joint")
 
 

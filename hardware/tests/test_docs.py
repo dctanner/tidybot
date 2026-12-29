@@ -22,9 +22,9 @@ class Docs(unittest.TestCase):
         text = (ROOT / "PRINTING.md").read_text().split("## Print inventory")[1]
         rows = {m[0]: m[1] for m in re.findall(r"^\| `([^`]+)` \|.*\| `([^`]+)` \|$", text, re.M)}
         parts = manifest()["parts"]
-        custom = {p["id"]: p["file"] for p in parts if p["material"] == "petg"}
-        official = {p["id"]: f"cad/print/so101/{p['id']}.stl" for p in parts if p["material"] != "petg"}
-        self.assertEqual((len(custom), len(official)), (7, 6))
+        custom = {p["id"]: p["file"] for p in parts if p["source_frame"] != "vendor_individual"}
+        official = {p["id"]: f"cad/print/so101/{p['id']}.stl" for p in parts if p["source_frame"] == "vendor_individual"}
+        self.assertEqual((len(custom), len(official)), (14, 4))
         self.assertIn("wrist_camera_mount", custom)
         self.assertEqual(rows, {**custom, **official})
         for file in rows.values():
@@ -49,7 +49,7 @@ class Docs(unittest.TestCase):
 
     def test_guide_matches_its_sources(self):
         guide = json.loads((ROOT / "guide/data/guide.json").read_text())
-        self.assertEqual((len(guide["prints"]), len(guide["steps"])), (14, 18))
+        self.assertEqual((len(guide["prints"]), len(guide["steps"])), (19, 18))
         study='design/explorations/ups-cowl'
         export=json.loads((ROOT/study/'cad/generated/step-manifest.json').read_text())
         downloads={p['id']:p for p in guide['prints']}
@@ -181,8 +181,16 @@ class Docs(unittest.TestCase):
                          {'F-HUB','F-M3x12','F-M3-LOCK'})
         camera_lead, = [p for p in bom['purchased'] if 'IMX335-B supplied' in p['item']]
         self.assertEqual(camera_lead['supply'],'included')
-        hat_leads, = [p for p in bom['purchased'] if p['item'].startswith('Short USB-A')]
-        self.assertEqual((hat_leads['supply'],hat_leads['qty']),('optional',0))
+        for sku, qty in [('kenable MCA-013638', 3), ('Cable Matters 201313', 1)]:
+            for schedule in (parse_bom(), bom):
+                row, = [p for p in schedule['purchased'] if sku in p['item']]
+                self.assertEqual((row['supply'], row['qty']), ('buy', qty))
+        guide = json.loads((ROOT / 'guide/data/guide.json').read_text())
+        self.assertIn('MCA-013638', guide['steps'][6]['source_text'])
+        drop = guide['steps'][11]['substeps'][1]['html']
+        for sku in ('MCA-013638', 'Cable Matters 201313'):
+            self.assertIn(sku, drop)
+            self.assertTrue(any(sku in p['item'] for p in guide['steps'][11]['purchased_cards']))
         with self.assertRaisesRegex(ValueError,'Duplicate hardware code'):
             parse_bom('## Hardware\n| F-X | Bolt | 4 | £0.39 | $0.50 | Deck | — | — | [shop](https://example.com) |\n'
                       '## Included hardware\n| F-X | Bolt | 4 | £0.00 | $0.00 | Deck | — | — | — |')
@@ -197,7 +205,13 @@ class Docs(unittest.TestCase):
                 self.assertEqual(set(row['offers']), {'UK','US'})
                 for offer in row['offers'].values():
                     self.assertEqual(offer['unit'] == 0, row['supply'] == 'included')
-                self.assertNotRegex(row['offers']['US']['source_html'], r'\.co\.uk/|uk\.elegoo|thepihut|countrycode=GB')
+                us = row['offers']['US']
+                if 'kenable MCA-013638' in row['item']:
+                    self.assertTrue(us['allowance'])
+                    self.assertIn('kenable UK · import estimate', us['source_html'])
+                    self.assertIn('www.kenable.co.uk/en/search?', us['source_html'])
+                else:
+                    self.assertNotRegex(us['source_html'], r'\.co\.uk/|uk\.elegoo|thepihut|countrycode=GB')
                 self.assertNotRegex(row['offers']['UK']['source_html'], r'digikey\.com/|ebay\.com/|countrycode=US')
                 if 'Waveshare' in row['item']:
                     self.assertIn('href="https://www.waveshare.com/', row['offers']['US']['source_html'])
@@ -227,10 +241,20 @@ class Docs(unittest.TestCase):
             self.assertEqual(cfg["from"], "User")
             self.assertIn(index["printer"], cfg["compatible_printers"])
         for pid, entry in index["parts"].items():
-            is_custom = cat_parts[pid]["kind"] == "custom"
+            is_petg = cat_parts[pid]["material"] == "PETG"
             self.assertIn("pla", entry, pid)
-            if is_custom:
+            if is_petg:
                 self.assertIn("petg", entry, pid)
+            if pid.startswith("ElRobot_"):
+                self.assertEqual(entry["default"], "pla")
+                process = json.loads((ROOT / entry["pla"]).read_text())
+                self.assertEqual(process['wall_loops'], '4')
+                self.assertEqual(process['enable_support'], '1')
+                self.assertEqual(process['support_type'], 'tree(auto)')
+                self.assertEqual(process['support_threshold_angle'], '40')
+                if pid in ('ElRobot_Base', 'ElRobot_Jaw_A', 'ElRobot_Jaw_B'):
+                    self.assertEqual(process['brim_type'], 'outer_only')
+                    self.assertEqual(process['brim_width'], '8')
             for key in ("petg", "pla"):
                 if key not in entry:
                     continue

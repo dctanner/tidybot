@@ -142,7 +142,7 @@ def test_whole_arm_swept_guard_and_encoder_stop(survey):
             sim.submit(segment)
         sim.submit(segment, permit=permit)
         sim.tick()
-        sim.d.qpos[12:14] += 1.0
+        sim.d.qpos[sim.wheels] += 1.0
         sim.tick()
         assert sim.fault == "encoder_discontinuity" and not sim.d.ctrl[5:].any()
 

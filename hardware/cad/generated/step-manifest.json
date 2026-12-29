@@ -362,47 +362,47 @@
     {
       "id": "wrist_camera_mount",
       "file": "cad/step/wrist_camera_mount.step",
-      "sha256": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
+      "sha256": "ed010868046f9e7f9b5e41a283dc31474d40cf4c8a94fc17af233081a09f36e9",
       "qty": 1,
       "material": "petg",
       "material_label": "PETG, graphite",
       "bounds_mm": [
         [
-          56.798105607678,
-          64.093410239905,
-          0.0
+          58.707551902532,
+          75.04673669083718,
+          -1.4432899320127035e-15
         ],
         [
-          123.20189439232,
-          115.90658976009,
-          26.0
+          121.29244809746,
+          104.95326330916,
+          26.000000000000004
         ]
       ],
       "bed_extents_xyz_mm": [
-        66.40378878464199,
-        51.813179520185,
-        26.0
+        62.58489619492799,
+        29.906526618322815,
+        26.000000000000004
       ],
-      "min_xy_margin_mm": 56.798105607678,
-      "volume_mm3": 7495.128540010273,
+      "min_xy_margin_mm": 58.707551902532,
+      "volume_mm3": 7073.975229936797,
       "bed_from_source": [
         [
           1.0,
           0.0,
           0.0,
-          112.2018943923222
+          121.29244809746834
         ],
         [
           0.0,
           1.0,
           0.0,
-          107.5565897600954
+          102.35326330916088
         ],
         [
           0.0,
           0.0,
           1.0,
-          -4.5
+          13.0
         ],
         [
           0.0,
@@ -630,49 +630,211 @@
       "source_frame": "vendor_individual"
     },
     {
-      "id": "Wrist_Roll_Follower_SO101",
-      "file": "cad/step/so101/Wrist_Roll_Follower_SO101.step",
-      "sha256": "1f520b7b1b8668a584a410240ec859e23e39dc1e658d4252c8668eaa1dae49bf",
+      "id": "ElRobot_Base",
+      "file": "cad/step/elrobot/ElRobot_Base.step",
+      "sha256": "4d49f6c858b10b4d748a4cacc5467e066c2eeb7053ff2a0a2aabac99e07b0531",
       "qty": 1,
       "material": "pla",
-      "material_label": "PLA+, chalk",
+      "material_label": "PLA, chalk",
       "bounds_mm": [
         [
-          37.287352970027,
-          63.99999989998669,
-          1.48246686018444e-14
+          54.49700913084465,
+          49.99999999998996,
+          7.105427357601e-15
         ],
         [
-          142.71264702997,
-          116.0000001,
-          65.199999529448
+          125.50299086914833,
+          130.00000000001,
+          75.26570908874623
         ]
       ],
       "bed_extents_xyz_mm": [
-        105.42529405994298,
-        52.000000200013304,
-        65.19999952944798
+        71.00598173830369,
+        80.00000000002004,
+        75.26570908874623
       ],
-      "min_xy_margin_mm": 37.287352970027,
-      "volume_mm3": 56619.640007940696,
+      "min_xy_margin_mm": 49.99999999998996,
+      "volume_mm3": 38938.76484769629,
       "bed_from_source": [
+        [
+          0.0,
+          -0.6819983600624985,
+          0.7313537016191705,
+          111.63120639434096
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          89.99999999978898
+        ],
+        [
+          0.0,
+          0.7313537016191705,
+          0.6819983600624985,
+          52.8954829752962
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_frame": "elrobot_link"
+    },
+    {
+      "id": "ElRobot_Shield_A",
+      "file": "cad/step/elrobot/ElRobot_Shield_A.step",
+      "sha256": "044729643725d25fd4ccad0f14218dad52c00cb626280d2ed554c6921557e5d6",
+      "qty": 1,
+      "material": "pla",
+      "material_label": "PLA, chalk",
+      "bounds_mm": [
+        [
+          72.36141344743406,
+          74.7499999999932,
+          -8.286704655802168e-13
+        ],
+        [
+          107.63858655256234,
+          105.25000000000736,
+          17.000000000014392
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        35.277173105128284,
+        30.500000000014168,
+        17.00000000001522
+      ],
+      "min_xy_margin_mm": 72.36141344743406,
+      "volume_mm3": 2363.9584565774603,
+      "bed_from_source": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          114.11141364742848
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          89.9999999998198
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          31.749999999790944
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_frame": "elrobot_link"
+    },
+    {
+      "id": "ElRobot_Shield_B",
+      "file": "cad/step/elrobot/ElRobot_Shield_B.step",
+      "sha256": "8317c2f96efa3f64c8580a4ede0302108aa65450465b3180cb880a8067c9840a",
+      "qty": 1,
+      "material": "pla",
+      "material_label": "PLA, chalk",
+      "bounds_mm": [
+        [
+          72.36141344743231,
+          74.74999999998433,
+          -8.054813410343512e-15
+        ],
+        [
+          107.6385865525832,
+          105.2500000000002,
+          17.00000000001014
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        35.277173105150894,
+        30.500000000015874,
+        17.000000000010147
+      ],
+      "min_xy_margin_mm": 72.3614134474168,
+      "volume_mm3": 2363.9584565823907,
+      "bed_from_source": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          114.1114136474273
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          90.00000000016146
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          31.64689321902617
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_frame": "elrobot_link"
+    },
+    {
+      "id": "ElRobot_Bracket",
+      "file": "cad/step/elrobot/ElRobot_Bracket.step",
+      "sha256": "947e77a3daca2d76e37646b0c6eb9bb4b12258e8dd0e2ee63b482d15e40cc836",
+      "qty": 1,
+      "material": "pla",
+      "material_label": "PLA, chalk",
+      "bounds_mm": [
+        [
+          77.89999999999681,
+          87.83278501321126,
+          6.588007916974448e-12
+        ],
+        [
+          102.09999999999974,
+          92.16721498679213,
+          5.00000000002252
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        24.20000000000293,
+        4.334429973580868,
+        5.000000000015932
+      ],
+      "min_xy_margin_mm": 77.89999999999681,
+      "volume_mm3": 179.5465569117031,
+      "bed_from_source": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          90.00000000019709
+        ],
         [
           0.0,
           0.0,
           -1.0,
-          142.6623533834518
+          82.91721488679441
         ],
         [
           0.0,
-          1.0,
+          -1.0,
           0.0,
-          88.21821447935422
-        ],
-        [
-          1.0,
-          0.0,
-          0.0,
-          35.20000010000002
+          35.24999999983575
         ],
         [
           0.0,
@@ -681,52 +843,52 @@
           1.0
         ]
       ],
-      "source_frame": "vendor_individual"
+      "source_frame": "elrobot_link"
     },
     {
-      "id": "Moving_Jaw_SO101",
-      "file": "cad/step/so101/Moving_Jaw_SO101.step",
-      "sha256": "76b31d9de9a86337b3e584e5bd9ca2662585fb456bb1b894b0f55e3f27299296",
+      "id": "ElRobot_Gear",
+      "file": "cad/step/elrobot/ElRobot_Gear.step",
+      "sha256": "cf8d59ecde106d31e370b59c06cdc13931c68b21e38a7b31ec5f3711a03d64f6",
       "qty": 1,
       "material": "pla",
-      "material_label": "PLA+, chalk",
+      "material_label": "PLA, chalk",
       "bounds_mm": [
         [
-          65.99999825070401,
-          43.63011613419481,
-          -1.4959255122671514e-15
+          76.58440433333114,
+          76.53477072341724,
+          -2.1431318985079164e-16
         ],
         [
-          114.00000174928999,
-          136.3698838658,
-          20.000000591548
+          103.41559566667203,
+          103.46522927657897,
+          6.0000000000041
         ]
       ],
       "bed_extents_xyz_mm": [
-        48.00000349858598,
-        92.7397677316052,
-        20.000000591548
+        26.831191333340897,
+        26.930458553161728,
+        6.0000000000041
       ],
-      "min_xy_margin_mm": 43.63011613419481,
-      "volume_mm3": 20691.432466138976,
+      "min_xy_margin_mm": 76.53477072341724,
+      "volume_mm3": 2133.702353694979,
       "bed_from_source": [
         [
+          0.8617892058091453,
+          -0.5072665618300134,
           0.0,
-          0.0,
-          1.0,
-          90.00000000011445
+          90.0
         ],
         [
-          0.105371376262488,
-          0.994432940456293,
+          -0.5072665618300134,
+          -0.8617892058091453,
           0.0,
-          126.36988386580532
+          90.0
         ],
         [
-          -0.994432940456293,
-          0.105371376262488,
           0.0,
-          10.000000491548388
+          0.0,
+          -1.0000000000000002,
+          3.0000000000000018
         ],
         [
           0.0,
@@ -735,14 +897,123 @@
           1.0
         ]
       ],
-      "source_frame": "vendor_individual"
+      "source_frame": "elrobot_link"
+    },
+    {
+      "id": "ElRobot_Jaw_A",
+      "file": "cad/step/elrobot/ElRobot_Jaw_A.step",
+      "sha256": "4f18e09bed50060a69dc347b3211047852eaf2df9ab68262319396fc4569878a",
+      "qty": 1,
+      "material": "pla",
+      "material_label": "PLA, chalk",
+      "bounds_mm": [
+        [
+          56.564188342676,
+          58.455266807611885,
+          -1.3069545445887343e-12
+        ],
+        [
+          123.43581165732397,
+          121.54473319238237,
+          48.93159910601866
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        66.87162331464796,
+        63.08946638477048,
+        48.931599106019966
+      ],
+      "min_xy_margin_mm": 56.564188342676,
+      "volume_mm3": 11493.180611705566,
+      "bed_from_source": [
+        [
+          -0.7313537016191705,
+          0.0,
+          -0.6819983600624985,
+          50.82374318603374
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          90.00000000070757
+        ],
+        [
+          0.6819983600624985,
+          0.0,
+          -0.7313537016191705,
+          -26.726941399994434
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_frame": "elrobot_link"
+    },
+    {
+      "id": "ElRobot_Jaw_B",
+      "file": "cad/step/elrobot/ElRobot_Jaw_B.step",
+      "sha256": "984e75d298a2bcf68dce3d7e90058fb7dcdb4a0050d5cbbd146a96a96bed8c97",
+      "qty": 1,
+      "material": "pla",
+      "material_label": "PLA, chalk",
+      "bounds_mm": [
+        [
+          56.564188342276246,
+          58.455266807612,
+          -9.521272659185342e-13
+        ],
+        [
+          123.43581165771232,
+          121.54473319238086,
+          48.9315991057371
+        ]
+      ],
+      "bed_extents_xyz_mm": [
+        66.87162331543607,
+        63.08946638476886,
+        48.93159910573805
+      ],
+      "min_xy_margin_mm": 56.564188342276246,
+      "volume_mm3": 11493.1806117721,
+      "bed_from_source": [
+        [
+          0.7313537016191705,
+          0.0,
+          -0.6819983600624985,
+          50.82374318612418
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          89.9999999993159
+        ],
+        [
+          -0.6819983600624985,
+          0.0,
+          -0.7313537016191705,
+          -26.726941399994434
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_frame": "elrobot_link"
     }
   ],
   "generator_sources_sha256": {
     "tools/cad_common.py": "8c498f46bbbace1d85c2e611c650bcd7e2301ab5142b9fd9fc02062d4d27d7bc",
     "tools/cad_custom.py": "9771bf74140e13d5d8eff76d906fa4d3d2ea6700a0add6505f953cb567bc45f7",
     "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",
-    "tools/cad_fixings.py": "fdd792cf6228671355201728055b6a16dbc18328370c7609ed98a8875fa93a99",
+    "tools/cad_elrobot.py": "178a2a37a912d5d9077d45148e720034e4bd3612ca5adce92eed80057eee7edf",
+    "tools/cad_fixings.py": "1763c5b33263718973c2461e2f3be62a0918c5225caddb112719e4c109cfc6eb",
     "tools/cad_front_panel.py": "118a41132258cbf1828a651efbb968199ebb6f9a8cba9e3d2f5b525bbedd51c7",
     "tools/cad_gemini.py": "087650c53ccec55147265f33131916143fe4420afe225bb492f0d08822fe5e3e",
     "tools/cad_hat_mount.py": "cfd0093e952079c95a7a5ac6ffe78a063a6497d415b76e94b42c8266fb9036c1",
@@ -756,10 +1027,12 @@
     "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
     "tools/cad_wheel_braces.py": "a3379287f381ce1dffc684d280f521a401b2a56c3834b1cb44e6a431b0482c97",
     "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
-    "tools/cad_wrist.py": "0590a8cad534edb2653afe96939fd516fa8ada7f42926aa99779ddf4db9b32c0",
-    "tools/datums.py": "9d7a31b12c57154b414f3f13365a4f320b9a6b35151c53bc4f5ae5861ec89dfc",
-    "tools/params.py": "0a5c979b3dbb2c696b6b60500cae7ec4ebc03e1f768c598a5f3ea5e0522d41ef",
+    "tools/cad_wrist.py": "4af530a81f545fbfbb96fed22d6bde4a5d6f3b47824e5141c5f9965052a828ef",
+    "tools/datums.py": "c5afa18cd215fad4d685c466929f6462f2d72b430a9e0dae65c2886391e4aa3d",
+    "tools/params.py": "a5cee466df3e04cb392baf12c9f5d9e2d60717dc8671fc9a8e0f1b01e4a8f49f",
     "tools/panel_envelopes.py": "e56b4ecb8f2c3a3d864393931c02c66dfb80b6d1046dd4b90ad4027a9a377506",
-    "tools/release_step.py": "83c98a4a64205ee67eb598722a7538a5af20f50bb8e52c30234240cf8b41da24"
+    "tools/release_step.py": "90d148782e957019817c4d29757553a613995ba0a58136b2b6806aa53a637afb",
+    "cad/sources/normacore/STEP/Gripper.stp": "4c12c156b34d9027ab94c674f4932430fcbccd3caed15d9f5254cb0e79953955",
+    "cad/sources/normacore/STEP/individual/Gripper_Gear.stp": "dd22a2ef3e5c031b5d92ad4b78c2d9aa58e1338c3b424e0ca6a3bf3203a19b99"
   }
 }

@@ -10,6 +10,7 @@ import numpy as np
 from scipy.ndimage import distance_transform_edt
 from scipy.spatial import cKDTree
 
+from . import model
 from . import perception as camera
 from .contracts import FULL_CALIBRATION
 
@@ -23,7 +24,7 @@ START_DISC = 0.365
 FREE, UNKNOWN, BLOCKED = 1, 0, 2
 MAX_RANGE = 3.0
 # The calibration origin is the shoulder projection, not the axle midpoint.
-AXLE = np.array([-0.003, 0.00134])
+AXLE = np.array(model.AXLE)
 origin, basis = camera.extrinsics()
 EYE = origin[:2] - AXLE
 V, U = np.mgrid[: camera.H : 2, : camera.W : 2]

@@ -18,6 +18,7 @@ from .contracts import (
     Stream,
 )
 from .grade import Grader, fixture
+from .kinematics import arm_positions
 from .shapes import lane
 
 DT = 0.02
@@ -44,7 +45,11 @@ class Sim:
         self.d = mj.MjData(self.m)
         self.arm = slice(7, 12) if self.mobile else slice(0, 5)
         self.dof = slice(6, 11) if self.mobile else slice(0, 5)
-        self.d.qpos[self.arm] = model.HOME
+        start = self.arm.start
+        self.d.qpos[start : start + 7] = arm_positions(model.HOME)
+        if self.mobile:
+            self.wheels = [self.m.joint(name).qposadr[0] for name in ("left", "right")]
+            self.wheel_dofs = [self.m.joint(name).dofadr[0] for name in ("left", "right")]
         self.d.ctrl[:5] = model.HOME
         self.seq = 0
         self.path = None
@@ -154,7 +159,7 @@ class Sim:
     def odometry(self):
         if not self.mobile:
             return None
-        l, r = self.d.qpos[12:14] * model.RADIUS * self.encoder_scale
+        l, r = self.d.qpos[self.wheels] * model.RADIUS * self.encoder_scale
         return (float((l + r) / 2), float((r - l) / model.TRACK))
 
     def submit(self, segment, *, permit=None):
@@ -196,7 +201,7 @@ class Sim:
                 self.path
                 or self.fault
                 or max(abs(self.d.qvel[self.dof])) > 0.025
-                or (self.mobile and max(abs(self.d.qvel[11:13])) > 0.035)
+                or (self.mobile and max(abs(self.d.qvel[self.wheel_dofs])) > 0.035)
             ):
                 raise ValueError(self.fault or "not_settled")
             capture = time.monotonic()

@@ -912,7 +912,7 @@ async function poll(id) {
     $('overlay').hidden = !!feed.q;
     $('overlay').className = 'overlay reference';
     $('overlay').textContent = 'Reference only · no joint data';
-    if (!feed.q) viewer.update([], [-0.16, 0.23, 1.14, 0, 0.57], false);
+    if (!feed.q) viewer.update([], index.home, false);
   }
   if (prior !== feed.state) {
     notice(

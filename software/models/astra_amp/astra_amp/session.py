@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import cad, model, provider, runner, validate
+from . import cad, provider, runner, validate
 from .perception import hold_evidence
 from .sim import Sim, mj
 
@@ -265,9 +265,7 @@ def trial(
         if sim.mobile:
             R = sim.d.body("mount").xmat
             summary["actual_yaw_rad"] = math.atan2(R[3], R[0])
-            summary["encoder_yaw_rad"] = float(
-                (sim.d.qpos[13] - sim.d.qpos[12]) * model.RADIUS / model.TRACK
-            )
+            summary["encoder_yaw_rad"] = sim.odometry()[1]
             summary["retained_at_end"] = sim.grader.both and sim.grader.airborne
         save(out / "summary.json", summary)
     return summary

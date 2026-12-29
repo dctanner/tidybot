@@ -1,0 +1,488 @@
+{
+  "id": "ElRobot_Base",
+  "command": [
+    "print-check",
+    "check",
+    "cad/step/elrobot/ElRobot_Base.step",
+    "--printer",
+    "bambu_a1_mini",
+    "--material",
+    "pla",
+    "--up",
+    "0",
+    "0",
+    "1",
+    "--format",
+    "json"
+  ],
+  "returncode": 1,
+  "stderr": "",
+  "report": {
+    "schema_version": 1,
+    "tool_version": "0.1.0",
+    "exit_code": 1,
+    "results": [
+      {
+        "path": "cad/step/elrobot/ElRobot_Base.step",
+        "mode": "solid",
+        "status": "fail",
+        "rules_run": [
+          "solids",
+          "sliver",
+          "build_volume",
+          "overhang",
+          "floating",
+          "hole_ceiling",
+          "stability",
+          "warp_risk",
+          "pin",
+          "projection_ratio",
+          "bed_bevel",
+          "concave_cosmetic",
+          "min_wall"
+        ],
+        "context": {
+          "bed": [
+            180.0,
+            180.0,
+            180.0
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "overhang_limit": 45.0,
+          "bridge_limit": 30.0,
+          "overhang_reach": 1.0,
+          "forward": null,
+          "projection_limit": 2.5,
+          "cosmetic_chamfer": 1.0,
+          "min_wall": 1.0,
+          "sliver_area": 1.0,
+          "warp_area": 20000.0,
+          "warp_radius": 8.0,
+          "material": "pla",
+          "accepted": {}
+        },
+        "stats": {
+          "solids": 1,
+          "extents_mm": [
+            71.00598173830369,
+            80.00000000002004,
+            75.26570908874623
+          ]
+        },
+        "findings": [
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 36.3mm up with nothing below",
+            "value": 36.3,
+            "where": [
+              120.26,
+              78.19,
+              36.31
+            ],
+            "plain": "a region's first layer sits on air, 36.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 54.5mm up with nothing below",
+            "value": 54.5,
+            "where": [
+              96.12,
+              100.78,
+              54.5
+            ],
+            "plain": "a region's first layer sits on air, 54.5mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 54.5mm up with nothing below",
+            "value": 54.5,
+            "where": [
+              96.12,
+              79.22,
+              54.5
+            ],
+            "plain": "a region's first layer sits on air, 54.5mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 69.0mm up with nothing below",
+            "value": 69.0,
+            "where": [
+              82.57,
+              100.25,
+              69.03
+            ],
+            "plain": "a region's first layer sits on air, 69.0mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 70.7mm up with nothing below",
+            "value": 70.7,
+            "where": [
+              81.03,
+              100.25,
+              70.68
+            ],
+            "plain": "a region's first layer sits on air, 70.7mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 70.7mm up with nothing below",
+            "value": 70.7,
+            "where": [
+              81.03,
+              99.35,
+              70.68
+            ],
+            "plain": "a region's first layer sits on air, 70.7mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 70.7mm up with nothing below",
+            "value": 70.7,
+            "where": [
+              81.03,
+              80.65,
+              70.68
+            ],
+            "plain": "a region's first layer sits on air, 70.7mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 70.7mm up with nothing below",
+            "value": 70.7,
+            "where": [
+              81.03,
+              79.75,
+              70.68
+            ],
+            "plain": "a region's first layer sits on air, 70.7mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 69.0mm up with nothing below",
+            "value": 69.0,
+            "where": [
+              82.57,
+              79.75,
+              69.03
+            ],
+            "plain": "a region's first layer sits on air, 69.0mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 21.0mm up with nothing below",
+            "value": 21.0,
+            "where": [
+              101.99,
+              78.59,
+              21.0
+            ],
+            "plain": "a region's first layer sits on air, 21.0mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 21.0mm up with nothing below",
+            "value": 21.0,
+            "where": [
+              101.99,
+              101.41,
+              21.0
+            ],
+            "plain": "a region's first layer sits on air, 21.0mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 48.3mm up with nothing below",
+            "value": 48.3,
+            "where": [
+              102.27,
+              96.84,
+              48.27
+            ],
+            "plain": "a region's first layer sits on air, 48.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 43.9mm up with nothing below",
+            "value": 43.9,
+            "where": [
+              106.36,
+              97.0,
+              43.88
+            ],
+            "plain": "a region's first layer sits on air, 43.9mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 48.3mm up with nothing below",
+            "value": 48.3,
+            "where": [
+              102.27,
+              83.16,
+              48.27
+            ],
+            "plain": "a region's first layer sits on air, 48.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 48.3mm up with nothing below",
+            "value": 48.3,
+            "where": [
+              102.27,
+              83.0,
+              48.27
+            ],
+            "plain": "a region's first layer sits on air, 48.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 29.3mm up with nothing below",
+            "value": 29.3,
+            "where": [
+              74.13,
+              97.5,
+              29.32
+            ],
+            "plain": "a region's first layer sits on air, 29.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 29.3mm up with nothing below",
+            "value": 29.3,
+            "where": [
+              74.13,
+              82.5,
+              29.32
+            ],
+            "plain": "a region's first layer sits on air, 29.3mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "65deg unsupported over 18.5mm2, limit 45deg",
+            "value": 65.4,
+            "where": [
+              123.72,
+              82.3,
+              35.74
+            ],
+            "plain": "an underside leaning 65 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "63deg unsupported over 48.5mm2, limit 45deg",
+            "value": 63.0,
+            "where": [
+              118.52,
+              79.46,
+              35.51
+            ],
+            "plain": "an underside leaning 63 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "47deg unsupported over 850.0mm2, limit 45deg",
+            "value": 47.0,
+            "where": [
+              93.99,
+              90.0,
+              7.12
+            ],
+            "plain": "an underside leaning 47 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "47deg unsupported over 28.3mm2, limit 45deg",
+            "value": 47.0,
+            "where": [
+              99.11,
+              107.28,
+              39.17
+            ],
+            "plain": "an underside leaning 47 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "47deg unsupported over 219.9mm2, limit 45deg",
+            "value": 47.0,
+            "where": [
+              92.34,
+              111.0,
+              34.91
+            ],
+            "plain": "an underside leaning 47 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "47deg unsupported over 28.3mm2, limit 45deg",
+            "value": 47.0,
+            "where": [
+              99.11,
+              72.72,
+              39.17
+            ],
+            "plain": "an underside leaning 47 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "47deg unsupported over 219.9mm2, limit 45deg",
+            "value": 47.0,
+            "where": [
+              92.34,
+              69.0,
+              34.91
+            ],
+            "plain": "an underside leaning 47 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "47deg unsupported over 76.0mm2, limit 45deg",
+            "value": 47.0,
+            "where": [
+              70.92,
+              115.17,
+              38.52
+            ],
+            "plain": "an underside leaning 47 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "47deg unsupported over 76.0mm2, limit 45deg",
+            "value": 47.0,
+            "where": [
+              70.92,
+              64.83,
+              38.52
+            ],
+            "plain": "an underside leaning 47 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "47deg unsupported over 616.0mm2, limit 45deg",
+            "value": 47.0,
+            "where": [
+              64.09,
+              90.0,
+              31.88
+            ],
+            "plain": "an underside leaning 47 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "min_wall",
+            "severity": "warn",
+            "message": "0.31mm section, under the 1.00mm this printer lays down reliably",
+            "value": 0.311,
+            "where": [
+              57.63,
+              100.83,
+              44.45
+            ],
+            "plain": "0.31mm section, under the 1.00mm this printer lays down reliably",
+            "label": "thin wall"
+          },
+          {
+            "rule": "overhang",
+            "severity": "warn",
+            "message": "36mm bridge over 331.9mm2, past the 30mm this printer spans",
+            "value": 36.5,
+            "where": [
+              112.88,
+              91.36,
+              33.21
+            ],
+            "plain": "a 36mm gap to cross in mid-air; this printer holds a span up to 30mm",
+            "label": "steep slope"
+          },
+          {
+            "rule": "sliver",
+            "severity": "warn",
+            "message": "9 faces under 1.0mm2, 0 accounted for",
+            "value": 0.001,
+            "where": [
+              112.43,
+              83.79,
+              32.78
+            ],
+            "plain": "9 details too small to print cleanly, coming out as smears rather than shapes",
+            "label": "tiny detail"
+          },
+          {
+            "rule": "stability",
+            "severity": "warn",
+            "message": "stands 75mm tall on a 2.8mm facet, more than adhesion holds; a support fin is the fix",
+            "value": 27.0,
+            "where": null,
+            "plain": "75mm tall balanced on a 2.8mm strip. It will come off the plate mid-print",
+            "label": "tips over"
+          }
+        ],
+        "limitations": [
+          "Heuristic findings, not proof of printability or mechanical safety.",
+          "Curved faces and wall thickness are sampled; local defects can be missed.",
+          "build_volume may find another orientation while other rules use the requested up axis.",
+          "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+          "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+        ]
+      }
+    ]
+  },
+  "step_sha256": "4d49f6c858b10b4d748a4cacc5467e066c2eeb7053ff2a0a2aabac99e07b0531"
+}

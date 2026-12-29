@@ -2,7 +2,7 @@
 
 **Status: Phase 1 in progress. All movement is simulated.** The [desktop package](../models/astra_amp/README.md) runs MuJoCo, renders camera views and checks proposed movements locally. In live trials Astra writes short Python programs, observes the result and revises its approach. The first experiment gives Astra **no `pickup()`, `place()` or recorded motion to copy**. The offline mock is a separate scripted test.
 
-**Demonstrated in simulation:** The [later fixed-base campaign](../models/astra_amp/DESKTOP_RESULTS.md) placed 9 of 10 blocks, after an [earlier 7/10 result](../models/astra_amp/CAD_RESULTS.md). A mobile trial delivered a cube to a tagged tray. Studio supports replay and inspection. [Bounded playroom navigation](../models/astra_amp/PLAYROOM.md) works separately, with the arm stowed and empty. These development results do not establish autonomous cleanup or physical readiness.
+**Historical simulation results, before replacing the hinged SO-101 hand with ElRobot:** The [later fixed-base campaign](../models/astra_amp/DESKTOP_RESULTS.md) placed 9 of 10 blocks, after an [earlier 7/10 result](../models/astra_amp/CAD_RESULTS.md). A mobile trial delivered a cube to a tagged tray. Studio supports replay and inspection. [Bounded playroom navigation](../models/astra_amp/PLAYROOM.md) works separately, with the arm stowed and empty. These development results do not qualify the new gripper, autonomous cleanup or physical readiness.
 
 **Still open:** Integrate recognition, tracking, carrying, recovery and placement in mixed scenes. Complete the held-out cleanup and skill comparisons before qualifying physical motion. [USB inventory and calibration](../models/astra_amp/BENCH.md) are read-only with respect to actuators. The Pi telemetry relay is not a robot controller.
 
@@ -95,7 +95,7 @@ Only trusted code can call `capabilities()`, `observe(required_views)`, `submit(
 ### M0 — Establish a trustworthy comparison
 
 - Build a small headless scenario runner with direct access to a private MuJoCo instance. Its initial build contains no real driver, external command endpoint or hardware arming path. Reject unknown backend settings. Run physics continuously for scored episodes, including during model waits; use deterministic stepping for component tests only.
-- Model the differential-drive chassis, four positioning joints, asymmetric gripper, floor, front RGB-D and wrist RGB cameras. Validate link and jaw dimensions, camera orientation, contact stability, payload, available torque and base balance. Label all unmeasured parameters and vary them in robustness tests.
+- Model the differential-drive chassis, four positioning joints, symmetric ElRobot rack-and-pinion gripper, floor, front RGB-D and wrist RGB cameras. Validate link and jaw dimensions, camera orientation, contact stability, payload, available torque and base balance. Label all unmeasured parameters and vary them in robustness tests.
 - Create a fixed-base bench replica with the arm mount, work surface, camera poses, marked landing zone and ten development block placements. Model the actual bench mounting geometry rather than simply stopping the wheels on a mobile model. Define fixtures in measured coordinates relative to the arm mount so they can be recreated on the desktop bench. Keep the block and landing zone in the arm’s reachable plane. Settle physics before measuring.
 - Use an evaluator-only fixture to test whether a correctly seated grasp survives a lift and hold, then a turn with the base unlocked. A failing mechanical control is not an Astra failure. Do not expose that test program to the model.
 - Build an independent event grader. Detect lift, retained hold, release, forbidden contacts and instability over time. Count a stall or crash against the original number of eligible objects. Keep evaluator-only IDs, world poses, simulator handles and seeds out of prompts and program inputs.
@@ -108,13 +108,13 @@ Only trusted code can call `capabilities()`, `observe(required_views)`, `submit(
 - Capture while settled. Start with a 200 ms maximum frame age and 100 ms RGB/depth skew in simulation; measure actual distributions and tighten as needed. Bound missing-stream waits. Keep robot and host clocks separate. Do not send full-resolution video or dense arrays to Astra by default.
 - Back-project valid depth using the calibrated intrinsics and camera-to-base transform. Estimate and remove the floor, mask the robot and cluster remaining points. Provide numbered crops, extents, height, orientation and a small sample of object points. A cluster is not proof of a toy.
 - The wrist is RGB only. Require a full hand–eye transform, not just a mount name. Derive a versioned nominal transform from the simulated camera mount or calibrate using a known board at multiple arm poses. Use joint state at exposure, project jaw markers into the image, and intersect wrist rays with a measured plane only when justified. Otherwise report pixel error and uncertainty. Do not expose hidden object positions to calibrate the policy.
-- Distinguish the **fixed fingertip** from the moving pinch center. Implement an explicit jaw model, aperture-to-angle mapping, roll-aware tip offsets, and checks of position, pitch and lateral error after forward kinematics. Return `reposition_required` for lateral targets the arm cannot reach. The chassis is not a shoulder joint.
+- Distinguish both sliding fingertips from the centered ElRobot pinch datum. Implement an explicit jaw model, aperture-to-angle mapping, roll-aware tip offsets, and checks of position, pitch and lateral error after forward kinematics. Return `reposition_required` for lateral targets the arm cannot reach. The chassis is not a shoulder joint.
 
 **Exit:** Round-trip reachable poses through IK/FK, including nonzero roll. Check calibration on unseen board positions. Aim for ≤5 mm p95 final lateral error on the parked fixture, or tighter if the measured jaw clearance requires it. Stale, missing or uncalibrated views must never silently become valid measurements.
 
 ### M2 — Define a small Python interface and build the executor first
 
-Astra receives a concise robot brief: base axes **x forward, y left, z up**, metres, radians, seconds, joint names and limits, fixed jaw versus moving jaw, camera frames, measured workspace and examples of *individual* calls. No complete pick example in the zero-shot condition.
+Astra receives a concise robot brief: base axes **x forward, y left, z up**, metres, radians, seconds, joint names and limits, opposed jaw travel and centered pinch datum, camera frames, measured workspace and examples of *individual* calls. No complete pick example in the zero-shot condition.
 
 | Proposed program API | Contract |
 |---|---|

@@ -5,7 +5,8 @@ import unittest
 from _common import ROOT, HAS_CAD, sha, manifest, validation
 
 CUSTOM = 7
-STOCK = 6
+STOCK = 4
+HAND = 7
 
 
 class Inventory(unittest.TestCase):
@@ -17,6 +18,7 @@ class Inventory(unittest.TestCase):
         custom = [p for p in self.m["parts"] if p["source_frame"] in ("robot", "wrist_mount")]
         stock = [p for p in self.m["parts"] if p["source_frame"] == "vendor_individual"]
         self.assertEqual((len(custom), len(stock)), (CUSTOM, STOCK))
+        self.assertEqual(sum(p["source_frame"] == "elrobot_link" for p in self.parts.values()), HAND)
         self.assertEqual({ROOT / p["file"] for p in self.m["parts"]}, set((ROOT / "cad/step").rglob("*.step")))
         for p in self.m["parts"]:
             self.assertEqual(sha(ROOT / p["file"]), p["sha256"], p["id"])
@@ -45,8 +47,9 @@ class Inventory(unittest.TestCase):
     def test_print_check_covers_every_custom_part(self):
         summary = json.loads((ROOT / "cad/generated/print-check/summary.json").read_text())
         records = {r["id"]: r for r in summary["parts"]}
-        self.assertEqual(set(records), {n for n, p in self.parts.items() if p["material"] == "petg"})
+        self.assertEqual(set(records), {n for n, p in self.parts.items() if p["source_frame"] != "vendor_individual"})
         for name, r in records.items():
+            self.assertEqual(r["command"][r["command"].index("--material")+1], self.parts[name]["material"])
             self.assertEqual(r["step_sha256"], self.parts[name]["sha256"], name)
             self.assertIn(r["returncode"], (0, 1))
             result = r["report"]["results"][0]
@@ -59,7 +62,7 @@ class Inventory(unittest.TestCase):
     def test_assembly_validation_is_current(self):
         result = validation("step")
         self.assertEqual(result["step_sha256"], {n: p["sha256"] for n, p in self.parts.items()})
-        self.assertEqual(len(result["static_intersections"]), CUSTOM * (CUSTOM - 1) // 2)
+        self.assertEqual(len(result["static_intersections"]), math.comb(CUSTOM + HAND, 2))
         self.assertTrue(result["passed_static"] and result["passed_arm"] and result["passed_tessellation"])
         self.assertEqual(len(result["upper_arm_checks"]), 7 * 3)
         self.assertGreater(result["upper_arm_min_clearance_mm"]["chassis"], 2.4)

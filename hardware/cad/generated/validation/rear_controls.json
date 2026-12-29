@@ -190,13 +190,18 @@
     "wheel_mount_right": "85f0b9eae44167cfa214312c70e3806b02bd4a0e1af27997dd8d5035e129e67f",
     "body_shell": "bacb586af0691add03a247678915569e881c18f98266c6f11d5cdb44191a06cf",
     "body_front_panel": "a3d2dd3decc1a73bdf38b91df175fcc12c35886d0234595492cf24cea524863a",
-    "wrist_camera_mount": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f",
+    "wrist_camera_mount": "ed010868046f9e7f9b5e41a283dc31474d40cf4c8a94fc17af233081a09f36e9",
     "Motor_holder_SO101_Wrist": "ad5e44640abb020042fe4976ace5a22f422fe079c3ecb740c37b766a4d784c42",
     "Upper_arm_SO101": "452636a3ac855f8e72d00a9649fcda9ac5d42a7290adb9af27668a16d9727a58",
     "Under_arm_SO101": "b87b278082b279b027e68b99eae2d88f1f0f813ef269032e9038b319213d4c88",
     "Wrist_Roll_Pitch_SO101": "eb5768aa34ffdf186786b97ebfce7490ac23f041275245fe90e6f3250114b4f3",
-    "Wrist_Roll_Follower_SO101": "1f520b7b1b8668a584a410240ec859e23e39dc1e658d4252c8668eaa1dae49bf",
-    "Moving_Jaw_SO101": "76b31d9de9a86337b3e584e5bd9ca2662585fb456bb1b894b0f55e3f27299296"
+    "ElRobot_Base": "4d49f6c858b10b4d748a4cacc5467e066c2eeb7053ff2a0a2aabac99e07b0531",
+    "ElRobot_Shield_A": "044729643725d25fd4ccad0f14218dad52c00cb626280d2ed554c6921557e5d6",
+    "ElRobot_Shield_B": "8317c2f96efa3f64c8580a4ede0302108aa65450465b3180cb880a8067c9840a",
+    "ElRobot_Bracket": "947e77a3daca2d76e37646b0c6eb9bb4b12258e8dd0e2ee63b482d15e40cc836",
+    "ElRobot_Gear": "cf8d59ecde106d31e370b59c06cdc13931c68b21e38a7b31ec5f3711a03d64f6",
+    "ElRobot_Jaw_A": "4f18e09bed50060a69dc347b3211047852eaf2df9ab68262319396fc4569878a",
+    "ElRobot_Jaw_B": "984e75d298a2bcf68dce3d7e90058fb7dcdb4a0050d5cbbd146a96a96bed8c97"
   },
   "limitations": [
     "Nominal allowances only. Check retention, insulated terminals, service loop and arm sweep physically."

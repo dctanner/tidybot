@@ -1,6 +1,6 @@
 # Printing
 
-**Unbuilt prototype.** Seven custom PETG parts and six official PLA+ arm parts. Target: Bambu A1 mini, 180 mm bed, project limit 170 × 170 × 175 mm. Read the [print-check findings](docs/PRINT_CHECK_FINDINGS.md) before slicing.
+**Unbuilt prototype.** Seven PETG parts, four official PLA+ links and seven PLA ElRobot parts. Target: Bambu A1 mini, 180 mm bed, project limit 170 × 170 × 175 mm. Read the [print-check findings](docs/PRINT_CHECK_FINDINGS.md) before slicing.
 
 ## Custom parts
 
@@ -19,7 +19,19 @@ The [chassis review](design/review/Review.md) gives dimensions and test-slice ob
 
 Print the unmodified official STL files in `cad/print/so101/`, from [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100) at commit `a758567` (Apache-2.0).
 
-Follow the [official printing instructions](https://github.com/TheRobotStudio/SO-ARM100#printing-the-parts): PLA+, 0.4 mm nozzle, 0.2 mm layers, 15% infill, supports where overhangs exceed 45°, no supports in horizontal screw holes. Keep the official orientation and scale. Arrange parts individually. The checker cannot read STL files, so these six parts have no print-check result. The files under `cad/step/so101/` are assembly references only.
+Follow the [official printing instructions](https://github.com/TheRobotStudio/SO-ARM100#printing-the-parts): PLA+, 0.4 mm nozzle, 0.2 mm layers, 15% infill, supports where overhangs exceed 45°, no supports in horizontal screw holes. Keep the official orientation and scale. Arrange parts individually. The checker cannot read these four STLs. The files under `cad/step/so101/` are assembly references only.
+
+## ElRobot parallel gripper
+
+Use one each of the seven matching `cad/step/elrobot/` files or their derived print STLs. **Keep the supplied orientations. Do not auto-orient, place on the horn or stand the jaws on their tips.** Do not mix this gear or these racks with upstream parts.
+
+- **Base and jaws:** choose [ElRobot Diagonal PLA](cad/bambu/process/tidybot_elrobot_diagonal_pla.json). The base rests on an 80 × 2.8 mm diagonal rail land; each jaw rests on three heel flats with the finger and rack rising in a V. Use the 8 mm outer brim. Check that all flats and the brim adhere and stop if a part rocks or lifts.
+- **Gear, shields and bracket:** choose [ElRobot PLA](cad/bambu/process/tidybot_elrobot_pla.json). Inspect the gear counterbores, thin walls, bracket grip and shield holes.
+- **Both profiles:** 0.4 mm nozzle, 0.20 mm layers, four walls, 20% gyroid, automatic tree supports at 40° from horizontal. Leave supports enabled. The long sloped faces are 43° or steeper from horizontal; a 45° support threshold can put supports over entire faces. Do not treat this setting as a change to the independent print checks.
+
+The seven single-part slices total approximately **82.5 g including 6.3 g of support** (Bambu Studio 02.09.01.70, A1 mini, textured PEI, PLA, supplied presets). Brims count toward total plastic, not support. These are slicer estimates, not measured yields. Bambu logged floating-fill clipping messages on the base despite completing the slice. Inspect its layer preview before printing.
+
+The base and jaws still fail unsupported print checks. Review the first layers, roll stop, idler face, rack bridges and teeth. Clear all brim and support residue from slides. If the guides are damaged or bind, stop. See [assembly](docs/ASSEMBLY.md#arm).
 
 ## Print inventory
 
@@ -35,6 +47,11 @@ Follow the [official printing instructions](https://github.com/TheRobotStudio/SO
 | `Upper_arm_SO101` | 1 | PLA+ | chalk | `cad/print/so101/Upper_arm_SO101.stl` |
 | `Under_arm_SO101` | 1 | PLA+ | chalk | `cad/print/so101/Under_arm_SO101.stl` |
 | `Wrist_Roll_Pitch_SO101` | 1 | PLA+ | chalk | `cad/print/so101/Wrist_Roll_Pitch_SO101.stl` |
-| `Wrist_Roll_Follower_SO101` | 1 | PLA+ | chalk | `cad/print/so101/Wrist_Roll_Follower_SO101.stl` |
-| `Moving_Jaw_SO101` | 1 | PLA+ | chalk | `cad/print/so101/Moving_Jaw_SO101.stl` |
+| `ElRobot_Base` | 1 | PLA | chalk | `cad/step/elrobot/ElRobot_Base.step` |
+| `ElRobot_Bracket` | 1 | PLA | chalk | `cad/step/elrobot/ElRobot_Bracket.step` |
+| `ElRobot_Gear` | 1 | PLA | chalk | `cad/step/elrobot/ElRobot_Gear.step` |
+| `ElRobot_Jaw_A` | 1 | PLA | chalk | `cad/step/elrobot/ElRobot_Jaw_A.step` |
+| `ElRobot_Jaw_B` | 1 | PLA | chalk | `cad/step/elrobot/ElRobot_Jaw_B.step` |
+| `ElRobot_Shield_A` | 1 | PLA | chalk | `cad/step/elrobot/ElRobot_Shield_A.step` |
+| `ElRobot_Shield_B` | 1 | PLA | chalk | `cad/step/elrobot/ElRobot_Shield_B.step` |
 | `wrist_camera_mount` | 1 | PETG | graphite | `cad/step/wrist_camera_mount.step` |

@@ -15,17 +15,17 @@
     "--format",
     "json"
   ],
-  "returncode": 0,
+  "returncode": 1,
   "stderr": "",
   "report": {
     "schema_version": 1,
     "tool_version": "0.1.0",
-    "exit_code": 0,
+    "exit_code": 1,
     "results": [
       {
         "path": "cad/step/wrist_camera_mount.step",
         "mode": "solid",
-        "status": "pass",
+        "status": "fail",
         "rules_run": [
           "solids",
           "sliver",
@@ -68,12 +68,78 @@
         "stats": {
           "solids": 1,
           "extents_mm": [
-            66.40378878464199,
-            51.813179520185,
-            26.0
+            62.58489619492799,
+            29.906526618322815,
+            26.000000000000004
           ]
         },
-        "findings": [],
+        "findings": [
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 3.1mm up with nothing below",
+            "value": 3.1,
+            "where": [
+              119.44,
+              104.89,
+              3.1
+            ],
+            "plain": "a region's first layer sits on air, 3.1mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "floating",
+            "severity": "fail",
+            "message": "a region's first layer sits on air, 3.1mm up with nothing below",
+            "value": 3.1,
+            "where": [
+              121.29,
+              104.89,
+              3.1
+            ],
+            "plain": "a region's first layer sits on air, 3.1mm up with nothing below",
+            "label": "starts on air"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "90deg unsupported over 66.5mm2, limit 45deg",
+            "value": 90.0,
+            "where": [
+              68.09,
+              85.63,
+              24.5
+            ],
+            "plain": "an underside leaning 90 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "overhang",
+            "severity": "fail",
+            "message": "80deg unsupported over 20.7mm2, limit 45deg",
+            "value": 80.3,
+            "where": [
+              120.37,
+              99.37,
+              4.05
+            ],
+            "plain": "an underside leaning 80 degrees out. Past 45 it droops as it prints",
+            "label": "steep slope"
+          },
+          {
+            "rule": "min_wall",
+            "severity": "warn",
+            "message": "0.74mm section, under the 1.00mm this printer lays down reliably",
+            "value": 0.741,
+            "where": [
+              120.04,
+              101.77,
+              21.75
+            ],
+            "plain": "0.74mm section, under the 1.00mm this printer lays down reliably",
+            "label": "thin wall"
+          }
+        ],
         "limitations": [
           "Heuristic findings, not proof of printability or mechanical safety.",
           "Curved faces and wall thickness are sampled; local defects can be missed.",
@@ -84,5 +150,5 @@
       }
     ]
   },
-  "step_sha256": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f"
+  "step_sha256": "ed010868046f9e7f9b5e41a283dc31474d40cf4c8a94fc17af233081a09f36e9"
 }

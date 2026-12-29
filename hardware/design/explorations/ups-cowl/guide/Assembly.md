@@ -14,7 +14,13 @@ Check the actual boards, connectors, camera and screws. Confirm the chassis sits
 
 ## Ports and leads
 
-The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI edge faces the inside of the robot, towards the rear. Keep the servo HAT upright and the DDSM HAT inverted. Mark the two board USB leads and the wheel connectors before closing the stack. Check boot shapes, slack and isolation. Do not join regulator outputs or connect a supply.
+The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI edge faces the inside of the robot, towards the rear. Keep the servo HAT upright and the DDSM HAT inverted. Mark the wheel connectors and label both ends of **three kenable MCA-013638 cables** (USB-A to USB-C, 20 cm, 5 Gbps) before closing the stack:
+
+- **Arm:** Pi USB-A → lower Bus Servo HAT Type_C1, SW1 at USB.
+- **Wheels:** Pi USB-A → upper DDSM HAT Type_C2 (ESP32-USB), switch at ESP32.
+- **Gemini:** Reserve a Pi USB 3 port and the third cable for the camera adapter in G-12.
+
+Keep the HAT kit cables as spares. The wrist camera has its own supplied lead. Check boot shapes, slack and isolation. Do not join regulator outputs or connect a supply.
 
 ## Pi and chassis
 
@@ -47,7 +53,7 @@ The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI
 ## Gemini and USB
 
 - **Camera:** Use the Gemini 335 V2.0 housing without rubber feet. With the shell and surround off, lower it vertically onto both curved saddles. The wider back cannot pass through the smaller front opening. Seat both rear flats against the uprights. Fit two slim M3 × 6 buttons from behind on 45 mm centres. Check projection through the print first: 2.8 mm nominal, **3 mm maximum**. Do not tighten to close a gap or tilt the camera.
-- **USB drop:** Connect a compact right-angle USB-C plug in the recessed side socket. Drop the lead down the open −X side beside the Pi USB-A banks. The design gauge projects 8.5 mm from the socket; no specific cable is qualified. Check strain relief and keep the clip guides clear.
+- **USB drop:** Fit one 90° USB-C adapter from the **Cable Matters 201313** kit (40 Gbps) in the Gemini’s recessed side socket. Choose the orientation that directs the plug down the open −X side. Connect the third **kenable MCA-013638** (20 cm, 5 Gbps) between the adapter and a Pi USB 3 port. The 8.5 mm projection is a drawing allowance, not a measurement of the adapter. Check full seating, support the cable and keep the clip guides clear.
 - **Other leads:** The former 16 mm cable drops do not fit the 15 mm tier. Check compact side exits at P3/P4 and H2, the servo USB boot and outboard power lead away from DC1. The model is not a complete loom. Stop for pinching or inadequate bend radius; keep slack clear of the tower, UPS and wheels. No live connection.
 
 ## Carrier installation
@@ -74,7 +80,11 @@ The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI
 
 ## Arm
 
-Support the robot and arm. Follow the official SO-101 follower instructions from joint 2 outward. Omit the pan base. Do not infer horn alignment from the displayed pose. Check cable slack, gripper clearance, balance and travel by hand. The wrist camera fitting remains on hold.
+Support the arm with power disconnected. Follow the SO-101 follower instructions from joint 2 through the wrist roll horn only. Omit the pan base, fixed follower and hinged jaw.
+
+Follow [NormaCore’s illustrated assembly](https://github.com/norma-core/norma-core/blob/78dd9f3774f16d0be0f5c7409943dbabc0d4096e/hardware/pgripper/Gripper_ElRobot.pdf), steps 1–9 and 12. Use four M3 × 8 to secure the base, its stop opposite the pitch tab at zero roll. Seat the idler, plug in ID 5 and fit the servo and wire bracket with four M2 × 6 self-tappers. Fit the drive horn with one M3 × 8. Centre the two racks equally on the matched pinion before fastening it with four M3 × 8. Use one M2 × 6 per shield. Leave the camera off.
+
+Do not copy a displayed pose or stock calibration. Check clearances, cable slack and balance by hand. Stop if the teeth bind or skip. The 54 mm aperture and −100° to +130° roll are simulation targets only.
 
 ## Review
 

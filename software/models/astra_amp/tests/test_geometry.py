@@ -11,18 +11,21 @@ from astra_amp.grade import PLACEMENTS
 from astra_amp.sim import Sim, mj
 
 
-@pytest.mark.parametrize("roll", [-1.2, 0, 0.7, 2.5])
+@pytest.mark.parametrize("roll", [-1.2, 0, 0.7, 2.1])
 def test_analytic_vs_simulated_jaw_faces(roll):
     with Sim() as sim:
-        for width in (0.012, 0.030, 0.052, 0.080):
+        for width in (0.0, 0.012, 0.030, 0.054):
             q = (0.27, 0.15, 1.1, roll, k.angle(width))
-            sim.d.qpos[:5] = q
+            sim.d.qpos[:7] = k.arm_positions(q)
             mj.mj_forward(sim.m, sim.d)
             jaw = k.jaws(q)
             assert jaw["width"] == pytest.approx(width)
-            for name, sign in [("fixed", 1), ("moving", -1)]:
+            assert jaw["center"] == k.fk(q)[:3]
+            assert math.dist(jaw["jaw_a"][:3], jaw["jaw_b"][:3]) == pytest.approx(width)
+            for name, sign in [("jaw_a", 1), ("jaw_b", -1)]:
                 g = sim.d.geom(name + "_pad")
-                point = g.xpos + sign * 0.0035 * g.xmat.reshape(3, 3)[:, 2]
+                axes = g.xmat.reshape(3, 3)
+                point = g.xpos + axes @ [0.0105, 0, sign * 0.00275]
                 np.testing.assert_allclose(point, jaw[name][:3], atol=1e-7)
             pose = k.fk(q)
             result = k.ik(pose.x, pose.z, pose.pitch, roll, y=pose.y)
@@ -30,6 +33,24 @@ def test_analytic_vs_simulated_jaw_faces(roll):
             np.testing.assert_allclose(q[:4], result.q, atol=1e-7)
             assert k.ik(pose.x, pose.z, pose.pitch, roll, y=0.08).reason == "reposition_required"
     assert not k.ik(0.8, 0, 0, 0).feasible
+
+
+def test_rack_travel_and_command_limits():
+    assert k.LIMITS[3] == pytest.approx(np.deg2rad([-100, 130]))
+    assert k.LIMITS[4] == pytest.approx((0, 27 * math.tau / (4.15 * 18)))
+    assert k.angle(0) == 0 and k.angle(0.054) == k.LIMITS[4][1]
+    for width in (-0.001, 0.0541, math.nan):
+        with pytest.raises(ValueError, match="aperture_limit"):
+            k.angle(width)
+    with Sim() as sim:
+        assert sim.m.nu == 5 and sim.m.neq == 2
+        for width in (0.030, 0.0, 0.054):
+            sim.d.ctrl[4] = k.angle(width)
+            for _ in range(40):
+                sim.tick()
+            assert not sim.fault
+            for name in ("jaw_a_slide", "jaw_b_slide"):
+                assert sim.d.joint(name).qpos[0] == pytest.approx(width / 2, abs=5e-6)
 
 
 def test_board_projection_against_mujoco():

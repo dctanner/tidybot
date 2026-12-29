@@ -33,21 +33,20 @@ def test_actual_wheels_and_shell_against_cad():
     ref = mj.MjData(native)
     ref.qpos[:7] = [*cad.ORIGIN, *cad.ROTATION]
     with Sim("mobile", geometry="full") as s:
-        assert s.m.nmesh == 31
+        assert s.m.nmesh == native.nmesh + 8  # guide, face and two rims per jaw
         s.d.qpos[:7] = [0, 0, 0, 1, 0, 0, 0]
         for angle in (0.0, 0.47):
-            # The native axle maps to +Y after the frame rotation.
-            s.d.qpos[12:14] = angle
-            ref.qpos[12:14] = angle
+            # The native axle maps to -Y after the frame rotation.
+            s.d.qpos[s.wheels] = angle
+            ref.joint("wheel_left").qpos[0] = ref.joint("wheel_right").qpos[0] = -angle
             mj.mj_forward(s.m, s.d)
             mj.mj_forward(native, ref)
             for name in (
                 "chassis",
                 "body_shell",
                 "body_front_panel",
-                "battery_hatch",
-                "part24",
-                "part25",
+                "ddsm210_left",
+                "ddsm210_right",
             ):
                 world = []
                 for m, d in ((native, ref), (s.m, s.d)):

@@ -325,6 +325,11 @@ def main():
     poses = link_poses(read_catalogue(), json.loads(receipt.read_text())["pose"])
     for i, link in enumerate(("shoulder", "upper_arm", "lower_arm", "wrist", "gripper"), 1):
         frame = link + "_link"
+        if link == "gripper":
+            # NormaCore assembly motor envelope in the indexed wrist frame.
+            servo = box(-12.25,12.25,-10,35,-43.95,-7.65).apply_transform(poses[frame])
+            add("hw_arm_servo_gripper", "ST3215 · ID 5 · ElRobot", "Feetech STS3215", "arm", [(servo, DARK)])
+            continue
         origin, file = next((o, f) for o, f in ref.U.links[frame] if "sts3215" in f)
         # Use only bounds in the motor's local frame, not the vendor triangles.
         lo, hi = trimesh.load(ROOT / "cad/vendor/so101" / file, force="mesh").bounds * 1000

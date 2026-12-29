@@ -3,20 +3,23 @@
 import math as m
 from typing import NamedTuple
 
+# ElRobot: one 18-tooth pinion advances each rack by 4.15 mm per tooth.
+RACK_M_PER_RAD = 0.00415 * 18 / (2 * m.pi)
+MAX_GAP = 0.054
 LIMITS = (
     (-0.5, 0.8),
     (-1.69, 1.69),
     (-1.65806, 1.65806),
-    (-2.74385, 2.84121),
-    (-0.174533, 1.74533),
+    (m.radians(-100), m.radians(130)),
+    (0.0, MAX_GAP / (2 * RACK_M_PER_RAD)),
 )
-H = 0.128748036
+H = 0.141199954
 U = (0.028, 0.1125701)
 L = (0.1349, 0.0052)
-FIXED = (0.154, -0.008)
-PIVOT = (0.0845, 0.02109)
-# Pad is tangent to the block at nominal seating angle.
-SEAT = 0.198
+ROLL_X = 0.0611
+TIP_X = ROLL_X + 0.10345
+# Pinch datum for floor-level objects, 11 mm back along the 43 mm pads.
+PINCH = (TIP_X - 0.011, 0.0)
 
 
 class Pose(NamedTuple):
@@ -40,26 +43,23 @@ def rotate(x, z, angle):
     return c * x + s * z, c * z - s * x
 
 
-def moving(angle):
-    x, z = rotate(0.154 - PIVOT[0], 0.022 - PIVOT[1], SEAT - angle)
-    return x + PIVOT[0], z + PIVOT[1]
-
-
 def width(angle):
-    return moving(angle)[1] - FIXED[1]
+    return 2 * RACK_M_PER_RAD * angle
 
 
 def angle(width_m):
-    if not 0.006 <= width_m <= 0.085:
+    if not 0 <= width_m <= MAX_GAP:
         raise ValueError("aperture_limit")
-    lo, hi = -0.16, 1.3
-    for _ in range(40):
-        mid = (lo + hi) / 2
-        if width(mid) < width_m:
-            lo = mid
-        else:
-            hi = mid
-    return (lo + hi) / 2
+    return width_m / (2 * RACK_M_PER_RAD)
+
+
+SEAT = angle(0.030)  # nominal seating on the development cube
+
+
+def arm_positions(q):
+    """MuJoCo positions for direct initialization or preview, including passive slides."""
+    travel = RACK_M_PER_RAD * q[4]
+    return (*q, travel, travel)
 
 
 def offset(x, z, pitch, roll):
@@ -67,7 +67,7 @@ def offset(x, z, pitch, roll):
     return dx, z * m.sin(roll), dz
 
 
-def fk(q, face=FIXED):
+def fk(q, face=PINCH):
     a, b, c, r = q[:4]
     x, z = rotate(*U, a)
     u, v = rotate(*L, a + b)
@@ -77,18 +77,17 @@ def fk(q, face=FIXED):
 
 
 def jaws(q):
-    fixed = fk(q)
-    mobile = fk(q, moving(q[4]))
+    gap = width(q[4])
     return {
-        "fixed": fixed,
-        "moving": mobile,
-        "center": tuple((a + b) / 2 for a, b in zip(fixed[:3], mobile[:3])),
-        "width": width(q[4]),
+        "jaw_a": fk(q, (PINCH[0], -gap / 2)),
+        "jaw_b": fk(q, (PINCH[0], gap / 2)),
+        "center": fk(q)[:3],
+        "width": gap,
     }
 
 
 def ik(x, z, pitch, roll, y=None):
-    dx, dy, dz = offset(*FIXED, pitch, roll)
+    dx, dy, dz = offset(*PINCH, pitch, roll)
     xw, zw = x - dx, z - H - dz
     a, b = m.hypot(*U), m.hypot(*L)
     cosine = (xw * xw + zw * zw - a * a - b * b) / (2 * a * b)

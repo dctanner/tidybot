@@ -1,0 +1,167 @@
+{
+  "id": "ElRobot_Bracket",
+  "command": [
+    "print-check",
+    "check",
+    "cad/step/elrobot/ElRobot_Bracket.step",
+    "--printer",
+    "bambu_a1_mini",
+    "--material",
+    "pla",
+    "--up",
+    "0",
+    "0",
+    "1",
+    "--format",
+    "json"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "report": {
+    "schema_version": 1,
+    "tool_version": "0.1.0",
+    "exit_code": 0,
+    "results": [
+      {
+        "path": "cad/step/elrobot/ElRobot_Bracket.step",
+        "mode": "solid",
+        "status": "warn",
+        "rules_run": [
+          "solids",
+          "sliver",
+          "build_volume",
+          "overhang",
+          "floating",
+          "hole_ceiling",
+          "stability",
+          "warp_risk",
+          "pin",
+          "projection_ratio",
+          "bed_bevel",
+          "concave_cosmetic",
+          "min_wall"
+        ],
+        "context": {
+          "bed": [
+            180.0,
+            180.0,
+            180.0
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "overhang_limit": 45.0,
+          "bridge_limit": 30.0,
+          "overhang_reach": 1.0,
+          "forward": null,
+          "projection_limit": 2.5,
+          "cosmetic_chamfer": 1.0,
+          "min_wall": 1.0,
+          "sliver_area": 1.0,
+          "warp_area": 20000.0,
+          "warp_radius": 8.0,
+          "material": "pla",
+          "accepted": {}
+        },
+        "stats": {
+          "solids": 1,
+          "extents_mm": [
+            24.20000000000293,
+            4.334429973580868,
+            5.000000000015932
+          ]
+        },
+        "findings": [
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "45deg face meets the build plate over 2.9mm2, which is polish on the first layer",
+            "value": 2.86,
+            "where": [
+              79.92,
+              90.92,
+              0.25
+            ],
+            "plain": "a chamfer along 3mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "45deg face meets the build plate over 6.0mm2, which is polish on the first layer",
+            "value": 6.02,
+            "where": [
+              85.97,
+              89.55,
+              0.25
+            ],
+            "plain": "a chamfer along 6mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "45deg face meets the build plate over 2.9mm2, which is polish on the first layer",
+            "value": 2.86,
+            "where": [
+              100.08,
+              90.92,
+              0.25
+            ],
+            "plain": "a chamfer along 3mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "bed_bevel",
+            "severity": "warn",
+            "message": "45deg face meets the build plate over 6.0mm2, which is polish on the first layer",
+            "value": 6.02,
+            "where": [
+              94.03,
+              89.55,
+              0.25
+            ],
+            "plain": "a chamfer along 6mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+            "label": "poor bed grip"
+          },
+          {
+            "rule": "min_wall",
+            "severity": "warn",
+            "message": "0.72mm section, under the 1.00mm this printer lays down reliably",
+            "value": 0.725,
+            "where": [
+              77.9,
+              91.44,
+              2.5
+            ],
+            "plain": "0.72mm section, under the 1.00mm this printer lays down reliably",
+            "label": "thin wall"
+          },
+          {
+            "rule": "sliver",
+            "severity": "warn",
+            "message": "4 faces under 1.0mm2, 0 accounted for",
+            "value": 0.121,
+            "where": [
+              97.86,
+              92.13,
+              2.5
+            ],
+            "plain": "4 details too small to print cleanly, coming out as smears rather than shapes",
+            "label": "tiny detail"
+          }
+        ],
+        "limitations": [
+          "Heuristic findings, not proof of printability or mechanical safety.",
+          "Curved faces and wall thickness are sampled; local defects can be missed.",
+          "build_volume may find another orientation while other rules use the requested up axis.",
+          "Checks assume the lowest point is on the bed; they do not check absolute Z placement.",
+          "No assembly collision/motion checks, slicing, thermal simulation, or load testing."
+        ]
+      }
+    ]
+  },
+  "step_sha256": "947e77a3daca2d76e37646b0c6eb9bb4b12258e8dd0e2ee63b482d15e40cc836"
+}

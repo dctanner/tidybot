@@ -40,7 +40,8 @@ The Pi rests on four hollow chassis posts at Z36.5. Fit the underside screws bef
 | Pi and HAT stack | Lower servo HAT regulator → GPIO 5 V to the Pi. Upper GPIO is electrically isolated. Do not parallel the regulators. |
 | HAT XT60 | Switched XT60-F → 1M/2F parallel Y → one protected branch to each HAT. Check polarity and that the lower side-exit plug projects no more than 17.5 mm. Do not cascade hub current through servo headers. |
 | Rear controls | DPST S1 switches both conductors together. Connect the two positive spades to one isolated contact pair and both negatives to the other. Keep boots and strain relief clear of the Pi, hatch and USB plugs. |
-| Pi USB plugs | Keep USB-A → HAT Type_C1 (SW1=USB), USB 3 → Gemini, USB 2 → wrist camera, and a fourth independent data connection → upper ESP32-USB. Route moving cables clear of the hatch and wheels. |
+| Pi USB plugs | Use three **kenable MCA-013638** USB-A to USB-C cables (20 cm, 5 Gbps): one each to lower Type_C1 (SW1=USB), upper ESP32-USB Type_C2 and Gemini. The upper boot envelope overlaps the rear switch allowance; check insulated terminal clearance and VBUS isolation. |
+| Camera leads | Pi USB 3 → kenable cable → one **Cable Matters 201313** 90° USB-C adapter (40 Gbps) → Gemini 335. Pi USB 2 → supplied wrist lead → IMX335-B. Keep slack clear of the hatch and wheels. |
 | Servo leads | Use the five included servo leads for lower H2 → 1 → 2 → 3 → 4 → 5; leave H3 unused. Each wheel has its own four-pin power/TX/RX/return lead to the upper HAT. Secure stationary leads clear of tyres. Support the arm before torque-off. |
 
 Harness paths in the guide are illustrative: the pack coupling and fuse are modeled; the switch leads and Y trunk are not routed.

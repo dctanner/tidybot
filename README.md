@@ -91,7 +91,7 @@ python3 hardware/guide/serve.py
 
 Open the **[Build Guide](http://127.0.0.1:8770/)**. Try [step 15](http://127.0.0.1:8770/#/step/G-15) first, then use the tabs to plan your build. Your browser saves your progress.
 
-- **Print** — Preview 14 definitions: 8 custom PETG parts and 6 SO-101 parts. Use the [branch inventory](hardware/design/explorations/ups-cowl/guide/Printing.md).
+- **Print** — Preview 19 definitions: 8 PETG parts, 4 SO-101 links and 7 PLA parts for the [NormaCore ElRobot parallel gripper](hardware/docs/ASSEMBLY.md#arm). Use the [branch inventory](hardware/design/explorations/ups-cowl/guide/Printing.md).
 - **Buy** — Check the study quantities, included parts and unpriced items in the guide before ordering.
 - **Assemble** — Follow 18 steps and use **Explode** to review the [mechanical assembly](hardware/design/explorations/ups-cowl/guide/Assembly.md). Animations do not prove fit.
 
