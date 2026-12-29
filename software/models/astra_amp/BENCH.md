@@ -4,6 +4,8 @@
 
 The current model uses the ElRobot parallel gripper. Do not reuse encoder references, wrist calibration, jaw measurements or old candidate profiles from the stock hinged hand. Calibrate the actual front camera; the simulator uses a virtual downward view rather than the level hardware mount.
 
+For the Raspberry Pi 5 installation and Roam console, use the [robot guide](../../robot/README.md) instead. This USB workflow does not start a Pi agent or grant motion permissions.
+
 ## 1. Make the target
 
 Use `calibration/TidyBot-grid-A4.pdf`, not a screenshot. Print single-sided A4 portrait on matte stock at **actual size / 100%**, with scaling, borderless expansion and fit disabled. Check **each** 100 mm bar with a ruler (99.5–100.5 mm). Confirm the dotted rectangle measures 190 × 144 mm on both axes. Reprint if distorted. Trim the dotted borders, keep the two identifiers on the backs, and bond each sheet to a rigid flat surface. No glossy tape on the grid. The panel pitch is 22 mm, marker size 16 mm. Floor marker IDs are 0–47; upright IDs are 100–147.

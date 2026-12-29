@@ -1,6 +1,8 @@
 # TidyBot implementation plan: Astra writes the manipulation code
 
-**Status: Phase 1 in progress. All movement is simulated.** The [desktop package](../models/astra_amp/README.md) runs MuJoCo, renders camera views and checks proposed movements locally. In live trials Astra writes short Python programs, observes the result and revises its approach. The first experiment gives Astra **no `pickup()`, `place()` or recorded motion to copy**. The offline mock is a separate scripted test.
+**Status: Phase 1 in progress. Manipulation and navigation remain simulated.** The [desktop package](../models/astra_amp/README.md) runs MuJoCo, renders camera views and checks proposed movements locally. In live trials Astra writes short Python programs, observes the result and revises its approach. The first experiment gives Astra **no `pickup()`, `place()` or recorded motion to copy**. The offline mock is a separate scripted test.
+
+**Current implementation:** [One shared Pi SDK harness](PI_HARNESS.md) runs the simulation planner and the [Raspberry Pi service](../robot/README.md) with separate tool sets. Two live OpenAI ElRobot CAD pickups and their replays passed on the same development seed. The robot runtime supports inventory, agent inspection and an isolated single-hub commissioning request only. That experimental stand test is not a qualified drive or manipulation backend. Roam is a client, never the motion authority.
 
 **Historical simulation results, before replacing the hinged SO-101 hand with ElRobot:** The [later fixed-base campaign](../models/astra_amp/DESKTOP_RESULTS.md) placed 9 of 10 blocks, after an [earlier 7/10 result](../models/astra_amp/CAD_RESULTS.md). A mobile trial delivered a cube to a tagged tray. Studio supports replay and inspection. [Bounded playroom navigation](../models/astra_amp/PLAYROOM.md) works separately, with the arm stowed and empty. These development results do not qualify the new gripper, autonomous cleanup or physical readiness.
 
@@ -22,7 +24,7 @@ Build **one agent with three backends**. Complete the full simulation suite on t
 | **2 · `bench`** | This desktop, real five-joint arm and both cameras connected directly by USB | Reproduce the fixed-base tests with no wheels, Pi or navigation. Compare measurements and outcomes against the matching simulation. |
 | **3 · `robot`** | Raspberry Pi 5 on TidyBot, with both cameras, arm and drive connected locally | Repeat manipulation checks, commission mobility and complete supervised cleanup without a desktop dependency. |
 
-Live inference uses a cloud provider; the current simulation supports opt-in ChatGPT subscription access and a separate API-key path. In the intended architecture, the computer in each row runs the session, numerical worker, perception, validation, motion execution and logs. The Pi does not run Astra’s model weights. Offline tests use a deterministic fake provider.
+Live inference uses a cloud provider; the Pi simulation supports explicit Roam session inference or a budgeted OpenAI key. The original subscription and Python API-key transports remain available for comparison. In the intended architecture, the computer in each row runs the session, numerical worker, perception, validation, motion execution and logs. The Pi does not run Astra’s model weights. Offline tests use a deterministic fake provider.
 
 ## Shared design: what Astra controls
 
@@ -50,7 +52,7 @@ This follows [Apple AMP](https://apple-aiml-research.github.io/ml-amp/): the mod
 ```text
   Mission + household rules
             ↓
-  Astra session ←────── snapshots + measured results ─────────┐
+  Pi / Astra session ←─ snapshots + measured results ─────────┐
             ↓ Python                                         │
   Disposable numerical worker                                │
             ↓ finite proposal                                │
@@ -61,7 +63,7 @@ This follows [Apple AMP](https://apple-aiml-research.github.io/ml-amp/): the mod
   Independent scorer ← simulation truth OR physical observations
 ```
 
-Use **one Astra session per episode**. It can alternate between inspecting objects, computing a trajectory, checking the result and changing the plan. Local deterministic processes handle time-sensitive control. The block-lift experiment runs on a single computer with an API connection.
+Use **one Pi SDK session per episode** with Astra as the planner. It can alternate between inspecting objects, computing a trajectory, checking the result and changing the plan. Local deterministic processes handle time-sensitive control. The block-lift experiment runs on a single computer with an API connection.
 
 ### Package and target layout
 
@@ -276,6 +278,6 @@ uv sync --frozen
 .venv/bin/tidybot-studio
 ```
 
-The current suites are `parked`, `shapes` and `tray`, not the proposed integrated cleanup benchmark. `--backend bench` supports only disarmed `preflight`; `--backend robot` and `--shadow` are not implemented. See the [provider instructions](../models/astra_amp/README.md) before any live trial. Mock runs do not count as live results. The paid API path requires verified pricing, model access and a finite budget.
+The current suites are `parked`, `shapes` and `tray`, not the proposed integrated cleanup benchmark. `--backend bench` supports only disarmed `preflight`; `--backend robot` and `--shadow` are not implemented. Use the [Pi harness instructions](PI_HARNESS.md) for a live trial. The [standalone Pi service](../robot/README.md) is separate from the proposed `--backend robot` movement backend. Mock runs do not count as live results. The paid API path requires verified pricing, model access and a finite budget.
 
 **Next:** test the transition from a verified grasp to bounded navigation with a payload in simulation. Review the complete phase reports, calibration, local safety checks and runner isolation before seeking separate authorization for physical motion.

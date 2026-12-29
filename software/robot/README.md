@@ -2,6 +2,8 @@
 
 **First boot: leave actuator power isolated.** This is a commissioning build, not a qualified driver for driving on the floor, moving an arm or cleaning a room. Installing, restarting, connecting and inspecting do not open a serial port. There is no Roam installation on the robot.
 
+This package also contains the [shared Pi agent harness and simulator adapter](../docs/PI_HARNESS.md). `server.mjs` starts only the hardware-facing service, not the simulator. Installing the npm package for simulation does **not** require `install.sh`.
+
 ## 1. Flash the microSD
 
 On your computer open [Raspberry Pi Imager](https://www.raspberrypi.com/software/). Select **Raspberry Pi 5 → Raspberry Pi OS Lite (64-bit)**. Check the target card's capacity and device carefully; writing erases it. Customize:
@@ -54,7 +56,7 @@ On the **computer running Roam**, install the folder `software/roam/tidybot-stud
 software/robot/connect.sh robot@tidybot-01.local
 ```
 
-Leave this SSH process running. It forwards one private Unix socket, not a LAN port. Requires OpenSSH stream-local forwarding. Only use a trusted dedicated account on both ends: any process running as either account can access its socket. One robot at a time. Close the tunnel with Ctrl-C before switching. Open **Home → TidyBot Studio** as a Roam owner. Confirm the expected host, inventory and **Motion locked**. An offline console means check the tunnel, socket and service; don't change permissions to make the socket public.
+Leave this SSH process running. It forwards one private Unix socket, not a LAN port. Requires OpenSSH stream-local forwarding. Only use a trusted dedicated account on both ends: any process running as either account can access its socket. One robot at a time. Close the tunnel with Ctrl-C before switching. Open **Home → TidyBot Studio → Physical robot** as a Roam owner. Confirm the expected host, inventory and **Motion locked**. An offline console means check the tunnel, socket and service; don't change permissions to make the socket public.
 
 The server reads host inventory and `~/.local/state/tidybot/robot.json` through Studio's `telemetry.py`. This works without a sensor producer; frames and joint values require a separate validated producer, not started by this installer. Keep clocks synchronized. Treat a missing image as unavailable, not evidence of a clear area. Camera SDK installation and the desktop USB watcher on ARM64 are **not validated** by this procedure.
 

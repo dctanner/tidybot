@@ -6,9 +6,9 @@
 
 TidyBot is a small Raspberry Pi robot designed to pick up toys and put them away. You can try a pickup on your computer before buying a single part.
 
-[Run a simulation](#run-tidybot-in-studio) · [Navigate a playroom](#navigate-a-playroom) · [Plan your build](#plan-your-build) · [How the brain works](#how-the-tidybot-brain-works) · [Future TODOs](#future-todos)
+[Pi agent and Roam](#pi-agent-and-roam) · [Run a simulation](#run-tidybot-in-studio) · [Navigate a playroom](#navigate-a-playroom) · [Plan your build](#plan-your-build) · [How the brain works](#how-the-tidybot-brain-works) · [Future TODOs](#future-todos)
 
-**This is an unbuilt prototype.** The software can read cameras and joint positions over USB, but all movement runs in simulation. The physical design hasn't been printed or tested yet.
+**Commissioning status:** Simulated pick-and-place works with the Pi agent. The Raspberry Pi service starts with monitoring only. A separate experimental test is limited to one isolated, raised wheel. Physical driving, arm motion and autonomous cleanup are not qualified.
 
 ## Get the files
 
@@ -20,6 +20,14 @@ cd tidybot
 ```
 
 Start either app from the `tidybot` folder. Leave its terminal open while you use the app in your browser. Press **Ctrl+C** to stop it.
+
+## Pi agent and Roam
+
+TidyBot uses the **standalone Pi agent SDK** on the robot and in live simulation. Pi Roam is the optional operator interface, not the robot runtime.
+
+- **On the robot:** [Flash Raspberry Pi OS Lite, clone TidyBot and install the service](software/robot/README.md). Start with actuator power disconnected.
+- **On the desktop:** [Install TidyBot Studio in Roam](software/roam/tidybot-studio/README.md). Select **Physical robot** for telemetry over SSH or **Simulation** for a published MuJoCo trial. They never switch automatically.
+- **To try the agent:** [Run a live OpenAI smoke check and scored pickup](software/docs/PI_HARNESS.md). Two ElRobot CAD trials on the same development seed passed on the first attempt and replayed with zero joint error. These are simulations, not hardware validation. The scripted demo below needs no provider.
 
 ## Run TidyBot in Studio
 
@@ -107,7 +115,7 @@ The front camera measures distance. The wrist camera gives a close-up as the fin
 
 ## How the TidyBot brain works
 
-**A planner proposes a move. A separate controller on your computer decides whether to run it.** The demo uses a script. In an optional live run, a cloud AI model called Astra receives camera images and measurements and writes a short Python program for the next move. That program runs in isolation and can only propose movements, not control motors.
+**A planner proposes a move. A separate controller on your computer decides whether to run it.** The demo uses a script. In an optional live Pi session, a cloud AI model called Astra receives camera images and measurements and writes a short Python program for the next move. That program runs in isolation and can only propose movements, not control motors.
 
 ![Observe the cube and tray, propose a short move, check its path and joint limits, then move in simulation and observe again. A failed check blocks the move.](docs/img/brain.svg)
 
@@ -125,7 +133,7 @@ The planner doesn't grade its own work. A separate check uses the simulated phys
 - Make a version of TidyBot with SO-ARM 102 support.
 - Reduce built cost by replacing screws and bolts with 3d printed fixings and push fit parts where possible
 
-[More simulations and optional Astra setup](software/models/astra_amp/README.md) · [Simulation results](software/models/astra_amp/DESKTOP_RESULTS.md) · [Read-only USB setup](software/models/astra_amp/BENCH.md) · [Hardware credits and licenses](hardware/NOTICE.md)
+[More simulations and optional Astra setup](software/models/astra_amp/README.md) · [Pi simulation results](software/docs/PI_HARNESS.md#live-verification-record) · [Historical campaigns](software/models/astra_amp/DESKTOP_RESULTS.md) · [Read-only USB setup](software/models/astra_amp/BENCH.md) · [Hardware credits and licenses](hardware/NOTICE.md)
 
 ## Licenses
 

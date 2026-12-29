@@ -2,6 +2,8 @@
 
 **Simulation only.** This mode uses the full mobile CAD model, a stowed empty arm, wheel feedback and depth from the [virtual downward-facing camera](README.md), not the level Gemini mount. It needs neither cloud inference nor a physical device. The permitted rectangle applies to `tidybot-nav`. The older corridor and manipulation fixtures are separate experiments; they do not inherit a map just because it was drawn in Studio.
 
+The map editor below is in the standalone web debugger, not the native Roam console. [Pi-powered manipulation trials](../../docs/PI_HARNESS.md) are separate from this deterministic navigator.
+
 ## Survey, draw, drive
 
 From `software/models/astra_amp` in a full checkout:
