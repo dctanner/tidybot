@@ -2,7 +2,7 @@
 
 **Simulation only.** This mode uses the full mobile CAD model, a stowed empty arm, wheel feedback and depth from the [virtual downward-facing camera](README.md), not the level Gemini mount. It needs neither cloud inference nor a physical device. The permitted rectangle applies to `tidybot-nav`. The older corridor and manipulation fixtures are separate experiments; they do not inherit a map just because it was drawn in Studio.
 
-The map editor below is in the standalone web debugger, not the native Roam console. [Pi-powered manipulation trials](../../docs/PI_HARNESS.md) are separate from this deterministic navigator.
+The same map editor runs in standalone Studio and [Roam’s Studio workspace](../../roam/tidybot-studio/README.md#open-the-full-workspace). [Pi-powered manipulation trials](../../docs/PI_HARNESS.md) are separate from this deterministic navigator.
 
 ## Survey, draw, drive
 
@@ -14,7 +14,7 @@ uv sync --frozen
 .venv/bin/tidybot-studio
 ```
 
-1. Open [Studio → Playroom map](http://127.0.0.1:8740/#sim/map). Select **my-map**. If Studio is already running, use **Refresh** instead of launching another server. Studio indexes simple run directory names directly under `software/runs/astra_amp/` (letters, numbers, `_`, `-`).
+1. Open [Studio → Playroom map](http://127.0.0.1:8740/#sim/map). For Roam, add `--roam` to the Studio command above and open **TidyBot Studio → Studio workspace → Playroom map** instead. Select **my-map**. If Studio is already running, use **Refresh** instead of launching another server. Studio indexes simple run directory names directly under `software/runs/astra_amp/` (letters, numbers, `_`, `-`).
 2. **Draw box** from one corner to the opposite corner, or enter metre limits in the four fields. The origin **S** is the wheel axle midpoint at startup, initially facing right (+x). Up is left of the starting robot (+y). The solid gold rectangle is the outer limit. The dashed line shows where the axle can go after reserving 28 cm for the complete stowed robot and 5 cm extra margin on every side.
 3. **Add goals** by clicking observed free space. Optional **Return to start** adds `(0,0)` as the last waypoint, not a final heading. Up to 12 destinations are allowed. Light cells indicate observed obstacles. Dark, unseen cells are not permission to drive. A route is previewed only if all goals pass the same planner used by the CLI.
 4. **Export mission** saves `playroom.json` locally. Use the displayed terminal command, updating the download path and choosing a new output directory. Studio does not issue motion or modify the active route. Changing the limits requires a new mission.

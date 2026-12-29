@@ -26,7 +26,7 @@ Start either app from the `tidybot` folder. Leave its terminal open while you us
 TidyBot uses the **standalone Pi agent SDK** on the robot and in live simulation. Pi Roam is the optional operator interface, not the robot runtime.
 
 - **On the robot:** [Flash Raspberry Pi OS Lite, clone TidyBot and install the service](software/robot/README.md). Start with actuator power disconnected.
-- **On the desktop:** [Install TidyBot Studio in Roam](software/roam/tidybot-studio/README.md). Select **Physical robot** for telemetry over SSH or **Simulation** for a published MuJoCo trial. They never switch automatically.
+- **On the desktop:** [Install TidyBot Studio in Roam](software/roam/tidybot-studio/README.md). Select **Physical robot** for telemetry over SSH or **Simulation** for a published MuJoCo trial. They never switch automatically. Choose [**Studio workspace**](software/roam/tidybot-studio/README.md#open-the-full-workspace) for the full 3D debugger, run history, playroom maps, USB diagnostics and calibration tools.
 - **To try the agent:** [Run a live OpenAI smoke check and scored pickup](software/docs/PI_HARNESS.md). Two ElRobot CAD trials on the same development seed passed on the first attempt and replayed with zero joint error. These are simulations, not hardware validation. The scripted demo below needs no provider.
 
 ## Run TidyBot in Studio
@@ -57,6 +57,8 @@ Look for `"isolated": true`. That means the simulator can run the planning code 
 The `mock` option uses a built-in script, so the demo works offline after installation. Look for `"success": true` in the result. Studio reads the saved run; it doesn't start movements itself.
 
 **3. Open [Studio](http://127.0.0.1:8740/) and press Play.** Pause halfway through and look for the cube between the fingers in the wrist camera. Choose **Event log → View all → Grasp and lift** to see the Python behind the move.
+
+**Using Pi Roam instead?** Add `--roam` to the `tidybot-studio` command above and open **Home → TidyBot Studio → Studio workspace**. The replay and playroom steps are the same. The terminal runs a private read-only service on the Roam machine.
 
 ## Navigate a playroom
 

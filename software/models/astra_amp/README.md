@@ -8,9 +8,11 @@ Headless MuJoCo implementation of the opening simulation increments in `../../do
 
 Use the [shared Pi harness guide](../../docs/PI_HARNESS.md) for installation, costs and live results. `--provider pi` runs one standalone Pi SDK episode with explicit API-key billing limits. `--provider pi-roam` uses that same agent with a Roam session relay; start it with the Code Mode helper, not the CLI alone. Both support a single fixed trial or tray mission, not a live suite. No OpenAI calls occur by default. The older `subscription` and `openai` options below are comparison paths, not the Pi session.
 
-`--publish` also feeds **Home → TidyBot Studio → Simulation** in [the Roam plugin](../../roam/tidybot-studio/README.md) on this desktop. The separate web debugger below supports 3D replay. The [robot service](../../robot/README.md) is not needed for simulation.
+`--publish` also feeds **Home → TidyBot Studio → Simulation** in [the Roam plugin](../../roam/tidybot-studio/README.md) on this desktop. The full debugger below also runs in the Studio workspace tab. The [robot service](../../robot/README.md) is not needed for simulation.
 
 ## TidyBot Studio · read-only web debugger
+
+**In Pi Roam:** Start `.venv/bin/tidybot-studio --roam` instead of the HTTP command below, then open **Home → TidyBot Studio → Studio workspace**. The same monitor, map, camera, telemetry, history, setup and calibration pages run inside Roam. The [workspace guide](../../roam/tidybot-studio/README.md#open-the-full-workspace) covers its private socket and browser tests. By default the Raspberry Pi page uses the physical console’s SSH socket. `--pi-port` explicitly selects the legacy relay instead.
 
 For the single-room navigator, see [Playroom mapping, user boundaries and verification](PLAYROOM.md). Open **Simulation → Playroom map** to draw a rectangle, preview routes, export a mission and compare wheel odometry with the depth-corrected trace. This is a simulation-only navigation mode, separate from pickup and tray trials.
 
