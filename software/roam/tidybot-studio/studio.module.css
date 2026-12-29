@@ -1,0 +1,105 @@
+.shell {
+	height: 100%;
+	overflow: auto;
+	background: #10161c;
+	color: #eff5f7;
+	font:
+		15px / 1.5 system-ui,
+		sans-serif;
+	overflow-wrap: anywhere;
+}
+.content {
+	max-width: 1100px;
+	margin: auto;
+	padding: clamp(16px, 4vw, 44px);
+}
+.shell header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	position: sticky;
+	top: 0;
+	background: #10161c;
+	padding: 10px 0;
+	z-index: 1;
+}
+.shell h1,
+.shell h2 {
+	margin: 4px 0;
+	line-height: 1.18;
+	font-weight: 580;
+	letter-spacing: -0.035em;
+}
+.shell p {
+	color: #b4c2ca;
+	margin: 10px 0 16px;
+	white-space: pre-line;
+}
+.shell small {
+	color: #7cdec7;
+	letter-spacing: 0.12em;
+	font:
+		600 11px ui-monospace,
+		monospace;
+}
+.shell section {
+	background: #192129;
+	border: 1px solid #2c3944;
+	border-radius: 16px;
+	padding: 20px;
+	margin-bottom: 16px;
+}
+.grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
+	gap: 16px;
+}
+.shell img,
+.blank {
+	width: 100%;
+	display: block;
+	border-radius: 8px;
+	background: #10161c;
+	margin-top: 16px;
+}
+.blank {
+	aspect-ratio: 16 / 9;
+	display: grid;
+	place-items: center;
+	color: #8496a2;
+}
+.shell button {
+	background: #83e4cb;
+	color: #102e29;
+	border: 0;
+	border-radius: 9px;
+	font: 600 14px system-ui;
+	min-height: 44px;
+	padding: 10px 16px;
+	cursor: pointer;
+}
+.shell .stop {
+	background: #ff847b;
+	color: #381410;
+	white-space: nowrap;
+}
+.shell button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+@media (max-width: 720px) {
+	.grid {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: 0;
+	}
+	.shell h1 {
+		font-size: 23px;
+	}
+}
+.verify,
+.shell output {
+	display: block;
+	padding: 12px 0;
+}

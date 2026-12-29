@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "tidybot.studio",
+	"version": "0.1.0",
+	"title": "TidyBot Studio",
+	"description": "Monitor a physical TidyBot and request supervised movements through a robot-local controller."
+}
