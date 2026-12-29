@@ -1,0 +1,14 @@
+[Unit]
+Description=Private TidyBot Studio SSH tunnel
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/tidybot-connect
+Restart=always
+RestartSec=4s
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

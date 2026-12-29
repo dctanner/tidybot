@@ -1,0 +1,13 @@
+[Unit]
+Description=Private Wi-Fi setup socket for TidyBot
+
+[Socket]
+ListenStream=/run/tidybot-wifi.sock
+SocketUser=robot
+SocketMode=0600
+Accept=yes
+MaxConnections=1
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

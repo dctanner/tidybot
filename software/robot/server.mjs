@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { connect, createServer } from "node:net";
 import { promisify } from "node:util";
+import { wifi } from "./wifi.mjs";
 import { runAgent } from "./agent.mjs";
 
 const read = promisify(execFile);
@@ -13,6 +14,8 @@ const here = fileURLToPath(new URL(".", import.meta.url));
 const dir = join(homedir(), ".local/state/tidybot");
 const socket = join(dir, "server.sock");
 const model = process.env.PI_MODEL || "";
+if (model && model !== "openai/gpt-6.3-astra")
+	throw Error("Only OpenAI gpt-6.3-astra is allowed");
 
 function standRPC(request) {
 	return new Promise((resolve) => {
@@ -50,11 +53,28 @@ async function observe(skipStand = false) {
 	return { ...sample, stand, robot: hostname(), model, version: 1 };
 }
 
-export function controller(status, send, agent) {
+export function controller(status, send, agent, network = wifi()) {
+	let configuring = false;
 	let pending,
 		active,
 		moving = false;
-	return async function handle({ op, wheel, token, ticket }) {
+	return async function handle(request) {
+		const { op, wheel, token, ticket } = request;
+		if (["network", "wifiKey", "scan", "join"].includes(op)) {
+			if (op === "network") return { wifi: await network(request) };
+			if (configuring || moving || active || pending)
+				return { wifi: { error: "Robot busy. Finish or stop tests first." } };
+			configuring = true;
+			try {
+				if ((await status(false)).stand)
+					return {
+						wifi: { error: "Close the local wheel test before setup." },
+					};
+				return { wifi: await network(request) };
+			} finally {
+				configuring = false;
+			}
+		}
 		if (op === "status") {
 			const sample = await status(moving);
 			if (
@@ -82,7 +102,7 @@ export function controller(status, send, agent) {
 					"No stand acknowledgement. Motion state unknown; use the physical disconnect.",
 			};
 		}
-		if (active || moving) return { text: "Robot busy." };
+		if (active || moving || configuring) return { text: "Robot busy." };
 		if (op === "confirm") {
 			const permit = pending;
 			pending = undefined;
@@ -145,6 +165,7 @@ export function serve(path, handle) {
 			done = false;
 		s.setTimeout(35000, () => s.destroy());
 		s.on("error", () => s.destroy());
+		s.setEncoding("utf8");
 		s.on("data", async (chunk) => {
 			if (done) return;
 			data += chunk;
@@ -154,7 +175,7 @@ export function serve(path, handle) {
 			try {
 				const q = JSON.parse(data);
 				const response = await handle(q);
-				if (q.op !== "status")
+				if (q.op !== "status" && !response.wifi)
 					console.log(
 						new Date().toISOString(),
 						"request",

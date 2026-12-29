@@ -12,7 +12,7 @@ it("Pi runs an offline tool loop, no inherited coding tools or network", async (
 	process.env.OPENAI_API_KEY = "fake";
 	const e = await episode(
 		dir,
-		"openai/gpt-4.1-mini",
+		"openai/gpt-6.3-astra",
 		async () => ({ state: "idle", host: {}, stand: { id: "local", wheel: 1 } }),
 		1,
 	);
