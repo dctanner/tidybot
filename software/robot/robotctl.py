@@ -4,7 +4,11 @@ import argparse
 import json
 import socket
 import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import setup_guide
 
 
 def call(op):
@@ -25,6 +29,7 @@ def summary():
         "robot": data["robot"],
         "state": data.get("state"),
         "age_s": data.get("age"),
+        "calibration": data.get("calibration"),
         "previews": [k for k in ("front", "wrist", "depth") if data.get(k)],
         "temperature_c": host.get("temperature"),
         "load": host.get("load"),
@@ -38,13 +43,42 @@ def summary():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("status", "stop", "preview"))
-    parser.add_argument("camera", nargs="?", choices=("front", "wrist"))
-    parser.add_argument("action", nargs="?", choices=("start", "stop", "restart"))
+    ops = parser.add_subparsers(dest="operation", required=True)
+    ops.add_parser("status")
+    ops.add_parser("stop")
+    preview = ops.add_parser("preview")
+    preview.add_argument("camera", choices=("front", "wrist"))
+    preview.add_argument("action", choices=("start", "stop", "restart"))
+    guide = ops.add_parser("calibrate")
+    guide.add_argument(
+        "action",
+        choices=("begin", "check", "safe", "pause", "scan", *setup_guide.MEASURES),
+    )
+    guide.add_argument("value", nargs="?")
     args = parser.parse_args()
-    if args.operation == "preview":
-        if not args.action:
-            parser.error("preview requires front|wrist and start|stop|restart")
+    if args.operation == "calibrate":
+        if (args.action in ("begin", "check", *setup_guide.MEASURES)) != (
+            args.value is not None
+        ):
+            parser.error(
+                "begin needs needed|all|arm|front|wrist; check needs front|wrist; measurements need a number in mm"
+            )
+        if args.action != "pause":
+            before = summary()
+            if (
+                before["busy"]
+                or before["wheel_permit"]
+                or not before.get("calibration")
+                or before["calibration"].get("step") == "error"
+            ):
+                parser.error(
+                    "Setup unavailable. Check the monitor and finish any tests first."
+                )
+        try:
+            setup_guide.command(args.action, args.value)
+        except ValueError as exc:
+            parser.error(str(exc))
+    elif args.operation == "preview":
         before = summary()
         if before["busy"] or before["wheel_permit"]:
             parser.error("Finish the test and close its permit first.")
@@ -58,8 +92,6 @@ def main():
             check=True,
             timeout=20,
         )
-    elif args.camera:
-        parser.error("only preview takes arguments")
     if args.operation == "stop":
         print(call("stop")["text"])
     else:

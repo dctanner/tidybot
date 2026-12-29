@@ -1,0 +1,226 @@
+import importlib.util
+import json
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import lens_scan as lens
+import robotctl
+import setup_guide as guide
+from read_status import status
+
+
+class FirstUse(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.enterContext(patch.object(guide, "FILE", self.root / "record.json"))
+
+    def test_first_contact_measure_pause_resume_and_targeted_redo(self):
+        self.assertEqual(guide.report({})["needs"], list(guide.PARTS))
+        guide.command("begin", "all")
+        self.assertEqual(guide.report({})["step"], "safety")
+        with self.assertRaises(ValueError):
+            guide.command("reach", "28")
+        guide.command("safe", None)
+        for bad in ["nan", "inf", "80", "-2"]:
+            guide.command("reach", bad)
+            self.assertIn("looks off", guide.report({})["hint"])
+        guide.command("reach", "27")
+        guide.command("pause", None)
+        self.assertTrue(guide.report({})["paused"])
+        guide.command("safe", None)
+        self.assertEqual(guide.report({})["step"], "rise")
+        guide.command("rise", "6")
+        guide.command("gap", "38")
+        self.assertEqual(guide.report({})["part"], "front")
+        self.assertEqual(
+            guide.load()["saved"]["arm"]["mm"], {"reach": 27, "rise": 6, "gap": 38}
+        )
+        self.assertEqual(guide.FILE.stat().st_mode & 0o777, 0o600)
+        with (
+            patch.object(guide, "preview", return_value={}),
+            self.assertRaises(ValueError),
+        ):
+            guide.command("scan", None)
+        with guide.edit() as state:
+            for name in ["front", "wrist"]:
+                guide.finish(state, source=name * 2)
+        self.assertEqual(guide.report({})["parts"]["front"], "offline")
+        sources = {"front": "frontfront", "wrist": "other"}
+        self.assertEqual(guide.report(sources)["needs"], ["wrist"])
+        guide.command("begin", "wrist")
+        self.assertEqual(guide.report(sources)["parts"]["arm"], "measured")
+        self.assertEqual(guide.report(sources)["parts"]["front"], "fitted")
+        self.assertEqual(guide.report(sources)["step"], "safety")
+
+    def test_bad_record_does_not_hide_camera_or_mark_complete(self):
+        guide.FILE.write_text("broken")
+        guide.telemetry.publish(
+            self.root / "tidybot-front/preview.json",
+            {
+                "version": 1,
+                "timestamp": time.time(),
+                "seq": 1,
+                "front": "/9j/",
+                "source": "a" * 64,
+            },
+        )
+        sample = status(self.root / "robot.json", self.root)
+        self.assertIn("front", sample)
+        self.assertEqual(sample["calibration"], {"step": "error"})
+        self.assertNotIn("a" * 64, json.dumps(sample))
+
+    def test_no_launch_when_locked_and_no_images_in_summary(self):
+        with (
+            patch.object(
+                robotctl,
+                "call",
+                return_value={
+                    "version": 1,
+                    "robot": "test",
+                    "busy": True,
+                    "calibration": guide.report({}),
+                    "front": "private",
+                },
+            ),
+            patch.object(guide, "command") as command,
+            patch("sys.argv", ["robotctl", "calibrate", "scan"]),
+            patch("sys.stderr"),
+        ):
+            self.assertNotIn("private", json.dumps(robotctl.summary()))
+            with self.assertRaises(SystemExit):
+                robotctl.main()
+            command.assert_not_called()
+
+    def test_scan_revocation_and_expiry(self):
+        guide.command("begin", "front")
+        guide.command("safe", None)
+        with (
+            patch.object(guide, "preview", return_value={"source": "one"}),
+            patch("subprocess.run") as run,
+        ):
+            guide.command("scan", None)
+            self.assertEqual(run.call_count, 1)
+            old = guide.load()["run"]
+            self.assertEqual(guide.report({})["step"], "scanning")
+            with patch("time.time", return_value=time.time() + 185):
+                self.assertEqual(guide.report({})["step"], "paper")
+            guide.command("pause", None)
+            self.assertNotEqual(guide.load().get("run"), old)
+            self.assertEqual(guide.report({})["step"], "safety")
+
+
+@unittest.skipUnless(
+    importlib.util.find_spec("cv2"), "run with camera environment for real lens test"
+)
+class LensTest(unittest.TestCase):
+    def test_worker_persists_corners_only_and_pauses_on_lost_stream(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(guide, "FILE", Path(tmp) / "record.json"),
+        ):
+            guide.command("begin", "front")
+            guide.command("safe", None)
+            frame = {"source": "one", "front": "private photo"}
+            with (
+                patch.object(guide, "preview", return_value=frame),
+                patch("subprocess.run"),
+            ):
+                guide.command("scan", None)
+            frames = [dict(frame, timestamp=i) for i in (1, 1, 2)] + [{}]
+            with (
+                patch.object(guide, "preview", side_effect=frames),
+                patch.object(
+                    robotctl,
+                    "summary",
+                    return_value={
+                        "previews": ["front"],
+                        "busy": False,
+                        "wheel_permit": False,
+                    },
+                ),
+                patch.object(
+                    lens, "detect", return_value={"box": [[10, 10]] * 4}
+                ) as detect,
+                patch("time.sleep"),
+            ):
+                lens.main(guide.load()["run"])
+            self.assertEqual(detect.call_count, 2)
+            self.assertEqual(guide.report({})["count"], 1)
+            self.assertEqual(guide.report({})["step"], "paper")
+            self.assertNotIn("private photo", guide.FILE.read_text())
+
+    def test_project_printed_pattern_into_preview_jpegs(self):
+        import cv2
+        import numpy as np
+        from astra_amp import target, watch
+
+        board = np.full((1440, 1900), 255, np.uint8)
+        for (x, y), w, h in target.ink("floor"):
+            board[
+                round(y * 10000) : round((y + h) * 10000),
+                round(x * 10000) : round((x + w) * 10000),
+            ] = 0
+        K = np.array([[510.0, 0, 320], [0, 510, 240], [0, 0, 1]])
+
+        def shot(x, y, tilt, turn, z):
+            R = cv2.Rodrigues(np.array([tilt, turn, 0.0], float))[0]
+            H = K @ np.column_stack(
+                (R[:, :2] * 0.0001, [x, y, z] - R @ [0.095, 0.072, 0])
+            )
+            img = cv2.warpPerspective(
+                board, H, (640, 480), flags=cv2.INTER_LINEAR, borderValue=180
+            )
+            return lens.detect(watch.image(cv2.GaussianBlur(img, (3, 3), 0.65)))
+
+        state = guide.empty()
+        state.update(todo=["front"], work={"source": "test", "samples": []})
+        for i, (x, y, a, b, z) in enumerate(
+            [
+                (0, 0, 0, 0, 0.31),
+                (-0.07, -0.05, 0, 0.4, 0.34),
+                (0.07, -0.05, 0, -0.4, 0.34),
+                (-0.07, 0.05, 0.4, 0, 0.34),
+                (0.07, 0.05, -0.4, 0, 0.34),
+                (0, 0, 0, 0.4, 0.24),
+                (0, -0.045, -0.4, 0, 0.28),
+                (0, 0.045, 0.4, 0, 0.28),
+                (0, 0, 0, -0.4, 0.41),
+                (-0.05, 0, 0, -0.4, 0.28),
+                (0.05, 0, 0, 0.4, 0.28),
+                (0, 0, -0.4, 0, 0.22),
+                (0, 0, 0.4, 0, 0.26),
+            ]
+        ):
+            sample = shot(x, y, a, b, z)
+            lens.accept(state, sample, None)
+            self.assertEqual(len(state["work"]["samples"]), i)
+            lens.accept(state, sample, sample)
+            if i < 12:
+                lens.accept(state, sample, sample)
+                self.assertIn("Already seen", state["hint"])
+        self.assertFalse(state["todo"], state["hint"])
+        saved = state["saved"]["front"]
+        self.assertLess(saved["check_px"], 2.5)
+        self.assertAlmostEqual(saved["K"][0][0], 510, delta=12)
+        self.assertNotIn("samples", json.dumps(state))
+        for suspect in (True, False):
+            guide.update(state, "check", "front")
+            guide.update(state, "safe")
+            with patch.object(guide, "preview", return_value={"source": "test"}):
+                guide.update(state, "scan")
+            current = dict(sample)
+            if suspect:
+                noisy = np.asarray(current["uv"])
+                noisy[::4] += 12
+                current["uv"] = noisy.tolist()
+            lens.accept(state, current, current)
+            report = guide.describe(state, {"front": "test"})
+            self.assertEqual(
+                report["parts"]["front"], "recheck" if suspect else "fitted"
+            )
+            self.assertEqual(report["step"], "idle")

@@ -14,6 +14,7 @@ import { switchesPage } from "@earendil-works/pi-roam/v1/web/harness";
 import { type HomeTileProps, homePart } from "@earendil-works/pi-roam/v1/web/home";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { App, Robot, SIM_TOOLS, Simulation } from "./contract.ts";
+import { Aim, type Calibration, Guide, order } from "./guide.tsx";
 import { messages } from "./messages.ts";
 import { studioPlugin } from "./plugin.ts";
 import css from "./studio.module.css";
@@ -115,6 +116,7 @@ type Status = {
 	q?: number[];
 	host?: { temperature?: number; load?: number; adapters: string[]; uvc: string[]; orbbec: string[] };
 	networkLocked?: boolean;
+	calibration?: Calibration;
 };
 function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 	const { overlap } = useAction(held);
@@ -149,7 +151,9 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 			? data.age + Math.max(0, now - sample.at) / 1000
 			: Math.abs(now / 1000 - (data?.timestamp ?? 0));
 	const live = data?.state === "live" && age < 2;
-	const haveDepth = !sim && live && !!data.depth;
+	const guide = !sim && online ? data?.calibration : undefined;
+	const scanning = guide?.step === "scanning";
+	const haveDepth = !sim && live && !!data.depth && !scanning;
 	const count = live ? [data.front, data.wrist].filter(Boolean).length : 0;
 	return (
 		<div className={css.content}>
@@ -191,6 +195,7 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 				</section>
 			)}
 			<div className={css.grid}>
+				{guide && <Guide guide={guide} locked={!!data?.networkLocked} />}
 				<div>
 					{!sim && online && (
 						<p className={css.fresh}>
@@ -202,7 +207,7 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 									: "Waiting for frames"}
 						</p>
 					)}
-					{(["front", "wrist"] as const).map((view) => {
+					{order(guide).map((view) => {
 						const channel = view === "front" && haveDepth && depth ? "depth" : view;
 						const image = live && data[channel];
 						return (
@@ -222,10 +227,13 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 									)}
 								</div>
 								{image ? (
-									<img
-										alt={channel}
-										src={`data:image/${image.startsWith("iVBOR") ? "png" : "jpeg"};base64,${image}`}
-									/>
+									<div className={css.frame}>
+										<img
+											alt={channel}
+											src={`data:image/${image.startsWith("iVBOR") ? "png" : "jpeg"};base64,${image}`}
+										/>
+										{scanning && guide.part === view && <Aim count={guide.count} />}
+									</div>
 								) : (
 									<div className={css.blank}>
 										{!online

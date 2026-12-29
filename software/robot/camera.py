@@ -1,6 +1,7 @@
 """One explicitly bound, preview-only camera. No serial devices or recordings."""
 
 import argparse
+import hashlib
 import math
 import os
 import sys
@@ -18,6 +19,12 @@ def publish(view, stamp, frame, depth=None):
     if frame is None or frame.shape != (HEIGHT, WIDTH, 3):
         raise ValueError("unexpected camera profile")
     sample = {"version": 1, "timestamp": stamp, "seq": int(stamp * 1e6)}
+    # Bind the preview lens result to the actual producer, not a config file
+    # that may already have been edited since the camera was opened.
+    key = "GEMINI_SERIAL" if view == "front" else "WRIST_CAMERA"
+    if key in os.environ:
+        source = f"v1:{view}:{os.environ[key]}:{WIDTH}x{HEIGHT}:MJPG"
+        sample["source"] = hashlib.sha256(source.encode()).hexdigest()
     sample[view] = watch.image(frame)
     if depth is not None:
         sample["depth"] = watch.depth_image(depth)

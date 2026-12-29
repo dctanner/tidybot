@@ -12,7 +12,7 @@ The goal is **two tabs on the Roam computer**: a private **TidyBot Robot** sessi
 
 Use two terminals, one local and one SSH. The commands assume a clone at `~/tidybot` on **each** computer, Pi account `robot` and hostname `tidybot-01`. `robot` is also the account in the Wi-Fi socket unit and camera rule. Use a unique `tidybot-…` hostname for each additional robot. Connect only one robot to Studio at a time.
 
-[1. Flash and SSH](#1-prepare-the-sd-card-and-ssh) → [2. Monitor](#2-install-the-monitor) → [3. Cameras](#3-enable-camera-previews) → [4. Wi-Fi helper](#4-install-the-wi-fi-helper) → [5. Studio](#5-connect-studio) → [6. Wireless handoff](#6-switch-to-wi-fi) → [7. Roam session](#7-create-the-remote-operator-session) · [Troubleshooting](#troubleshooting)
+[1. Flash and SSH](#1-prepare-the-sd-card-and-ssh) → [2. Monitor](#2-install-the-monitor) → [3. Cameras](#3-enable-camera-previews) → [4. Wi-Fi helper](#4-install-the-wi-fi-helper) → [5. Studio](#5-connect-studio) → [6. Wireless handoff](#6-switch-to-wi-fi) → [7. Roam session](#7-create-the-remote-operator-session) → [8. First-use calibration](#8-first-use-calibration) · [Troubleshooting](#troubleshooting)
 
 ## 1. Prepare the SD card and SSH
 
@@ -130,7 +130,7 @@ python3 -I robotctl.py status
 
 **Checkpoint:** `state` is `live`, `previews` includes `front`, `wrist` and, when available, `depth`. `measured_joints_rad` and `ticks` can be `null`. The service does not read the servo bus. A live `~/.local/state/tidybot/robot.json` from a separate producer takes priority; it is never combined with asynchronous camera previews.
 
-These are **640 × 480 previews**, not calibration or control frames. The Gemini uses passive stereo with its projector off. Active depth caused USB disconnects on our setup; do not raise USB current limits to compensate. Black depth pixels are unknown, not clear space. Capture continues with Studio closed, including after reboot. Only the latest previews are kept in private runtime files. See [stopping services](#maintenance) before using any other camera tool.
+These are **640 × 480 previews**. Step 8 can fit the lenses for this preview mode only, not for control or a bench camera profile. The Gemini uses passive stereo with its projector off. Active depth caused USB disconnects on our setup; do not raise USB current limits to compensate. Black depth pixels are unknown, not clear space. Capture continues with Studio closed, including after reboot. Only the latest previews are kept in private runtime files. See [stopping services](#maintenance) before using any other camera tool.
 
 ## 4. Install the Wi-Fi helper
 
@@ -205,6 +205,19 @@ ssh robot@tidybot-01.local 'ip -4 -o addr show scope global; cd ~/tidybot/softwa
 
 Compare the reply with Studio. The [operator command](robotctl.py) reports status without images or approval tokens. On explicit request it can restart an individual preview (`python3 -I robotctl.py preview wrist restart`). Neither [the operator instructions](AGENTS.md) nor this command restricts the SSH account's shell privileges. The Roam session uses OpenAI for prompts; the monitor and cameras can keep working without inference. The optional onboard SDK path is separate and rejects models other than `openai/gpt-6.3-astra`.
 
+## 8. First-use calibration
+
+**Talk to TidyBot Robot. Watch Studio → Physical robot.** The chat checks what this Pi has saved when you first speak. You don't need a terminal, the Studio workspace, or a model on the Pi. Say **“Guide me through calibration”**. If prompted for setup before you're ready, say “later”. If using an older chat, make sure it's in the Pi folder from step 7 and has working-folder AGENTS.md instructions enabled.
+
+1. Bring a ruler, a book with a straight edge and [page 1 of the pattern](../models/astra_amp/calibration/TidyBot-grid-A4.pdf). Print **FLOOR** at actual size on A4. Check the line at the bottom is 100 mm; turn off “fit to page” and reprint if not. Fix the page flat to stiff card. Ignore the two-sheet assembly instructions on the print for this check.
+2. Power the Pi separately. Keep **arm and wheel power disconnected**, block the wheels and support the empty arm so it cannot drop. If unsure, stop and ask for help. The robot won't move itself. Match the side drawing only if the arm moves freely. Never push through resistance. Tell the chat your actual measurements as it asks, one at a time. Keep fingers and tools out of the hand.
+3. When prompted, show the print to the named camera. Watch its live picture. Move the **paper**, not the camera, toward each dotted outline. Keep the squares visible. When asked, tip one edge toward you. Hold still until the count advances. Studio will tell you if a view is too similar or hard to read. Each camera uses 12 views plus one check. Say “done” when the step changes.
+4. Say **“pause”** or **“continue”** in chat as needed. For a missing part or a problem try **“Redo just the arm”**, **“Check the hand camera”**, **“Redo the front camera”** or **“Start over with everything”**. A check compares one new picture with an existing lens fit. A redo replaces the current draft; other saved parts remain. If one camera isn't available you can still do a single part. Recheck after changing the arm, optics or mount, even if the camera name hasn't changed.
+
+**What gets saved:** The Pi keeps a private `~/.local/state/tidybot/first-use.json` with ruler readings, in-progress pattern points and fitted preview lenses. The scan uses the existing camera services, not a new device connection. No image history or model vision calls. If time runs out after three minutes, resume with the same camera. A different camera binding needs new pictures. A bad fit asks for a repeat rather than accepting an inaccurate result. Try indirect light, avoid glare, and vary the tilt both up/down and left/right. If this keeps failing, leave the part unfinished.
+
+**Limits:** This checks the arm's physical reference and fits the two 640 × 480 camera lenses. It does not read the motor positions, determine camera placement, calibrate depth, or authorise movement. The separate [USB bench process](../models/astra_amp/BENCH.md) is still needed for a measured motor and camera-to-arm profile. A saved reference isn't a live pose.
+
 ## Troubleshooting
 
 | Symptom | Check |
@@ -221,7 +234,7 @@ Compare the reply with Studio. The [operator command](robotctl.py) reports statu
 
 Reboot the Pi once with actuator power isolated and repeat the status and Studio checks. Confirm `loginctl show-user robot -p Linger` reports `Linger=yes`. After a restart the desktop tunnel needs the desktop user manager; the optional full workspace needs its own process.
 
-To update, review local changes and align both checkouts at the same revision. On the Pi repeat step 2's `export PATH` and `./install.sh`. Reinstall any changed camera, Wi-Fi or tunnel unit/helper **on its own machine**; `git pull` alone does not update installed copies. Restart the affected service. Apply plugin changes on the Roam computer with `pi-roam apply`.
+To update, review local changes and align both checkouts at the same revision. On the Pi repeat step 2's `export PATH` and `./install.sh`. Reinstall any changed camera, Wi-Fi or tunnel unit/helper **on its own machine**; `git pull` alone does not update installed copies. Restart the affected service. For the guide, restart both enabled camera services to publish the current camera bindings. Apply plugin changes on the Roam computer with `pi-roam apply`.
 
 To stop capture and disable its automatic startup on the **Pi**, run `systemctl --user disable --now tidybot-camera@front.service tidybot-camera@wrist.service`. To disable network setup use `sudo systemctl disable --now tidybot-wifi.socket` (does not forget saved networks). To disable the monitor use `systemctl --user disable --now tidybot.service`. On the **desktop**, `systemctl --user disable --now tidybot-tunnel.service` stops forwarding. None of these is an emergency motor cutoff.
 

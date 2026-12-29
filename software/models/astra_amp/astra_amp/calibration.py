@@ -78,28 +78,8 @@ class Lens:
 
 
 def intrinsics(detections, face="floor"):
-    # Each image must contain the SAME flat panel, freely moved between shots.
-    if len(detections) < 12 or len({a.shape for a in detections}) != 1:
-        raise ValueError("need 12+ same-resolution lens views")
-    obj = []
-    img = []
-    for a in detections:
-        keep = np.repeat([i in target.marker_ids(face) for i in a.ids], 4)
-        if keep.sum() < 32:
-            raise ValueError("show at least eight markers on the selected flat panel")
-        xyz = a.xyz(target.SEAM)[keep]
-        obj.append(
-            np.column_stack(
-                (xyz[:, 1], xyz[:, 0 if face == "floor" else 2], np.zeros(len(xyz)))
-            ).astype(np.float32)
-        )
-        img.append(a.uv[keep].astype(np.float32))
-    size = detections[0].shape[::-1]
-    rms, K, D, rots, _ = cv2.calibrateCamera(obj, img, size, None, None, flags=cv2.CALIB_FIX_K3)
-    normals = np.array([cv2.Rodrigues(v)[0][:, 2] for v in rots])
-    if not rms < 1.2 or np.min(np.ptp(normals[:, :2], axis=0)) < 0.35:
-        raise ValueError("poor intrinsic fit: vary tilt in both directions and focus")
-    return Lens(size, K, D.ravel()), float(rms)
+    size, K, D, rms = target.fit_lens(detections, face)
+    return Lens(size, K, D), rms
 
 
 def pose(d, lens, seam):

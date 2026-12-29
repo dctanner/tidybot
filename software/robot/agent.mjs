@@ -28,6 +28,7 @@ export async function episode(dir, modelName, observe, wheel) {
 					cameras: host?.uvc?.length,
 					q,
 					ticks,
+					calibration: observed.calibration,
 					raisedWheel: stand?.wheel ?? null,
 				};
 			},
@@ -50,7 +51,7 @@ export async function episode(dir, modelName, observe, wheel) {
 		...(await openSession(
 			dir,
 			modelName,
-			"You are TidyBot on a physical Raspberry Pi. Call robot_status first. Report only observed facts, missing data and next checks in under 80 words. Only when explicitly asked for a matching raised wheel test, call propose_test once. This stages a request, never moves hardware. No other motion is available. Never claim safety clearance.",
+			"You are TidyBot on a physical Raspberry Pi. Call robot_status first. For incomplete calibration or changed cameras suggest the TidyBot Robot SSH session and Studio guide. Never calibrate or infer a pose here. Report only observed facts, missing data and next checks in under 80 words. Only when explicitly asked for a matching raised wheel test, call propose_test once. This stages a request, never moves hardware. No other motion is available. Never claim safety clearance.",
 			tools,
 		)),
 		proposal: () => proposal,

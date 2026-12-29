@@ -6,32 +6,33 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(
-    0, str(Path(__file__).resolve().parents[1] / "models/astra_amp/astra_amp")
-)
-import telemetry
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from setup_guide import preview, report, telemetry
 
 
 def status(feed, runtime):
     # Never mix asynchronous previews with a calibrated/arm observation.
     result = telemetry.state(feed)
     if result["state"] not in ("idle", "stale"):
-        return result
+        return dict(result, calibration=report({}))
+    sources = {}
     images = {}
     stamps = []
     for view in ("front", "wrist"):
-        sample = telemetry.state(runtime / ("tidybot-" + view) / "preview.json")
-        if sample["state"] != "live" or sample["age"] > 0.8 or not sample.get(view):
+        sample = preview(view, runtime)
+        if not sample:
             continue
+        sources[view] = sample.get("source")
         stamps.append(sample["timestamp"])
         images[view] = sample[view]
         if view == "front" and sample.get("depth"):
             images["depth"] = sample["depth"]
     if not stamps:
-        return result
+        return dict(result, calibration=report({}))
     # Use the oldest included capture for expiry; refresh on either camera.
     return dict(
         host=result["host"],
+        calibration=report(sources),
         version=1,
         state="live",
         timestamp=min(stamps),

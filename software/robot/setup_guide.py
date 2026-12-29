@@ -1,0 +1,304 @@
+"""Pi session's first-use guide. No device APIs. Studio only sees describe()."""
+
+import fcntl
+import hashlib
+import json
+import math
+import os
+import re
+import secrets
+import socket
+import subprocess
+import sys
+import time
+from contextlib import contextmanager
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "models/astra_amp"))
+from astra_amp import telemetry
+
+FILE = telemetry.STATE_DIR / "first-use.json"
+RUNTIME = Path("/run/user") / str(os.getuid())
+PARTS = ("arm", "front", "wrist")
+MEASURES = ("reach", "rise", "gap")
+VIEWS = 13  # 12 for fitting, one independent check
+
+
+def preview(view, runtime=RUNTIME):
+    """Only the bound camera service, never robot.json or a simulated feed."""
+    path = runtime / ("tidybot-" + view) / "preview.json"
+    try:
+        if path.is_symlink() or not path.is_file():
+            return {}
+        with path.open("rb") as f:
+            raw = json.loads(f.read(telemetry.MAX_FRAME + 1))
+        if raw.get("timestamp", 0) > time.time():
+            return {}
+        sample = telemetry.clean(raw, time.time())
+        if sample["state"] == "live" and sample["age"] <= 0.8 and sample.get(view):
+            if isinstance(raw.get("source"), str) and re.fullmatch(
+                "[0-9a-f]{64}", raw["source"]
+            ):
+                sample["source"] = raw["source"]
+            return sample
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        AttributeError,
+        RecursionError,
+        OverflowError,
+    ):
+        pass
+    return {}
+
+
+def empty():
+    return {
+        "version": 1,
+        "robot": socket.gethostname(),
+        "saved": {},
+        "todo": [],
+        "work": {},
+    }
+
+
+def checksum(state):
+    return hashlib.sha256(
+        json.dumps(state, sort_keys=True, allow_nan=False).encode()
+    ).hexdigest()
+
+
+def load():
+    try:
+        with FILE.open("rb") as f:
+            state = json.loads(f.read(telemetry.MAX_FRAME + 1))
+    except FileNotFoundError:
+        return empty()
+    if not isinstance(state, dict) or state.pop("checksum", None) != checksum(state):
+        raise ValueError("Damaged setup record. Keep it for inspection.")
+    if (
+        state["version"] != 1
+        or state["robot"] != socket.gethostname()
+        or not isinstance(state["saved"], dict)
+        or not isinstance(state["work"], dict)
+        or not isinstance(state["todo"], list)
+        or any(p not in PARTS for p in state["todo"])
+    ):
+        raise ValueError("Unknown calibration record. Keep it for inspection.")
+    return state
+
+
+@contextmanager
+def edit():
+    FILE.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with FILE.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state = load()
+        yield state
+        telemetry.publish(FILE, dict(state, checksum=checksum(state)))
+
+
+def step(state):
+    if not state["todo"]:
+        return "idle"
+    now = time.time()
+    if (
+        state.get("boot") != Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+        or not 0 <= now - state.get("confirmed", 0) < 900
+    ):
+        return "safety"
+    part = state["todo"][0]
+    if part == "arm":
+        return next(key for key in MEASURES if key not in state["work"])
+    return (
+        "scanning"
+        if state.get("run") and 0 <= now - state["started"] < 180
+        else "paper"
+    )
+
+
+PROMPTS = {
+    "safety": "Keep the Pi on its own supply. Disconnect power to the arm and wheels. Block the wheels and support the empty arm so it cannot fall. Are all three done?",
+    "reach": "Look from the side, with the front camera facing right. Only if the supported arm moves freely, match the drawing. How far ahead of the bottom circle is the elbow centre? Measure horizontally in mm.",
+    "rise": "Keep the arm supported. The long section should be nearly level. How much higher is the circle by the hand than the elbow? Compare their centres in mm.",
+    "gap": "The hand should point straight ahead with one finger above the other. Without putting anything between them, read the inside gap at the tips in mm. Leave the opening as it is.",
+    "paper": "Print page 1 (FLOOR) on A4 at actual size. Check the bottom line measures 100 mm. Keep the page flat on stiff card. Ready for the camera?",
+    "scanning": "Move only the paper. Follow the outline in the live picture and hold still at each stop. Keep all the squares visible.",
+}
+
+
+def describe(state, sources):
+    todo, saved, work = state["todo"], state["saved"], state["work"]
+    parts = {}
+    for part in PARTS:
+        if part in todo:
+            parts[part] = "pending"
+        elif part not in saved:
+            parts[part] = "missing"
+        elif saved[part].get("suspect"):
+            parts[part] = "recheck"
+        elif part == "arm":
+            parts[part] = "measured"
+        elif not sources.get(part):
+            parts[part] = "offline"
+        elif sources[part] != saved[part]["source"]:
+            parts[part] = "changed"
+        else:
+            parts[part] = "fitted"
+    current = step(state)
+    return {
+        "parts": parts,
+        "part": todo[0] if todo else None,
+        "step": current,
+        "prompt": PROMPTS.get(current, ""),
+        "count": len(work.get("samples", [])),
+        "total": 1 if state.get("checking") else VIEWS,
+        "hint": state.get("hint", "") if current != "safety" else "",
+        "needs": [
+            p for p in PARTS if parts[p] in ("missing", "changed", "pending", "recheck")
+        ],
+        "paused": state.get("paused", False),
+    }
+
+
+def report(sources):
+    try:
+        return describe(load(), sources)
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        AttributeError,
+        RecursionError,
+        StopIteration,
+    ):
+        return {"step": "error"}
+
+
+def finish(state, **result):
+    part = state["todo"].pop(0)
+    state["saved"][part] = dict(at=time.time(), **result)
+    state.update(work={}, hint="", run=None, checking=False)
+
+
+def measure(state, key, value):
+    # Approximate side-view checks against kinematics.U/L and the ElRobot rim gap.
+    # These are human measurements, never servo zero offsets or motion limits.
+    low, high, help_text = {
+        "reach": (
+            23,
+            33,
+            "Look from the side. The elbow centre should be about 28 mm ahead of the bottom circle.",
+        ),
+        "rise": (
+            0,
+            10,
+            "Compare the two top circles. The one by the hand should be about 5 mm higher.",
+        ),
+        "gap": (
+            0,
+            54,
+            "Use millimetres between the inside edges at the tips. Do not force the fingers.",
+        ),
+    }[key]
+    if not math.isfinite(value) or not low <= value <= high:
+        state["hint"] = "That reading looks off. " + help_text
+        return
+    state["work"][key] = value
+    state["hint"] = ""
+    if key == "gap":
+        finish(state, mm=state["work"])
+
+
+def update(state, action, arg=None):
+    current = step(state)
+    if action in ("begin", "check"):
+        checking = action == "check"
+        if checking and (arg not in ("front", "wrist") or arg not in state["saved"]):
+            raise ValueError("Choose a previously fitted front or wrist camera.")
+        if arg == "needed":
+            sources = {p: preview(p).get("source") for p in ("front", "wrist")}
+            todo = describe(state, sources)["needs"]
+            if not todo:
+                raise ValueError("Nothing missing. Choose which part to redo.")
+        elif arg in (*PARTS, "all"):
+            todo = list(PARTS) if arg == "all" else [arg]
+        else:
+            raise ValueError("Choose needed, all, arm, front or wrist.")
+        # Starting over replaces the active draft. Keep prior results until success.
+        state.update(
+            todo=todo,
+            checking=checking,
+            work={},
+            confirmed=0,
+            run=None,
+            hint="",
+            paused=False,
+        )
+    elif action == "pause" and current != "idle":
+        state.update(confirmed=0, run=None, paused=True, hint="")
+    elif action == "safe" and current == "safety":
+        state.update(
+            boot=Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
+            confirmed=time.time(),
+            paused=False,
+            run=None,
+            hint="",
+        )
+    elif action in MEASURES and action == current:
+        measure(state, action, float(arg))
+    elif action == "scan" and current == "paper":
+        part = state["todo"][0]
+        source = preview(part).get("source")
+        if not source:
+            raise ValueError(
+                "No fresh bound " + part + " view. Check the camera service first."
+            )
+        if state.get("checking") and source != state["saved"][part]["source"]:
+            raise ValueError("Different camera. Redo this lens instead of checking it.")
+        if state["work"].get("source") != source:
+            state["work"] = {"source": source, "samples": []}
+        state.update(
+            run=secrets.token_hex(12), started=time.time(), hint="Hold the sheet still."
+        )
+    else:
+        raise ValueError("Check status first. Current step: " + current)
+
+
+def command(action, arg):
+    with edit() as state:
+        update(state, action, arg)
+        run = state.get("run")
+    if action == "scan":
+        # Independent of SSH turn lifetime. A pause or new guide revokes this run.
+        try:
+            subprocess.run(
+                [
+                    "systemd-run",
+                    "--user",
+                    "--collect",
+                    "--quiet",
+                    "-p",
+                    "RuntimeMaxSec=190",
+                    "-p",
+                    "NoNewPrivileges=yes",
+                    "-E",
+                    "OPENBLAS_NUM_THREADS=1",
+                    str(Path.home() / ".local/cameras/bin/python"),
+                    "-I",
+                    str(Path(__file__).with_name("lens_scan.py")),
+                    run,
+                ],
+                timeout=8,
+                check=True,
+            )
+        except (OSError, subprocess.SubprocessError):
+            with edit() as state:
+                if state.get("run") == run:
+                    state.update(
+                        run=None, hint="Could not start. Check the camera installation."
+                    )
+            raise ValueError("Could not start the camera check.") from None
