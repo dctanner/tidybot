@@ -121,6 +121,16 @@ def trial(
         manifest["lockfile"] = digest(lock.read_bytes())
     if manifest["transport"] == "chatgpt-subscription":
         manifest["bridge"] = digest((package / "subscription.mjs").read_bytes())
+    if publish:
+        monitor.meta.update(model=client.model, transport=manifest["transport"])
+    if manifest["transport"].startswith("pi-"):
+        from .pi_session import ROBOT
+
+        manifest["billing"] = "roam-session" if not budget else "openai-api"
+        manifest["harness"] = {
+            name: digest((ROBOT / name).read_bytes())
+            for name in ("harness.mjs", "simulation.mjs", "package-lock.json")
+        }
     if budget:
         manifest["pricing"] = {
             "input": budget.input,
@@ -220,6 +230,8 @@ def trial(
         aborted = True
     finally:
         sim.close()
+        if hasattr(client, "close"):
+            client.close()
         elapsed = time.monotonic() - start
         save(out / "tools.json", log)
         columns = [
