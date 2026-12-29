@@ -5,11 +5,12 @@ const warn = (text) => `<div class="callout">${text}</div>`;
 const calibrationButton = `<button class="btn" data-page="calibration">${icon('calibrate')}Calibration tools</button>`;
 const sheet = `<a class="btn primary" download href="/TidyBot-grid-A4.pdf">${icon('download', 16)}Download A4 grids</a>`;
 const json = `<a class="btn" download href="/bench.example.json">${icon('download', 16)}Configuration template</a>`;
+const roam = !!window.studioRequest;
 const steps = [
   [
     'Desktop setup',
     'Prepare this checkout',
-    `<p>Run Studio from the full TidyBot repository on the desktop. From the repository root:</p>${code('cd software/models/astra_amp\nuv sync --frozen --extra bench\n.venv/bin/tidybot preflight --geometry full --profile mobile\n.venv/bin/tidybot-studio')}<p>Use <code>http://127.0.0.1:8740</code> in the desktop browser. Subsequent commands assume another terminal in <code>software/models/astra_amp</code> unless noted.</p><h3>Watch a simulation</h3>${code('.venv/bin/tidybot run --profile mobile --geometry full --scenario tray --publish')}<p>Select <strong>Simulation → Watch live</strong> before starting. After the test finishes choose <strong>Run history → Refresh</strong> for the recorded trace. The default provider is offline. Add <code>--provider subscription</code> only for an intentional Astra 6.3 call. That uses ChatGPT subscription quota. First install Node.js ≥22.19 and npm, then sign in from a private terminal on the same desktop:</p>${code('npm ci --ignore-scripts\n.venv/bin/python -m astra_amp.subscription login\n.venv/bin/python -m astra_amp.subscription check')}<p>Open the OpenAI link in your desktop browser. The local check does not send a model request.</p><h3>How to debug</h3><p>Drag to orbit, scroll to zoom, and use Layers to inspect collision geometry. Select a timeline position or event to inspect sensor captures, measured angles and the proposed Python. A rejection is a refused proposal, not a motor fault.</p>`,
+    `<p>Run Studio from the full TidyBot repository on the desktop. From the repository root:</p>${code('cd software/models/astra_amp\nuv sync --frozen --extra bench\n.venv/bin/tidybot preflight --geometry full --profile mobile\n.venv/bin/tidybot-studio' + (roam ? ' --roam' : ''))}<p>${roam ? 'Open Home → TidyBot Studio → Studio workspace in Roam.' : 'Use <code>http://127.0.0.1:8740</code> in the desktop browser.'} Subsequent commands assume another terminal in <code>software/models/astra_amp</code> unless noted.</p><h3>Watch a simulation</h3>${code('.venv/bin/tidybot run --profile mobile --geometry full --scenario tray --publish')}<p>Select <strong>Simulation → Watch live</strong> before starting. After the test finishes choose <strong>Run history → Refresh</strong> for the recorded trace. The default provider is offline. For a Pi agent run, see <code>software/docs/PI_HARNESS.md</code> for session authorization or API budget setup.</p><h3>Alternative subscription provider</h3><p>Add <code>--provider subscription</code> only for an intentional Astra 6.3 call. That uses ChatGPT subscription quota. First install Node.js ≥22.19 and npm, then sign in from a private terminal on the same desktop:</p>${code('npm ci --ignore-scripts\n.venv/bin/python -m astra_amp.subscription login\n.venv/bin/python -m astra_amp.subscription check')}<p>Open the OpenAI link in your desktop browser. The local check does not send a model request.</p><h3>How to debug</h3><p>Drag to orbit, scroll to zoom, and use Layers to inspect collision geometry. Select a timeline position or event to inspect sensor captures, measured angles and the proposed Python. A rejection is a refused proposal, not a motor fault.</p>`,
   ],
   [
     'USB connections',
@@ -44,7 +45,9 @@ const steps = [
   [
     'Raspberry Pi',
     'Connect a Raspberry Pi over SSH',
-    `<p>The Pi relay needs only Python 3 and the standalone <code>telemetry.py</code> file. Run on the Pi from <code>software/models/astra_amp</code>:</p>${code('python3 astra_amp/telemetry.py --port 8741')}<p>The relay serves local inventory, load and thermal status. To add measurements, use a compatible read-only producer publishing <code>~/.local/state/tidybot/robot.json</code>. With the bench dependencies installed, the optional <code>tidybot-watch --target robot</code> uses the same disarmed source and device checks as Local USB. Pi motion is not supported.</p><h3>On this desktop</h3><p>Replace the SSH host with your own trusted Pi. Leave the tunnel open. Restart Studio with the port option instead of starting a second server.</p>${code('ssh -N -L 127.0.0.1:8741:127.0.0.1:8741 pi@raspberrypi.local')}${code('.venv/bin/tidybot-studio --pi-port 8741')}<p>Select Raspberry Pi, then Status. Use matching port numbers and synchronized system clocks. No public listener or password in the app. The relay never receives motion or calibration commands.</p>`,
+    roam
+      ? `<p>Install the monitor-only Raspberry Pi service following <code>software/robot/README.md</code>. Keep actuator power disconnected. On the desktop, from the checkout root, open the private SSH tunnel:</p>${code('software/robot/connect.sh robot@tidybot-01.local')}<p>Replace the hostname with your verified Pi. Leave the tunnel running. Select Raspberry Pi for read-only status from the same socket as the Physical robot tab. The service only reports images and joints if a separate sensor producer is running. Synchronize both clocks.</p><h3>Alternative: standalone telemetry relay</h3><p>For the older read-only relay, use a separate SSH loopback forward to port 8741 and restart the workspace service with <code>--roam --pi-port 8741</code>. That explicitly selects the relay instead of the robot socket.</p>`
+      : `<p>The Pi relay needs only Python 3 and the standalone <code>telemetry.py</code> file. Run on the Pi from <code>software/models/astra_amp</code>:</p>${code('python3 astra_amp/telemetry.py --port 8741')}<p>The relay serves local inventory, load and thermal status. To add measurements, use a compatible read-only producer publishing <code>~/.local/state/tidybot/robot.json</code>. With the bench dependencies installed, the optional <code>tidybot-watch --target robot</code> uses the same disarmed source and device checks as Local USB. Pi motion is not supported.</p><h3>On this desktop</h3><p>Replace the SSH host with your own trusted Pi. Leave the tunnel open. Restart Studio with the port option instead of starting a second server.</p>${code('ssh -N -L 127.0.0.1:8741:127.0.0.1:8741 pi@raspberrypi.local')}${code('.venv/bin/tidybot-studio --pi-port 8741')}<p>Select Raspberry Pi, then Status. Use matching port numbers and synchronized system clocks. No public listener or password in the app. The relay never receives motion or calibration commands.</p>`,
   ],
 ];
 function copyHandlers(toast) {
@@ -68,7 +71,8 @@ function copyHandlers(toast) {
 }
 export function setup(mode, port, toast) {
   const id = `studio-setup-v1-${mode}`;
-  let done = JSON.parse(localStorage.getItem(id) || '[]');
+  const storage = window.studioStorage ?? localStorage;
+  let done = JSON.parse(storage.getItem(id) || '[]');
   let i = mode === 'pi' ? 7 : mode === 'usb' ? 1 : 0;
   function show() {
     const [, title, body] = steps[i];
@@ -85,7 +89,7 @@ export function setup(mode, port, toast) {
       );
     $('done').onchange = () => {
       done = done.includes(i) ? done.filter((n) => n !== i) : [...done, i];
-      localStorage.setItem(id, JSON.stringify(done));
+      storage.setItem(id, JSON.stringify(done));
       show();
     };
     $('prevstep').onclick = () => {

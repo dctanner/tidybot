@@ -1,7 +1,7 @@
 import { $, esc, icon } from './icons.js';
 
 async function request(path = '') {
-  const res = await fetch('/api/maps' + path, { cache: 'no-store' });
+  const res = await (window.studioRequest ?? fetch)('/api/maps' + path, { cache: 'no-store' });
   if (!res.ok) throw Error('Could not read that survey. Check its version and map ID.');
   return res.json();
 }

@@ -93,6 +93,9 @@ class Controller(t.LocalHandler):
                 {"error": "Data unavailable or incompatible with this checkout."}, status=422
             )
 
+    def pi_sample(self):
+        return remote(self.server.pi_port)
+
     def route(self, path):
         lib = self.server.library
         if path == "/api/maps" or path.startswith("/api/maps/"):
@@ -128,7 +131,7 @@ class Controller(t.LocalHandler):
             return self.respond(result)
         if path in ("/api/state/pi", "/api/state/usb", "/api/state/sim"):
             if path.endswith("/pi"):
-                sample = remote(self.server.pi_port)
+                sample = self.pi_sample()
             elif path.endswith("/usb"):
                 sample = t.state(t.STATE_DIR / "usb.json")
             else:
@@ -181,6 +184,11 @@ def main():
     p.add_argument(
         "--local-frame-port", type=int, help="Allow framing by an HTTP loopback UI on this port"
     )
+    p.add_argument(
+        "--roam",
+        action="store_true",
+        help="Serve the owner-only Roam workbench via a private Unix socket instead of HTTP",
+    )
     p.add_argument("--runs", type=Path, default=DEFAULT_RUNS)
     p.add_argument(
         "--pi-port",
@@ -192,6 +200,15 @@ def main():
         args.pi_port == args.port or not 1024 <= args.pi_port <= 65535
     ):
         p.error("use a separate high port for the Pi relay")
+    if args.roam:
+        if args.local_frame_port or args.port != 8740:
+            p.error("--roam uses only a private socket, not an HTTP or frame port")
+        from . import studio_roam
+
+        with studio_roam.create_server(args.runs, args.pi_port) as server:
+            print("TidyBot Studio · Roam workbench · observation only", flush=True)
+            server.serve_forever()
+        return
     with create_server(
         args.port, args.runs, args.pi_port, local_frame_port=args.local_frame_port
     ) as server:

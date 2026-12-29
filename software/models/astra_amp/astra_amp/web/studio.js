@@ -102,7 +102,7 @@ function notice(text) {
   $('banner').innerHTML = text ? icon('warning', 16) + esc(text) : '';
 }
 async function get(path, binary = false) {
-  const r = await fetch(path, {
+  const r = await (window.studioRequest ?? fetch)(path, {
     cache: 'no-store',
     signal: AbortSignal.timeout(path.startsWith('/api/state/') ? 1600 : 15000),
   });
@@ -110,6 +110,7 @@ async function get(path, binary = false) {
   return binary ? r.arrayBuffer() : r.json();
 }
 function updateHash() {
+  if (window.studioRequest) return;
   history.replaceState(null, '', `#${mode}/${page}${isReplay() ? '/' + run.key : ''}`);
 }
 function nav() {
@@ -224,7 +225,9 @@ function devices() {
   const h = feed?.host;
   const msg =
     mode === 'pi'
-      ? `The desktop reads only a loopback SSH tunnel${index.piPort ? ' on port ' + index.piPort : ''}. Start the relay on the Pi and forward the port.`
+      ? window.studioRequest && !index.piPort
+        ? 'Read-only status from the Physical robot SSH tunnel. Start the service and tunnel in Setup guide.'
+        : `The desktop reads only a loopback SSH tunnel${index.piPort ? ' on port ' + index.piPort : ''}. Start the relay on the Pi and forward the port.`
       : 'Only the explicit terminal watcher can open a camera or read the servo bus. USB names do not prove device identity.';
   return (
     `<p class="explain">${msg}</p>` +
@@ -482,13 +485,27 @@ function cameras() {
     node.querySelector('.empty').hidden = !!src;
     label.hidden = img.hidden = !src;
     node.disabled = !src;
+    delete img.dataset.version;
     if (src) {
       img.onerror = () => {
         img.hidden = label.hidden = true;
         node.querySelector('.empty').hidden = false;
         node.disabled = true;
       };
-      img.src = src;
+      if (shot && window.studioRequest) {
+        const version = (img.dataset.version = src);
+        img.removeAttribute('src');
+        img.hidden = true;
+        window.studioRequest(src)
+          .then((url) => {
+            if (img.dataset.version !== version || !img.isConnected) return;
+            img.src = url;
+            img.hidden = false;
+          })
+          .catch(() => {
+            if (img.dataset.version === version) img.onerror();
+          });
+      } else img.src = src;
       label.textContent = shot
         ? `${depthOn && hasDepth() && view === 'front' ? 'Depth · ' : ''}${stamp(shot.time)}`
         : feed.image_time
@@ -962,7 +979,7 @@ function about() {
         ['Configured model', index.model],
         ['MuJoCo version', index.mujoco],
         ['Saved episodes', index.runs.length],
-        ['Pi forward', index.piPort ?? 'Not configured'],
+        ['Pi forward', index.piPort ?? (window.studioRequest ? 'SSH socket' : 'Not configured')],
       ],
     )}<a class="textlink" href="/LICENSE-three.txt" target="_blank">Three.js license</a></div>`,
   );
