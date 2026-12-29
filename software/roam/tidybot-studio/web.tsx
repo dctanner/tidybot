@@ -17,6 +17,7 @@ import { App, Robot, SIM_TOOLS, Simulation } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { studioPlugin } from "./plugin.ts";
 import css from "./studio.module.css";
+import { Workbench } from "./workspace.tsx";
 
 export default defineFacet((_host, self) => {
 	switchesPage(self, Simulation, {
@@ -71,18 +72,22 @@ function Tile({ onTile }: HomeTileProps) {
 }
 export function Studio() {
 	const owner = useOwner();
-	const [sim, choose] = useState(false);
+	const [tab, choose] = useState(0);
 	const connection = useHeld(Robot, owner ? {} : undefined, []);
 	return connection.kind === "ready" ? (
 		<div className={css.shell}>
 			<nav className={css.mode} aria-label="Target">
-				{["Physical robot", "Simulation"].map((label, i) => (
-					<button key={label} type="button" aria-pressed={Boolean(i) === sim} onClick={() => choose(Boolean(i))}>
+				{["Physical robot", "Simulation", "Studio workspace"].map((label, i) => (
+					<button key={label} type="button" aria-pressed={tab === i} onClick={() => choose(i)}>
 						{label}
 					</button>
 				))}
 			</nav>
-			<Console key={String(sim)} sim={sim} held={connection.held} />
+			{tab === 2 ? (
+				<Workbench held={connection.held} />
+			) : (
+				<Console key={tab} sim={tab === 1} held={connection.held} />
+			)}
 		</div>
 	) : (
 		<p>{owner ? "Connecting to Studio…" : "Owner access required."}</p>

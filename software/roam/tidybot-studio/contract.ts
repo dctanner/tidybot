@@ -12,6 +12,8 @@ export const Robot = studioPlugin.remote("robot", {
 	methods: {
 		status: method(obj({}), str()),
 		simulator: method(obj({}), str()),
+		workbench: method(obj({}), str()),
+		readStudio: method(obj({ path: str({ max: 4300 }) }), str()),
 		inspect: method(obj({}), str()),
 		plan: method(obj({ wheel: int() }), str()),
 		confirm: method(obj({ wheel: int(), token: str(), ticket: str() }), str()),

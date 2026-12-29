@@ -1,11 +1,13 @@
 """Optional end-to-end test in a temporary profile with installed desktop Chrome.
 
 From the project directory: uv sync --frozen --group browser --extra bench
-then .venv/bin/python tools/check_studio.py. Use the project venv for worker isolation.
+then .venv/bin/python tools/check_studio.py. Add --roam to run the same checks inside
+Roam (npm ci --ignore-scripts in software/roam/tidybot-studio first).
 No real devices, subscription, or existing feed files are used.
 """
 
 import json
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
@@ -35,8 +37,27 @@ def serving(server):
             thread.join(2)
 
 
+@contextmanager
+def standalone(work, runs, tunnel, playwright, serving, errors):
+    with serving(studio.create_server(0, runs, tunnel)) as port:
+        chrome = playwright.chromium.launch(
+            channel="chrome", headless=True, args=["--enable-unsafe-swiftshader"]
+        )
+        tab = chrome.new_page(viewport={"width": 1360, "height": 900})
+        tab.on("pageerror", lambda error: errors.append(str(error)))
+        tab.set_default_timeout(12000)
+        tab.goto(f"http://127.0.0.1:{port}/")
+        yield tab, tab
+        chrome.close()
+
+
 def main(work):
-    t.STATE_DIR = sim_monitor.STATE_DIR = work / "feeds"
+    roam = "--roam" in sys.argv
+    if roam:
+        from roam_browser import workspace
+    else:
+        workspace = standalone
+    t.STATE_DIR = sim_monitor.STATE_DIR = work / ".local/state/tidybot"
     runs = work / "runs"
     relay = t.ThreadingHTTPServer(("127.0.0.1", 0), t.LocalHandler)
     relay.feed = work / "pi.json"
@@ -60,19 +81,15 @@ def main(work):
 
     with (
         serving(relay) as tunnel,
-        serving(studio.create_server(0, runs, tunnel)) as port,
         sync_playwright() as playwright,
         ThreadPoolExecutor(1) as pool,
+        workspace(work, runs, tunnel, playwright, serving, errors) as (tab, page),
     ):
-        chrome = playwright.chromium.launch(
-            channel="chrome", headless=True, args=["--enable-unsafe-swiftshader"]
-        )
-        page = chrome.new_page(viewport={"width": 1360, "height": 900})
-        page.on("pageerror", lambda error: errors.append(str(error)))
-        page.set_default_timeout(12000)
-        page.goto(f"http://127.0.0.1:{port}/")
         expect(page.locator("#scene canvas")).to_be_visible()
         expect(page.locator("#cams img").first).to_be_visible()
+        page.select_option("#viewmode", "top")
+        page.click("#grid")
+        page.click("#reset")
         page.click("#follow")
         job = pool.submit(
             trial,
@@ -104,6 +121,10 @@ def main(work):
         expect(page.locator("#detail")).to_contain_text("SSH")
         page.click('[data-step="2"]')
         page.check("#done")
+        page.click("nav [data-page=telemetry]")
+        page.click("nav [data-page=setup]")
+        page.click('[data-step="2"]')
+        expect(page.locator("#done")).to_be_checked()
         page.click("nav [data-page=calibration]")
         for i, (ticks, angle) in enumerate([(2048, 0), (2560, 45), (2304, 22.5)]):
             page.fill(f"[name=ticks{i}]", str(ticks))
@@ -113,19 +134,42 @@ def main(work):
         page.fill("[name=angle2]", "40")
         page.click("#reference button.btn")
         expect(page.locator("#result")).to_contain_text("Independent check missed")
-        with page.expect_download() as download:
+        with tab.expect_download() as download:
             page.get_by_text("Download A4 grids").click()
-        assert download.value.path().read_bytes().startswith(b"%PDF")
+        assert download.value.failure() is None, (download.value.failure(), list(work.iterdir()))
+        assert (
+            ((work / "TidyBot-grid-A4.pdf") if roam else download.value.path())
+            .read_bytes()
+            .startswith(b"%PDF")
+        )
+        with tab.expect_download() as template:
+            page.get_by_text("Configuration template").click()
+        assert template.value.failure() is None
+        template_file = (work / "bench.example.json") if roam else template.value.path()
+        assert json.loads(template_file.read_text())["torque_off_confirmed"] is False
         outcome = job.result(timeout=45)
         assert outcome["success"], outcome
         page.click("nav [data-page=history]")
         page.click("#refresh")
+        expect(page.locator("[data-run]")).to_be_visible()
+        page.select_option("#profile", "fixed")
+        expect(page.locator("#runlist")).to_contain_text("No matching simulations")
+        page.select_option("#profile", "mobile")
+        page.select_option("#verdict", "pass")
+        page.fill("#search", "demo")
         page.click("[data-run]")
         expect(page.locator("#scrub")).to_be_visible()
         page.click("#depthToggle")
         page.wait_for_function(
-            "() => [...document.querySelectorAll('#cams img')].some(i=>i.src.includes('/api/depth/')&&i.complete&&i.naturalWidth>0)"
+            "() => [...document.querySelectorAll('#cams img')].some(i=>(i.dataset.version || i.src).includes('/api/depth/')&&i.complete&&i.naturalWidth>0)"
         )
+        page.click('[aria-label="Expand front camera"]')
+        page.wait_for_function("() => document.querySelector('#content img')?.naturalWidth>0")
+        page.click("#close")
+        page.click("nav [data-page=cameras]")
+        expect(page.locator("#exposures")).to_contain_text("Recorded observations")
+        page.locator("[data-exposure]").first.click()
+        page.click("nav [data-page=monitor]")
         page.click("#wire")
         page.click("#reset")
         page.click("#play")
@@ -148,16 +192,19 @@ def main(work):
                 "height"
             ] * (0.5 - y / 3.7)
 
-        page.mouse.move(*screen(-0.72, 1.05))
-        page.mouse.down()
-        page.mouse.move(*screen(1.75, -1.08), steps=5)
-        page.mouse.up()
-        page.mouse.click(*screen(1.3, -0.33))
+        tab.mouse.move(*screen(-0.72, 1.05))
+        tab.mouse.down()
+        tab.mouse.move(*screen(1.75, -1.08), steps=5)
+        tab.mouse.up()
+        tab.mouse.click(*screen(1.3, -0.33))
         page.click("#homeGoal")
         expect(page.locator("#exportMission")).to_be_enabled()
-        with page.expect_download() as download:
+        with tab.expect_download() as download:
             page.click("#exportMission")
-        mission = json.loads(download.value.path().read_text())
+        assert download.value.failure() is None, (download.value.failure(), list(work.iterdir()))
+        mission = json.loads(
+            ((work / "playroom.json") if roam else download.value.path()).read_text()
+        )
         np.testing.assert_allclose(mission["bounds"], [-0.72, -1.08, 1.75, 1.05], atol=0.01)
         page.fill("#bound2", "1.31")
         expect(page.locator("#preview")).to_contain_text("inset")
@@ -174,10 +221,10 @@ def main(work):
         page.select_option("#route", "route")
         page.check("#enc")
         expect(page.locator("#route-state")).to_contain_text("arrived")
-        page.set_viewport_size({"width": 390, "height": 844})
+        tab.set_viewport_size({"width": 390, "height": 844})
         assert page.evaluate("document.documentElement.scrollWidth") <= 390
+        assert tab.evaluate("document.documentElement.scrollWidth") <= 390
         assert not errors, errors
-        chrome.close()
         print(
             "PASS: static preview, live MuJoCo, USB + Pi test feeds, expiry, calculator, PDF, history, verified replay depth, programs, playroom survey, drawn bounds, exported route, refusal, replay and mobile layout."
         )

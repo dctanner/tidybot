@@ -107,9 +107,42 @@
 	display: flex;
 	justify-content: center;
 	gap: 6px;
-	padding: 16px 0 0;
+	padding: 8px;
+	flex-wrap: wrap;
 }
 .mode button[aria-pressed="false"] {
 	background: #23303a;
 	color: #c3d1dd;
+}
+.shell:has(.workbench) {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+.workbench {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+}
+.workbench iframe {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+.workbench > output {
+	text-align: center;
+}
+.workbench pre {
+	overflow: auto;
+	background: #192129;
+	border: 1px solid #354454;
+	border-radius: 12px;
+	padding: 18px;
+}
+@media (max-width: 520px) {
+	.mode button {
+		padding: 6px 8px;
+		font-size: 12px;
+	}
 }

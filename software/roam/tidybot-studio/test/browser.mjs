@@ -11,7 +11,12 @@ try {
 	for (const file of readdirSync("."))
 		if (/\.(ts|tsx|css)$|^(package|plugin)\.json$/.test(file)) copyFileSync(file, join(dir, file));
 	cpSync("test", join(dir, "test"), { recursive: true });
-	const target = process.argv[2] === "live" ? "test/live.sim.tsx" : "test/*.test.tsx";
+	const target =
+		process.argv[2] === "workspace"
+			? "test/workspace.sim.tsx"
+			: process.argv[2] === "live"
+				? "test/live.sim.tsx"
+				: "test/*.test.tsx";
 	const result = spawnSync(
 		process.execPath,
 		[
