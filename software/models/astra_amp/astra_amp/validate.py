@@ -142,8 +142,10 @@ def preview(snapshot, held):
                 link = mj.mj_geomDistance(m, d, guide, target, 0.010, None)
                 if link < 0.0004:
                     raise ValueError("jaw_link_clearance: guide too close to cube top")
-        for contact in d.contact:
-            pair = {names[i] for i in contact.geom}
+        # Read the active geom pairs together. Constructing a Python contact
+        # wrapper per contact and sweep sample eats into the 200 ms freshness window.
+        for first, second in d.contact.geom:
+            pair = {names[first], names[second]}
             if "floor" in pair and pair & {"left", "right", "caster", "anti_tip"}:
                 continue
             if "observed1" in pair and (loaded or pair & model.PAD_NAMES):
@@ -163,7 +165,7 @@ def preview(snapshot, held):
             if bottom < 0.0015 or x < 0.085 or x > 0.32 or abs(y) > 0.09 or z > 0.26:
                 raise ValueError("floor_or_unknown")
         if loaded:
-            center = np.asarray(k.jaws(q)["center"])
+            center = np.asarray(k.fk(q)[:3])
             if (
                 center[2] < 0.0145
                 or center[0] > 0.24
