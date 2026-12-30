@@ -21,6 +21,13 @@ WRIST_TILT = math.radians(39)
 WRIST_BOARD_ORIGIN = (-51., -14., 0.)  # rear PCB face at lens axis, in mounting frame
 WRIST_ARM_Y = 0.
 WRIST_ARM_Z = (-7., 7.)  # ElRobot idler horn
+# NormaCore idler face at X=0. Preserve the entire camera end past the
+# shoulder cut, including the run-in to the two continuous threaded rails.
+WRIST_ROOT_X = -4.5
+WRIST_SEAT_X = -40.
+WRIST_NECK_STATIONS = ((-14., -8.35), (-29., -16.25))  # X, mid-depth Y
+WRIST_NECK_WIDTH = 10.
+WRIST_NECK_DEPTH = 5.
 
 # NormaCore assembly: centre of the four wrist bores, on the horn seating plane.
 EL_HORN = (24.780656573, -2.539420714, 62.776906711)

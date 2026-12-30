@@ -12,12 +12,12 @@
   "tools/cad_custom.py": "9771bf74140e13d5d8eff76d906fa4d3d2ea6700a0add6505f953cb567bc45f7",
   "tools/cad_hatch.py": "50f607738090b9720725679865a885700191a1caf54dc1f40a124b0492306a9d",
   "tools/cad_pi5.py": "1ff5e858872275d0fcbfefc571af7757978e434bc9ac18fbb1da888a4a6a9109",
-  "tools/params.py": "a5cee466df3e04cb392baf12c9f5d9e2d60717dc8671fc9a8e0f1b01e4a8f49f",
+  "tools/params.py": "dc797041a2c975a8af041719c298c30219a92902c4a3ff57bd3eec3c83c20802",
   "tools/datums.py": "c5afa18cd215fad4d685c466929f6462f2d72b430a9e0dae65c2886391e4aa3d",
   "tools/panel_envelopes.py": "e56b4ecb8f2c3a3d864393931c02c66dfb80b6d1046dd4b90ad4027a9a377506",
-  "cad/current-consumers.json": "eeea8d74156c50ddeae0f11f83b8f1b390a108fe9e0b3d4394e1b002dd26257e",
-  "cad/generated/current-model/catalogue.json": "f8a0b0d2d570fc833ec5fee2e206fba36962c12f6990b8f05410a81e70b5686a",
-  "cad/generated/current-model/exports/elrobot-lean-assembly/receipt.json": "9ade4a44ac784b43ca95324ece11f0284e3d2401c1a6b2b11b70ecc2d8498411"
+  "cad/current-consumers.json": "d74ea180d296caca02ed1d9f04659103da1546207406067701bb37869d61af1d",
+  "cad/generated/current-model/catalogue.json": "fb9004a43e92ad821a43420bf3f1ba0e1e26b86b03bd5b9ebb2794411b4ca4ff",
+  "cad/generated/current-model/exports/slim-idler-assembly/receipt.json": "d4135f20eb2306ab511a75b8f6df7bafaaf35e70fb590c69d519d5b785cdc977"
  },
  "note": "Build the public guide's purchased-part layer. Coordinates: robot mm, nose \u2212Y.\n\nIllustrative envelopes and connector endpoints only. No routed harness, qualified\nassembly paths or vendor component triangulations are distributed.",
  "parts": {

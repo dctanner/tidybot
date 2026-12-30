@@ -23,7 +23,7 @@ from cad_wheels import PRINTABLE_IDS as WHEEL_IDS, WHEEL_RADIUS, WHEEL_CENTER_X,
 from cad_front_panel import FRONT_ID, face_down_rotation
 from cad_shell import envelopes, build_shell_parts
 from cad_custom import build_parts
-from cad_wrist import build_wrist_mount
+from cad_wrist import build_wrist_mount, bed_rotation as wrist_bed_rotation
 import cad_elrobot as el
 from params import AXLE_Z
 
@@ -57,6 +57,8 @@ def bounds(shape):
 
 
 def rotation(name):
+    if name == WRIST_MOUNT:
+        return wrist_bed_rotation()
     if name in el.COMPONENTS:
         return el.bed_rotation(name)
     if name in STOCK_ROTATIONS:

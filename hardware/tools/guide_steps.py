@@ -30,7 +30,7 @@ WRIST_DOC='docs/WRIST_CAMERA.md'
 STEPS=[
  ('Print the custom parts',PRINTING,'Custom parts',[],'custom'),
  ('Print the SO-101 links and ElRobot gripper',PRINTING,'SO-101 and ElRobot',ARM,'preview'),
- ('Print the compact wrist camera mount',WRIST_DOC,'Printing the mount',[OPTIONAL],'reference'),
+ ('Print the slim wrist camera mount',WRIST_DOC,'Printing the mount',[OPTIONAL],'reference'),
  ('Check the parts, power isolated',ASSEMBLY,'Dry fit',['chassis']+PI+HOLDER,'bench'),
  ('Check the UPS isolation hold',POWER,'Power hold',PANELS+['hw_ups','hw_guard','hw_hat','hw_ddsm_hat']+CONTROLS,'preview'),
  ('Fit the acrylic stack and M2.5 screws',ASSEMBLY,'Bench carrier',TRAY,'bench'),

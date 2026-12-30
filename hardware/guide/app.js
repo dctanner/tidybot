@@ -86,6 +86,12 @@ $('#country').onchange = e => {
 // Recheck only the affected assemblies. Keep paid amounts, measured spare
 // counts and progress on the unchanged bolted wheels.
 const mountRevision = G.generated.revision;
+if (P.mountRevision !== mountRevision) {
+  delete P.printed.wrist_camera_mount;
+  delete P.steps['G-03'];
+  delete P.steps['G-17'];
+  if (P.mountRevision === 'elrobot-diagonal') P.mountRevision = mountRevision;
+}
 if (P.mountRevision === 'elrobot-parallel' && P.mountRevision !== mountRevision) {
   for (const id of ['ElRobot_Base','ElRobot_Jaw_A','ElRobot_Jaw_B']) delete P.printed[id];
   for (const id of ['G-02','G-16','G-18']) delete P.steps[id];

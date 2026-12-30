@@ -1134,17 +1134,17 @@
         "--format",
         "json"
       ],
-      "returncode": 1,
+      "returncode": 0,
       "stderr": "",
       "report": {
         "schema_version": 1,
         "tool_version": "0.1.0",
-        "exit_code": 1,
+        "exit_code": 0,
         "results": [
           {
             "path": "cad/step/wrist_camera_mount.step",
             "mode": "solid",
-            "status": "fail",
+            "status": "warn",
             "rules_run": [
               "solids",
               "sliver",
@@ -1187,76 +1187,50 @@
             "stats": {
               "solids": 1,
               "extents_mm": [
-                62.58489619492799,
-                29.906526618322815,
-                26.000000000000004
+                26.000000199999988,
+                46.45983348810233,
+                52.05424892847656
               ]
             },
             "findings": [
               {
-                "rule": "floating",
-                "severity": "fail",
-                "message": "a region's first layer sits on air, 3.1mm up with nothing below",
-                "value": 3.1,
+                "rule": "bed_bevel",
+                "severity": "warn",
+                "message": "22deg face meets the build plate over 20.4mm2, which is polish on the first layer",
+                "value": 20.42,
                 "where": [
-                  119.44,
-                  104.89,
-                  3.1
+                  90.0,
+                  113.08,
+                  0.15
                 ],
-                "plain": "a region's first layer sits on air, 3.1mm up with nothing below",
-                "label": "starts on air"
-              },
-              {
-                "rule": "floating",
-                "severity": "fail",
-                "message": "a region's first layer sits on air, 3.1mm up with nothing below",
-                "value": 3.1,
-                "where": [
-                  121.29,
-                  104.89,
-                  3.1
-                ],
-                "plain": "a region's first layer sits on air, 3.1mm up with nothing below",
-                "label": "starts on air"
-              },
-              {
-                "rule": "overhang",
-                "severity": "fail",
-                "message": "90deg unsupported over 66.5mm2, limit 45deg",
-                "value": 90.0,
-                "where": [
-                  68.09,
-                  85.63,
-                  24.5
-                ],
-                "plain": "an underside leaning 90 degrees out. Past 45 it droops as it prints",
-                "label": "steep slope"
-              },
-              {
-                "rule": "overhang",
-                "severity": "fail",
-                "message": "80deg unsupported over 20.7mm2, limit 45deg",
-                "value": 80.3,
-                "where": [
-                  120.37,
-                  99.37,
-                  4.05
-                ],
-                "plain": "an underside leaning 80 degrees out. Past 45 it droops as it prints",
-                "label": "steep slope"
+                "plain": "a chamfer along 20mm2 of the bottom edge, where it costs the first layer its grip on the plate",
+                "label": "poor bed grip"
               },
               {
                 "rule": "min_wall",
                 "severity": "warn",
-                "message": "0.74mm section, under the 1.00mm this printer lays down reliably",
-                "value": 0.741,
+                "message": "0.88mm section, under the 1.00mm this printer lays down reliably",
+                "value": 0.876,
                 "where": [
-                  120.04,
-                  101.77,
-                  21.75
+                  80.99,
+                  74.75,
+                  50.66
                 ],
-                "plain": "0.74mm section, under the 1.00mm this printer lays down reliably",
+                "plain": "0.88mm section, under the 1.00mm this printer lays down reliably",
                 "label": "thin wall"
+              },
+              {
+                "rule": "stability",
+                "severity": "warn",
+                "message": "center of mass falls outside the footprint, it will tip",
+                "value": null,
+                "where": [
+                  89.87,
+                  88.86,
+                  17.28
+                ],
+                "plain": "top-heavy: its weight sits outside what it stands on, so it tips over",
+                "label": "tips over"
               }
             ],
             "limitations": [
@@ -1269,7 +1243,7 @@
           }
         ]
       },
-      "step_sha256": "ed010868046f9e7f9b5e41a283dc31474d40cf4c8a94fc17af233081a09f36e9"
+      "step_sha256": "ffaebd70da8cc7bbbe3fa56893a14343d85a49fbc19e9fe53cecb59cbf6855e0"
     },
     {
       "id": "ElRobot_Base",

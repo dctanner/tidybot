@@ -147,7 +147,7 @@ def print_record(p, receipt, bambu_for_part):
                 ups_adapter='Flat underside down. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the upright and its horizontal countersink 18 mm above the bed, plus four M2.5 underside seats.')
             wheel='Recessed inboard face down, raised stops up. Check both 5 mm feet and open nut seats. The 42 mm bolt spacing is unchanged.'
             note += ' '+(wheel if p['id'].startswith('wheel_mount_') else notes[p['id']])
-        elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
+        elif p['id'] == GS.OPTIONAL: note += ' Rear of camera rails down, four PCB pilots vertical. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
         elif p['id'] in GS.ARM:
             if p['id'] == 'ElRobot_Base':
                 note += ' Keep the long diagonal rail flat on the bed. Do not auto-orient or place on the horn face.'
@@ -162,7 +162,9 @@ def print_record(p, receipt, bambu_for_part):
                 format='STL' if official else 'STEP', extents=mesh.extents.tolist(), volume=round(p['volume_mm3']/1000, 3),
                 volume_note='Solid CAD volume, not sliced plastic.', note=note, status=status,
                 print_check=check, provenance=p['provenance'], orientation_html=GD.inline(note),
-                supports=('Use the Diagonal PLA profile: automatic trees at 40° and an 8 mm outer brim. Check first-layer adhesion and support removal from the slide.'
+                supports=('Use Slim Wrist PETG with build-plate tree supports and an 8 mm outer brim. Check stability and the thin idler lip. Bench only.'
+                          if p['id'] == GS.OPTIONAL
+                          else 'Use the Diagonal PLA profile: automatic trees at 40° and an 8 mm outer brim. Check first-layer adhesion and support removal from the slide.'
                           if p['id'] in ('ElRobot_Base','ElRobot_Jaw_A','ElRobot_Jaw_B')
                           else 'Use ElRobot PLA with automatic trees at 40°. Keep the gear teeth and screw holes clear.'
                           if p['id'].startswith('ElRobot_')
@@ -313,7 +315,7 @@ def build(write=True):
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
                 hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
-                revision='elrobot-diagonal',arm_pose=assembly['pose']),
+                revision='slim-idler-wrist',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],

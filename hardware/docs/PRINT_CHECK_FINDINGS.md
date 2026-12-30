@@ -14,7 +14,7 @@ Each selected STEP file is checked on its own: Bambu A1 mini 180 mm bed, PLA for
 | `wheel_mount_right` | 0 | 0 | 0 |
 | `body_shell` | 0 | 0 | 18 |
 | `body_front_panel` | 0 | 0 | 0 |
-| `wrist_camera_mount` | 1 | 4 | 1 |
+| `wrist_camera_mount` | 0 | 0 | 3 |
 | `ElRobot_Base` | 1 | 27 | 4 |
 | `ElRobot_Shield_A` | 0 | 0 | 4 |
 | `ElRobot_Shield_B` | 0 | 0 | 4 |
@@ -82,11 +82,9 @@ Each selected STEP file is checked on its own: Bambu A1 mini 180 mm bed, PLA for
 
 | Rule | Severity | Value | Location | Finding |
 |---|---|---|---|---|
-| `floating` | fail | 3.1 | [119.44, 104.89, 3.1] | a region's first layer sits on air, 3.1mm up with nothing below |
-| `floating` | fail | 3.1 | [121.29, 104.89, 3.1] | a region's first layer sits on air, 3.1mm up with nothing below |
-| `overhang` | fail | 90.0 | [68.09, 85.63, 24.5] | 90deg unsupported over 66.5mm2, limit 45deg |
-| `overhang` | fail | 80.3 | [120.37, 99.37, 4.05] | 80deg unsupported over 20.7mm2, limit 45deg |
-| `min_wall` | warn | 0.741 | [120.04, 101.77, 21.75] | 0.74mm section, under the 1.00mm this printer lays down reliably |
+| `bed_bevel` | warn | 20.42 | [90.0, 113.08, 0.15] | 22deg face meets the build plate over 20.4mm2, which is polish on the first layer |
+| `min_wall` | warn | 0.876 | [80.99, 74.75, 50.66] | 0.88mm section, under the 1.00mm this printer lays down reliably |
+| `stability` | warn | None | [89.87, 88.86, 17.28] | center of mass falls outside the footprint, it will tip |
 
 ## ElRobot_Base
 

@@ -362,47 +362,47 @@
     {
       "id": "wrist_camera_mount",
       "file": "cad/step/wrist_camera_mount.step",
-      "sha256": "ed010868046f9e7f9b5e41a283dc31474d40cf4c8a94fc17af233081a09f36e9",
+      "sha256": "ffaebd70da8cc7bbbe3fa56893a14343d85a49fbc19e9fe53cecb59cbf6855e0",
       "qty": 1,
       "material": "petg",
       "material_label": "PETG, graphite",
       "bounds_mm": [
         [
-          58.707551902532,
-          75.04673669083718,
-          -1.4432899320127035e-15
+          76.9999999,
+          66.77008325594767,
+          -1.1102230246251565e-16
         ],
         [
-          121.29244809746,
-          104.95326330916,
-          26.000000000000004
+          103.0000001,
+          113.22991674405,
+          52.05424892847656
         ]
       ],
       "bed_extents_xyz_mm": [
-        62.58489619492799,
-        29.906526618322815,
-        26.000000000000004
+        26.000000199999988,
+        46.45983348810233,
+        52.05424892847656
       ],
-      "min_xy_margin_mm": 58.707551902532,
-      "volume_mm3": 7073.975229936797,
+      "min_xy_margin_mm": 66.77008325594767,
+      "volume_mm3": 4703.816076482612,
       "bed_from_source": [
         [
-          1.0,
           0.0,
           0.0,
-          121.29244809746834
+          -1.0,
+          90.0
         ],
         [
+          -0.7771459614569709,
+          0.6293203910498374,
           0.0,
-          1.0,
-          0.0,
-          102.35326330916088
+          72.90595818444451
         ],
         [
+          0.6293203910498374,
+          0.7771459614569709,
           0.0,
-          0.0,
-          1.0,
-          13.0
+          49.97538340393931
         ],
         [
           0.0,
@@ -1027,11 +1027,11 @@
     "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
     "tools/cad_wheel_braces.py": "a3379287f381ce1dffc684d280f521a401b2a56c3834b1cb44e6a431b0482c97",
     "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
-    "tools/cad_wrist.py": "4af530a81f545fbfbb96fed22d6bde4a5d6f3b47824e5141c5f9965052a828ef",
+    "tools/cad_wrist.py": "b04abfe8ef7b10342b170cb1eae66cccf6323c8af6939d92a7c2762c66405fc7",
     "tools/datums.py": "c5afa18cd215fad4d685c466929f6462f2d72b430a9e0dae65c2886391e4aa3d",
-    "tools/params.py": "a5cee466df3e04cb392baf12c9f5d9e2d60717dc8671fc9a8e0f1b01e4a8f49f",
+    "tools/params.py": "dc797041a2c975a8af041719c298c30219a92902c4a3ff57bd3eec3c83c20802",
     "tools/panel_envelopes.py": "e56b4ecb8f2c3a3d864393931c02c66dfb80b6d1046dd4b90ad4027a9a377506",
-    "tools/release_step.py": "90d148782e957019817c4d29757553a613995ba0a58136b2b6806aa53a637afb",
+    "tools/release_step.py": "15a8fe75b9e2a06594f1cd82d31caebbe17446944153064393dbc3ad59709a20",
     "cad/sources/normacore/STEP/Gripper.stp": "4c12c156b34d9027ab94c674f4932430fcbccd3caed15d9f5254cb0e79953955",
     "cad/sources/normacore/STEP/individual/Gripper_Gear.stp": "dd22a2ef3e5c031b5d92ad4b78c2d9aa58e1338c3b424e0ca6a3bf3203a19b99"
   }

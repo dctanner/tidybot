@@ -71,8 +71,8 @@
     },
     "wrist_camera_mount": {
       "default": "petg",
-      "petg": "cad/bambu/process/tidybot_structural_petg.json",
-      "pla": "cad/bambu/process/tidybot_structural_pla.json"
+      "petg": "cad/bambu/process/tidybot_wrist_petg.json",
+      "pla": "cad/bambu/process/tidybot_wrist_pla.json"
     },
     "camera_house": {
       "default": "petg",

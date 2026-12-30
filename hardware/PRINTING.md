@@ -11,7 +11,7 @@ Use the seven matching STEP files individually at 100% in the supplied bed orien
 - **Wheel mounts:** print both hands, recessed inboard face down and raised stops up. Check all three hub screw seats and both locknut slots on each [wheel mount](docs/WHEEL_LINERS.md).
 - **Shell:** roof down. Inspect the 87 mm unsupported bridge over the camera aperture, the 0.874 mm thin section, the roof-edge bevels and the shoulder cut. Review support options for the bridge before printing. Do not assume a clean roof or a safe snap fit.
 - **Rear cover:** `body_front_panel` is the battery access part. Exterior down. Inspect the top hook, side keys and both underside tabs.
-- **Wrist holder:** side down. [Wrist screw clearance](docs/WRIST_CAMERA.md) remains on hold; assess on the bench only.
+- **Slim wrist holder:** rear of camera rails down, PCB pilots vertical. Use [Slim Wrist PETG](cad/bambu/process/tidybot_wrist_petg.json) with an 8 mm outer brim and build-plate tree supports. [Wrist screw clearance](docs/WRIST_CAMERA.md) remains on hold; bench only.
 
 The [chassis review](design/review/Review.md) gives dimensions and test-slice observations. Use the actual printed parts and inert gauges for fit checks; do not substitute samples from a different chassis.
 

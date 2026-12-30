@@ -48,7 +48,7 @@ The [Pi and driver stack](docs/DDSM_STACK.md) sits on integral posts, with two 2
 - **Mount:** `gemini_holder.step` has two 19 mm feet and level 12 × 8 pads on 45 mm centres. The pads stop behind P2. The two M3 × 6 buttons enter horizontally from behind through 3 mm lands. Measure tip projection through each seat before assembly: 3 mm maximum. See the [holder procedure](docs/GEMINI_MOUNT.md).
 - **USB:** use one inward-facing Cable Matters 201313 adapter at the Gemini and a 20 cm kenable MCA-013638 cable to the Pi. The outward full-size elbow hits the shell. Check the [three USB cable routes](docs/ELECTRONICS.md) before closing.
 
-**Wrist:** Waveshare IMX335 5MP USB Camera (B) on a PETG idler bracket. Installation is on hold because of [servo clearance](docs/WRIST_CAMERA.md). The guide shows this print separately.
+**Wrist:** The Waveshare IMX335 5MP USB Camera (B) sits on a 26 mm TidyBot frame. A 10 mm folded PETG spine connects it to the NormaCore idler foot. Installation is on hold because of [servo clearance](docs/WRIST_CAMERA.md). The guide shows this print separately.
 
 ## Battery, mass and stability
 

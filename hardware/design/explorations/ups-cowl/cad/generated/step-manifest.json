@@ -311,10 +311,10 @@
     "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
     "tools/cad_wheel_braces.py": "a3379287f381ce1dffc684d280f521a401b2a56c3834b1cb44e6a431b0482c97",
     "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
-    "tools/cad_wrist.py": "4af530a81f545fbfbb96fed22d6bde4a5d6f3b47824e5141c5f9965052a828ef",
+    "tools/cad_wrist.py": "b04abfe8ef7b10342b170cb1eae66cccf6323c8af6939d92a7c2762c66405fc7",
     "tools/check_step.py": "477a9a485009ee33182b13a27aaef02ee1f1da3feeb6013850f6c5752404bffc",
     "tools/datums.py": "c5afa18cd215fad4d685c466929f6462f2d72b430a9e0dae65c2886391e4aa3d",
-    "tools/params.py": "a5cee466df3e04cb392baf12c9f5d9e2d60717dc8671fc9a8e0f1b01e4a8f49f",
-    "tools/release_step.py": "90d148782e957019817c4d29757553a613995ba0a58136b2b6806aa53a637afb"
+    "tools/params.py": "dc797041a2c975a8af041719c298c30219a92902c4a3ff57bd3eec3c83c20802",
+    "tools/release_step.py": "15a8fe75b9e2a06594f1cd82d31caebbe17446944153064393dbc3ad59709a20"
   }
 }

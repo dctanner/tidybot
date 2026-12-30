@@ -2,15 +2,19 @@
 
 ## Camera
 
-The [Waveshare IMX335 5MP USB Camera (B), SKU 26719](https://www.waveshare.com/imx335-5mp-usb-camera-b.htm) uses a TidyBot PETG bracket at the ElRobot idler. **Keep the camera off the robot.** The M3 screws do not meet the servo clearance requirement.
+The [Waveshare IMX335 5MP USB Camera (B), SKU 26719](https://www.waveshare.com/imx335-5mp-usb-camera-b.htm) uses a slim PETG bracket at the ElRobot idler. **Keep the camera off the robot.** The M3 screws do not meet the servo clearance requirement.
 
-![ElRobot idler bracket and PCB seat](../guide/wrist-mount.png)
+![Folded spine, TidyBot PCB seat and nominal camera position](../guide/wrist-mount.png)
+
+The foot is the first 4.5 mm of NormaCore's [square_34mm holder](https://github.com/norma-core/norma-core/blob/78dd9f3774f16d0be0f5c7409943dbabc0d4096e/hardware/pgripper/STEP/camera_mounts/CameraMount_square_34mm.stp), taken from its installed position in `Gripper.stp`. The 34 mm name does **not** specify the TidyBot camera hole spacing. The foot's V section narrows into a 10 mm wide folded spine and flares into the 26 mm TidyBot frame. The complete camera end beyond X = −40 mm in the idler frame, including its 7 mm rails, stays at the same position and angle.
 
 The [outline drawing](https://www.waveshare.com/img/devkit/accBoard/IMX335-5MP-USB-Camera-B/IMX335-5MP-USB-Camera-B-details-size.jpg) shows a 25 × 24 × 1.6 mm PCB, four Ø2.2 holes on 21 × 13.5 mm centres, rows 1.5 and 15 mm from the non-connector edge. The lens is 8.25 mm from that edge. The board sits flush across a 23 × 9.5 mm through-slot and a 17 mm wide, up to 4 mm deep component recess. No PCB spacers.
 
 ## Printing the mount
 
-Bench reference only. Use [wrist_camera_mount.step](../cad/step/wrist_camera_mount.step), side down as supplied, nonconductive PETG. The part is 62.59 × 29.91 × 26 mm. The structural profile alone does not address the floating flange edges and unsupported slot ceiling. Inspect support placement and removal before any print. Check the 14 mm bolt pitch and narrow lands.
+Bench reference only. Use [wrist_camera_mount.step](../cad/step/wrist_camera_mount.step) in nonconductive PETG. Print **rear of both camera rails down, four PCB pilots vertical**. Do not auto-orient. Bed envelope: 26.00 × 46.46 × 52.05 mm. The Slim Wrist PETG profile uses 0.20 mm layers, four walls, 25% gyroid, an 8 mm outer brim and build-plate tree supports at 45°.
+
+The centre of mass lies outside the bare footprint. Check brim adhesion, the bevel at the bed, support under the idler end and the 0.88 mm edge beside the bolt opening. Stop if the part lifts or rocks. Remove support without cutting the locating edge. Check the 14 mm bolt pitch and narrow lands. The flex and creep of this arm under cable load have not been measured.
 
 ## Fitting the camera
 

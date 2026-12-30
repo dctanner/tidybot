@@ -19,7 +19,7 @@ Use four original PLA+ links through wrist pitch. Print one each of the seven El
 | `body_shell` | Broad roof down, pitch already cancelled. The rounded tower opening has straight sides. Only the chassis has a cable notch. Inspect the two rear seats and all four hook ramps and return edges. Check the 5.09 mm minimum bed margin before any brim. |
 | `wheel_mount_left` | Recessed inboard face down, keys up. Inspect the horizontal bores and both 5 mm thick open nut seats. |
 | `wheel_mount_right` | Recessed inboard face down, keys up. Use the matching 42 mm pitch floor holes on both sides. |
-| `wrist_camera_mount` | Side down. Reference only, servo clearance on hold. |
+| `wrist_camera_mount` | Rear of camera rails down, pilots up. Use the Slim Wrist PETG profile with an 8 mm outer brim and tree supports. Bench reference only; idler screw clearance on hold. |
 | `Upper_arm_SO101` | Official STL as supplied. |
 | `Under_arm_SO101` | Official STL as supplied. |
 | `Motor_holder_SO101_Wrist` | Official STL as supplied. |

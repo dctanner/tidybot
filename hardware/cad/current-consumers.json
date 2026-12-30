@@ -1,6 +1,6 @@
 {
-  "links": "cad/generated/current-model/exports/elrobot-lean-links",
-  "prints": "cad/generated/current-model/exports/elrobot-lean-prints",
-  "assembly": "cad/generated/current-model/exports/elrobot-lean-assembly",
-  "mechanism": "cad/generated/current-model/exports/elrobot-lean-mechanism"
+  "links": "cad/generated/current-model/exports/slim-idler-links",
+  "prints": "cad/generated/current-model/exports/slim-idler-prints",
+  "assembly": "cad/generated/current-model/exports/slim-idler-assembly",
+  "mechanism": "cad/generated/current-model/exports/slim-idler-mechanism"
 }

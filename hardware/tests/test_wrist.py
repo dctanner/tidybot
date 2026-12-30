@@ -14,6 +14,47 @@ class Wrist(unittest.TestCase):
         cls.mount = robot_parts(name)[name]  # source here is the ElRobot idler face
         cls.plate = xf(cls.mount, np.linalg.inv(MOUNT_FROM_BOARD))
 
+    def test_slim_neck_and_unchanged_camera_end(self):
+        import numpy as np
+        from cad_common import box
+        from datums import GRIPPER_FROM_WRIST_CAMERA
+        # Mechanical PCB datum in the gripper frame, not a lens calibration.
+        np.testing.assert_allclose(GRIPPER_FROM_WRIST_CAMERA[:3, 3], [0,-66.25,-11.125], atol=1e-6)
+        np.testing.assert_allclose(GRIPPER_FROM_WRIST_CAMERA[:3, 2], [0,.629320391,-.777145961], atol=1e-6)
+        # Independent properties of the X <= -40 camera end of the TidyBot
+        # reference STEP (ed010868). These also cover the rails and edge round.
+        seat = self.mount & box(-70,-40,-45,10,-18,18)
+        self.assertAlmostEqual(seat.volume, 2214.753613, places=3)
+        self.assertAlmostEqual(seat.area, 2026.866424, places=3)
+        self.assertLess(self.mount.volume, 4800)
+        for x in (-15, -20, -27):
+            web = self.mount & box(x-.05,x+.05,-30,5,-15,15)
+            self.assertAlmostEqual(web.bounding_box().size.Z,10,places=4)
+            self.assertGreater(web.volume/.1,32)
+
+    def test_normacore_foot(self):
+        import build123d as b
+        import numpy as np
+        from cad_common import box, xf
+        from cad_elrobot import ASSEMBLY
+        from datums import GRIPPER_FROM_EL, WRIST_MOUNT_JOINT
+        from release_step import same_geometry
+        original = b.import_step(ASSEMBLY).solids()[6]
+        region = box(-4.5,1,-22,8,-15,15)
+        foot = self.mount & region
+        donor = xf(original, np.linalg.inv(WRIST_MOUNT_JOINT) @ GRIPPER_FROM_EL) & region
+        self.assertAlmostEqual(donor.volume, 656.245725, places=3)
+        # The coincident trims are ill-conditioned for a direct common.
+        # Use the same round-trip comparison as the release gate and check
+        # the two Ø3.5 clearance bores independently.
+        self.assertTrue(same_geometry(foot,donor))
+        self.assertAlmostEqual(foot.volume,donor.volume,places=4)
+        bores = [f for f in foot.faces() if f.geom_type == b.GeomType.CYLINDER]
+        self.assertEqual(len(bores), 2)
+        for hole in bores:
+            self.assertAlmostEqual(hole.radius, 1.75, places=5)
+            self.assertAlmostEqual(abs(hole.bounding_box().center().Z), 7, places=4)
+
     def test_board_and_cable_exit(self):
         from cad_common import box, cyl
         from params import WRIST_PCB, WRIST_TOP_TO_AXIS, WRIST_PLATE
