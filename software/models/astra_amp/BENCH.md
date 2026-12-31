@@ -69,3 +69,10 @@ The solver estimates camera intrinsics, front-to-base, wrist-to-tool and three p
 ## Offline rehearsal
 
 From `software/models/astra_amp/`, run `.venv/bin/tidybot-calibrate demo --out ../../runs/astra_amp/grid-rehearsal` (optionally add `--coach subscription`). This renders both targets with the actual CAD arm at independent poses, perturbs camera mounts and encoder readings, and estimates a simulation-only profile. It needs no USB devices. Do not copy its offsets onto hardware.
+
+
+## Fixed-sheet automatic wrist experiment (simulation only)
+
+From `software/models/astra_amp/`, `MUJOCO_GL=egl .venv/bin/python -m astra_amp.book_sim` runs a separate, fixed-base MuJoCo experiment. A single uncut A4 target stays 600 mm ahead of the shoulder. Simulated position actuators move the CAD arm between 12 views. Only the initial pose is set directly. The simulation stops on contact, tracking, torque, settling, detection or fit failures. The first ten settled observations fit a wrist-to-tool transform and three joint offsets. Two independent poses check reprojection, RGB-D and intersections with the two angled paper faces.
+
+The simulator knows its intrinsics, jaw gauges and roll index, uses a fixed stand, and does not model all hardware, electrical or wiring hazards. This is **not** the surveyed floor/upright USB bench procedure above. Its results are diagnostic statistics, not a profile, a Pi setup record or a trajectory to send to hardware.

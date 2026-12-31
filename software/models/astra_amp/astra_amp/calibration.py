@@ -135,7 +135,15 @@ def fit(samples, front, wrist, seam, identity, gauges):
     Roll index is independently referenced: its zero and a rotation of the
     wrist mount are a gauge freedom. The last two poses are always held out.
     """
-    if not 0.22 <= seam <= 0.40 or len(samples) < 10 or not identity:
+    if not 0.22 <= seam <= 0.40 or any(
+        isinstance(d, target.BookDetections) for s in samples for d in (s.front, s.wrist)
+    ):
+        raise ValueError("need surveyed bench seam and floor/upright target")
+    return _fit(samples, front, wrist, seam, identity, gauges)
+
+
+def _fit(samples, front, wrist, seam, identity, gauges):
+    if len(samples) < 10 or not identity:
         raise ValueError("need surveyed seam, device binding, 8 training and 2 validation poses")
     q = np.array([s.q for s in samples], float)
     if (
@@ -212,12 +220,13 @@ def fit(samples, front, wrist, seam, identity, gauges):
         # No wrist depth: only intersect known marker rays with their own plane.
         xyz = s.wrist.xyz(seam)
         rays = wrist.rays(s.wrist.uv) @ W[:3, :3].T
-        axis = np.where(xyz[:, 2] == 0, 2, 0)
-        indices = (np.arange(len(xyz)), axis)
-        denom = rays[indices]
+        normals = s.wrist.normals()
+        denom = np.sum(rays * normals, axis=1)
         if np.min(abs(denom)) < 0.04:
             raise ValueError("grazing wrist rays")
-        length = (xyz[indices] - W[axis, 3]) / denom
+        length = np.sum((xyz - W[:3, 3]) * normals, axis=1) / denom
+        if np.any(length <= 0):
+            raise ValueError("intersection behind wrist camera")
         hit = W[:3, 3] + rays * length[:, None]
         errors["wrist_plane_mm"].extend(1000 * np.linalg.norm(hit - xyz, axis=1))
     metrics = {key: p95(values) for key, values in errors.items()}

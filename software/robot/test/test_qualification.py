@@ -102,7 +102,7 @@ class QualificationTests(unittest.TestCase):
     def test_full_sequence_requires_actual_feedback_then_separate_review(self):
         self.assertEqual(self.stage(), "electrical")
         self.assertEqual(
-            self.status()["calibration"]["needs"], ["powered", "qualification"]
+            self.status()["calibration"]["needs"], ["powered", "qualification", "wrist"]
         )
         with self.assertRaises(ValueError):
             self.take("arm")
@@ -116,7 +116,9 @@ class QualificationTests(unittest.TestCase):
             self.assertEqual(self.stage(), target)
             self.take(target)
         self.assertEqual(self.stage(), "review")
-        self.assertEqual(self.status()["calibration"]["needs"], ["qualification"])
+        self.assertEqual(
+            self.status()["calibration"]["needs"], ["qualification", "wrist"]
+        )
         with self.assertRaises(ValueError):
             q.sign(
                 motors.load(),
@@ -128,14 +130,37 @@ class QualificationTests(unittest.TestCase):
         self.sign("review")
         result = self.status()["calibration"]
         self.assertEqual(result["stand"]["stage"], "reviewed")
-        self.assertEqual(result["needs"], [])
-        self.assertEqual(result["step"], "idle")
+        self.assertEqual(result["needs"], ["wrist"])
+        self.assertEqual(result["step"], "wrist_wait")
+        self.assertIn("simulation", result["prompt"])
+        self.assertEqual(result["parts"]["wrist"], "pending")
+        with self.assertRaises(ValueError):
+            feedback.require_idle()
+        with self.assertRaises(ValueError):
+            guide.command("scan", "wrist")
         for private in ("2048", "reviewer-01", "stand-report-01"):
             self.assertNotIn(private, json.dumps(result))
         state = motors.load()
         state["checks"]["arm"]["ticks"][0] += 1
         motors.save(state)
         self.assertEqual(self.stage(), "hold")
+
+    def test_old_wrist_draft_moves_to_stand_without_deleting_saved_checks(self):
+        with guide.edit() as state:
+            state.update(
+                todo=["wrist"],
+                paused=True,
+                work={"placement_retry": True},
+                checking=True,
+            )
+        result = self.status()["calibration"]
+        self.assertEqual(result["step"], "stand")
+        self.assertTrue(result["paused"])
+        self.assertEqual(result["parts"]["wrist"], "pending")
+        self.assertEqual(guide.load()["saved"]["wrist"], {"source": "wrist"})
+        guide.command("resume", None)
+        self.assertEqual(feedback.require_idle(), "electrical")
+        self.assertIsNone(guide.report({"front": "front"})["stand"])
 
     def test_only_joint_names_visible_during_capture(self):
         self.sign("electrical")
@@ -176,7 +201,7 @@ class QualificationTests(unittest.TestCase):
         self.assertEqual(self.stage(), "electrical")
         self.assertEqual(self.status()["calibration"]["parts"]["arm"], "visual")
         self.assertEqual(
-            self.status()["calibration"]["needs"], ["powered", "qualification"]
+            self.status()["calibration"]["needs"], ["powered", "qualification", "wrist"]
         )
         self.read.assert_not_called()
 

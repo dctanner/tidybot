@@ -172,3 +172,38 @@ def test_folded_preview_sheet_has_all_codes_and_correct_spine(tmp_path):
     ruler = image[int(origin[1] + 895), : int(origin[0] - 300)]
     ticks = np.where(ruler < 128)[0]
     assert abs((ticks[-1] - ticks[0]) / 10 - 100) < 0.35
+
+
+def test_self_moving_wrist_uses_one_fixed_book_and_two_holdouts():
+    from astra_amp import book_sim
+
+    frames = []
+
+    def observe(m, d, number, settled):
+        frames.append((number, settled, d.time, d.qpos.copy()))
+
+    result = book_sim.demo(observe)
+    assert result["poses"] == 12 and result["motion_enabled"] is False
+    assert "schema" not in result and "sha256" not in result
+    assert [n for n, ready, *_ in frames if ready] == list(range(1, 13))
+    assert all(sum(f[0] == n and not f[1] for f in frames) >= 5 for n in range(1, 13))
+    assert np.all(np.diff([f[2] for f in frames]) > 0)
+    assert max(result["validation_p95"].values()) < 2.5
+    np.testing.assert_allclose(result["joint_add_rad"], grid_sim.OFFSETS, atol=0.003)
+    assert (
+        np.linalg.norm(np.array(result["tool_from_wrist"])[:3, 3] - [0.072225, -0.06625, 0]) < 0.006
+    )
+
+
+def test_automatic_wrist_rejects_repeated_pose_and_cannot_redefine_bench(monkeypatch, observations):
+    from astra_amp import book_sim
+
+    samples, lens = observations
+    with pytest.raises(ValueError, match="bench seam"):
+        cal.fit(samples, lens, lens, target.BOOK_DISTANCE, {"sim": "book"}, [])
+    monkeypatch.setattr(book_sim, "VIEWS", (book_sim.VIEWS[0],) * 12)
+    with pytest.raises(ValueError, match="distinct"):
+        book_sim.demo()
+    monkeypatch.setattr(book_sim, "VIEWS", ((8.0, 0, 0, 0),))
+    with pytest.raises(ValueError, match="outside limits"):
+        book_sim.demo()

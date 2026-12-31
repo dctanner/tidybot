@@ -22,7 +22,7 @@ REVIEW = {
     "stops": "Independent cutoff, watchdog and host-loss stopping tests",
 }
 PROMPTS = {
-    "electrical": "Your arm reference and camera checks are saved. Stay clear. Motor tests require an approved stand, power supply, supports and emergency cutoff.",
+    "electrical": "Your arm reference and front camera check are saved. Stay clear. The arm and wheels need approved stand tests before hand-camera calibration. Automatic arm movement is not enabled.",
     "arm": "Next we’ll check that all five arm motors respond while the arm rests on its support. Stay clear of the stand.",
     "ranges": "Joint ranges are next. The local stand records the middle and both ends of each joint’s approved travel. No settings are written.",
     "left": "Next up is the left wheel on its own. Stay clear while the wheel is checked.",

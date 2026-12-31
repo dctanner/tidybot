@@ -133,6 +133,9 @@ class Detections:
     def xyz(self, seam):
         return np.concatenate([corners(i, seam) for i in self.ids])
 
+    def normals(self):
+        return np.repeat([[0, 0, 1] if i < 100 else [1, 0, 0] for i in self.ids], 4, axis=0)
+
     @property
     def counts(self):
         return {face: sum(i in marker_ids(face) for i in self.ids) for face in FACES}
@@ -207,6 +210,26 @@ def simulation_grid(seam=SEAM):
 
 
 BOOK_HEIGHT = 0.210  # Uncut A4 landscape, metres. Marker grids are centred vertically.
+
+
+BOOK_DISTANCE = 0.600
+
+
+def book_corners(marker):
+    """XYZ from the foot of the uncut A4 fold, +x forward and +y robot left."""
+    face, center = layout(marker)
+    u, v = (center + SIZE / 2 * np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]])).T
+    left = face == "floor"
+    depth = (v if left else HEIGHT - v) / np.sqrt(2)
+    return np.column_stack((-depth, depth if left else -depth, (BOOK_HEIGHT + WIDTH) / 2 - u))
+
+
+class BookDetections(Detections):
+    def xyz(self, seam):
+        return np.concatenate([book_corners(i) for i in self.ids]) + [seam, 0, 0]
+
+    def normals(self):
+        return np.repeat([[1, 1 if i < 100 else -1, 0] for i in self.ids], 4, axis=0) / np.sqrt(2)
 
 
 def print_book(path):

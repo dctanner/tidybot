@@ -1,4 +1,4 @@
-"""Read-only preview alignment with one stationary two-page target. No photos saved."""
+"""Read-only preview alignment for the front camera only. No photos saved."""
 
 import base64
 import sys
@@ -23,9 +23,7 @@ def detect(encoded):
     try:
         d = target.detect(frame)
     except ValueError:
-        raise ValueError(
-            "Show just one pair of pages. Check for reflections."
-        ) from None
+        raise ValueError("Show only one folded sheet. Check for reflections.") from None
     return dict(zip(d.ids, d.uv.reshape(-1, 4, 2), strict=True))
 
 
@@ -36,6 +34,8 @@ def observe(state, frames, shot, stamp):
 
     work = state["work"]
     part = state["todo"][0]
+    if part != "front" or work.get("front_only") is not True:
+        raise ValueError("A still frame cannot calibrate the hand camera.")
     work.update(
         seen=[sum(int(m // 100) == side for m in shot) for side in (0, 1)],
         at=stamp,
@@ -48,14 +48,12 @@ def observe(state, frames, shot, stamp):
         book.shared([*frames, shot])
     except ValueError as exc:
         frames.clear()
-        if part == "wrist" and min(work["seen"]) < book.MIN_TAGS:
-            work["placement_retry"] = True
         work["stable"] = 0
         state["hint"] = str(exc)
         return
     frames.append(shot)
     work["stable"] = len(frames)
-    state["hint"] = "Both pages visible. Leave them in place."
+    state["hint"] = "Both sides visible. Leave the sheet in place."
     if len(frames) < guide.BURST:
         return
     saved = state["saved"][part] if state.get("checking") else None
@@ -81,28 +79,22 @@ def observe(state, frames, shot, stamp):
             hint="The check codes agree with your saved camera model.",
         )
         return
-    run, wrist = state["run"], work.get("next_source")
     guide.finish(state, source=work["source"], **result)
-    if part == "front" and wrist and state["todo"][:1] == ["wrist"]:
-        state.update(
-            work={"source": wrist},
-            run=run,
-            started=time.time(),
-            hint="Front saved. Checking the hand camera with the same book.",
-        )
-    else:
-        state["hint"] = (
-            f"{result['tags']} codes aligned. Check error: {result['check_px']:.1f} px."
-        )
+    state["hint"] = (
+        f"Front camera saved. {result['tags']} codes aligned. Check error: {result['check_px']:.1f} px."
+    )
 
 
 def scan(run):
     import cv2
 
     cv2.setNumThreads(1)
-    part = None
+    state = guide.load()
+    if state.get("run") != run or guide.step(state) != "scanning":
+        return
+    part = state["todo"][0]
     frames = []
-    stamp = 0
+    stamp = state["started"]
     while True:
         state = guide.load()
         if state.get("run") != run or guide.step(state) != "scanning":
@@ -111,9 +103,7 @@ def scan(run):
         if status["busy"] is not False or status["wheel_permit"] is not False:
             raise RuntimeError("busy")
         if state["todo"][0] != part:
-            part = state["todo"][0]
-            frames.clear()
-            stamp = state["started"]
+            return
         frame = guide.preview(part)
         if (
             not frame
@@ -150,6 +140,8 @@ def scan(run):
                     frames.clear()
                     state.update(hint=hint)
                     state["work"].update(stable=0, seen=[0, 0], dots=[])
+                if state.get("run") != run:
+                    return
         time.sleep(0.35)
 
 

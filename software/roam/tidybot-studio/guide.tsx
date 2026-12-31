@@ -1,5 +1,4 @@
 import frontPlacement from "./book-front.webp?url";
-import raisedPlacement from "./book-raised.webp?url";
 import { ArmLeads, Boards, type PowerStep, TopUSB } from "./motors.tsx";
 import css from "./studio.module.css";
 
@@ -27,6 +26,7 @@ export type Calibration = {
 		| "usb_check"
 		| "usb_remove"
 		| "usb_restore"
+		| "wrist_wait"
 		| "stand"
 		| "remove"
 		| "restore"
@@ -60,7 +60,6 @@ export type Calibration = {
 		prompt: string;
 	} | null;
 	needs: Part[];
-	book_retry?: boolean;
 	seen?: number[];
 	dots?: number[][];
 	count: number;
@@ -91,76 +90,56 @@ export function Aim({ dots = [] }: { dots?: number[][] }) {
 	);
 }
 
-// Projected points on the two fixed Blender views in tools/render_book.py.
-function Placement({ retry }: { retry: boolean }) {
+// Projected points on the fixed Blender view in tools/render_book.py.
+function Placement() {
 	return (
 		<div className={css.placement}>
 			<img
 				width="1360"
 				height="1080"
-				src={retry ? raisedPlacement : frontPlacement}
-				alt={
-					retry
-						? "3D view: folded target 150 mm higher and 150 mm to the robot’s left, turned toward the hand camera."
-						: "3D view: TidyBot facing the inside of the uncut A4 sheet. The upright 90° fold is 600 mm ahead of the shoulder."
-				}
+				src={frontPlacement}
+				alt="3D view: TidyBot facing the inside of the uncut A4 sheet. The upright 90° fold is 600 mm ahead of the shoulder."
 			/>
 			<svg viewBox="0 0 730 580" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
-				{retry ? (
-					<>
-						<path
-							d="M495 252L490 355 M482 263L495 252L507 266 M478 340L490 355L503 342"
-							stroke="#ffda89"
-							strokeWidth="5"
-						/>
-						<rect x="314" y="292" width="161" height="53" rx="13" fill="#101e2c" />
-						<text x="395" y="329" textAnchor="middle" fontSize="31" fontWeight="700" fill="#ffda89">
-							150 mm
-						</text>
-					</>
-				) : (
-					<>
-						<path
-							d="M187 353 L199 459 L296 527 M529 239L620 278"
-							stroke="#182c3a"
-							strokeWidth="5"
-							strokeDasharray="8 10"
-						/>
-						<path
-							d="M296 527L620 278 M320 526L296 527L304 505 M597 279L620 278L613 300"
-							stroke="#ffda89"
-							strokeWidth="5"
-						/>
-						<path d="M543 99L543 74 M187 353L108 300" stroke="#10202e" strokeWidth="5" />
-						<circle cx="187" cy="353" r="10" fill="#ffda89" stroke="#10202e" strokeWidth="5" />
-						<circle cx="543" cy="99" r="8" fill="#7cdec7" stroke="#10202e" strokeWidth="4" />
-						<g fill="#10202e">
-							<rect x="15" y="254" width="164" height="52" rx="13" />
-							<rect x="468" y="25" width="150" height="52" rx="13" />
-							<rect x="378" y="375" width="170" height="56" rx="13" />
-						</g>
-						<g fontSize="29" textAnchor="middle" fontWeight="600" fill="#fff">
-							<text x="97" y="290">
-								Shoulder
-							</text>
-							<text x="543" y="61" fill="#7cdec7">
-								90° fold
-							</text>
-							<text x="463" y="415" fontSize="34" fontWeight="700" fill="#ffda89">
-								600 mm
-							</text>
-						</g>
-					</>
-				)}
+				<path
+					d="M187 353 L199 459 L296 527 M529 239L620 278"
+					stroke="#182c3a"
+					strokeWidth="5"
+					strokeDasharray="8 10"
+				/>
+				<path
+					d="M296 527L620 278 M320 526L296 527L304 505 M597 279L620 278L613 300"
+					stroke="#ffda89"
+					strokeWidth="5"
+				/>
+				<path d="M543 99L543 74 M187 353L108 300" stroke="#10202e" strokeWidth="5" />
+				<circle cx="187" cy="353" r="10" fill="#ffda89" stroke="#10202e" strokeWidth="5" />
+				<circle cx="543" cy="99" r="8" fill="#7cdec7" stroke="#10202e" strokeWidth="4" />
+				<g fill="#10202e">
+					<rect x="15" y="254" width="164" height="52" rx="13" />
+					<rect x="468" y="25" width="150" height="52" rx="13" />
+					<rect x="378" y="375" width="170" height="56" rx="13" />
+				</g>
+				<g fontSize="29" textAnchor="middle" fontWeight="600" fill="#fff">
+					<text x="97" y="290">
+						Shoulder
+					</text>
+					<text x="543" y="61" fill="#7cdec7">
+						90° fold
+					</text>
+					<text x="463" y="415" fontSize="34" fontWeight="700" fill="#ffda89">
+						600 mm
+					</text>
+				</g>
 			</svg>
 		</div>
 	);
 }
 
-function Book({ retry }: { retry: boolean }) {
+function Book() {
 	return (
 		<>
-			<Placement retry={retry} />
+			<Placement />
 			<details>
 				<summary>See measurements from above</summary>
 				<svg
@@ -175,8 +154,8 @@ function Book({ retry }: { retry: boolean }) {
 					<g stroke="#bdd5de" fill="none" strokeWidth="1.5">
 						<path d="M314 33V179 M308 41L314 33L320 41 M308 171L314 179L320 171" />
 					</g>
-					<g transform={retry ? "translate(-44,0)" : ""}>
-						<g transform={retry ? "rotate(-30 157 33)" : undefined}>
+					<g>
+						<g>
 							<path stroke="#7cdec7" strokeWidth="7" d="M102 88L157 33" />
 							<path stroke="#ffce79" strokeWidth="7" d="M157 33L212 88" />
 							<path stroke="white" strokeWidth="1.5" d="M145 45L157 57L169 45" fill="none" />
@@ -186,13 +165,13 @@ function Book({ retry }: { retry: boolean }) {
 							<text x="157" y="20" fill="#dceaf0">
 								Spine
 							</text>
-							<text x={retry ? 179 : 157} y="80" fill="white">
+							<text x="157" y="80" fill="white">
 								90°
 							</text>
-							<text x={retry ? 95 : 82} y="63" fill="#7cdec7">
+							<text x="82" y="63" fill="#7cdec7">
 								1 · Left
 							</text>
-							<text x={retry ? 248 : 229} y="63" fill="#ffce79">
+							<text x="229" y="63" fill="#ffce79">
 								2 · Right
 							</text>
 						</g>
@@ -218,25 +197,20 @@ function Book({ retry }: { retry: boolean }) {
 					</g>
 				</svg>
 			</details>
-			{retry ? (
-				<p>
-					Keep the fold 600 mm ahead of the shoulder. Move the sheet 150 mm to the robot’s left and stand it on a
-					stable 150 mm riser. Turn the opening toward the hand camera.
-				</p>
-			) : (
-				<ol className={css.leadSteps}>
-					<li>
-						Print one landscape A4 sheet at 100%. The bar should measure 99.5–100.5 mm.{" "}
-						<strong>No cutting.</strong>
-					</li>
-					<li>Fold once along the centre line. Open it to 90° with the codes on the inside.</li>
-					<li>
-						Stand it on the same surface, opening toward the robot. Centre the fold 600 mm straight ahead of the
-						shoulder, not the bumper.
-					</li>
-				</ol>
-			)}
-			<p>Keep the robot and sheet still. If you can’t stay outside the arm’s reach, pause.</p>
+			<ol className={css.leadSteps}>
+				<li>
+					Print one landscape A4 sheet at 100%. The bar should measure 99.5–100.5 mm. <strong>No cutting.</strong>
+				</li>
+				<li>Fold once along the centre line. Open it to 90° with the codes on the inside.</li>
+				<li>
+					Stand it on the same surface, opening toward the robot. Centre the fold 600 mm straight ahead of the
+					shoulder, not the bumper.
+				</li>
+			</ol>
+			<p>
+				Keep the sheet still. You don’t need to aim the hand camera or move the arm. The front scan comes first,
+				then the motor checks.
+			</p>
 		</>
 	);
 }
@@ -397,6 +371,7 @@ function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; pa
 					? "Pausing the guide does not cut power. Return to chat to resume."
 					: "Studio will update as the checks finish. A chat reply cannot pass this step."}
 			</p>
+			<p>Hand camera: still pending. Automatic arm movement is only available in simulation.</p>
 			<strong>Keep clear of the robot. Never rely on chat to stop a motor.</strong>
 		</div>
 	);
@@ -423,8 +398,9 @@ const titles = {
 	pose: "Check the L-shaped pose",
 	paused: "Guide paused",
 	safety: "Before we start",
-	paper: "Place the folded target",
-	scanning: "Checking the codes",
+	paper: "Front camera · Place the folded sheet",
+	wrist_wait: "Hand camera · Waiting for automatic motion",
+	scanning: "Checking the front camera",
 };
 const pdf =
 	"https://raw.githubusercontent.com/dctanner/tidybot/main/software/models/astra_amp/calibration/TidyBot-book-A4.pdf";
@@ -454,7 +430,7 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 		<section className={css.guide} aria-label="Calibration guide">
 			<small>FIRST USE / {g.part ? names[g.part].toUpperCase() : "CALIBRATION"}</small>
 			<div className={css.steps}>
-				{(["cables", "arm", "front", "wrist", "powered", "qualification"] as const).map((p) => (
+				{(["cables", "arm", "front", "powered", "qualification", "wrist"] as const).map((p) => (
 					<span key={p} aria-current={g.part === p ? "step" : undefined}>
 						{names[p]}
 						<b>{g.parts[p]}</b>
@@ -481,17 +457,13 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 							<h2>Camera offline</h2>
 							<p>Check the {names[offline].toLowerCase()} connection before continuing.</p>
 						</>
-					) : g.stand?.stage === "reviewed" ? (
-						<>
-							<h2>Qualification review recorded</h2>
-							<p>{g.stand.prompt}</p>
-						</>
 					) : (
 						<>
 							<h2>Let’s set up TidyBot</h2>
 							<p>
-								Open TidyBot Robot and say “Guide me through calibration”. We’ll check the cables, arm and
-								cameras together. You’ll see the required stand checks and review next.
+								Open TidyBot Robot and say “Guide me through calibration”. You’ll check the cables, arm and
+								front camera. The stand checks come next. Automatic hand-camera calibration is still simulation
+								only.
 							</p>
 						</>
 					)}
@@ -570,7 +542,7 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 						</>
 					)}
 					{g.step === "pose" && <ArmReference />}
-					{g.step === "paper" && <Book retry={!!g.book_retry} />}
+					{g.step === "paper" && <Book />}
 					{scan && (
 						<div aria-live="polite">
 							<progress value={g.count} max={g.total} />
@@ -589,24 +561,26 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 					) : g.step === "paper" ? null : (
 						<p>{g.prompt}</p>
 					)}
-					{scan ? (
+					{g.step === "wrist_wait" ? (
+						<strong>Do not position the arm by hand. No scan or movement will start.</strong>
+					) : scan ? (
 						<p>No need to move the sheet. I’ll check the codes on both sides. Say “pause” in chat anytime.</p>
 					) : (
 						<strong>
 							{g.step === "paper"
-								? "Tell TidyBot Robot when you’re ready to scan."
+								? "Tell TidyBot Robot when the front camera is ready."
 								: "Reply in TidyBot Robot · say “pause” anytime."}
 						</strong>
 					)}
 				</>
 			)}
-			{(g.step === "paper" || (idle && (g.needs.includes("front") || g.needs.includes("wrist")))) && (
+			{(g.step === "paper" || (idle && g.needs.includes("front"))) && (
 				<a href={pdf} target="_blank" rel="noreferrer">
 					Open one-sheet A4 target ↗
 				</a>
 			)}
 			<footer>
-				{idle || g.step === "stand" || g.step === "paused"
+				{idle || g.step === "stand" || g.step === "wrist_wait" || g.step === "paused"
 					? "Setup does not authorise motion."
 					: g.step === "pose"
 						? "Stay clear. If it doesn’t match, pause rather than moving the arm."

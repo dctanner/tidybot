@@ -14,16 +14,6 @@ METHOD = "upright_a4_v2"
 MIN_TAGS = 8
 
 
-def corners(marker):
-    face, center = target.layout(marker)
-    u, v = (center + target.SIZE / 2 * np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]])).T
-    left = face == "floor"
-    depth = (v if left else target.HEIGHT - v) / np.sqrt(2)
-    # The 190 mm grid is centred on the 210 mm sheet: 10 mm below and above.
-    z = (target.BOOK_HEIGHT + target.WIDTH) / 2 - u
-    return np.column_stack((-depth, depth if left else -depth, z))
-
-
 def shared(frames):
     ids = sorted(set.intersection(*(set(f) for f in frames)))
     if (
@@ -45,7 +35,7 @@ def shared(frames):
 def solve(frames, part, saved=None):
     """Reserve whole tags on both panels and a fresh frame for validation."""
     ids, uv = shared(frames)
-    xyz = np.array([corners(m) for m in ids])
+    xyz = np.array([target.book_corners(m) for m in ids])
     held = np.zeros(len(ids), bool)
     for face in target.FACES:
         group = np.array([i for i, m in enumerate(ids) if m in target.marker_ids(face)])

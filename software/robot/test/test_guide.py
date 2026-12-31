@@ -40,7 +40,7 @@ class FirstUse(unittest.TestCase):
                     motors.command("stage")
                 self.assertEqual(
                     guide.report({})["needs"],
-                    [*guide.PARTS, "powered", "qualification"],
+                    [*guide.PARTS, "powered", "qualification", "wrist"],
                 )
                 guide.command("begin", "needed")
                 self.assertEqual(guide.report({})["part"], "cables")
@@ -330,19 +330,26 @@ class FirstUse(unittest.TestCase):
             patch.object(guide, "preview", return_value={}),
             self.assertRaises(ValueError),
         ):
-            guide.command("scan", None)
+            guide.command("scan", "front")
         with guide.edit() as state:
-            for name in ["front", "wrist"]:
-                guide.finish(state, source=name * 2)
+            guide.finish(state, source="frontfront")
         self.assertEqual(guide.report({})["parts"]["front"], "offline")
+        self.enterContext(
+            patch.object(
+                guide.qualification,
+                "progress",
+                return_value={"stage": "electrical", "prompt": "Stand"},
+            )
+        )
         sources = {"front": "frontfront", "wrist": "other"}
         self.assertEqual(
-            guide.report(sources)["needs"], ["wrist", "powered", "qualification"]
+            guide.report(sources)["needs"], ["powered", "qualification", "wrist"]
         )
-        guide.command("begin", "wrist")
+        with self.assertRaises(ValueError):
+            guide.command("begin", "wrist")
         self.assertEqual(guide.report(sources)["parts"]["arm"], "visual")
         self.assertEqual(guide.report(sources)["parts"]["front"], "fitted")
-        self.assertEqual(guide.report(sources)["step"], "paper")
+        self.assertEqual(guide.report(sources)["step"], "stand")
 
     def test_bad_record_does_not_hide_camera_or_mark_complete(self):
         guide.FILE.write_text("broken")
@@ -368,7 +375,12 @@ class FirstUse(unittest.TestCase):
                 run="active",
                 started=time.time(),
                 boot=motors.boot_id(),
-                work={"source": "camera1", "at": time.time(), "dots": [[1, 84, 64]]},
+                work={
+                    "source": "camera1",
+                    "front_only": True,
+                    "at": time.time(),
+                    "dots": [[1, 84, 64]],
+                },
             )
         for source in ("camera1", "camera2"):
             frame = {"front": "private", "timestamp": time.time(), "source": source}
@@ -391,7 +403,7 @@ class FirstUse(unittest.TestCase):
                 },
             ),
             patch.object(guide, "command") as command,
-            patch("sys.argv", ["robotctl", "calibrate", "scan"]),
+            patch("sys.argv", ["robotctl", "calibrate", "scan", "front"]),
             patch("sys.stderr"),
         ):
             self.assertNotIn("private", json.dumps(robotctl.summary()))
@@ -405,7 +417,7 @@ class FirstUse(unittest.TestCase):
             patch.object(guide, "preview", return_value={"source": "one"}),
             patch("subprocess.run") as run,
         ):
-            guide.command("scan", None)
+            guide.command("scan", "front")
             self.assertEqual(run.call_count, 1)
             old = guide.load()["run"]
             self.assertEqual(guide.report({})["step"], "scanning")
@@ -415,7 +427,7 @@ class FirstUse(unittest.TestCase):
             self.assertNotEqual(guide.load().get("run"), old)
             self.assertEqual(guide.report({})["step"], "paused")
             with self.assertRaises(ValueError):
-                guide.command("scan", None)
+                guide.command("scan", "front")
             guide.command("resume", None)
             self.assertEqual(guide.report({})["step"], "paper")
 
@@ -435,7 +447,7 @@ class LensTest(unittest.TestCase):
                 patch.object(guide, "preview", return_value=frame),
                 patch("subprocess.run"),
             ):
-                guide.command("scan", None)
+                guide.command("scan", "front")
             now = time.time()
             frames = [dict(frame, timestamp=now + i) for i in (-1, 0, 0, 0.1)] + [{}]
             with (
@@ -521,90 +533,48 @@ class LensTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             book.solve([corrupt] * 4, "front")
 
-    def test_pair_autoscan_and_recheck_without_saving_photos(self):
+    def test_legacy_scan_stops_at_front_and_cannot_authorise_wrist(self):
         sample = self.projected()
-        state = guide.empty()
-        state.update(
-            todo=["front", "wrist"],
-            work={"samples": [{"box": []}]},
-            hint="old flat scan",
-        )
-        sources = {p: p for p in ("front", "wrist")}
         with (
-            patch.object(guide, "preview", side_effect=lambda part: {"source": part}),
-            patch.object(motors, "report", return_value={"step": "paired"}),
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(guide, "FILE", Path(tmp) / "guide.json"),
+            patch.object(guide, "preview", return_value={"source": "front"}) as preview,
         ):
-            before = guide.describe(state, sources)
-            self.assertEqual(before["count"], 0)
-            self.assertIn("600 mm", before["prompt"])
-            self.assertTrue(before["book_pair"])
-            guide.update(state, "scan_pair")
-            token = state["run"]
-            for part in ["front", "wrist"]:
-                self.assertEqual(state["todo"][0], part)
-                self.assertEqual(state["run"], token)
+            with guide.edit() as state:
+                state.update(
+                    todo=["front", "wrist"],
+                    run="old",
+                    boot=motors.boot_id(),
+                    started=time.time(),
+                    work={"source": "front", "next_source": "wrist"},
+                )
+            state = guide.load()
+            self.assertEqual(guide.step(state), "paper")
+            self.assertEqual(state["todo"], ["front"])
+            for action, arg in (
+                ("scan_pair", None),
+                ("scan", "wrist"),
+                ("begin", "wrist"),
+                ("check", "wrist"),
+            ):
+                with self.assertRaises(ValueError):
+                    guide.update(state, action, arg)
+            for check in (False, True):
+                if check:
+                    guide.update(state, "check", "front")
+                guide.update(state, "scan", "front")
+                preview.assert_called_with("front")
                 frames = []
-                for i in range(guide.BURST):
+                for _ in range(guide.BURST):
                     lens.observe(state, frames, sample, time.time())
-                self.assertEqual(state["saved"][part]["source"], part)
-            self.assertFalse(state["todo"])
-            self.assertNotIn("dots", json.dumps(state))
-            self.assertEqual(
-                guide.describe(state, sources)["parts"]["front"], "aligned"
-            )
-            guide.update(state, "check", "front")
-            guide.update(state, "scan")
-            frames = []
-            for i in range(guide.BURST):
-                lens.observe(state, frames, sample, time.time())
+                self.assertFalse(state["todo"])
+                self.assertIsNone(state["run"])
+                self.assertNotIn("dots", json.dumps(state))
+                self.assertNotIn("wrist", state["saved"])
             self.assertFalse(state["saved"]["front"]["suspect"])
-            self.assertFalse(state["todo"])
-
-    def test_pair_needs_both_sources_and_explicit_request(self):
-        state = guide.empty()
-        state["todo"] = ["front", "wrist"]
-        with patch.object(
-            guide,
-            "preview",
-            side_effect=lambda part: {"source": "a"} if part == "front" else {},
-        ):
+            state["todo"] = ["wrist"]
             with self.assertRaises(ValueError):
-                guide.update(state, "scan_pair")
-            guide.update(state, "scan")
-        self.assertNotIn("next_source", state["work"])
-        sample = self.projected()
-        frames = []
-        for i in range(guide.BURST):
-            lens.observe(state, frames, sample, time.time())
-        self.assertEqual(state["todo"], ["wrist"])
-        self.assertIsNone(state["run"])
-
-    def test_wrist_retry_uses_second_book_position_after_insufficient_visibility(self):
-        import numpy as np
-
-        state = guide.empty()
-        state.update(
-            todo=["wrist"],
-            work={"source": "hand"},
-            run="token",
-            started=time.time(),
-            boot=motors.boot_id(),
-        )
-        lens.observe(state, [], {}, time.time())
-        state["run"] = None
-        self.assertTrue(
-            guide.describe(state, {}, motors={"step": "paired"})["book_retry"]
-        )
-        # Nominal example only: hand camera 235 mm ahead, 66 mm to the right,
-        # 260 mm high, yaw 39 degrees. Opening now turned toward that camera.
-        x, y = 0.600 - 0.235, 0.150 + 0.066
-        sample = self.projected(
-            np.hypot(x, y), 450, np.deg2rad(39) - np.arctan2(y, x), 0.260 - 0.150
-        )
-        frames = []
-        for _ in range(guide.BURST):
-            lens.observe(state, frames, sample, time.time())
-        self.assertGreater(state["saved"]["wrist"]["tags"], 32)
+                lens.observe(state, [], sample, time.time())
 
     def test_wrong_fold_bad_model_and_no_chat_overlay(self):
         import fixed_book as book
@@ -636,7 +606,7 @@ class LensTest(unittest.TestCase):
                 state["saved"]["front"] = {"source": "original", "at": 100}
             guide.command("begin", "front")
             with patch.object(guide, "preview", return_value={"source": "original"}):
-                guide.command("scan", None)
+                guide.command("scan", "front")
             started = guide.load()["started"]
             frames = [
                 {"source": "original", "front": "private", "timestamp": started + i}

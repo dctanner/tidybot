@@ -1,4 +1,4 @@
-"""Render the two Studio placement illustrations from public display meshes (Blender 4.5).
+"""Render the fixed Studio placement illustration from public display meshes (Blender 4.5).
 
 From software/models/astra_amp, with pdftoppm available:
 blender -b -P tools/render_book.py -- ../../roam/tidybot-studio
@@ -101,23 +101,14 @@ def point(obj, destination):
     obj.rotation_euler = (Vector(destination) - obj.location).to_track_quat("-Z", "Y").to_euler()
 
 
-def render(retry):
+def render():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     robot()
     ground = frames["ground_z_mm"] / 1000
     cube((0, 0, ground - 0.01), (20, 20, 0.02), material("slate", (0.041, 0.079, 0.112)))
     y = 0.004 - 0.600
-    if retry:
-        cube(
-            (0.195, y + 0.075, ground + 0.075),
-            (0.236, 0.184, 0.15),
-            material("support", (0.15, 0.27, 0.32)),
-            0.005,
-        )
-    sheet(
-        (0.15 if retry else 0, y, ground + (0.15 if retry else 0)), math.radians(30) if retry else 0
-    )
+    sheet((0, y, ground), 0)
     scene.world = bpy.data.worlds.new("Studio")
     scene.world.color = (0.35, 0.41, 0.49)
     for pos, power, radius in [
@@ -131,13 +122,11 @@ def render(retry):
         light.data.shape = "DISK"
         light.data.size = radius
         point(light, (0, -0.28, 0.10))
-    target = Vector((0.060, -0.250, 0.145) if retry else (0, -0.257, 0.083))
-    bpy.ops.object.camera_add(
-        location=target + (Vector((-1.34, 0.63, 0.83)) if retry else Vector((-0.72, 0.79, 0.73)))
-    )
+    target = Vector((0, -0.257, 0.083))
+    bpy.ops.object.camera_add(location=target + Vector((-0.72, 0.79, 0.73)))
     scene.camera = bpy.context.object
     point(scene.camera, target)
-    scene.camera.data.lens = 75 if retry else 55
+    scene.camera.data.lens = 55
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 32
     scene.cycles.use_denoising = True
@@ -148,7 +137,7 @@ def render(retry):
     scene.view_settings.look = "AgX - Medium High Contrast"
     scene.render.image_settings.file_format = "WEBP"
     scene.render.image_settings.quality = 94
-    scene.render.filepath = str(OUT / ("book-raised.webp" if retry else "book-front.webp"))
+    scene.render.filepath = str(OUT / "book-front.webp")
     bpy.ops.render.render(write_still=True)
 
 
@@ -166,5 +155,4 @@ with tempfile.TemporaryDirectory() as tmp:
         ],
         check=True,
     )
-    for retry in (False, True):
-        render(retry)
+    render()

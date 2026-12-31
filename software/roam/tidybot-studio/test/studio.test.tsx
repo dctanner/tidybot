@@ -63,17 +63,17 @@ it("fits the side-view reference on a phone", async () => {
 	page.screen.getByText(/pause rather than moving the arm/);
 	assert.equal(page.screen.queryByText(/28 mm|resting position|cut off separately|disconnected/i), null);
 });
-it("prioritises the hand camera and gives live feedback during a scan", async () => {
+it("shows live front camera feedback during a stationary scan", async () => {
 	const page = await componentPage({ as: "owner" });
 	const guide: Calibration = {
 		...calibration,
-		part: "wrist",
+		part: "front",
 		step: "scanning",
 		count: 3,
 		seen: [21, 34],
 		hint: "Hold it still.",
 	};
-	assert.equal(order(guide)[0], "wrist");
+	assert.equal(order(guide)[0], "front");
 	page.render(
 		<>
 			<Guide guide={guide} locked={false} />
@@ -274,14 +274,25 @@ it("shows stand range progress for five joints without controls", async () => {
 	assert.equal(page.screen.queryByRole("button"), null);
 });
 
-it("shows the separate raised 3D view only on a hand camera retry", async () => {
+it("never treats a stand review as an automatic wrist calibration", async () => {
 	const page = await componentPage({ as: "owner" });
-	page.render(<Guide guide={{ ...calibration, part: "wrist", step: "paper", book_retry: true }} locked={false} />);
-	const image = (await page.screen.findByRole("img", {
-		name: /3D view: folded target 150 mm higher/,
-	})) as HTMLImageElement;
-	await image.decode();
-	assert.equal(image.naturalHeight, 1080);
-	assert.equal(page.screen.queryByText(/Print one landscape/), null);
-	page.screen.getByText(/stable 150 mm riser/);
+	page.render(
+		<Guide
+			guide={{
+				...calibration,
+				part: "wrist",
+				step: "wrist_wait",
+				needs: ["wrist"],
+				stand: { stage: "reviewed", verified: ["arm", "ranges", "left", "right"], prompt: "Review complete" },
+				prompt: "Automatic arm movement is available only in simulation.",
+			}}
+			locked={false}
+		/>,
+	);
+	await page.screen.findByText(/Waiting for automatic motion/);
+	page.screen.getByText(/Do not position the arm by hand/);
+	page.screen.getByText(/only in simulation/);
+	assert.equal(page.screen.queryByRole("button"), null);
+	assert.equal(page.screen.queryByRole("link"), null);
+	assert.equal(page.screen.queryByText(/riser|ready to scan/i), null);
 });

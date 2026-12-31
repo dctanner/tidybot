@@ -79,7 +79,6 @@ def main():
             "pause",
             "resume",
             "scan",
-            "scan_pair",
             "match",
         ),
     )
@@ -104,9 +103,9 @@ def main():
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
     elif args.operation == "calibrate":
-        if (args.action in ("begin", "check")) != (args.value is not None):
+        if (args.action in ("begin", "check", "scan")) != (args.value is not None):
             parser.error(
-                "begin needs needed|all|cables|arm|front|wrist; check needs front|wrist"
+                "begin needs needed|all|cables|arm|front; check and scan need front"
             )
         if args.action != "pause":
             before = summary()
