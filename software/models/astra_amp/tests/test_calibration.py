@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 import pytest
 
-from astra_amp import cad, calibrate, grid_sim, target
+from astra_amp import cad, calibrate, grid_sim, model, target
 from astra_amp import calibration as cal
 from astra_amp import kinematics as k
 
@@ -70,11 +70,12 @@ def test_recover_injected_encoder_errors_and_hand_eye(observations):
     cal.checked_transforms(result, identity, data[0].q)
     with pytest.raises(ValueError, match="wrong device"):
         cal.checked_transforms(result, {"sim": "moved"}, data[0].q)
-    old = {**result, "schema": 1}
-    del old["sha256"]
-    old["sha256"] = cal.fingerprint(old)
-    with pytest.raises(ValueError, match="profile changed"):
-        cal.checked_transforms(old, identity, data[0].q)
+    for schema in (1, 2):
+        old = {**result, "schema": schema}
+        del old["sha256"]
+        old["sha256"] = cal.fingerprint(old)
+        with pytest.raises(ValueError, match="profile changed"):
+            cal.checked_transforms(old, identity, data[0].q)
     result["joint_add_rad"][1] += 0.05
     with pytest.raises(ValueError, match="changed"):
         cal.checked_transforms(result, identity, data[0].q)
@@ -190,9 +191,7 @@ def test_self_moving_wrist_uses_one_fixed_book_and_two_holdouts():
     assert np.all(np.diff([f[2] for f in frames]) > 0)
     assert max(result["validation_p95"].values()) < 2.5
     np.testing.assert_allclose(result["joint_add_rad"], grid_sim.OFFSETS, atol=0.003)
-    assert (
-        np.linalg.norm(np.array(result["tool_from_wrist"])[:3, 3] - [0.072225, -0.06625, 0]) < 0.006
-    )
+    assert np.linalg.norm(np.array(result["tool_from_wrist"])[:3, 3] - model.WRIST) < 0.006
 
 
 def test_automatic_wrist_rejects_repeated_pose_and_cannot_redefine_bench(monkeypatch, observations):

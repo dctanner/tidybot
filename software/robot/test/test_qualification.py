@@ -38,7 +38,11 @@ class QualificationTests(unittest.TestCase):
         # Pre-upgrade first-use record: no technician stages in the saved queue.
         with guide.edit() as setup:
             setup["saved"] = {
-                "arm": {"at": 100, "mm": {"reach": 28, "rise": 6, "gap": 30}},
+                "arm": {
+                    "at": 100,
+                    "reference": guide.ARM_REFERENCE,
+                    "mm": {"reach": 28, "rise": 6, "gap": 30},
+                },
                 "front": {
                     "source": "front",
                     "method": guide.BOOK_METHOD,
@@ -108,6 +112,29 @@ class QualificationTests(unittest.TestCase):
             patch.object(motors, "power_clear", return_value=True),
         ):
             feedback.sample(state, target)
+
+    def test_other_hand_cannot_inherit_arm_checks_or_lose_cable_pairing(self):
+        self.sign("electrical")
+        self.take("arm")
+        mixed = motors.load()
+        mixed["checks"]["arm"].pop("reference")
+        self.assertEqual(q.assess(mixed, guide.load()["saved"]["arm"]), ("hold", 0))
+        previous = {"reference": "side_L_v1", "method": "visual", "at": 100}
+        with guide.edit() as saved:
+            saved["saved"]["arm"] = previous
+        with motors.locked() as state:
+            state["electrical"]["binding"] = q.binding(state, previous)
+            state["checks"]["arm"].pop("reference")
+            motors.save(state)
+        self.assertEqual(q.assess(motors.load(), previous), ("electrical", 0))
+        self.assertEqual(
+            guide.arm_reference({"mm": {"reach": 28, "rise": 6, "gap": 30}}), "recheck"
+        )
+        self.assertEqual(guide.load()["saved"]["arm"], previous)
+        self.assertEqual(self.status()["calibration"]["parts"]["arm"], "recheck")
+        report = motors.report()
+        self.assertEqual(report["step"], "paired")
+        self.assertTrue(all(m["last"] == "unchecked" for m in report["arm"]))
 
     def test_books_are_a_visual_support_not_a_test_or_signoff(self):
         before = motors.FILE.read_bytes()

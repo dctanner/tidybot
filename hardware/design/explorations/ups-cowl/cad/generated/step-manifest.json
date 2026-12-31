@@ -296,8 +296,7 @@
     "tools/cad_common.py": "8c498f46bbbace1d85c2e611c650bcd7e2301ab5142b9fd9fc02062d4d27d7bc",
     "tools/cad_custom.py": "9771bf74140e13d5d8eff76d906fa4d3d2ea6700a0add6505f953cb567bc45f7",
     "tools/cad_ddsm_hat.py": "d44c6a80303a719f305e46c34567248418367b5aceaf2e628f3244932d291954",
-    "tools/cad_elrobot.py": "178a2a37a912d5d9077d45148e720034e4bd3612ca5adce92eed80057eee7edf",
-    "tools/cad_fixings.py": "1763c5b33263718973c2461e2f3be62a0918c5225caddb112719e4c109cfc6eb",
+    "tools/cad_fixings.py": "fdd792cf6228671355201728055b6a16dbc18328370c7609ed98a8875fa93a99",
     "tools/cad_front_panel.py": "118a41132258cbf1828a651efbb968199ebb6f9a8cba9e3d2f5b525bbedd51c7",
     "tools/cad_gemini.py": "087650c53ccec55147265f33131916143fe4420afe225bb492f0d08822fe5e3e",
     "tools/cad_hat_mount.py": "cfd0093e952079c95a7a5ac6ffe78a063a6497d415b76e94b42c8266fb9036c1",
@@ -311,10 +310,10 @@
     "tools/cad_vendor.py": "daafc2ff0d59f04556ff939e59227c37ae9a652aec364322cd274b9082483a99",
     "tools/cad_wheel_braces.py": "a3379287f381ce1dffc684d280f521a401b2a56c3834b1cb44e6a431b0482c97",
     "tools/cad_wheels.py": "e6c096e70c362658cd95766e8f2a9a70636b761015bf8898ddade9b5f32b5ed1",
-    "tools/cad_wrist.py": "b04abfe8ef7b10342b170cb1eae66cccf6323c8af6939d92a7c2762c66405fc7",
-    "tools/check_step.py": "477a9a485009ee33182b13a27aaef02ee1f1da3feeb6013850f6c5752404bffc",
-    "tools/datums.py": "c5afa18cd215fad4d685c466929f6462f2d72b430a9e0dae65c2886391e4aa3d",
-    "tools/params.py": "dc797041a2c975a8af041719c298c30219a92902c4a3ff57bd3eec3c83c20802",
-    "tools/release_step.py": "15a8fe75b9e2a06594f1cd82d31caebbe17446944153064393dbc3ad59709a20"
+    "tools/cad_wrist.py": "0590a8cad534edb2653afe96939fd516fa8ada7f42926aa99779ddf4db9b32c0",
+    "tools/check_step.py": "c5a72c97db190d267392ea7a9008616073eb97a9d147f5a853f70704b0f9a9b0",
+    "tools/datums.py": "9d7a31b12c57154b414f3f13365a4f320b9a6b35151c53bc4f5ae5861ec89dfc",
+    "tools/params.py": "0a5c979b3dbb2c696b6b60500cae7ec4ebc03e1f768c598a5f3ea5e0522d41ef",
+    "tools/release_step.py": "83c98a4a64205ee67eb598722a7538a5af20f50bb8e52c30234240cf8b41da24"
   }
 }

@@ -188,7 +188,9 @@ class Ranges(unittest.TestCase):
         guide = {
             "version": 1,
             "robot": "robot",
-            "saved": {"arm": {"method": "visual", "at": 1}},
+            "saved": {
+                "arm": {"method": "visual", "at": 1, "reference": motors.ARM_REFERENCE}
+            },
         }
         data = {
             "version": 1,
@@ -200,12 +202,14 @@ class Ranges(unittest.TestCase):
             "checks": {
                 "arm": {
                     "ticks": [2000] * 5,
+                    "reference": motors.ARM_REFERENCE,
                     "result": "checked",
                     "isolated": True,
                     "at": now,
                 },
                 "ranges": dict(
                     r.row,
+                    reference=motors.ARM_REFERENCE,
                     result="checked",
                     isolated=True,
                     endpoints_confirmed=True,

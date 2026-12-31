@@ -6,14 +6,13 @@ import numpy as np
 
 from . import cad, target
 from . import calibration as cal
-from .kinematics import arm_positions
 
 
 def render(record, identity, q):
     corrected, F, W = cal.checked_transforms(record, identity, q)
     _, model = cad.build("fixed", target.simulation_grid(record["seam_m"]), geometry="cad")
     d = mj.MjData(model)
-    d.qpos[:] = arm_positions(corrected)
+    d.qpos[:] = corrected
     mj.mj_forward(model, d)
     if d.ncon:
         raise ValueError("measured pose intersects CAD environment")

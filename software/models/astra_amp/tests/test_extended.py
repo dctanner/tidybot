@@ -33,7 +33,7 @@ def test_actual_wheels_and_shell_against_cad():
     ref = mj.MjData(native)
     ref.qpos[:7] = [*cad.ORIGIN, *cad.ROTATION]
     with Sim("mobile", geometry="full") as s:
-        assert s.m.nmesh == native.nmesh + 8  # guide, face and two rims per jaw
+        assert s.m.nmesh == native.nmesh + 6  # palm, link and pad per jaw
         s.d.qpos[:7] = [0, 0, 0, 1, 0, 0, 0]
         for angle in (0.0, 0.47):
             # The native axle maps to -Y after the frame rotation.

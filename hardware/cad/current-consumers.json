@@ -1,6 +1,6 @@
 {
-  "links": "cad/generated/current-model/exports/usb-stack-links",
-  "prints": "cad/generated/current-model/exports/usb-stack-prints",
-  "assembly": "cad/generated/current-model/exports/usb-stack-assembly",
-  "mechanism": "cad/generated/current-model/exports/usb-stack-mechanism"
+  "links": "cad/generated/current-model/exports/so101-usb-links",
+  "prints": "cad/generated/current-model/exports/so101-usb-prints",
+  "assembly": "cad/generated/current-model/exports/so101-usb-assembly",
+  "mechanism": "cad/generated/current-model/exports/so101-usb-mechanism"
 }

@@ -79,18 +79,13 @@ Leave the rear cover off and all power disconnected. Fit the rocker, dress the i
 
 ### Arm
 
-Support the unpowered arm. Fit the upper arm after closing the shell. Follow [SO-101](https://github.com/TheRobotStudio/SO-ARM100) from joint 2 through the wrist roll horn only. Omit the pan assembly, wrist roll follower and hinged jaw. Remove the upper arm before lifting the shell.
+Assemble the official SO-101 follower from the upper arm outward, following the [official guide](https://github.com/TheRobotStudio/SO-ARM100) but leaving out the base and shoulder-pan parts. The shoulder_lift servo is already in the shoulder insert; fit the upper arm to it after the shell is on. The shell cannot be lifted off again until the upper arm is removed. Keep the arm supported whenever servo torque is off.
 
-![ElRobot mounted on the SO-101 wrist and rack detail; display colours only](img/TidyBot-ElRobot.png)
+The wrist roll servo (ID 4) carries `Wrist_Roll_Follower_SO101`, including the fixed finger. The gripper servo (ID 5) pivots `Moving_Jaw_SO101` on its horn. Use both official prints and the follower hardware. Check stops, hinge and lead clearance with power isolated. The guide pose is illustrative, not a horn index.
 
-Use the [NormaCore manual](../cad/sources/normacore/Gripper_ElRobot.pdf), SO-101 column, with the [matched ElRobot prints](../PRINTING.md#elrobot-parallel-gripper).
+After a hand change, do not reuse old calibration or trajectories. Recheck the five joint references and limits, roll indexing, direction, torque and gap versus angle under the qualified stand procedure. The pinch centre moves with the jaw. Recalibrate the wrist camera after mounting approval.
 
-1. Secure the wrist roll horn to ID 4 first. At nominal zero the jaws open vertically, the idler faces robot −X and the rear stop is opposite the pitch tab. Attach the base with four M3 × 8 on the 14 mm bolt circle. Never file off either stop.
-2. Seat the idler as drawn. Plug the lead into ID 5, seat the motor, and secure the motor and wire bracket with two M2 × 6 self-tappers each. Check for trapped wires.
-3. Secure the drive horn with one M3 × 8. Mesh both racks at equal extension on the pinion. Fasten the pinion with four M3 × 8. Check both jaw rims move equally about the axis. If they bind, skip teeth or reach the ends at different times, stop and recheck indexing, support residue and pitch.
-4. Skip the camera steps. Fit both shields with one M2 × 6 self-tapper each. The [IMX335-B holder](WRIST_CAMERA.md) is a bench reference only; its screws fail the servo clearance requirement.
-
-The model uses a **0–54 mm** rim gap and a **−100° to +130°** roll window. These are not hardware commands. With power isolated, check every stop, cable loop and fastener, including the small pitch-tab clearance. Recheck mass, stability, backlash and load limits. Before any motion qualification, measure IDs 4 and 5 again: direction, zero, soft limits inside the stops, safe torque and aperture versus feedback. Do not replay stock calibration or earlier trajectories.
+**Wrist hold:** test the [IMX335-B saddle](WRIST_CAMERA.md) off the arm first. The target 3 mm projection into the follower conflicts with the modeled servo clearance requirement. Do not seat the screws on the robot until the clearance check passes. Do not use the follower allowance for the Gemini.
 
 ## 6. Tests before closing or operating
 

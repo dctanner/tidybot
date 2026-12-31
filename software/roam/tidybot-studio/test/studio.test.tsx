@@ -65,6 +65,7 @@ it("fits the side-view reference on a phone", async () => {
 	page.screen.getByText("Level surface");
 	page.screen.getByText("Books");
 	assert.match(diagram.getAttribute("aria-label") ?? "", /forearm resting on a stack of books/);
+	assert.match(diagram.getAttribute("aria-label") ?? "", /SO-101 hinged upper jaw open above the fixed lower finger/);
 	page.screen.getByText("Straight wrist");
 	page.screen.getByText("Open fingers");
 	page.screen.getByText(/not a setting for all five motors/);

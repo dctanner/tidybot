@@ -21,7 +21,7 @@ RUNTIME = Path("/run/user") / str(os.getuid())
 # local qualification: no physical multi-pose controller is available yet.
 PARTS = ("cables", "arm", "front")
 BOOK_METHOD = "upright_a4_v2"
-ARM_REFERENCE = "side_L_v1"
+ARM_REFERENCE = motor_setup.ARM_REFERENCE
 BURST = 4  # Fresh front frames. Last frame is for validation.
 
 
@@ -188,7 +188,8 @@ PROMPTS = {
     "pose": (
         "Leave the robot and books as they are. Look from the side without touching anything. "
         "In the picture, the wheels rest on a level surface and the books support the forearm. "
-        "Does the arm already form the L shown in Studio?"
+        "The SO-101 has one fixed finger and one hinged jaw. "
+        "Do the arm and open gripper already match the picture in Studio?"
     ),
     "paper": (
         "Print Studio’s landscape A4 sheet at 100%. Check the bar is 99.5–100.5 mm. No cutting. "
@@ -206,12 +207,18 @@ PROMPTS = {
 
 
 def arm_reference(row):
-    if row.get("reference") == ARM_REFERENCE and row.get("method") == "visual":
+    if row.get("reference") != ARM_REFERENCE:
+        # Preserve the record for review, but a ruler measurement or a
+        # visual match from an unidentified hand cannot authorize a batch.
+        return "recheck"
+    if row.get("method") == "visual":
         return "visual"
+    # Tagged ruler records only: nominal model span is a plausibility
+    # check, never a conversion from encoder ticks to aperture.
     mm = row.get("mm", {})
     if all(
         type(mm.get(k)) in (int, float) and lo <= mm[k] <= hi
-        for k, lo, hi in (("reach", 23, 33), ("rise", 0, 10), ("gap", 0, 54))
+        for k, lo, hi in (("reach", 23, 33), ("rise", 0, 10), ("gap", 6, 85))
     ):
         return "measured"
     return "recheck"

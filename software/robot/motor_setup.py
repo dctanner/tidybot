@@ -15,6 +15,9 @@ FILE = telemetry.STATE_DIR / "motors.json"
 ALIASES = Path("/dev/serial/by-id")
 BRIDGE = re.compile(r"usb-1a86_USB_Single_Serial_([0-9A-Fa-f]+)-if00")
 ARM = ("shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
+# The same controllers and servo IDs can be used with a different hand.
+# A USB match is not evidence of the gripper geometry or horn indexing.
+ARM_REFERENCE = "so101_hinged_side_L_v1"
 WHEELS = ("left", "right")
 
 
@@ -343,6 +346,8 @@ def describe(state, connected):
             "Both adapters are back. Confirm in chat that you restored the same cable."
         )
     results = state["checks"] if step == "paired" else {}
+    if results.get("arm", {}).get("reference") != ARM_REFERENCE:
+        results = {key: row for key, row in results.items() if key in WHEELS}
     if step == "paired" and all(
         results.get(key, {}).get("result") == "checked" for key in ("arm", *WHEELS)
     ):
@@ -379,5 +384,7 @@ def report():
 
 def record(state, target, result, **data):
     state.pop("review", None)
+    if target in ("arm", "ranges"):
+        data["reference"] = ARM_REFERENCE
     state["checks"][target] = {"result": result, "at": time.time(), **data}
     save(state)

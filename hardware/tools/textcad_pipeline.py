@@ -43,7 +43,7 @@ def refresh(tag):
                 args += ['--allow-unverified-reference']
             if kind == 'assembly':
                 # Match the open-arm chassis review view. Display only, not a control target.
-                args += ['--assembly', '--pose', '{"shoulder_lift":0.08,"elbow_flex":0.45,"wrist_flex":0.455,"wrist_roll":0,"gripper":1.5}']
+                args += ['--assembly', '--pose', '{"shoulder_lift":0.08,"elbow_flex":0.45,"wrist_flex":0.455,"wrist_roll":0,"gripper":0.34}']
             code = run(recorder + [tag+'-'+kind] + wrapper + args, (0, 1))
             verify_export(ROOT / paths[kind])  # exit 1 requires complete verifiable output
             status |= code

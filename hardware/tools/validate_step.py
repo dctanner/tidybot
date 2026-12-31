@@ -104,9 +104,6 @@ def main():
         if name in STOCK_ROTATIONS:
             continue   # official parts print from their official STL files
         solids[name] = xf(current, np.linalg.inv(part["bed_from_source"]))
-        if part["source_frame"] == "elrobot_link":
-            from cad_elrobot import COMPONENTS
-            solids[name] = xf(solids[name], ref.T_ZERO[COMPONENTS[name][1]])
         if part["source_frame"] == "wrist_mount":
             solids[name] = xf(solids[name], ref.T_ZERO["gripper_link"] @ ref.WRIST_MOUNT_JOINT)
         mesh, attempts = tessellate(current)

@@ -80,11 +80,9 @@ Keep the HAT kit cables as spares. The wrist camera has its own supplied lead. C
 
 ## Arm
 
-Support the arm with power disconnected. Follow the SO-101 follower instructions from joint 2 through the wrist roll horn only. Omit the pan base, fixed follower and hinged jaw.
+Support the arm with power disconnected. Follow the [SO-101 follower instructions](https://github.com/TheRobotStudio/SO-ARM100) from joint 2 outward. Omit the pan base. Fit the wrist roll follower with its fixed finger to ID 4. ID 5 drives the single hinged jaw. Use both official hand prints and the servo kit fasteners.
 
-Follow [NormaCore’s illustrated assembly](https://github.com/norma-core/norma-core/blob/78dd9f3774f16d0be0f5c7409943dbabc0d4096e/hardware/pgripper/Gripper_ElRobot.pdf), steps 1–9 and 12. Use four M3 × 8 to secure the base, its stop opposite the pitch tab at zero roll. Seat the idler, plug in ID 5 and fit the servo and wire bracket with four M2 × 6 self-tappers. Fit the drive horn with one M3 × 8. Centre the two racks equally on the matched pinion before fastening it with four M3 × 8. Use one M2 × 6 per shield. Leave the camera off.
-
-Do not copy a displayed pose or stock calibration. Check clearances, cable slack and balance by hand. Stop if the teeth bind or skip. The 54 mm aperture and −100° to +130° roll are simulation targets only.
+Check clearances, cable slack and balance before operation. Leave the wrist camera off pending screw clearance. Do not copy a displayed pose or reuse calibration from a different hand. The opening and pinch centre both change as the jaw swings.
 
 ## Review
 

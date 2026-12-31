@@ -36,7 +36,7 @@ When you're done, open these side by side:
 
 The [setup guide](software/robot/README.md) covers [SSH keys and flashing](software/robot/README.md#1-prepare-the-sd-card-and-ssh), [camera binding](software/robot/README.md#3-enable-camera-previews), the [reconnecting Studio tunnel](software/robot/README.md#5-connect-studio) and [troubleshooting](software/robot/README.md#troubleshooting). Neither tab requires running the simulator. For the full 3D debugger, run history and calibration pages, add the optional [Studio workspace](software/roam/tidybot-studio/README.md#open-the-full-workspace).
 
-**Simulation is separate.** To try Astra on a simulated pickup, follow the [Pi SDK harness guide](software/docs/PI_HARNESS.md). Two ElRobot CAD trials on the same development seed passed on the first attempt and replayed with zero joint error. These are simulations, not hardware validation.
+**Simulation is separate.** To try Astra on a simulated pickup with the stock SO-101 hinged gripper, follow the [Pi SDK harness guide](software/docs/PI_HARNESS.md). Results for other hands or earlier geometries do not validate this build.
 
 ## Run TidyBot in Studio
 
@@ -108,9 +108,11 @@ You only need **Python 3** and a browser. From the `tidybot` folder, run:
 python3 hardware/guide/serve.py
 ```
 
-Open the **[Build Guide](http://127.0.0.1:8770/)**. Try [step 15](http://127.0.0.1:8770/#/step/G-15) first, then use the tabs to plan your build. Your browser saves your progress.
+Open the **[Build Guide](http://127.0.0.1:8770/)**. [Step 16](http://127.0.0.1:8770/#/step/G-16) shows the SO-101 arm and hinged jaw. Your browser saves your progress.
 
-- **Print** — Preview 19 definitions: 8 PETG parts, 4 SO-101 links and 7 PLA parts for the [NormaCore ElRobot parallel gripper](hardware/docs/ASSEMBLY.md#arm). Use the [branch inventory](hardware/design/explorations/ups-cowl/guide/Printing.md).
+![SO-101 follower with the fixed finger and pivoting jaw highlighted in the Build Guide.](docs/img/build-guide.png)
+
+- **Print** — Preview 14 definitions: 8 PETG parts and 6 official SO-101 prints, including the [fixed follower and hinged jaw](hardware/docs/ASSEMBLY.md#arm). Use the [branch inventory](hardware/design/explorations/ups-cowl/guide/Printing.md).
 - **Buy** — Check the study quantities, included parts and unpriced items in the guide before ordering.
 - **Assemble** — Follow 18 steps and use **Explode** to review the [mechanical assembly](hardware/design/explorations/ups-cowl/guide/Assembly.md). Animations do not prove fit.
 
@@ -122,7 +124,7 @@ Open [Power & operation](http://127.0.0.1:8770/#/power) in the Build Guide for t
 
 ![Planned hardware: front and wrist cameras feed a Raspberry Pi 5. Separate driver boards connect it to the arm and gripper and to two wheel motors.](docs/img/hardware.svg)
 
-The front camera measures distance. The wrist camera gives a close-up as the fingers approach a toy. The [SO-101 arm](hardware/README.md) mounts directly to the body without a rotating base, so TidyBot turns on its wheels to face a target.
+The front camera measures distance. In simulation the wrist camera gives a close-up as the single moving jaw pivots toward the fixed finger. The [physical saddle](hardware/docs/WRIST_CAMERA.md) is on hold for screw clearance. The [SO-101 arm](hardware/README.md) mounts directly to the body without a rotating base, so TidyBot turns on its wheels to face a target.
 
 ## How the TidyBot brain works
 

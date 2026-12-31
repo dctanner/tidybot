@@ -23,8 +23,7 @@ from cad_wheels import PRINTABLE_IDS as WHEEL_IDS, WHEEL_RADIUS, WHEEL_CENTER_X,
 from cad_front_panel import FRONT_ID, face_down_rotation
 from cad_shell import envelopes, build_shell_parts
 from cad_custom import build_parts
-from cad_wrist import build_wrist_mount, bed_rotation as wrist_bed_rotation
-import cad_elrobot as el
+from cad_wrist import build_wrist_mount
 from params import AXLE_Z
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +43,10 @@ STOCK_ROTATIONS = {
     "Upper_arm_SO101": RX90,
     "Under_arm_SO101": RXM90,
     "Wrist_Roll_Pitch_SO101": RY90,
+    "Wrist_Roll_Follower_SO101": RYM90,
+    "Moving_Jaw_SO101": np.array([[0, 0, 1],
+        [.105371376262488, .994432940456293, 0],
+        [-.994432940456293, .105371376262488, 0]]),
 }
 
 
@@ -57,10 +60,6 @@ def bounds(shape):
 
 
 def rotation(name):
-    if name == WRIST_MOUNT:
-        return wrist_bed_rotation()
-    if name in el.COMPONENTS:
-        return el.bed_rotation(name)
     if name in STOCK_ROTATIONS:
         return STOCK_ROTATIONS[name]
     if name == FRONT_ID:
@@ -92,15 +91,13 @@ def build_all():
     parts.update(build_shell_parts())
     parts[WRIST_MOUNT] = build_wrist_mount()
     parts.update({name: load_source(name) for name in STOCK_ROTATIONS})
-    parts.update(el.build_gripper())
     return parts
 
 
 def part_path(name):
     if not name.replace("_", "").replace("-", "").isalnum():
         raise ValueError(f"Unsafe part name: {name}")
-    folder = "so101" if name in STOCK_ROTATIONS else "elrobot" if name in el.COMPONENTS else ""
-    return OUT / folder / f"{name}.step"
+    return OUT / ("so101" if name in STOCK_ROTATIONS else "") / f"{name}.step"
 
 
 def manifest_part_path(entry):
@@ -167,7 +164,6 @@ def main():
         if not shape.is_valid or len(shape.solids()) != 1 or shape.volume <= 0:
             raise ValueError(f"{name}: invalid/disconnected geometry")
         stock = name in STOCK_ROTATIONS
-        hand = name in el.COMPONENTS
         oriented, transform = orient(name, shape)
         if not placement_ok(oriented):
             raise ValueError(f"{name}: bed placement failed")
@@ -185,18 +181,17 @@ def main():
         lo, hi = bounds(actual)
         entries.append(dict(
             id=name, file=str(target.relative_to(ROOT)), sha256=sha(target), qty=1,
-            material="pla" if stock or hand else "petg",
-            material_label="PLA+, chalk" if stock else "PLA, chalk" if hand else "PETG, chalk" if name in CHALK else "PETG, graphite",
+            material="pla" if stock else "petg",
+            material_label="PLA+, chalk" if stock else "PETG, chalk" if name in CHALK else "PETG, graphite",
             bounds_mm=[lo.tolist(), hi.tolist()], bed_extents_xyz_mm=(hi - lo).tolist(),
             min_xy_margin_mm=float(min(*lo[:2], *(180 - hi[:2]))),
             volume_mm3=actual.volume, bed_from_source=transform.tolist(),
-            source_frame="elrobot_link" if hand else "vendor_individual" if stock else "wrist_mount" if name == WRIST_MOUNT else "robot"))
+            source_frame="vendor_individual" if stock else "wrist_mount" if name == WRIST_MOUNT else "robot"))
         print(name, "exported" if name in exported else "matches file", np.round(hi - lo, 3).tolist(), flush=True)
     stale = {p.name for p in OUT.rglob("*.step")} - {Path(e["file"]).name for e in entries}
     if stale:
         raise ValueError(f"STEP files not in the inventory: {sorted(stale)}")
     sources = sorted((ROOT / "tools").glob("cad_*.py")) + [ROOT / "tools" / n for n in ("datums.py", "params.py", "panel_envelopes.py", "release_step.py")]
-    sources.extend([el.ASSEMBLY, el.GEAR])
     manifest = {
         "format": "STEP", "units": "mm", "printer": "bambu_a1_mini",
         "bed_mm": [180, 180, 180], "up": [0, 0, 1], "part_limit_mm": [170, 170, 175],

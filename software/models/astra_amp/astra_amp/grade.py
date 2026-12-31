@@ -7,10 +7,10 @@ import numpy as np
 
 from . import docking, shapes
 from .kinematics import SEAT, angle
-from .model import JAWS, PAD_NAMES, ZONE
+from .model import PAD_NAMES, ZONE
 
 PLACEMENTS = (0.190, 0.180, 0.202, 0.184, 0.194, 0.188, 0.198, 0.182, 0.192, 0.200)
-PADS = [{name for name in PAD_NAMES if name.startswith(jaw)} for jaw in JAWS]
+RELEASE = angle(0.038)
 SUPPORT = {"left", "right", "caster", "anti_tip"}
 CORNERS = np.array(list(product([-0.015, 0.015], repeat=3)))
 
@@ -105,7 +105,7 @@ class Grader:
         if d.ctrl[4] < SEAT and not self.closing:
             self.attempts += 1
         self.closing = d.ctrl[4] < SEAT
-        both = all(pad & contacts for pad in PADS)
+        both = PAD_NAMES <= contacts
         if both and rise >= 0.03 and "floor" not in contacts:
             if self.since is None:
                 self.events.append((t, "lift"))
@@ -119,12 +119,7 @@ class Grader:
                 self.dropped = True
                 self.events.append((t, "drop"))
             self.airborne = False
-        if (
-            self.lifted
-            and not contacts & PAD_NAMES
-            and d.ctrl[4] >= angle(0.038)
-            and not self.released
-        ):
+        if self.lifted and not contacts & PAD_NAMES and d.ctrl[4] >= RELEASE and not self.released:
             self.released = True
             self.events.append((t, "released"))
         self.both = both

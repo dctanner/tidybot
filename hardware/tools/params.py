@@ -17,38 +17,10 @@ WRIST_PLATE = 7.                # flat front to rear face, including the threade
 WRIST_POCKET = (17., 4., 9.9)  # opening width, max depth, reach to arm side of lens
 WRIST_WINDOW = (23., 9.5)      # full-depth slot behind the rear lens fasteners
 WRIST_WIDTH = 26.
-WRIST_TILT = math.radians(39)
-WRIST_BOARD_ORIGIN = (-51., -14., 0.)  # rear PCB face at lens axis, in mounting frame
-WRIST_ARM_Y = 0.
-WRIST_ARM_Z = (-7., 7.)  # ElRobot idler horn
-# NormaCore idler face at X=0. Preserve the entire camera end past the
-# shoulder cut, including the run-in to the two continuous threaded rails.
-WRIST_ROOT_X = -4.5
-WRIST_SEAT_X = -40.
-WRIST_NECK_STATIONS = ((-14., -8.35), (-29., -16.25))  # X, mid-depth Y
-WRIST_NECK_WIDTH = 10.
-WRIST_NECK_DEPTH = 5.
-
-# NormaCore assembly: centre of the four wrist bores, on the horn seating plane.
-EL_HORN = (24.780656573, -2.539420714, 62.776906711)
-EL_REFERENCE_MM = 25.  # each inner jaw rim is 25 mm off-axis in Gripper.stp
-EL_MM_PER_RAD = 18 * 4.15 / math.tau  # pinion teeth × rack pitch / turn
-EL_STROKE_MM = 27.
-EL_PINION_Z = -48.45
-EL_TIP_Z = -103.45
-# Retain the standalone pinion hub. Provide radial clearance to the rack
-# tips (11.50 from axis) and valleys (13.75); half-widths at root and tip.
-EL_ROOT_R, EL_TOOTH_R = 11.25, 13.45
-EL_ROOT_HALF, EL_TIP_HALF = 1.30, .65
-EL_PHASE_MM = .475  # rack tooth spans -0.05..1.00 at the reference opening
-# Permanent diagonal print lands. Link coordinates, not the arbitrary
-# assembly origin. Legs are measured in +Y (rail) and +X (jaw A).
-EL_RAIL_CORNER = (0., -23.45, -54.45)
-EL_RAIL_LAND_LEG = 1.9
-EL_RAIL_TILT = math.radians(43)
-EL_HEEL_CORNER = (-13., 0., -45.45)
-EL_HEEL_LAND_LEG = 3.45
-EL_HEEL_TILT = math.radians(47)
+WRIST_TILT = math.radians(25)
+WRIST_BOARD_ORIGIN = (-44., -32., 17.5)  # rear PCB face at lens axis, in mounting frame
+WRIST_ARM_Y = -8.10            # centre of Ø3.2 bores in the unmodified follower
+WRIST_ARM_Z = (10., 18.1)
 
 # ---------- one-piece level shell (printed roof-down) ----------
 SHELL_LU = 168.0
@@ -186,7 +158,8 @@ TOWER_EYE_R = 3.8             # leave a 1.05 mm radial rim around the 90° seat
 M3_PILOT_R = 1.40              # Ø2.8, thread-forming PETG only, not a clearance bore
 M3_CLEAR_R = 1.7               # Ø3.4 through bolt
 BUTTON_LENGTH = 6.             # M3 × 0.5 machine screw, measured under head
-WRIST_SCREW_LAND = 2.5         # flange under M3 heads
+WRIST_SADDLE_T = 4.            # web stays full thickness outside the head relief
+WRIST_SCREW_LAND = 3.          # nominal 3 mm reach with measured 6 mm screws
 M3_NUT_AF = 5.5
 WHEEL_NUT_LAND = 3.0
 WHEEL_LOCK_H = 4.0             # DIN 985, nylon collar up

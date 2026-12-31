@@ -259,7 +259,12 @@ def sample(state, target):
         require_bound(state)
         require_idle("sampling")
         if combined:
-            metadata = {"result": "checked", "isolated": True, "at": time.time()}
+            metadata = {
+                "result": "checked",
+                "isolated": True,
+                "at": time.time(),
+                "reference": motors.ARM_REFERENCE,
+            }
             pair = {
                 "arm": dict(metadata, ticks=result["start"]),
                 "ranges": dict(result, **metadata),

@@ -25,7 +25,7 @@
       {
         "path": "cad/step/wrist_camera_mount.step",
         "mode": "solid",
-        "status": "warn",
+        "status": "pass",
         "rules_run": [
           "solids",
           "sliver",
@@ -68,52 +68,12 @@
         "stats": {
           "solids": 1,
           "extents_mm": [
-            26.000000199999988,
-            46.45983348810233,
-            52.05424892847656
+            66.40378878464199,
+            51.813179520185,
+            26.0
           ]
         },
-        "findings": [
-          {
-            "rule": "bed_bevel",
-            "severity": "warn",
-            "message": "22deg face meets the build plate over 20.4mm2, which is polish on the first layer",
-            "value": 20.42,
-            "where": [
-              90.0,
-              113.08,
-              0.15
-            ],
-            "plain": "a chamfer along 20mm2 of the bottom edge, where it costs the first layer its grip on the plate",
-            "label": "poor bed grip"
-          },
-          {
-            "rule": "min_wall",
-            "severity": "warn",
-            "message": "0.88mm section, under the 1.00mm this printer lays down reliably",
-            "value": 0.876,
-            "where": [
-              80.99,
-              74.75,
-              50.66
-            ],
-            "plain": "0.88mm section, under the 1.00mm this printer lays down reliably",
-            "label": "thin wall"
-          },
-          {
-            "rule": "stability",
-            "severity": "warn",
-            "message": "center of mass falls outside the footprint, it will tip",
-            "value": null,
-            "where": [
-              89.87,
-              88.86,
-              17.28
-            ],
-            "plain": "top-heavy: its weight sits outside what it stands on, so it tips over",
-            "label": "tips over"
-          }
-        ],
+        "findings": [],
         "limitations": [
           "Heuristic findings, not proof of printability or mechanical safety.",
           "Curved faces and wall thickness are sampled; local defects can be missed.",
@@ -124,5 +84,5 @@
       }
     ]
   },
-  "step_sha256": "ffaebd70da8cc7bbbe3fa56893a14343d85a49fbc19e9fe53cecb59cbf6855e0"
+  "step_sha256": "706c4ee7df166db1bc7ebabb8a05df18c29462962a17c96569ad1083df09b47f"
 }

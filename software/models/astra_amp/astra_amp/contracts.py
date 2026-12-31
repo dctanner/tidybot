@@ -3,9 +3,14 @@
 import math
 from dataclasses import dataclass
 
-CALIBRATION = "elrobot-proxy-v1"
-CAD_CALIBRATION = "elrobot-cad-v1"
-FULL_CALIBRATION = "elrobot-full-v1"
+CALIBRATION = "so101-proxy-v1"
+CAD_CALIBRATION = "so101-cad-v1"
+FULL_CALIBRATION = "so101-full-v1"
+CALIBRATION_BY_GEOMETRY = {
+    "proxy": CALIBRATION,
+    "cad": CAD_CALIBRATION,
+    "full": FULL_CALIBRATION,
+}
 VIEWS = ("front", "depth", "wrist", "joint")
 
 
@@ -46,11 +51,7 @@ class Snapshot:
 
     def check(self, now):
         required = VIEWS + (("odom",) if self.profile == "mobile" else ())
-        if self.schema != 1 or self.calibration not in (
-            CALIBRATION,
-            CAD_CALIBRATION,
-            FULL_CALIBRATION,
-        ):
+        if self.schema != 1 or self.calibration not in CALIBRATION_BY_GEOMETRY.values():
             raise ValueError("uncalibrated")
         if self.profile not in ("fixed", "mobile") or (self.odom is None) != (
             self.profile == "fixed"

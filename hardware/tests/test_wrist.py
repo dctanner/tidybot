@@ -11,49 +11,8 @@ class Wrist(unittest.TestCase):
         from cad_common import xf
         from datums import MOUNT_FROM_BOARD
         name = manifest()['selected_wrist_mount']['id']
-        cls.mount = robot_parts(name)[name]  # source here is the ElRobot idler face
+        cls.mount = robot_parts(name)[name]  # source here is the SO-101 attachment frame
         cls.plate = xf(cls.mount, np.linalg.inv(MOUNT_FROM_BOARD))
-
-    def test_slim_neck_and_unchanged_camera_end(self):
-        import numpy as np
-        from cad_common import box
-        from datums import GRIPPER_FROM_WRIST_CAMERA
-        # Mechanical PCB datum in the gripper frame, not a lens calibration.
-        np.testing.assert_allclose(GRIPPER_FROM_WRIST_CAMERA[:3, 3], [0,-66.25,-11.125], atol=1e-6)
-        np.testing.assert_allclose(GRIPPER_FROM_WRIST_CAMERA[:3, 2], [0,.629320391,-.777145961], atol=1e-6)
-        # Independent properties of the X <= -40 camera end of the TidyBot
-        # reference STEP (ed010868). These also cover the rails and edge round.
-        seat = self.mount & box(-70,-40,-45,10,-18,18)
-        self.assertAlmostEqual(seat.volume, 2214.753613, places=3)
-        self.assertAlmostEqual(seat.area, 2026.866424, places=3)
-        self.assertLess(self.mount.volume, 4800)
-        for x in (-15, -20, -27):
-            web = self.mount & box(x-.05,x+.05,-30,5,-15,15)
-            self.assertAlmostEqual(web.bounding_box().size.Z,10,places=4)
-            self.assertGreater(web.volume/.1,32)
-
-    def test_normacore_foot(self):
-        import build123d as b
-        import numpy as np
-        from cad_common import box, xf
-        from cad_elrobot import ASSEMBLY
-        from datums import GRIPPER_FROM_EL, WRIST_MOUNT_JOINT
-        from release_step import same_geometry
-        original = b.import_step(ASSEMBLY).solids()[6]
-        region = box(-4.5,1,-22,8,-15,15)
-        foot = self.mount & region
-        donor = xf(original, np.linalg.inv(WRIST_MOUNT_JOINT) @ GRIPPER_FROM_EL) & region
-        self.assertAlmostEqual(donor.volume, 656.245725, places=3)
-        # The coincident trims are ill-conditioned for a direct common.
-        # Use the same round-trip comparison as the release gate and check
-        # the two Ø3.5 clearance bores independently.
-        self.assertTrue(same_geometry(foot,donor))
-        self.assertAlmostEqual(foot.volume,donor.volume,places=4)
-        bores = [f for f in foot.faces() if f.geom_type == b.GeomType.CYLINDER]
-        self.assertEqual(len(bores), 2)
-        for hole in bores:
-            self.assertAlmostEqual(hole.radius, 1.75, places=5)
-            self.assertAlmostEqual(abs(hole.bounding_box().center().Z), 7, places=4)
 
     def test_board_and_cable_exit(self):
         from cad_common import box, cyl
@@ -110,33 +69,65 @@ class Wrist(unittest.TestCase):
                     self.assertGreater(self.plate.distance_to(access), 1)
                     self.assertGreater(cyl(8.5, 17).distance_to(access), 1)
 
-    def test_elrobot_idler_interface(self):
+    def test_so101_interface_and_travel_samples(self):
         import numpy as np
         import datums as d
         from cad_common import cyl, xf
-        from cad_fixings import wrist_screws
+        from cad_shoulder import placed_vendor
         from validate_step import overlap
-        base = xf(robot_parts('ElRobot_Base')['ElRobot_Base'], np.linalg.inv(d.WRIST_MOUNT_JOINT))
-        self.assertLess(overlap(self.mount, base), 1e-5)
-        self.assertLess(self.mount.distance_to(base), .01)
-        for dx in (1,2,4,8,12,18,24,32):
-            self.assertLess(overlap(self.mount.translate((-dx,0,0)),base),1e-5)
-        for z,screw in zip((-7,7),wrist_screws()):
-            self.assertAlmostEqual(screw.bounding_box().max.X,3.5)
-            self.assertLess(overlap(self.mount,screw),1e-5)
-            self.assertGreater(screw.distance_to(base),.2)
-            self.assertGreater(self.mount.distance_to(cyl(2.5,80,'x',(-83,0,z))),.4)
+
+        local = {}
+
+        def relative(name, stem, link, angles):
+            if name not in local:
+                local[name] = placed_vendor(name, stem, link, {link: np.eye(4)})
+            pose = d.U.fk(angles, base=d.BASE)
+            return xf(local[name], np.linalg.inv(pose['gripper_link'] @ d.WRIST_MOUNT_JOINT) @ pose[link])
+
+        follower = relative('Wrist_Roll_Follower_SO101', 'wrist_roll_follower_so101_v1', 'gripper_link', {})
+        self.assertEqual(overlap(self.mount, follower), 0)
+        self.assertLess(self.mount.distance_to(follower), .01)
+        from cad_fixings import wrist_screws
+        from params import WRIST_ARM_Y
+        servo = relative('STS3215_03a','sts3215_03a_v1','gripper_link',{})
+        self.assertGreater(self.mount.distance_to(servo),.4)
+        # Ease in from the open end of the fixed flange with screws out.
+        for dy in (1,2,4,8,12,18,24,32):
+            moved=self.mount.translate((0,dy,0))
+            self.assertLess(overlap(moved,follower),1e-5)
+            self.assertGreater(moved.distance_to(servo),.4)
+        self.assertGreater(overlap(self.mount.translate((-.55,0,0)),follower),.5)
+        for z,screw,longest in zip((10,18.1),wrist_screws(),wrist_screws(6.2)):
+            self.assertGreater(longest.distance_to(follower),.08)
+            self.assertAlmostEqual(screw.bounding_box().max.X,3.)
+            head = cyl(2.85, 1.8, 'x', (-4.8, WRIST_ARM_Y, z))
+            self.assertEqual(overlap(self.mount, head), 0)
+            pilot=cyl(1.39,4,'x',(-4,WRIST_ARM_Y,z))
+            self.assertEqual(overlap(self.mount,pilot),0)
+            self.assertGreater(overlap(self.mount,cyl(1.41,3,'x',(-3,WRIST_ARM_Y,z))),0)
+            self.assertAlmostEqual(overlap(self.mount,screw),2.26677,places=4)
+            self.assertEqual(overlap(follower,screw),0)
+            self.assertEqual(longest.translate((0,.5,0)).distance_to(follower),0)
+            self.assertAlmostEqual(self.mount.distance_to(head), 0, places=4)
+        for joint, name, stem, link in [
+            ('gripper', 'Moving_Jaw_SO101', 'moving_jaw_so101_v1', 'moving_jaw_so101_v1_link'),
+            ('wrist_roll', 'Wrist_Roll_Pitch_SO101', 'wrist_roll_pitch_so101_v2', 'wrist_link')]:
+            for angle in np.linspace(*d.U.joints[joint]['limit'], 17):
+                with self.subTest(joint=joint, radians=angle):
+                    other = relative(name, stem, link, {joint: angle})
+                    self.assertGreater(self.mount.distance_to(other), 1)
+                    for screw in wrist_screws():
+                        self.assertGreater(screw.distance_to(other),1)
 
     def test_servo_tip_reserve(self):
-        """Keep the >4 mm servo reserve gate on both idler screw lengths."""
+        """Keep the original >4 mm gate independent of the reported 7 mm physical depth."""
         import numpy as np
         import datums as d
         from cad_fixings import wrist_screws
         from cad_common import xf
-        from cad_elrobot import ASSEMBLY
-        import build123d as b
-        servo = xf(b.import_step(ASSEMBLY).solids()[31],np.linalg.inv(d.WRIST_MOUNT_JOINT) @ d.GRIPPER_FROM_EL)
-        self.assertGreater(self.mount.distance_to(servo),.4)
+        from cad_shoulder import placed_vendor
+        servo = placed_vendor('STS3215_03a','sts3215_03a_v1','gripper_link',{'gripper_link':np.eye(4)})
+        servo = xf(servo,np.linalg.inv(d.WRIST_MOUNT_JOINT))
         for length in (6.,6.2):
             with self.subTest(length=length):
                 self.assertGreater(min(s.distance_to(servo) for s in wrist_screws(length)),4.)

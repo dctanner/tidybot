@@ -12,6 +12,7 @@ import numpy as np
 
 from . import cad, model
 from . import kinematics as k
+from .contracts import CALIBRATION_BY_GEOMETRY
 from .provider import MODEL
 from .sim import Sim, mj
 
@@ -59,6 +60,22 @@ def load(path):
     return json.loads(binary(path))
 
 
+def run_manifest(path):
+    # A recorded hinge angle is meaningful only for the matching mechanism.
+    # Check at indexing and again before replay in case files were replaced.
+    config = load(path)
+    geometry = config.get("geometry", "proxy")
+    if (
+        config.get("backend") != "sim"
+        or config.get("profile") not in ("fixed", "mobile")
+        or (geometry == "full" and config["profile"] != "mobile")
+        or geometry not in CALIBRATION_BY_GEOMETRY
+        or config.get("calibration") != CALIBRATION_BY_GEOMETRY[geometry]
+    ):
+        raise ValueError("incompatible simulation profile")
+    return config
+
+
 def describe(m):
     bodies = []
     geoms = []
@@ -74,8 +91,6 @@ def describe(m):
         }
         if m.body_jntnum[i]:
             j = m.joint(int(m.body_jntadr[i]))
-            if j.type[0] == mj.mjtJoint.mjJNT_SLIDE:
-                part["rack_m_per_rad"] = k.RACK_M_PER_RAD
             part.update(
                 joint=j.name, axis=j.axis.tolist(), pivot=j.pos.tolist(), address=int(j.qposadr[0])
             )
@@ -150,8 +165,8 @@ def series(sim, folder, config):
     if not matches:
         poses[:] = m.qpos0
     poses[:, sim.arm] = q
-    # A trace from the old hinged gripper is not an ElRobot gap measurement.
-    width = 1000 * k.width(q[:, 4]) if matches else np.full(len(q), np.nan)
+    # Never infer aperture from a trace recorded for a different mechanism.
+    width = np.array([1000 * k.width(v) for v in q[:, 4]]) if matches else np.full(len(q), np.nan)
     # time | q | goal | motor effort | aperture (mm) | complete qpos
     data = np.column_stack((rows[:, 0] - rows[0, 0], q, rows[:, 1:6], rows[:, -5:], width, poses))
     return {
@@ -206,13 +221,8 @@ class Library:
                 if folder.resolve() != folder or not (folder / "summary.json").is_file():
                     continue
                 try:
-                    config = load(file)
+                    config = run_manifest(file)
                     stats = load(folder / "summary.json")
-                    if config.get("backend") != "sim" or config.get("profile") not in (
-                        "fixed",
-                        "mobile",
-                    ):
-                        continue
                     label = str(folder.relative_to(self.root))
                     key = sha256((label + config["episode"]).encode()).hexdigest()[:20]
                     summary = {k: stats.get(k, config.get(k)) for k in PUBLIC_FIELDS}
@@ -282,7 +292,7 @@ class Library:
         shot = next((v for v in record["views"] if v["seq"] == seq), None)
         if not trace["verified"] or shot is None:
             raise ValueError("no verified capture")
-        cfg = load(self.folder(key) / "manifest.json")
+        cfg = run_manifest(self.folder(key) / "manifest.json")
         frames = np.frombuffer(b64decode(trace["values"]), dtype="<f4").reshape(-1, trace["stride"])
         idx = int(np.argmin(abs(frames[:, 0] - shot["time"])))
         with Sim(
@@ -297,7 +307,7 @@ class Library:
 
     def _episode(self, key):
         folder = self.folder(key)
-        config = load(folder / "manifest.json")
+        config = run_manifest(folder / "manifest.json")
         evaluator = load(folder / "evaluator.json")
         with Sim(
             config["profile"],

@@ -104,6 +104,7 @@ def plan(record, profile, guide):
     return {
         "review_only": True,
         "hardware_written": False,
+        "arm_reference": motors.ARM_REFERENCE,
         "robot": record["robot"],
         "evidence": checksum([record["arm"], record["electrical"], row, profile]),
         "reference_in_prior_units": model._normalize(dict(enumerate(start, 1))),

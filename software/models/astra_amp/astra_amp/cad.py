@@ -10,7 +10,7 @@ import mujoco as mj
 import numpy as np
 
 from . import model
-from .kinematics import LIMITS, RACK_M_PER_RAD, ROLL_X, TIP_X
+from .kinematics import LIMITS
 
 
 @lru_cache(maxsize=1)
@@ -38,17 +38,10 @@ MASSES = {
     "Under_arm_SO101": 0.088,
     "Motor_holder_SO101_Wrist": 0.032,
     "Wrist_Roll_Pitch_SO101": 0.06,
-    # Unweighed allowances, kg. Lump ID 5 into the base, not the small
-    # wire clip. Base, shields and clip total the same 100 g as the proxy.
-    "ElRobot_Base": 0.0915,
-    "ElRobot_Shield_A": 0.004,
-    "ElRobot_Shield_B": 0.004,
-    "ElRobot_Bracket": 0.0005,
-    "ElRobot_Gear": 0.005,
-    "ElRobot_Jaw_A": 0.018,
-    "ElRobot_Jaw_B": 0.018,
+    "Wrist_Roll_Follower_SO101": 0.111,
+    "Moving_Jaw_SO101": 0.027,
 }
-JAW = {"ElRobot_Jaw_A": "jaw_a", "ElRobot_Jaw_B": "jaw_b"}
+JAW = {"Wrist_Roll_Follower_SO101": "fixed", "Moving_Jaw_SO101": "moving"}
 
 
 def numbers(a):
@@ -92,39 +85,26 @@ def fingerprint():
 
 
 def jaw_hulls(body, geom, assets, stl, which):
-    # Separate the guide from the finger, then the two thin rims from the
-    # recessed face. A single convex hull would fill the aperture at the rack.
+    # A single convex hull would fill the open hand. Split the original STL
+    # vertices along the tool axis into palm, link and distal contact patches.
+    # No box pads, glue, or auxiliary lifting forces on this model.
     dtype = np.dtype([("normal", "<3f4"), ("vertex", "<9f4"), ("attribute", "<u2")])
     points = np.frombuffer(stl, dtype=dtype, offset=84)["vertex"].reshape(-1, 3)
     pos, rotation = transform(geom)
-    # Bed-oriented STL vertices are float32. Undo the print rotation before
-    # deduplicating on a 1 µm link-local grid: sub-micron noise on a flat
-    # jaw otherwise changes the contact hull when the bed angle changes.
-    vertices = np.unique((points @ rotation.T + pos).round(6), axis=0)
-    origin, basis = transform(body)
-    in_hand = vertices @ basis.T + origin
-    direction = basis @ np.fromstring(body.find("joint").get("axis"), sep=" ")
-    opening = in_hand @ direction
-    lateral = in_hand @ np.cross(direction, [0, 0, 1])
-    axial = in_hand[:, 2]
-    back = axial + (TIP_X - ROLL_X)  # gripper local -Z is the tool axis
-    distal = back <= 0.04301
-    if abs(back.min()) > 0.0001 or abs(opening[distal].min()) > 0.0001:
-        raise ValueError("unexpected ElRobot fingertip")
-    # Include outer backing vertices on each flared rim so the patches
-    # have thickness without spanning the 1.5 mm recess between them.
-    edge = 0.009 + 0.285 * back
-    for suffix, mask in [
-        ("link", back >= 0.04279),
-        ("pad", distal & (opening >= 0.00149)),
-        ("rim_left", distal & (lateral > edge)),
-        ("rim_right", distal & (lateral < -edge)),
-    ]:
-        patch = vertices[mask]
+    vertices = np.unique(points, axis=0) @ rotation.T + pos
+    # Zero-pose tool direction is local -Z on the follower, +Y on the jaw.
+    if which == "fixed":
+        axial = 0.0611 - vertices[:, 2]
+    else:
+        axial = 0.0845 + vertices[:, 1]
+    if not 0.164 < axial.max() < 0.168:
+        raise ValueError("unexpected CAD fingertip")
+    for suffix, low, high in [("palm", 0, 0.106), ("link", 0.102, 0.143), ("pad", 0.139, 0.18)]:
+        patch = vertices[(axial >= low) & (axial <= high)]
         name = f"{which}_{suffix}"
         ET.SubElement(assets, "mesh", name=name, vertex=numbers(patch), inertia="convex")
         g = ET.SubElement(body, "geom", name=name, type="mesh", mesh=name, group="3", mass="0")
-        if suffix != "link":
+        if suffix == "pad":
             g.set("class", "pad")
 
 
@@ -138,24 +118,14 @@ def imported_arm():
     mj.mju_mulQuat(quat, ROTATION, np.fromstring(arm.get("quat"), sep=" "))
     arm.set("quat", numbers(quat))
     arm.set("pos", numbers(ORIGIN + matrix(ROTATION) @ transform(arm)[0]))
-    names = (*model.NAMES, "jaw_a_slide", "jaw_b_slide")
-    ranges = (*LIMITS, (0, 0.027), (0, 0.027))
-    for i, (j, name, limits) in enumerate(zip(arm.iter("joint"), names, ranges, strict=True)):
-        if j.get("name") != name or not np.allclose(np.fromstring(j.get("range"), sep=" "), limits):
+    for i, (j, name, limits) in enumerate(zip(arm.iter("joint"), model.NAMES, LIMITS, strict=True)):
+        if (
+            j.get("type") != "hinge"
+            or j.get("name") != name
+            or not np.allclose(np.fromstring(j.get("range"), sep=" "), limits)
+        ):
             raise ValueError("CAD joint order or limits changed")
-        if i < len(model.NAMES):
-            j.set("armature", str((0.005, 0.003, 0.002, 0.001, 0.00025)[i]))
-        else:
-            coupling = src.find(f"equality/joint[@joint1='{name}'][@joint2='gripper']")
-            if (
-                j.get("type") != "slide"
-                or coupling is None
-                or not np.allclose(
-                    np.fromstring(coupling.get("polycoef", ""), sep=" "),
-                    [0, RACK_M_PER_RAD, 0, 0, 0],
-                )
-            ):
-                raise ValueError("unexpected ElRobot rack coupling")
+        j.set("armature", str((0.005, 0.003, 0.002, 0.001, 0.00025)[i]))
     for body in arm.iter("body"):
         for g in list(body.findall("geom")):
             part = g.get("mesh")
@@ -181,7 +151,7 @@ def imported_arm():
     _, flex = transform(wrist)
     parent = upper @ lower @ flex
     hand_R = parent @ R
-    cam = ET.fromstring(model.camera("wrist", model.WRIST, model.WRIST_YAW))
+    cam = ET.fromstring(model.camera("wrist"))
     # The flex joint origin is 18.1 mm right of the roll axis; the
     # calibration origin already uses the latter as lateral zero.
     offset = parent @ p

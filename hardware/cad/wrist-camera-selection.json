@@ -20,10 +20,8 @@
     "material": "petg",
     "file": "cad/step/wrist_camera_mount.step",
     "source": "tools/cad_wrist.py",
-    "orientation": "as exported, rear of camera rails down, PCB pilots vertical",
-    "attachment": "NormaCore square_34mm idler foot, two M3 x 6 button heads on 14 mm centres; installation on hold for servo clearance",
-    "donor": "cad/sources/normacore/STEP/Gripper.stp, zero-based solid 6",
-    "neck": "10 mm wide folded PETG spine, nominal 5 mm section depth",
+    "orientation": "as exported, side down",
+    "attachment": "SO-101 fixed follower lip and locating bores, two M3 x 6 button heads on 8.1 mm centres; installation on hold for servo clearance",
     "camera_fasteners": "Four M2 x 8 into tapped flush PETG rails; connector at free end",
     "component_clearance": "23 x 9.5 mm through-slot, 17 mm wide pocket up to 4 mm deep open to connector end"
   },

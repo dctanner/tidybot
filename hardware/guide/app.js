@@ -87,20 +87,10 @@ $('#country').onchange = e => {
 // counts and progress on the unchanged bolted wheels.
 const mountRevision = G.generated.revision;
 if (P.mountRevision !== mountRevision) {
-  delete P.printed.wrist_camera_mount;
-  delete P.steps['G-03'];
-  delete P.steps['G-17'];
-  if (P.mountRevision === 'elrobot-diagonal') P.mountRevision = mountRevision;
-}
-if (P.mountRevision === 'elrobot-parallel' && P.mountRevision !== mountRevision) {
-  for (const id of ['ElRobot_Base','ElRobot_Jaw_A','ElRobot_Jaw_B']) delete P.printed[id];
-  for (const id of ['G-02','G-16','G-18']) delete P.steps[id];
-  P.mountRevision = mountRevision;
-}
-if (P.mountRevision !== mountRevision) {
+  for (const id of Object.keys(P.printed)) if (!PRINTS.some(p => p.id === id)) delete P.printed[id];
   for (const id of ['Wrist_Roll_Follower_SO101','Moving_Jaw_SO101','wrist_camera_mount']) delete P.printed[id];
   for (const id of ['G-02','G-03','G-16','G-17','G-18']) delete P.steps[id];
-  if (P.mountRevision === 'square-rear-wheel-braces') P.mountRevision = mountRevision;
+  if (['slim-idler-wrist','elrobot-diagonal','elrobot-parallel','square-rear-wheel-braces'].includes(P.mountRevision)) P.mountRevision = mountRevision;
 }
 if (P.mountRevision !== mountRevision) {
   delete P.printed.chassis;
@@ -642,7 +632,7 @@ function renderBuy() {
     <label>Verified spare M3 × 6 horn screws
       <select id="horn-spares">${Array.from({length:horn.qty+1},(_,n)=>`<option ${n===P.hornSpares?'selected':''}>${n}</option>`).join('')}</select>
     </label>
-    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 2 wrist idler (on hold), 2 Gemini. The caster, tower and UPS use seven separate K30 thread-formers, not M3 machine screws.</p>
+    <p>Buy <b id="horn-shortfall">${horn.qty-P.hornSpares}</b> more M3 × 6. Installation: 2 wrist saddle (on hold), 2 Gemini. The caster, tower and UPS use seven separate K30 thread-formers, not M3 machine screws.</p>
     <p>Reserve the arm set first. <a href="#/power/review">Measure camera head size and screw projection</a> before counting spares.</p>
     ${partsTable(hw)}
     ${supplied.length ? `<details id="included-parts" open class="box ok"><summary>Included in kits (${supplied.length}) · already checked, no separate order</summary>

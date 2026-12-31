@@ -1,17 +1,17 @@
 {
  "inputs": {
-  "cad/generated/current-model/exports/usb-stack-assembly/assembly.glb": "e93a5e92c112d88c359c0129665f0e8bddb2f9601185f8b6b7169c469d0dc7f2",
-  "cad/generated/hardware/hardware.glb": "30d9222236853c4da59cc18bece2bc2574d77c28e09b249df71f6affecc8ced9",
+  "cad/generated/current-model/exports/so101-usb-assembly/assembly.glb": "2367ce8913cbe9fa1002559dcd3c4a0cc6c57ecd82d4b0369906f0dbaeefe501",
+  "cad/generated/hardware/hardware.glb": "0ed7f111643488c159e66a24ad19a6765a43e36cea759fdd5bd04b571aee62b6",
   "design/explorations/ups-cowl/review.py": "a86b026ea7059ad5df49d49c43729ed3a1f5a40195754f5c9ea7d575563514c8",
-  "tools/guide_steps.py": "9f27aa90d3562166f35c364b8da07fdd71a2de08a2501cbaa40810c4dd925c49",
+  "tools/guide_steps.py": "4be0faa9311d17716ac60b5e8643b200a1ac7f877677cc7b622c1768ac46d5d3",
   "tools/guide_study.py": "4814dada7d6a3f053f1ae1abd56ddc9264e505041328a2b6c2088a44a1e544de",
-  "tools/validate_step.py": "73df4d687a8e9c9d9625538f84dcd9cc2b3f29930432bf4e27e2d10ff1830b1f"
+  "tools/validate_step.py": "0cc0b668a7aa88425bd63f89d43e1215a3c07d937abe7a4c57d0ffe2e0da53b8"
  },
- "manifest_sha256": "12854e900dc6c6f6987db5e738482a38d38b6fec70c67e00d5d3a78947513e08",
+ "manifest_sha256": "91bc7b461e4d36d4071e067cb9dea47351245fd08e6145864c86931a0e210a3a",
  "outputs": {
   "guide/data/ups-cowl/assembly.glb": {
    "frame": "robot",
-   "sha256": "cbb8d95ae7d4a3194c2071930aeb1f75f352de357f9e4284230b1e9fa617a0d3"
+   "sha256": "0d52a56feaf478e156573235c3969b502b37966c08c7197961368564ff127791"
   },
   "guide/data/ups-cowl/body_shell.stl": {
    "frame": "bed",
@@ -35,7 +35,7 @@
   },
   "guide/data/ups-cowl/hardware.glb": {
    "frame": "robot",
-   "sha256": "876b77dcdee88ca5ee7dfdc4cbaf7870b6fbbb2e15dc8d4ec0f49380b171e40c"
+   "sha256": "42be4b0d20c3f7867d48646b5757c931e105230af4fdab0c5016cd9638fff83e"
   },
   "guide/data/ups-cowl/ups_adapter.stl": {
    "frame": "bed",
@@ -54,412 +54,6 @@
   }
  },
  "parts": {
-  "ElRobot_Base": {
-   "approx": "",
-   "bb": [
-    [
-     -24.7891,
-     -254.05162,
-     43.3309
-    ],
-    [
-     33.91107,
-     -175.05343,
-     119.51092
-    ]
-   ],
-   "c": [
-    4.56098,
-    -214.55252,
-    81.42091
-   ],
-   "color": "chalk",
-   "explode": [
-    0,
-    0,
-    90
-   ],
-   "kind": "printed",
-   "label": "ElRobot_Base",
-   "material": "PLA",
-   "placement_status": "nominal_design",
-   "provenance": "cad/generated/step-manifest.json",
-   "reference_only": false,
-   "view_correction": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
-  "ElRobot_Bracket": {
-   "approx": "",
-   "bb": [
-    [
-     28.91075,
-     -204.98423,
-     97.6697
-    ],
-    [
-     33.91085,
-     -183.98977,
-     112.29898
-    ]
-   ],
-   "c": [
-    31.4108,
-    -194.487,
-    104.98434
-   ],
-   "color": "chalk",
-   "explode": [
-    0,
-    0,
-    90
-   ],
-   "kind": "printed",
-   "label": "ElRobot_Bracket",
-   "material": "PLA",
-   "placement_status": "nominal_design",
-   "provenance": "cad/generated/step-manifest.json",
-   "reference_only": false,
-   "view_correction": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
-  "ElRobot_Gear": {
-   "approx": "",
-   "bb": [
-    [
-     -14.77088,
-     -229.09373,
-     62.0771
-    ],
-    [
-     12.09294,
-     -204.05469,
-     81.31312
-    ]
-   ],
-   "c": [
-    -1.33897,
-    -216.57421,
-    71.69511
-   ],
-   "color": "chalk",
-   "explode": [
-    0,
-    0,
-    90
-   ],
-   "kind": "printed",
-   "label": "ElRobot_Gear",
-   "material": "PLA",
-   "placement_status": "nominal_design",
-   "provenance": "cad/generated/step-manifest.json",
-   "reference_only": false,
-   "view_correction": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
-  "ElRobot_Jaw_A": {
-   "approx": "",
-   "bb": [
-    [
-     -32.88379,
-     -234.05295,
-     14.44904
-    ],
-    [
-     30.20576,
-     -191.00161,
-     83.26921
-    ]
-   ],
-   "c": [
-    -1.33902,
-    -212.52728,
-    48.85913
-   ],
-   "color": "chalk",
-   "explode": [
-    0,
-    0,
-    90
-   ],
-   "kind": "printed",
-   "label": "ElRobot_Jaw_A",
-   "material": "PLA",
-   "placement_status": "nominal_design",
-   "provenance": "cad/generated/step-manifest.json",
-   "reference_only": false,
-   "view_correction": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
-  "ElRobot_Jaw_B": {
-   "approx": "",
-   "bb": [
-    [
-     -32.88363,
-     -264.18819,
-     35.72467
-    ],
-    [
-     30.20591,
-     -200.88767,
-     89.33429
-    ]
-   ],
-   "c": [
-    -1.33886,
-    -232.53793,
-    62.52948
-   ],
-   "color": "chalk",
-   "explode": [
-    0,
-    0,
-    90
-   ],
-   "kind": "printed",
-   "label": "ElRobot_Jaw_B",
-   "material": "PLA",
-   "placement_status": "nominal_design",
-   "provenance": "cad/generated/step-manifest.json",
-   "reference_only": false,
-   "view_correction": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
-  "ElRobot_Shield_A": {
-   "approx": "",
-   "bb": [
-    [
-     -16.58927,
-     -195.68479,
-     59.72451
-    ],
-    [
-     13.91089,
-     -172.93755,
-     94.35593
-    ]
-   ],
-   "c": [
-    -1.33919,
-    -184.31117,
-    77.04022
-   ],
-   "color": "chalk",
-   "explode": [
-    0,
-    0,
-    90
-   ],
-   "kind": "printed",
-   "label": "ElRobot_Shield_A",
-   "material": "PLA",
-   "placement_status": "nominal_design",
-   "provenance": "cad/generated/step-manifest.json",
-   "reference_only": false,
-   "view_correction": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
-  "ElRobot_Shield_B": {
-   "approx": "",
-   "bb": [
-    [
-     -16.58912,
-     -239.24044,
-     90.2706
-    ],
-    [
-     13.91104,
-     -209.65148,
-     118.934
-    ]
-   ],
-   "c": [
-    -1.33904,
-    -224.44596,
-    104.6023
-   ],
-   "color": "chalk",
-   "explode": [
-    0,
-    0,
-    90
-   ],
-   "kind": "printed",
-   "label": "ElRobot_Shield_B",
-   "material": "PLA",
-   "placement_status": "nominal_design",
-   "provenance": "cad/generated/step-manifest.json",
-   "reference_only": false,
-   "view_correction": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
   "Motor_holder_SO101_Wrist": {
    "approx": "",
    "bb": [
@@ -487,6 +81,64 @@
    ],
    "kind": "printed",
    "label": "Motor_holder_SO101_Wrist",
+   "material": "PLA+",
+   "placement_status": "nominal_design",
+   "provenance": "cad/sources/so101/step/provenance.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "Moving_Jaw_SO101": {
+   "approx": "",
+   "bb": [
+    [
+     -26.90884,
+     -280.12665,
+     44.98389
+    ],
+    [
+     21.98818,
+     -208.69,
+     114.31962
+    ]
+   ],
+   "c": [
+    -2.46033,
+    -244.40832,
+    79.65175
+   ],
+   "color": "chalk",
+   "explode": [
+    0,
+    0,
+    90
+   ],
+   "kind": "printed",
+   "label": "Moving_Jaw_SO101",
    "material": "PLA+",
    "placement_status": "nominal_design",
    "provenance": "cad/sources/so101/step/provenance.json",
@@ -603,6 +255,64 @@
    ],
    "kind": "printed",
    "label": "Upper_arm_SO101",
+   "material": "PLA+",
+   "placement_status": "nominal_design",
+   "provenance": "cad/sources/so101/step/provenance.json",
+   "reference_only": false,
+   "view_correction": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "Wrist_Roll_Follower_SO101": {
+   "approx": "",
+   "bb": [
+    [
+     -29.86485,
+     -240.55126,
+     18.58524
+    ],
+    [
+     23.16321,
+     -163.90108,
+     123.69152
+    ]
+   ],
+   "c": [
+    -3.35082,
+    -202.22617,
+    71.13838
+   ],
+   "color": "chalk",
+   "explode": [
+    0,
+    0,
+    90
+   ],
+   "kind": "printed",
+   "label": "Wrist_Roll_Follower_SO101",
    "material": "PLA+",
    "placement_status": "nominal_design",
    "provenance": "cad/sources/so101/step/provenance.json",
@@ -928,21 +638,21 @@
    "approx": "Nominal display envelope only. Check the actual part before fitting.",
    "bb": [
     [
-     -11.33925,
-     -224.29394,
-     68.67219
+     -22.0954,
+     -235.70488,
+     73.43356
     ],
     [
-     33.66105,
-     -183.8095,
-     112.46524
+     19.66685,
+     -182.60274,
+     120.23457
     ]
    ],
    "bom": "Feetech STS3215",
    "c": [
-    11.1609,
-    -204.05172,
-    90.56871
+    -1.21427,
+    -209.15381,
+    96.83406
    ],
    "color": "",
    "explode": [
@@ -951,7 +661,7 @@
     40
    ],
    "kind": "purchased",
-   "label": "ST3215 \u00b7 ID 5 \u00b7 ElRobot",
+   "label": "STS3215 \u00b7 ID 5 \u00b7 gripper",
    "material": "",
    "placement_status": "display",
    "provenance": "tools/guide_hardware.py",
@@ -3757,20 +3467,20 @@
    "approx": "Custom holder only; IMX335-B fit not measured.",
    "bb": [
     [
-     77.0,
-     66.77008,
+     56.79811,
+     64.09353,
      0.0
     ],
     [
-     103.0,
-     113.22992,
-     52.05425
+     123.2019,
+     115.90659,
+     26.0
     ]
    ],
    "c": [
     90.0,
-    90.0,
-    26.02712
+    90.00006,
+    13.0
    ],
    "color": "graphite",
    "explode": [

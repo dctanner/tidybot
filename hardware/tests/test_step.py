@@ -5,8 +5,7 @@ import unittest
 from _common import ROOT, HAS_CAD, sha, manifest, validation
 
 CUSTOM = 7
-STOCK = 4
-HAND = 7
+STOCK = 6
 
 
 class Inventory(unittest.TestCase):
@@ -18,7 +17,8 @@ class Inventory(unittest.TestCase):
         custom = [p for p in self.m["parts"] if p["source_frame"] in ("robot", "wrist_mount")]
         stock = [p for p in self.m["parts"] if p["source_frame"] == "vendor_individual"]
         self.assertEqual((len(custom), len(stock)), (CUSTOM, STOCK))
-        self.assertEqual(sum(p["source_frame"] == "elrobot_link" for p in self.parts.values()), HAND)
+        self.assertEqual(set(self.parts), {p["id"] for p in custom + stock})
+        self.assertTrue({"Wrist_Roll_Follower_SO101", "Moving_Jaw_SO101"} <= self.parts.keys())
         self.assertEqual({ROOT / p["file"] for p in self.m["parts"]}, set((ROOT / "cad/step").rglob("*.step")))
         for p in self.m["parts"]:
             self.assertEqual(sha(ROOT / p["file"]), p["sha256"], p["id"])
@@ -62,7 +62,7 @@ class Inventory(unittest.TestCase):
     def test_assembly_validation_is_current(self):
         result = validation("step")
         self.assertEqual(result["step_sha256"], {n: p["sha256"] for n, p in self.parts.items()})
-        self.assertEqual(len(result["static_intersections"]), math.comb(CUSTOM + HAND, 2))
+        self.assertEqual(len(result["static_intersections"]), math.comb(CUSTOM, 2))
         self.assertTrue(result["passed_static"] and result["passed_arm"] and result["passed_tessellation"])
         self.assertEqual(len(result["upper_arm_checks"]), 7 * 3)
         self.assertGreater(result["upper_arm_min_clearance_mm"]["chassis"], 2.4)

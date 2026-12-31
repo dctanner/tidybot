@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 
 from .contracts import Candidate
 from .kinematics import fk, jaws
-from .model import FOV, NOSE, TILT, WRIST, WRIST_YAW
+from .model import FOV, NOSE, TILT, WRIST, WRIST_BASIS
 
 W, H = 320, 240
 F = H / (2 * tan(radians(FOV) / 2))
@@ -27,9 +27,7 @@ def extrinsics(q=None):
         return np.array(NOSE), ry(TILT) @ axes
     x, y, z, p, r = fk(q, (0, 0))
     tool = ry(p) @ np.array([[1, 0, 0], [0, cos(r), sin(r)], [0, -sin(r), cos(r)]])
-    c, s = cos(WRIST_YAW), sin(WRIST_YAW)
-    yaw = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
-    return np.array([x, y, z]) + tool @ WRIST, tool @ yaw @ axes
+    return np.array([x, y, z]) + tool @ WRIST, tool @ WRIST_BASIS
 
 
 def project(points, q=None):
@@ -110,7 +108,7 @@ def mark(front, wrist, objects, q):
             stroke_fill="black",
         )
     draw = ImageDraw.Draw(wrist)
-    for key, color in [("jaw_a", "cyan"), ("jaw_b", "yellow")]:
+    for key, color in [("fixed", "cyan"), ("moving", "yellow")]:
         u, v = project(jaws(q)[key][:3], q)
         draw.ellipse((u - 4, v - 4, u + 4, v + 4), outline=color, width=2)
     return png(front), png(wrist)
@@ -121,16 +119,16 @@ def hold_evidence(snapshot, command):
     jaw = jaws(snapshot.q)
     blocked = command < snapshot.q[4] - 0.04
     aperture = 0.026 < jaw["width"] < 0.034
-    # The wide near pad obscures the top. Check the visible lower edge instead.
+    # The front camera can see the near face on either side of the fixed pad.
     raised = any(
-        abs(float(np.median(np.asarray(o.points)[:, 0])) - jaw["jaw_a"].x) < 0.008
+        abs(float(np.median(np.asarray(o.points)[:, 0])) - jaw["fixed"].x) < 0.008
         and o.low[2] > 0.025
         and abs(o.low[2] - jaw["center"][2] + 0.015) < 0.006
-        and o.high[2] < jaw["center"][2] + 0.021
+        and abs(o.high[2] - jaw["center"][2] - 0.015) < 0.006
         for o in snapshot.objects
     )
     rgb = np.asarray(Image.open(BytesIO(snapshot.wrist))).astype(float)
-    # The ElRobot jaw obscures the middle of the cube. Check the projected
+    # The SO-101 jaw obscures the middle of the cube. Check the projected
     # footprint including its edges, not a fixed-radius patch at the center.
     corners = np.array(list(product((-0.015, 0.015), repeat=3))) + jaw["center"]
     pixels = project(corners, snapshot.q)

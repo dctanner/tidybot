@@ -17,7 +17,7 @@ ELECTRICAL = {
     "stand": "Stand approval: restraints, independent power cut and recovery procedure tested",
 }
 REVIEW = {
-    "arm": "All five motors: identity, direction, zero references, travel limits and gripper gap",
+    "arm": "All five motors: identity, direction, zero references, travel limits and SO-101 hinged jaw gap versus angle",
     "wheels": "Both wheels: side, direction, scale, braking and stability",
     "stops": "Independent cutoff, watchdog and host-loss stopping tests",
 }
@@ -115,6 +115,8 @@ def single_session(state):
 
 def assess(state, arm):
     """Return only a stage and count; reviewer names, reports and ticks stay private."""
+    if arm.get("reference") != motors.ARM_REFERENCE:
+        return "electrical", 0
     electrical = state.get("electrical", {})
     if not documented(electrical, ELECTRICAL) or electrical.get("binding") != binding(
         state, arm
@@ -126,6 +128,12 @@ def assess(state, arm):
         return "hold", 0
     for index, target in enumerate(TARGETS):
         row = state["checks"].get(target)
+        if (
+            target in ("arm", "ranges")
+            and row is not None
+            and row.get("reference") != motors.ARM_REFERENCE
+        ):
+            return "hold", index
         if target == "ranges" and single_session(state):
             # A combined capture commits both records together, never just a pose.
             pose = state["checks"]["arm"]
@@ -215,6 +223,8 @@ def progress(arm):
 
 
 def sign(state, arm, stage, reviewer, reports):
+    if arm.get("reference") != motors.ARM_REFERENCE:
+        raise ValueError("A fresh SO-101 arm reference is required.")
     now = time.time()
     entry = {"at": now, "reviewer": reviewer, "reports": reports}
     if stage == "electrical" and documented(entry, ELECTRICAL):

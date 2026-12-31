@@ -49,7 +49,7 @@ def main():
             pg.goto(base); pg.wait_for_function('window.__guide && window.__guide.ready', timeout=60000)
             G = pg.evaluate('({steps: __guide.steps, prints: __guide.prints})')
             doc = pg.request.get(base + 'data/guide.json').json()
-            if len(G['prints']) != 19 or len(G['steps']) != 18: fails.append('wrong current inventory/step count')
+            if len(G['prints']) != 14 or len(G['steps']) != 18: fails.append('wrong current inventory/step count')
             for retired in ['cad/step/body_front_panel.step','cad/step/gemini_holder.step','cad/step/chassis.step',
                             'cad/step/wheel_mount_left.step','cad/step/wheel_mount_right.step']:
                 if pg.request.get(base+retired).status!=404:fails.append('obsolete download: '+retired)

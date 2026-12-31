@@ -5,6 +5,12 @@ def test_synthetic_screen_proposals_and_vote_separation(monkeypatch):
     images, count, truth = r.screen(0)
     assert len(images) == 2 and count == 10 and len(truth) == 10
     assert sum(label in r.shapes.NAMES for label, _ in truth) == 5
+    # Every proposed object must land inside the second, wrist-camera view.
+    for sheet in images:
+        for i in range(5):
+            x = int((i + 0.5) * sheet.width / 5)
+            assert sheet.getpixel((x - 90, 350)) != (0, 0, 0)
+            assert sheet.getpixel((x + 90, 530)) != (0, 0, 0)
 
     def answer(req, timeout):
         assert [t["name"] for t in req["tools"]] == ["screen"]

@@ -147,13 +147,7 @@ def print_record(p, receipt, bambu_for_part):
                 ups_adapter='Flat underside down. Four Classic walls, 25% infill, no supports in the trial slice. Inspect the upright and its horizontal countersink 18 mm above the bed, plus four M2.5 underside seats.')
             wheel='Recessed inboard face down, raised stops up. Check both 5 mm feet and open nut seats. The 42 mm bolt spacing is unchanged.'
             note += ' '+(wheel if p['id'].startswith('wheel_mount_') else notes[p['id']])
-        elif p['id'] == GS.OPTIONAL: note += ' Rear of camera rails down, four PCB pilots vertical. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
-        elif p['id'] in GS.ARM:
-            if p['id'] == 'ElRobot_Base':
-                note += ' Keep the long diagonal rail flat on the bed. Do not auto-orient or place on the horn face.'
-            elif p['id'].startswith('ElRobot_Jaw_'):
-                note += ' Keep all three heel flats down with rack and finger rising in a V. Do not auto-orient.'
-            note += ' ElRobot: PLA, four walls. Use the matched pinion and jaws. Dry-fit only.'
+        elif p['id'] == GS.OPTIONAL: note += ' Side down. Keep the slot and pocket clear. Drill the four guides to 1.6 mm and tap M2 × 0.4 through. The PCB sits flush against the frame.'
         status = f"print-check on the STEP file: {check['status']}. Inspect the slice before printing."
         if not changed and not receipt['checks'][p['id']]['mesh']['watertight']:
             status += ' The derived STL has an open edge: slice from the STEP file.'
@@ -162,17 +156,11 @@ def print_record(p, receipt, bambu_for_part):
                 format='STL' if official else 'STEP', extents=mesh.extents.tolist(), volume=round(p['volume_mm3']/1000, 3),
                 volume_note='Solid CAD volume, not sliced plastic.', note=note, status=status,
                 print_check=check, provenance=p['provenance'], orientation_html=GD.inline(note),
-                supports=('Use Slim Wrist PETG with build-plate tree supports and an 8 mm outer brim. Check stability and the thin idler lip. Bench only.'
-                          if p['id'] == GS.OPTIONAL
-                          else 'Use the Diagonal PLA profile: automatic trees at 40° and an 8 mm outer brim. Check first-layer adhesion and support removal from the slide.'
-                          if p['id'] in ('ElRobot_Base','ElRobot_Jaw_A','ElRobot_Jaw_B')
-                          else 'Use ElRobot PLA with automatic trees at 40°. Keep the gear teeth and screw holes clear.'
-                          if p['id'].startswith('ElRobot_')
-                          else 'Use automatic build-plate supports. Clear the caster seat and all four Pi access bores.'
+                supports=('Use automatic build-plate supports. Clear the caster seat and all four Pi access bores.'
                           if p['id']=='chassis' else 'Supports off in the trial profile. Inspect the slice before printing.'
                           if changed else 'Check the layers and supports in the slicer.'), settings=[],
                 bambu=bambu_for_part,
-                print_step='G-03' if p['id'] == GS.OPTIONAL else 'G-02' if p['id'] in GS.ARM else 'G-01', used_in=[])
+                print_step='G-03' if p['id'] == GS.OPTIONAL else 'G-02' if official else 'G-01', used_in=[])
 
 
 def build(write=True):
@@ -209,7 +197,7 @@ def build(write=True):
     for i, (title, source, heading, focus, mode) in enumerate(GS.STEPS, 1):
         sid = f'G-{i:02d}'
         focus = list(focus)
-        if mode == 'custom': focus = [p['id'] for p in inventory if p['id'] not in GS.ARM and p['id'] != GS.OPTIONAL]
+        if mode == 'custom': focus = [p['id'] for p in inventory if p['kind'] == 'custom' and p['id'] != GS.OPTIONAL]
         if mode == 'final': focus = [n for n in meta if n != GS.OPTIONAL]
         nodes = {n: dict(s='old', g=1) for n in sorted(installed)} if mode == 'add' else {}
         animated = mode in ('add', 'bench')
@@ -226,7 +214,7 @@ def build(write=True):
         else: notes.append(DRAWN)
         if mode == 'bench' or (mode == 'preview' and focus and all(n in hw_meta for n in focus)):
             notes.append('Parts are shown where they will sit in the robot, without the printed body around them.')
-        if i == GS.ARM_NOTE: notes.append('Stop the SO-101 build at the wrist roll horn. Fit the NormaCore ElRobot hand. The displayed pose is not a horn alignment.')
+        if i == GS.ARM_NOTE: notes.append('Follow the official SO-101 follower guide from joint 2 outward, leaving out the shoulder pan and base. The pose shown is for display, not a horn alignment.')
         fasteners = [h for h in bom['hardware'] if i in GS.HARDWARE_USE[h['code']]]
         purchased = [b for b in bom['purchased'] if sid in b['steps']]
         source_text = GD.section(source, heading)
@@ -315,7 +303,7 @@ def build(write=True):
     doc = dict(schema_version=3, generated=dict(by='tools/guide_export.py', sources=inputs,
                 assembly=dict(file=study.OUT+'/assembly.glb', sha256=inputs[study.OUT+'/assembly.glb']),
                 hardware=dict(file=study.OUT+'/hardware.glb',sha256=inputs[study.OUT+'/hardware.glb']),
-                revision='slim-idler-wrist',arm_pose=assembly['pose']),
+                revision='so101-hinged',arm_pose=assembly['pose']),
                parts=meta, prints=records, steps=steps, bom=bom, documents=documents,
                articles=articles, power_items=[item_ids[key] for key in GS.POWER_ITEMS],
                bambu=dict(printer=bambu_info['printer'], readme=bambu_info['readme'], index=bambu_info['index'],
@@ -323,7 +311,7 @@ def build(write=True):
                stages=[dict(n=n, name=name, steps=[s['id'] for s in steps if s['stage'] == n]) for n, name in enumerate(['Print', 'Unpowered preparation', 'Mechanical assembly'])],
                printer=dict(name='Bambu A1 mini', limit=[170, 170, 175], bed=180,
                             totals=dict(custom_definitions=sum(p['kind'] == 'custom' for p in inventory), so101_definitions=sum(p['kind'] != 'custom' for p in inventory))),
-               printing=dict(fits=[], so101_note='Four official PLA+ arm STLs. The seven ElRobot parts use PLA. The wrist camera holder is a separate PETG print.'),
+               printing=dict(fits=[], so101_note='Six unmodified official PLA+ arm STL files in their supplied orientation. The wrist camera holder is a separate custom PETG print.'),
                tools='Short arm of a 2 mm hex key for Gemini, slim driver for Pi posts, calipers, pilot gauges, M2 tap and 1.6 mm drill, multimeter and protected power-test equipment.',
                carries=[f'{len(records)-1} printed parts are placed in the model. The wrist camera mount is shown on its own.',
                         f'{len(hw_meta)} purchased parts and leads are drawn for orientation, not fit checks. Gold marks the wheel locknuts.'],

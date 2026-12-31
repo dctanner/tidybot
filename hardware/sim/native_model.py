@@ -8,7 +8,6 @@ from pathlib import Path
 import sys
 import math
 import json
-import xml.etree.ElementTree as ET
 import build123d as b
 import numpy as np
 from cad import model, step
@@ -23,8 +22,7 @@ from cad_common import cyl
 from params import AXLE_Y, AXLE_Z, WHEEL_R
 BODY_NAMES = {'robot': 'base', 'shoulder_link': 'base', 'upper_arm_link': 'upper_arm',
               'lower_arm_link': 'lower_arm', 'wrist_link': 'wrist', 'gripper_link': 'gripper',
-              'pinion': 'pinion', 'jaw_a': 'jaw_a', 'jaw_b': 'jaw_b',
-              'wheel_left': 'wheel_left', 'wheel_right': 'wheel_right'}
+              'moving_jaw_so101_v1_link': 'moving_jaw', 'wheel_left': 'wheel_left', 'wheel_right': 'wheel_right'}
 POSES = {'zero': {}, 'review': {'shoulder_lift': .2, 'elbow_flex': .7, 'wrist_flex': -.8, 'wrist_roll': .3, 'gripper': .4},
          'folded': {'shoulder_lift': -.4, 'elbow_flex': 1.3, 'wrist_flex': -1.2, 'wrist_roll': -.5, 'gripper': 1.0}}
 
@@ -62,32 +60,20 @@ def tidybot_mechanism():
         groups['base'].append(cyl(12.5,14.5,'x',(sign*54.25-7.25,AXLE_Y,AXLE_Z)))
     bodies = {name: b.Compound(children=shapes, label=name) for name, shapes in groups.items()}
     for name, j in c['frames']['joints'].items():
-        if j['type'] not in ('revolute', 'prismatic') or name == 'shoulder_pan':
+        if j['type'] != 'revolute' or name == 'shoulder_pan':
             continue
         parent, child = bodies[BODY_NAMES[j['parent']]], bodies[BODY_NAMES[j['child']]]
         t = poses[j['parent']] @ np.asarray(j['origin'])
         axis = t[:3, :3] @ np.asarray(j['axis'])
         axis[np.abs(axis) < 1e-9] = 0
-        line = b.Axis(tuple(t[:3, 3]), tuple(axis))
-        if j['type'] == 'prismatic':
-            joint = b.LinearJoint(name, parent, axis=line, linear_range=tuple(j['limit']))
-            # LinearJoint.relative_to applies translation only. Using the
-            # axis-oriented location here would rotate the assembled jaw.
-            b.RigidJoint(name, child, b.Location(line.position))
-            joint.connect_to(child.joints[name], position=0)
-        else:
-            limits = tuple(math.degrees(v) for v in j['limit']) if j['limit'] else (-math.inf, math.inf)
-            joint = b.RevoluteJoint(name, parent, axis=line, angular_range=limits)
-            b.RigidJoint(name, child, joint.location)
-            joint.connect_to(child.joints[name], angle=0)
+        kwargs = {'angular_range': tuple(math.degrees(v) for v in j['limit'])} if j['limit'] else {'angular_range': (-math.inf, math.inf)}
+        hinge = b.RevoluteJoint(name, parent, axis=b.Axis(tuple(t[:3, 3]), tuple(axis)), **kwargs)
+        b.RigidJoint(name, child, hinge.location)
+        hinge.connect_to(child.joints[name], angle=0)
     free(bodies['base'])
     assembly = b.Compound(children=list(bodies.values()), label='tidybot_mechanism')
     for name, values in POSES.items():
-        state = {k: math.degrees(v) for k, v in values.items()}
-        for key, j in c['frames']['joints'].items():
-            if j['type'] == 'prismatic':
-                state[key] = values.get(j['driver'], 0.) * j['mm_per_rad']
-        mechanism_state(assembly, name, **state)
+        mechanism_state(assembly, name, **{k: math.degrees(v) for k, v in values.items()})
     return assembly
 
 
@@ -103,26 +89,11 @@ def export_mechanism(out):
     # Upstream refuses mesh-tolerance options on robot descriptions. Its MJCF
     # is a mechanism comparison artifact, not the authoritative visual meshes.
     model.export(tidybot_mechanism(), out / 'mechanism.xml')
-    # build123d represents the two sliders independently. Bind both to
-    # the one drive joint in MJCF; don't let convex hulls of interleaved
-    # teeth and racks fight the constraints.
-    xml = ET.parse(out / 'mechanism.xml')
-    root = xml.getroot()
-    equality = ET.SubElement(root, 'equality')
-    for name, j in c['frames']['joints'].items():
-        if j['type'] == 'prismatic':
-            ET.SubElement(equality, 'joint', joint1=name, joint2=j['driver'],
-                          polycoef=f"0 {j['mm_per_rad']/1000} 0 0 0")
-    contact = root.find('contact')
-    for a, b_ in [('jaw_a','jaw_b'), ('pinion','jaw_a'), ('pinion','jaw_b')]:
-        ET.SubElement(contact, 'exclude', body1=a, body2=b_)
-    ET.indent(xml)
-    xml.write(out / 'mechanism.xml', encoding='utf-8')
     for side, fn in [('left', wheel_left), ('right', wheel_right)]:
         model.export(fn(), out / ('ddsm210_' + side + '.stl'), tolerance=.02, angle=5)
     verify_hashes(inputs)
     result = dict(inputs_sha256=inputs, outputs_sha256={str(p.relative_to(out)): sha(p) for p in out.rglob('*') if p.is_file()},
-                  purpose='Seven commanded joints plus two coupled ElRobot slides; illustrative wheels, not dynamics or print qualification',
+                  purpose='Native seven-joint mechanism with illustrative wheels; not dynamics or print qualification',
                   wheel_limits='Continuous wheel joints in native mechanism and policy adapter', poses=POSES)
     (out / 'receipt.json').write_text(json.dumps(result, indent=2) + '\n')
 

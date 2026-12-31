@@ -12,9 +12,9 @@ Approved pictures: [TidyBot](../design/approved/tidybot.png), [Duo](../design/ap
 ## What is locked for TidyBot
 
 - **Body:** a warm chalk one-piece shell with a level roof and a separate [rear battery cover](FRONT_PANEL.md). No visible fasteners on chalk surfaces.
-- **Arm:** four SO-101 links from shoulder_lift through wrist pitch, with a NormaCore ElRobot parallel gripper. No pan actuator; the wheels give heading.
+- **Arm:** the unscaled official SO-101 follower mounted at shoulder_lift in a flush roof insert. No pan actuator; the wheels give heading.
 - **Drive:** two enclosed DDSM210 hub motors with integral tyres, not arm-bus servos.
-- **Cameras:** Orbbec Gemini 335 at 0° pitch on the low stack holder; Waveshare IMX335 5MP USB Camera (B), SKU 26719, with the custom ElRobot idler bracket (fit on hold).
+- **Cameras:** Orbbec Gemini 335 at 0° pitch on the low stack holder; Waveshare IMX335 5MP USB Camera (B), SKU 26719, with the SO-101 follower saddle (fit on hold).
 - **Electronics:** Raspberry Pi 5 with a Waveshare Bus Servo Driver HAT (A) for five arm servos and DDSM Driver HAT (A) above it. Separate USB links; both GPIO headers unmated. UPS 5 V output feeds Pi USB-C.
 - **Controls:** rear round ON/OFF rocker and removable cover. One XT60 behind the cover for battery or bench power. No roof button, onboard charging or dedicated emergency stop.
 - **Cooling:** the enclosure is unvented; thermal performance is unqualified.

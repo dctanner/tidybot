@@ -24,7 +24,7 @@ class Docs(unittest.TestCase):
         parts = manifest()["parts"]
         custom = {p["id"]: p["file"] for p in parts if p["source_frame"] != "vendor_individual"}
         official = {p["id"]: f"cad/print/so101/{p['id']}.stl" for p in parts if p["source_frame"] == "vendor_individual"}
-        self.assertEqual((len(custom), len(official)), (14, 4))
+        self.assertEqual((len(custom), len(official)), (7, 6))
         self.assertIn("wrist_camera_mount", custom)
         self.assertEqual(rows, {**custom, **official})
         for file in rows.values():
@@ -49,7 +49,10 @@ class Docs(unittest.TestCase):
 
     def test_guide_matches_its_sources(self):
         guide = json.loads((ROOT / "guide/data/guide.json").read_text())
-        self.assertEqual((len(guide["prints"]), len(guide["steps"])), (19, 18))
+        self.assertEqual((len(guide["prints"]), len(guide["steps"])), (14, 18))
+        hand = {'Wrist_Roll_Follower_SO101','Moving_Jaw_SO101'}
+        for index in (1,15,17):
+            self.assertTrue(hand <= set(guide['steps'][index]['scene']['nodes']))
         study='design/explorations/ups-cowl'
         export=json.loads((ROOT/study/'cad/generated/step-manifest.json').read_text())
         downloads={p['id']:p for p in guide['prints']}
@@ -246,16 +249,9 @@ class Docs(unittest.TestCase):
             self.assertIn("pla", entry, pid)
             if is_petg:
                 self.assertIn("petg", entry, pid)
-            if pid.startswith("ElRobot_"):
+            if cat_parts[pid]["kind"] == "official":
                 self.assertEqual(entry["default"], "pla")
-                process = json.loads((ROOT / entry["pla"]).read_text())
-                self.assertEqual(process['wall_loops'], '4')
-                self.assertEqual(process['enable_support'], '1')
-                self.assertEqual(process['support_type'], 'tree(auto)')
-                self.assertEqual(process['support_threshold_angle'], '40')
-                if pid in ('ElRobot_Base', 'ElRobot_Jaw_A', 'ElRobot_Jaw_B'):
-                    self.assertEqual(process['brim_type'], 'outer_only')
-                    self.assertEqual(process['brim_width'], '8')
+                self.assertEqual(entry["pla"], "cad/bambu/process/tidybot_so101_arm_pla.json")
             for key in ("petg", "pla"):
                 if key not in entry:
                     continue

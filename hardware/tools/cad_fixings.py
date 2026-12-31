@@ -48,6 +48,6 @@ def wheel_joints():
 
 
 def wrist_screws(length=BUTTON_LENGTH):
-    """In the holder frame: M3 clearance through the flange, threads in the idler."""
+    """In the wrist holder frame: tips in the follower, threads in the saddle."""
     blank=button(0,0,0,length).rotate(Axis.Y,90)
     return [blank.translate((-WRIST_SCREW_LAND,WRIST_ARM_Y,z)) for z in WRIST_ARM_Z]

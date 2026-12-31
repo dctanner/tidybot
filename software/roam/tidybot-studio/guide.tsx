@@ -231,7 +231,7 @@ function ArmReference() {
 				viewBox="0 0 400 252"
 				className={css.arm}
 				role="img"
-				aria-label="Side view: blocked wheels on a level surface, forearm resting on a stack of books. Upper arm upright, elbow at a right angle, wrist straight and open fingers one above the other. Motor power isolated."
+				aria-label="Side view: blocked wheels on a level surface, forearm resting on a stack of books. Upper arm upright, elbow at a right angle, wrist straight. SO-101 hinged upper jaw open above the fixed lower finger. Motor power isolated."
 			>
 				<path d="M10 218H390" stroke="#8197a4" strokeWidth="2" />
 				<g stroke="#db9c45" strokeWidth="2" fill="#f1bd68">
@@ -252,7 +252,8 @@ function ArmReference() {
 				<g fill="#ced9dc" stroke="#859daa" strokeWidth="2">
 					<rect x="275" y="52" width="22" height="40" rx="4" />
 					<rect x="301" y="48" width="30" height="48" rx="7" />
-					<path d="M326 48 H355 L391 63 H376 L349 60 H326Z M326 96 H355 L391 81 H376 L349 84 H326Z" />
+					<path d="M308 86 H338 L360 79 H392 V94 L357 98 H308Z" />
+					<path d="M319 54 L352 34 L383 26 L387 39 L358 48 L332 64Z" fill="#7cdec7" />
 				</g>
 				{[
 					[70, 160],
@@ -304,7 +305,8 @@ function ArmReference() {
 			</svg>
 			<p>
 				The picture shows the support in place before plugging in. The books support the forearm, not the wrist,
-				camera or fingers. The right angle is at the elbow, not a setting for all five motors.
+				camera or fingers. The right angle is at the elbow, not a setting for all five motors. In this view the
+				SO-101’s upper jaw pivots and the lower finger stays fixed.
 			</p>
 		</>
 	);
@@ -504,7 +506,7 @@ function Replay() {
 				{playing ? "Pause replay" : "Play simulation"}
 			</button>
 			{frame === 11 && (
-				<p>Simulated check error (95th percentile): front 0.87 px · hand 1.17 px. No physical results are saved.</p>
+				<p>Simulated check error (95th percentile): front 0.87 px · hand 1.06 px. No physical results are saved.</p>
 			)}
 		</div>
 	);

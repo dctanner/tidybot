@@ -233,7 +233,7 @@ def _fit(samples, front, wrist, seam, identity, gauges):
     if any(not value <= (5 if name.endswith("mm") else 2.5) for name, value in metrics.items()):
         raise ValueError(f"held-out residuals failed: {metrics}")
     record = {
-        "schema": 2,
+        "schema": 3,
         "device_hash": fingerprint(identity),
         "seam_m": seam,
         "front": front.record(),
@@ -255,7 +255,7 @@ def checked_transforms(record, identity, q):
     if (
         data.pop("sha256", None) != fingerprint(data)
         or data["device_hash"] != fingerprint(identity)
-        or data["schema"] != 2
+        or data["schema"] != 3
     ):
         raise ValueError("profile changed or wrong device")
     corrected = np.array(q) + data["joint_add_rad"]

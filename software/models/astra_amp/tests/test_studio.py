@@ -12,6 +12,7 @@ import pytest
 
 from astra_amp import bench, model, sim_monitor, studio, watch
 from astra_amp import telemetry as t
+from astra_amp.contracts import CAD_CALIBRATION, CALIBRATION
 from astra_amp.mock import Mock
 from astra_amp.provider import MODEL
 from astra_amp.session import trial
@@ -144,6 +145,32 @@ def test_reject_invalid_stream(data):
         t.clean(packet(**data), time.time())
 
 
+def test_library_excludes_incompatible_grippers_without_modifying_runs(tmp_path):
+    library = studio.Library(tmp_path)
+    config = {"backend": "sim", "profile": "fixed", "geometry": "cad", "episode": "fixture"}
+
+    def manifest(name, calibration):
+        folder = tmp_path / name
+        folder.mkdir(exist_ok=True)
+        (folder / "summary.json").write_text("{}")
+        path = folder / "manifest.json"
+        path.write_text(json.dumps({**config, "calibration": calibration}))
+        return path
+
+    legacy = manifest("previous", "legacy-cad-v1")
+    original = legacy.read_bytes()
+    manifest("unbound", None)
+    manifest("wrong-geometry", CALIBRATION)
+    assert library.index()["runs"] == []
+    manifest("current", CAD_CALIBRATION)
+    runs = library.index()["runs"]
+    assert [run["name"] for run in runs] == ["current"]
+    assert legacy.read_bytes() == original
+    manifest("current", "legacy-cad-v1")
+    with pytest.raises(ValueError, match="incompatible simulation profile"):
+        library.episode(runs[0]["key"])
+
+
 def test_real_sim_stream_replay_and_depth(tmp_path, monkeypatch):
     monkeypatch.setattr(t, "STATE_DIR", tmp_path)
     monkeypatch.setattr(sim_monitor, "STATE_DIR", tmp_path)
@@ -160,10 +187,8 @@ def test_real_sim_stream_replay_and_depth(tmp_path, monkeypatch):
             assert len(state["qpos"]) == sim.m.nq and state["q"] == list(sim.q)
             scene = get(server, "/api/live-scene")["scene"]
             assert len(scene["meshes"]) == sim.m.nmesh
-            slides = [b for b in scene["bodies"] if "rack_m_per_rad" in b]
-            assert [b["joint"] for b in slides] == ["jaw_a_slide", "jaw_b_slide"]
-            for b in slides:
-                assert b["rack_m_per_rad"] * sim.q[4] == pytest.approx(0.025)
+            jaw = next(b for b in scene["bodies"] if b.get("joint") == "gripper")
+            assert jaw["name"] == "moving_jaw" and jaw["axis"] == [0, 0, 1]
         stream.thread.join(1)
         trial(Mock("hover"), "fixed", "block", 0, 15, folder, geometry="cad")
         key = get(server, "/api/index")["runs"][0]["key"]

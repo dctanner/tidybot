@@ -51,17 +51,18 @@
             "default": "pla",
             "pla": "cad/bambu/process/tidybot_so101_arm_pla.json"
         },
-        "ElRobot_Base": {"default":"pla", "pla":"cad/bambu/process/tidybot_elrobot_diagonal_pla.json"},
-        "ElRobot_Jaw_A": {"default":"pla", "pla":"cad/bambu/process/tidybot_elrobot_diagonal_pla.json"},
-        "ElRobot_Jaw_B": {"default":"pla", "pla":"cad/bambu/process/tidybot_elrobot_diagonal_pla.json"},
-        "ElRobot_Gear": {"default":"pla", "pla":"cad/bambu/process/tidybot_elrobot_pla.json"},
-        "ElRobot_Bracket": {"default":"pla", "pla":"cad/bambu/process/tidybot_elrobot_pla.json"},
-        "ElRobot_Shield_A": {"default":"pla", "pla":"cad/bambu/process/tidybot_elrobot_pla.json"},
-        "ElRobot_Shield_B": {"default":"pla", "pla":"cad/bambu/process/tidybot_elrobot_pla.json"},
+        "Wrist_Roll_Follower_SO101": {
+            "default": "pla",
+            "pla": "cad/bambu/process/tidybot_so101_arm_pla.json"
+        },
+        "Moving_Jaw_SO101": {
+            "default": "pla",
+            "pla": "cad/bambu/process/tidybot_so101_arm_pla.json"
+        },
         "wrist_camera_mount": {
             "default": "petg",
-            "petg": "cad/bambu/process/tidybot_wrist_petg.json",
-            "pla": "cad/bambu/process/tidybot_wrist_pla.json"
+            "petg": "cad/bambu/process/tidybot_structural_petg.json",
+            "pla": "cad/bambu/process/tidybot_structural_pla.json"
         }
     }
 }

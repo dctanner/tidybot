@@ -94,7 +94,7 @@ def demo(preview=None):
     d = mj.MjData(m)
     gap = k.angle(0.04)
     d.ctrl[:] = [-0.18, 0.18, 0, 0, gap]
-    d.qpos[:] = k.arm_positions(d.ctrl)
+    d.qpos[:] = d.ctrl
     mj.mj_forward(m, d)
     f = 360 / math.tan(math.radians(model.FOV) / 2)
     lens = cal.Lens((960, 720), np.array([[f, 0, 479.5], [0, f, 359.5], [0, 0, 1]]), np.zeros(5))

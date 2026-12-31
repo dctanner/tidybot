@@ -11,21 +11,18 @@ from astra_amp.grade import PLACEMENTS
 from astra_amp.sim import Sim, mj
 
 
-@pytest.mark.parametrize("roll", [-1.2, 0, 0.7, 2.1])
+@pytest.mark.parametrize("roll", [-1.2, 0, 0.7, 2.5])
 def test_analytic_vs_simulated_jaw_faces(roll):
     with Sim() as sim:
-        for width in (0.0, 0.012, 0.030, 0.054):
+        for width in (0.012, 0.030, 0.052, 0.080):
             q = (0.27, 0.15, 1.1, roll, k.angle(width))
-            sim.d.qpos[:7] = k.arm_positions(q)
+            sim.d.qpos[:5] = q
             mj.mj_forward(sim.m, sim.d)
             jaw = k.jaws(q)
             assert jaw["width"] == pytest.approx(width)
-            assert jaw["center"] == k.fk(q)[:3]
-            assert math.dist(jaw["jaw_a"][:3], jaw["jaw_b"][:3]) == pytest.approx(width)
-            for name, sign in [("jaw_a", 1), ("jaw_b", -1)]:
+            for name, sign in [("fixed", 1), ("moving", -1)]:
                 g = sim.d.geom(name + "_pad")
-                axes = g.xmat.reshape(3, 3)
-                point = g.xpos + axes @ [0.0105, 0, sign * 0.00275]
+                point = g.xpos + sign * 0.0035 * g.xmat.reshape(3, 3)[:, 2]
                 np.testing.assert_allclose(point, jaw[name][:3], atol=1e-7)
             pose = k.fk(q)
             result = k.ik(pose.x, pose.z, pose.pitch, roll, y=pose.y)
@@ -35,22 +32,28 @@ def test_analytic_vs_simulated_jaw_faces(roll):
     assert not k.ik(0.8, 0, 0, 0).feasible
 
 
-def test_rack_travel_and_command_limits():
-    assert k.LIMITS[3] == pytest.approx(np.deg2rad([-100, 130]))
-    assert k.LIMITS[4] == pytest.approx((0, 27 * math.tau / (4.15 * 18)))
-    assert k.angle(0) == 0 and k.angle(0.054) == k.LIMITS[4][1]
-    for width in (-0.001, 0.0541, math.nan):
-        with pytest.raises(ValueError, match="aperture_limit"):
-            k.angle(width)
-    with Sim() as sim:
-        assert sim.m.nu == 5 and sim.m.neq == 2
-        for width in (0.030, 0.0, 0.054):
-            sim.d.ctrl[4] = k.angle(width)
-            for _ in range(40):
+def test_hinged_gripper_limits_and_pinch_center():
+    assert k.LIMITS[3:] == ((-2.74385, 2.84121), (-0.174533, 1.74533))
+    with Sim(scenario="empty") as sim:
+        assert sim.m.nu == sim.m.nq == 5 and sim.m.neq == 0
+        fixed = k.fk(sim.q)
+        for width in (0.006, 0.030, 0.085):
+            start, goal = sim.d.ctrl[4], k.angle(width)
+            for u in np.linspace(0, 1, 50):
+                sim.d.ctrl[4] = start + (goal - start) * u**2 * (3 - 2 * u)
+                sim.tick()
+            for _ in range(10):
                 sim.tick()
             assert not sim.fault
-            for name in ("jaw_a_slide", "jaw_b_slide"):
-                assert sim.d.joint(name).qpos[0] == pytest.approx(width / 2, abs=5e-6)
+            jaw = k.jaws(sim.q)
+            assert jaw["width"] == pytest.approx(width, abs=5e-6)
+            np.testing.assert_allclose(jaw["fixed"], fixed, atol=5e-6)
+            np.testing.assert_allclose(
+                jaw["center"], np.mean([fixed[:3], jaw["moving"][:3]], axis=0), atol=5e-6
+            )
+    for width in (0.0059, 0.0851, math.nan):
+        with pytest.raises(ValueError, match="aperture_limit"):
+            k.angle(width)
 
 
 def test_board_projection_against_mujoco():

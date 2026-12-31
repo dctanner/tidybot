@@ -49,7 +49,9 @@ cd software/models/astra_amp
 
 `mock` remains the offline CLI default. `subscription` (the TidyBot OAuth bridge) and `openai` (direct Python Responses) remain separate comparison paths, not aliases for Pi. One failure never switches providers or backends.
 
-## Live verification record
+## Archived live verification record
+
+These trials used a different gripper. They are not results for the SO-101 follower or compatible with its active simulation profile. Use the archived build for those replays.
 
 Desktop, `gpt-6.3-astra` via Roam OpenAI, Pi SDK 1.12.0, MuJoCo 3.17.0, `fixed` CAD bench, `elrobot-cad-v1`, development seed 0. No physical devices or robot commands. These are integration results, not a campaign or a success-rate estimate.
 
@@ -63,4 +65,4 @@ Desktop, `gpt-6.3-astra` via Roam OpenAI, Pi SDK 1.12.0, MuJoCo 3.17.0, `fixed` 
 | Replay | Both scored trials reproduced their successful physics verdict with maximum joint error 0.0. |
 | Roam browser | Chrome mounted the Studio app as owner on a Roam test server during both scored trials. Verified live model and transport, advancing sample sequence, both 320×240 images decoded and no hardware stop button in simulation. |
 
-Artifacts stay local under `software/runs/astra_amp/<run>/`. Inspect `manifest.json`, `summary.json`, `tools.json` and `evaluator.json`. From `software/models/astra_amp`, replay with `.venv/bin/python -m astra_amp.replay ../../runs/astra_amp/<run>`. This rechecks the recorded inputs, not saved Python. For the same read-only 3D replay and debugger in Roam, use `.venv/bin/tidybot-studio --roam` and open [Studio workspace → Run history](../roam/tidybot-studio/README.md#open-the-full-workspace). Omit `--roam` for the standalone browser. See the [Pi installation and commissioning guide](../robot/README.md) for the independent physical setup.
+For new SO-101 trials, artifacts stay local under `software/runs/astra_amp/<run>/`. Inspect `manifest.json`, `summary.json`, `tools.json` and `evaluator.json`. From `software/models/astra_amp`, replay with `.venv/bin/python -m astra_amp.replay ../../runs/astra_amp/<run>`. This rechecks the recorded inputs, not saved Python. For the same read-only 3D replay and debugger in Roam, use `.venv/bin/tidybot-studio --roam` and open [Studio workspace → Run history](../roam/tidybot-studio/README.md#open-the-full-workspace). Omit `--roam` for the standalone browser. See the [Pi installation and commissioning guide](../robot/README.md) for the independent physical setup.

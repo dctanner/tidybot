@@ -4,9 +4,9 @@
 
 Use the matching chassis, Gemini mount and UPS adapter. The tower has separate horizontal pilots for the Gemini in front and UPS behind. The two UPS guard-post pilots are vertical. The front surround is cosmetic. Inspect the [print checks](../Print-findings.md) and actual toolpaths first.
 
-## SO-101 and ElRobot
+## Official SO-101 parts
 
-Use four original PLA+ links through wrist pitch. Print one each of the seven ElRobot entries in PLA, four walls. A and B are the two copies, not alternatives. Keep the supplied orientations. Use ElRobot Diagonal PLA for the base and both jaws, ElRobot PLA for the four small parts. Review support access, tooth detail, bed adhesion and rail finishes before printing. The wrist camera mount is a separate bench reference.
+Use the six original PLA+ follower STL files as supplied. Start from the [official guide](https://github.com/TheRobotStudio/SO-ARM100). Inspect every layer, including servo and horn holes. The wrist camera mount is an isolated bench reference, not part of this set.
 
 ## Print inventory
 
@@ -19,15 +19,10 @@ Use four original PLA+ links through wrist pitch. Print one each of the seven El
 | `body_shell` | Broad roof down, pitch already cancelled. The rounded tower opening has straight sides. Only the chassis has a cable notch. Inspect the two rear seats and all four hook ramps and return edges. Check the 5.09 mm minimum bed margin before any brim. |
 | `wheel_mount_left` | Recessed inboard face down, keys up. Inspect the horizontal bores and both 5 mm thick open nut seats. |
 | `wheel_mount_right` | Recessed inboard face down, keys up. Use the matching 42 mm pitch floor holes on both sides. |
-| `wrist_camera_mount` | Rear of camera rails down, pilots up. Use the Slim Wrist PETG profile with an 8 mm outer brim and tree supports. Bench reference only; idler screw clearance on hold. |
+| `wrist_camera_mount` | Side down. Reference only, servo clearance on hold. |
 | `Upper_arm_SO101` | Official STL as supplied. |
 | `Under_arm_SO101` | Official STL as supplied. |
 | `Motor_holder_SO101_Wrist` | Official STL as supplied. |
 | `Wrist_Roll_Pitch_SO101` | Official STL as supplied. |
-| `ElRobot_Base` | Long rail flat down, not the horn. Automatic trees at 40°, 8 mm outer brim. Stop if the narrow foot lifts. |
-| `ElRobot_Gear` | Horn face down. Check all 18 teeth and four counterbores. |
-| `ElRobot_Jaw_A` | Three heel flats down, rack and finger rising in a V. Automatic trees at 40°, 8 mm outer brim. |
-| `ElRobot_Jaw_B` | Same as A. Remove brim and support residue from all sliding surfaces. |
-| `ElRobot_Shield_A` | Inspect the screw seat. |
-| `ElRobot_Shield_B` | Inspect the screw seat. |
-| `ElRobot_Bracket` | Side down. Inspect first-layer grip. |
+| `Wrist_Roll_Follower_SO101` | Official STL as supplied. |
+| `Moving_Jaw_SO101` | Official STL as supplied. |

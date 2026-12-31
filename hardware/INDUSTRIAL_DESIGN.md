@@ -8,7 +8,7 @@ The approved picture fixes the character and the architecture. It is not a dimen
 
 - **One low, level body.** A 168 mm square shell with rounded corners. Its roof at Z122.5 sits just 0.55 mm above the shoulder rim.
 - **Flush forward shoulder.** The roof follows the tower with 0.45 mm clearance per side and a lead slot. The arm emerges at its first joint. No pedestal, turntable or neck; the wheels give heading.
-- **Honest arm.** The SO-101 links, wrist and ElRobot parallel gripper at their real proportions, exposed. Nothing is replaced by a smooth tube for looks.
+- **Honest arm.** The real SO-101 links, wrist and gripper at their real proportions, exposed. Nothing is replaced by a smooth tube for looks.
 - **Enclosed wheels.** Each chalk side wall has one straight horizontal lower edge across the hub, 19.87 mm above ground. The lower tyre shows beneath it. There is no wheel arch, dropped skirt, hubcap or visible axle fastener.
 - **Level camera face.** One dark window centred on the forward-facing Gemini above the board stack. No decorative glazing or expression.
 - **Clean roof.** No button or vents on the roof. A round ON/OFF rocker sits above the removable rear cover. Cooling needs testing.

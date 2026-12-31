@@ -248,7 +248,9 @@ The guide checks that the middle board stayed connected and the returning adapte
 
 1. Place the robot on a firm, level surface. The wheels can rest on it. Block both wheels so the base can’t roll.
 2. Use a stable stack of wide, flat books under the forearm to support the L shape shown in Studio. Keep the books clear of the wrist, camera, wires and fingers. Don’t force a joint or try to hold the arm by hand. If the support is unstable, pause.
-3. Step back and compare from the side. Look for an upright upper arm, a roughly square elbow, the wrist straight ahead and open fingers one above the other. Tell chat if the shape matches. You don’t need a ruler or a printed stand for this visual check.
+3. Step back and compare from the side. Look for an upright upper arm, a roughly square elbow and a straight wrist. In this view the SO-101’s hinged upper jaw is open above the fixed lower finger. Tell chat if the shape matches. You don’t need a ruler or a printed stand for this visual check.
+
+**Gripper changes:** a saved arm reference must identify this SO-101 hinged hand. Earlier or unidentified arm references require a fresh comparison and stand review; matching USB controllers alone do not qualify the arm. Recheck ID 4 indexing, ID 5 direction, the nonlinear angle-to-gap mapping and wrist camera pose. The measured encoder span is not a jaw gap or a safe motion limit.
 
 **One recording, five joints.** The picture is for comparison. The actual recording needs five readings from the stationary, supported L position. In the same session the Pi then tracks the lowest and highest readings for the shoulder, elbow, wrist bend, wrist turn and fingers, in any order. The fingers may start fully open, so the starting position and the calculated middle are shown separately. The readings can’t tell whether you reached the real limits or whether it’s safe to move.
 

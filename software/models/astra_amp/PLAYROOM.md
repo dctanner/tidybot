@@ -49,7 +49,7 @@ Each `go` starts a **new** MuJoCo world at the same marked reference pose. Choos
 
 ## Historical verification on the development desktop
 
-These scores predate ElRobot and the changed axle and arm datums. Survey a new map and repeat the checks before evaluating this revision.
+These scores predate the current axle and arm datums and stowed pose. Survey a new map and repeat the checks before evaluating this revision.
 
 ```sh
 .venv/bin/python tools/check_navigation.py --prefix my-check --jobs 4

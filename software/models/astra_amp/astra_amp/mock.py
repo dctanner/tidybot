@@ -2,22 +2,22 @@
 
 HOVER = """
 o=scene.object(target_id)
-x=o['low'][0]+.015
+x=o['low'][0]-.005
 z=o['high'][2]
 y=(o['low'][1]+o['high'][1])/2
 pose=robot.ik(x,z+.035,np.pi/2,0)
 if not pose.feasible or abs(y)>.005:
     plan.finish('unreachable_from_here')
 else:
-    notebook.update(x=min(x,.198),z=z)
+    notebook.update(x=min(x,.198-.015),z=z)
     plan.waypoint(pose.q,1.)
     plan.reobserve('wrist')
 """
 GRASP = """
-x=scene.object(target_id)['low'][0]+.015
+x=scene.object(target_id)['low'][0]-.005
 z=notebook['z']
 plan.waypoint(robot.ik(x,z/2+.003,np.pi/2,0).q,1.)
-plan.aperture(.020)
+plan.aperture(.012)
 plan.waypoint(robot.ik(notebook['x'],z+.036,np.pi/2,0).q,1.)
 plan.reobserve('wrist')
 """
@@ -29,11 +29,11 @@ else:
     plan.finish('no_grip')
 """
 DEPOSIT = """
-x=.131
+x=.131-.015
 plan.waypoint(robot.ik(x,.066,np.pi/2,0).q,1.2)
 plan.waypoint(robot.ik(x,.016,np.pi/2,0).q,1.)
 plan.aperture(.05)
-plan.waypoint(robot.ik(x,.065,np.pi/2,0).q,1.)
+plan.waypoint(robot.ik(x-.005,.065,np.pi/2,0).q,1.)
 plan.reobserve('front')
 """
 
@@ -67,7 +67,7 @@ class Mock:
 
 RETAIN = """
 o=scene.object(target_id)
-x=o['low'][0]+.015
+x=o['low'][0]-.0035
 h=o['high'][2]
 for z,t in [(.037,.65),(max(.0148,h/2+.0039),.7)]:
     plan.waypoint(robot.ik(x,z,np.pi/2,0).q,t)
@@ -77,10 +77,10 @@ plan.reobserve('wrist')
 """
 
 TRAY = """
-x=scene.dock()[0]
+x=scene.dock()[0]-.015
 plan.waypoint(robot.ik(x,.064,np.pi/2,0).q,1.2)
 plan.waypoint(robot.ik(x,.0198,np.pi/2,0).q,1.)
 plan.aperture(.043)
-plan.waypoint(robot.ik(x,.065,np.pi/2,0).q,1.)
+plan.waypoint(robot.ik(x-.003,.065,np.pi/2,0).q,1.)
 plan.reobserve('front')
 """

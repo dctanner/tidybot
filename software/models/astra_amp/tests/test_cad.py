@@ -27,33 +27,29 @@ def test_import_matches_original_export(profile):
         assert [sim.m.joint(i).name for i in range(int(sim.mobile), 5 + int(sim.mobile))] == list(
             model.NAMES
         )
-        for name in (*model.PAD_NAMES, "jaw_a_link", "jaw_b_link"):
+        for name in ("fixed_pad", "moving_pad", "fixed_link", "moving_link"):
             geom = sim.m.geom(name)
             assert geom.type[0] == mj.mjtGeom.mjGEOM_MESH and geom.contype[0]
-            assert sim.m.mesh_vertnum[geom.dataid[0]] >= 4
+            assert sim.m.mesh_vertnum[geom.dataid[0]] > 50
         for q in (
             model.HOME,
             (-0.4, 1.3, -1.2, -0.5, 1),
             (0.2, 0.7, -0.8, 0.3, 0.4),
             (0.3, 0.15, 1.1, 1.4, k.SEAT),
         ):
-            ref.qpos[7:14] = k.arm_positions(q)
-            sim.d.qpos[sim.arm.start : sim.arm.start + 7] = k.arm_positions(q)
+            ref.qpos[7:12] = q
+            sim.d.qpos[sim.arm] = q
             if sim.mobile:
                 sim.d.qpos[:7] = (0, 0, 0, 1, 0, 0, 0)
             for model_, data in ((native, ref), (sim.m, sim.d)):
                 mj.mj_forward(model_, data)
-            for name in (*model.NAMES, "jaw_a_slide", "jaw_b_slide"):
+            for name in model.NAMES:
                 for field in ("xanchor", "xaxis"):
                     np.testing.assert_allclose(
                         getattr(ref.joint(name), field),
                         getattr(sim.d.joint(name), field),
                         atol=1e-8,
                     )
-            jaws = k.jaws(q)
-            for jaw in model.JAWS:
-                direction = np.subtract(jaws[jaw][:3], jaws["center"]) / (jaws["width"] / 2)
-                np.testing.assert_allclose(sim.d.joint(jaw + "_slide").xaxis, direction, atol=3e-5)
             # MuJoCo recenters meshes around their inertia frames. Compare
             # actual world vertices, not those compiler-dependent frame origins.
             for name in cad.MASSES:
@@ -74,42 +70,63 @@ def test_import_matches_original_export(profile):
             )
 
 
+def test_wrist_matches_zero_pose_hardware_frames():
+    frames = json.loads((cad.export_dir().parents[1] / "frames.json").read_text())
+    hand = np.array(frames["robot_from_arm_base"])
+    for joint in ("shoulder_pan", *model.NAMES[:4]):
+        hand = hand @ frames["joints"][joint]["origin"]
+    board = hand @ frames["gripper_from_wrist_camera"]
+    basis = cad.matrix(cad.ROTATION)
+    for geometry in ("proxy", "cad"):
+        _, m = cad.build("fixed", geometry=geometry)
+        d = mj.MjData(m)
+        mj.mj_forward(m, d)
+        camera = d.cam("wrist")
+        np.testing.assert_allclose(camera.xpos, cad.ORIGIN + basis @ board[:3, 3] / 1000, atol=2e-6)
+        # Camera image axes are right, down, forward; MuJoCo looks along -Z.
+        np.testing.assert_allclose(
+            camera.xmat.reshape(3, 3) @ np.diag([1, -1, -1]), basis @ board[:3, :3], atol=2e-5
+        )
+
+
 def test_tip_envelope_and_aperture():
     with Sim(geometry="cad") as sim:
-        for angle in (0.0, k.SEAT, 0.35, k.angle(0.054)):
-            sim.d.qpos[:7] = k.arm_positions((0, 0, 0, 0, angle))
+        for angle in (0.1, k.SEAT, 0.35, 0.57):
+            sim.d.qpos[:5] = (0, 0, 0, 0, angle)
             mj.mj_forward(sim.m, sim.d)
             tips = []
-            for name in ("jaw_a_rim_left", "jaw_b_rim_left", "jaw_a_pad", "jaw_b_pad"):
+            for name in ("fixed_pad", "moving_pad"):
                 geom = sim.d.geom(name)
                 mesh = sim.m.geom(name).dataid[0]
                 start = sim.m.mesh_vertadr[mesh]
                 vertices = sim.m.mesh_vert[start : start + sim.m.mesh_vertnum[mesh]]
                 world = vertices @ geom.xmat.reshape(3, 3).T + geom.xpos
                 tips.append(world - sim.d.body("wrist").xpos)
-            for tip in tips:
-                assert tip[:, 0].max() == pytest.approx(0.16455, abs=1e-5)
-            for a, b, recess in ((0, 1, 0), (2, 3, 0.0015)):
-                assert tips[a][:, 2].max() == pytest.approx(-k.width(angle) / 2 - recess, abs=1e-5)
-                assert tips[b][:, 2].min() == pytest.approx(k.width(angle) / 2 + recess, abs=1e-5)
+            assert 0.165 < tips[0][:, 0].max() < 0.166
+            # Approximation error between the pure program API and the closest
+            # distal surfaces (the CAD finger is curved and the pivot is skew).
+            gap = tips[1][:, 2].min() - tips[0][:, 2].max()
+            assert abs(gap - k.width(angle)) < 0.005
 
 
 @pytest.mark.parametrize("geometry", ["proxy", "cad"])
-def test_guide_contact_cannot_count_as_pad_contact(geometry):
+def test_link_contact_cannot_count_as_pad_contact(geometry):
     with Sim(geometry=geometry) as sim:
         a = sim.observe()
         o = a.objects[0]
         tall = replace(o, high=(*o.high[:2], 0.052))
         check = preview(replace(a, objects=(tall,)), held=False)
-        q = k.ik(o.low[0] + 0.015, 0.017, math.pi / 2, 0).q
+        q = k.ik(o.low[0] - 0.005, 0.017, math.pi / 2, 0).q
         with pytest.raises(ValueError, match="jaw_link_clearance"):
-            check((*q, k.angle(0.020)), False, closing=True)
+            check((*q, k.angle(0.037)), False, closing=True)
 
 
-@pytest.mark.parametrize("seed", [6, 8])
-def test_cad_floor_and_off_center_closure_rejected_before_motion(seed):
+@pytest.mark.parametrize(("seed", "clearance"), [(6, 0.005), (8, 0.006)])
+def test_cad_link_contact_rejected_before_motion(seed, clearance):
+    # Reproduce the two low closures from the frozen live campaign without
+    # replaying generated code. Test the entire joint sweep, not just IK.
     with Sim(seed=seed, geometry="cad") as sim:
-        x = sim.observe().objects[0].low[0] + 0.015
+        x = sim.observe().objects[0].low[0] - clearance
 
         def wp(height, duration):
             return ("arm", k.ik(x, height, math.pi / 2, 0).q, duration)
@@ -129,7 +146,9 @@ def test_cad_floor_and_off_center_closure_rejected_before_motion(seed):
 
         before = sim.d.ctrl.copy()
         with pytest.raises(ValueError, match="floor_or_unknown"):
-            validate(proposal(0.012), binding, a, sim.observe(), before, 1e10)
+            validate(proposal(0.0125), binding, a, sim.observe(), before, 1e10)
+        with pytest.raises(ValueError, match="jaw_link_clearance"):
+            validate(proposal(0.016), binding, a, sim.observe(), before, 1e10)
         with pytest.raises(ValueError, match="off_center"):
             validate(proposal(0.023), binding, a, sim.observe(), before, 1e10)
         assert not sim.path
@@ -159,13 +178,13 @@ def test_delayed_held_view_checks_both_payload_and_surroundings():
     from tools.hold_control import move, pose
 
     with Sim(seed=1, geometry="cad") as sim:
-        initial = pose(sim.grader.start[0], 0.017)
-        sim.d.qpos[:7] = k.arm_positions((*initial, k.SEAT))
+        initial = pose(sim.grader.start[0] - 0.015, 0.017)
+        sim.d.qpos[sim.arm] = [*initial, k.SEAT]
         sim.d.ctrl[:5] = [*initial, k.angle(0.022)]
         mj.mj_forward(sim.m, sim.d)
         move(sim, initial, 20)
         move(sim, pose(0.165, 0.061), 60)
-        move(sim, pose(0.131, 0.052), 75)
+        move(sim, pose(0.116, 0.052), 75)
         for _ in range(25):
             sim.tick()
         a = sim.observe()

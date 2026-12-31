@@ -9,16 +9,13 @@ import numpy as np
 
 from . import cad, docking, model, perception
 from .contracts import (
-    CAD_CALIBRATION,
-    CALIBRATION,
-    FULL_CALIBRATION,
+    CALIBRATION_BY_GEOMETRY,
     VIEWS,
     ExecutionResult,
     Snapshot,
     Stream,
 )
 from .grade import Grader, fixture
-from .kinematics import arm_positions
 from .shapes import lane
 
 DT = 0.02
@@ -36,17 +33,14 @@ class Sim:
         self.mobile = profile == "mobile"
         self.episode = uuid.uuid4().hex
         self.geometry = geometry
-        self.calibration = CAD_CALIBRATION if geometry == "cad" else CALIBRATION
-        if geometry == "full":
-            self.calibration = FULL_CALIBRATION
         self.description, self.m = cad.build(
             profile, fixture(seed, scenario, self.mobile), (1.4, 1.1, 1.6)[seed % 3], geometry
         )
+        self.calibration = CALIBRATION_BY_GEOMETRY[geometry]
         self.d = mj.MjData(self.m)
         self.arm = slice(7, 12) if self.mobile else slice(0, 5)
         self.dof = slice(6, 11) if self.mobile else slice(0, 5)
-        start = self.arm.start
-        self.d.qpos[start : start + 7] = arm_positions(model.HOME)
+        self.d.qpos[self.arm] = model.HOME
         if self.mobile:
             self.wheels = [self.m.joint(name).qposadr[0] for name in ("left", "right")]
             self.wheel_dofs = [self.m.joint(name).dofadr[0] for name in ("left", "right")]

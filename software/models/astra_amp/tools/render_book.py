@@ -28,7 +28,7 @@ original = link_poses(
     {"frames": frames}, json.loads((assembly / "receipt.json").read_text())["pose"]
 )
 reference = link_poses(
-    {"frames": frames}, {"shoulder_lift": -0.18, "elbow_flex": 0.18, "gripper": 1.75}
+    {"frames": frames}, {"shoulder_lift": -0.18, "elbow_flex": 0.18, "gripper": 0.57}
 )
 
 

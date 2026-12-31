@@ -36,15 +36,15 @@ def control(geometry, seed):
     with Sim(seed=seed, geometry=geometry) as sim:
         # Initialize only the joints before the control. The cube has already
         # settled on the floor. Never write its pose, forces or velocity.
-        x = sim.grader.start[0]
+        x = sim.grader.start[0] - 0.015
         initial = pose(x, 0.017)
-        sim.d.qpos[:7] = k.arm_positions((*initial, k.SEAT))
+        sim.d.qpos[sim.arm] = [*initial, k.SEAT]
         sim.d.ctrl[:5] = [*initial, k.angle(0.022)]
         mj.mj_forward(sim.m, sim.d)
         move(sim, initial, 20)
         seated = sim.grader.both
         move(sim, pose(x, 0.061), 60)
-        move(sim, pose(ZONE[0], 0.052), 75)
+        move(sim, pose(ZONE[0] - 0.015, 0.052), 75)
         for _ in range(25):
             sim.tick()
         at_start = sim.d.body("item").xpos.copy()
@@ -63,7 +63,7 @@ def control(geometry, seed):
             "retained": good,
             "fault": sim.fault,
             "mass_g": 1000 * sim.m.body("item").mass[0],
-            "friction": sim.m.geom("jaw_a_pad").friction[0],
+            "friction": sim.m.geom("fixed_pad").friction[0],
             "slip_10s_mm": 1000 * (at_start[2] - ten[2]),
             "slip_20s_mm": 1000 * (at_start[2] - at_end[2]),
             "lateral_drift_mm": 1000 * (at_end[1] - at_start[1]),
