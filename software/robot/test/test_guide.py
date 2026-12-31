@@ -361,6 +361,22 @@ class FirstUse(unittest.TestCase):
         self.assertEqual(sample["calibration"], {"step": "error"})
         self.assertNotIn("a" * 64, json.dumps(sample))
 
+    def test_overlay_only_on_the_bound_preview_and_not_in_model_status(self):
+        with guide.edit() as state:
+            state.update(
+                todo=["front"],
+                run="active",
+                started=time.time(),
+                boot=motors.boot_id(),
+                work={"source": "camera1", "at": time.time(), "dots": [[1, 84, 64]]},
+            )
+        for source in ("camera1", "camera2"):
+            frame = {"front": "private", "timestamp": time.time(), "source": source}
+            with patch("read_status.preview", side_effect=[frame, {}]):
+                data = status(self.root / "robot.json", self.root)
+            self.assertNotIn("dots", data["calibration"])
+            self.assertEqual("preview_dots" in data, source == "camera1")
+
     def test_no_launch_when_locked_and_no_images_in_summary(self):
         with (
             patch.object(
@@ -408,7 +424,7 @@ class FirstUse(unittest.TestCase):
     importlib.util.find_spec("cv2"), "run with camera environment for real lens test"
 )
 class LensTest(unittest.TestCase):
-    def test_worker_persists_corners_only_and_pauses_on_lost_stream(self):
+    def test_worker_pauses_on_lost_stream_without_counting_old_frames(self):
         with (
             tempfile.TemporaryDirectory() as tmp,
             patch.object(guide, "FILE", Path(tmp) / "record.json"),
@@ -420,7 +436,8 @@ class LensTest(unittest.TestCase):
                 patch("subprocess.run"),
             ):
                 guide.command("scan", None)
-            frames = [dict(frame, timestamp=i) for i in (1, 1, 2)] + [{}]
+            now = time.time()
+            frames = [dict(frame, timestamp=now + i) for i in (-1, 0, 0, 0.1)] + [{}]
             with (
                 patch.object(guide, "preview", side_effect=frames),
                 patch.object(
@@ -432,83 +449,211 @@ class LensTest(unittest.TestCase):
                         "wheel_permit": False,
                     },
                 ),
-                patch.object(
-                    lens, "detect", return_value={"box": [[10, 10]] * 4}
-                ) as detect,
+                patch.object(lens, "detect", return_value=self.projected()) as detect,
                 patch("time.sleep"),
             ):
                 lens.main(guide.load()["run"])
             self.assertEqual(detect.call_count, 2)
-            self.assertEqual(guide.report({})["count"], 1)
+            self.assertEqual(guide.report({})["count"], 0)
             self.assertEqual(guide.report({})["step"], "paper")
             self.assertNotIn("private photo", guide.FILE.read_text())
 
-    def test_project_printed_pattern_into_preview_jpegs(self):
+    def projected(self, distance=0.54, f=420, yaw=0, height=0.075, fold=90):
+        """Render the two pages from the PDF ink, independently of the fit."""
         import cv2
         import numpy as np
         from astra_amp import target, watch
 
-        board = np.full((1440, 1900), 255, np.uint8)
-        for (x, y), w, h in target.ink("floor"):
-            board[
-                round(y * 10000) : round((y + h) * 10000),
-                round(x * 10000) : round((x + w) * 10000),
-            ] = 0
-        K = np.array([[510.0, 0, 320], [0, 510, 240], [0, 0, 1]])
+        c, s = np.cos(yaw), np.sin(yaw)
+        angle = np.deg2rad(fold / 2)
+        image = np.full((2400, 3200), 190, np.uint8)
+        for face in target.FACES:
 
-        def shot(x, y, tilt, turn, z):
-            R = cv2.Rodrigues(np.array([tilt, turn, 0.0], float))[0]
-            H = K @ np.column_stack(
-                (R[:, :2] * 0.0001, [x, y, z] - R @ [0.095, 0.072, 0])
+            def quad(x, y, w, h, color, face=face):
+                u, v = np.array([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]).T
+                side = 1 if face == "floor" else -1
+                width = v if side == 1 else 0.144 - v
+                forward = distance - width * np.cos(angle)
+                lateral = side * width * np.sin(angle)
+                depth = forward * c + lateral * s
+                uv = np.column_stack(
+                    (
+                        320 + f * (forward * s - lateral * c) / depth,
+                        240 + f * (u - 0.190 + height) / depth,
+                    )
+                )
+                cv2.fillConvexPoly(image, np.rint(uv * 5).astype("int32"), color)
+
+            quad(0, 0, 0.19, 0.144, 255)
+            for (x, y), w, h in target.ink(face):
+                quad(x, y, w, h, 0)
+        return lens.detect(
+            watch.image(cv2.resize(image, (640, 480), interpolation=cv2.INTER_AREA))
+        )
+
+    def test_printed_book_burst_and_held_out_codes(self):
+        import fixed_book as book
+
+        sample = self.projected()
+        result = book.solve([sample] * 4, "front")
+        self.assertAlmostEqual(result["K"][0][0], 420, delta=16)
+        self.assertAlmostEqual(
+            result["book_from_camera"]["position_m"][0], -0.54, delta=0.02
+        )
+        self.assertGreaterEqual(result["withheld"], 4)
+        self.assertLess(result["check_px"], 2.5)
+        self.assertNotIn("samples", result)
+        for bad in (
+            {k: v for k, v in sample.items() if k < 100},
+            self.projected(0.345),
+            {k: v + [12, 0] for k, v in sample.items()},
+        ):
+            with self.assertRaises(ValueError):
+                book.solve([sample] * 3 + [bad], "front")
+        with self.assertRaises(ValueError):
+            book.solve([self.projected(0.345)] * 4, "front")
+        corrupt = dict(sample)
+        for k in sorted(sample)[1::4]:
+            corrupt[k] = sample[k] + [12, 0]
+        with self.assertRaises(ValueError):
+            book.solve([corrupt] * 4, "front")
+
+    def test_pair_autoscan_and_recheck_without_saving_photos(self):
+        sample = self.projected()
+        state = guide.empty()
+        state.update(
+            todo=["front", "wrist"],
+            work={"samples": [{"box": []}]},
+            hint="old flat scan",
+        )
+        sources = {p: p for p in ("front", "wrist")}
+        with (
+            patch.object(guide, "preview", side_effect=lambda part: {"source": part}),
+            patch.object(motors, "report", return_value={"step": "paired"}),
+        ):
+            before = guide.describe(state, sources)
+            self.assertEqual(before["count"], 0)
+            self.assertIn("600 mm", before["prompt"])
+            self.assertTrue(before["book_pair"])
+            guide.update(state, "scan_pair")
+            token = state["run"]
+            for part in ["front", "wrist"]:
+                self.assertEqual(state["todo"][0], part)
+                self.assertEqual(state["run"], token)
+                frames = []
+                for i in range(guide.BURST):
+                    lens.observe(state, frames, sample, time.time())
+                self.assertEqual(state["saved"][part]["source"], part)
+            self.assertFalse(state["todo"])
+            self.assertNotIn("dots", json.dumps(state))
+            self.assertEqual(
+                guide.describe(state, sources)["parts"]["front"], "aligned"
             )
-            img = cv2.warpPerspective(
-                board, H, (640, 480), flags=cv2.INTER_LINEAR, borderValue=180
-            )
-            return lens.detect(watch.image(cv2.GaussianBlur(img, (3, 3), 0.65)))
+            guide.update(state, "check", "front")
+            guide.update(state, "scan")
+            frames = []
+            for i in range(guide.BURST):
+                lens.observe(state, frames, sample, time.time())
+            self.assertFalse(state["saved"]["front"]["suspect"])
+            self.assertFalse(state["todo"])
+
+    def test_pair_needs_both_sources_and_explicit_request(self):
+        state = guide.empty()
+        state["todo"] = ["front", "wrist"]
+        with patch.object(
+            guide,
+            "preview",
+            side_effect=lambda part: {"source": "a"} if part == "front" else {},
+        ):
+            with self.assertRaises(ValueError):
+                guide.update(state, "scan_pair")
+            guide.update(state, "scan")
+        self.assertNotIn("next_source", state["work"])
+        sample = self.projected()
+        frames = []
+        for i in range(guide.BURST):
+            lens.observe(state, frames, sample, time.time())
+        self.assertEqual(state["todo"], ["wrist"])
+        self.assertIsNone(state["run"])
+
+    def test_wrist_retry_uses_second_book_position_after_insufficient_visibility(self):
+        import numpy as np
 
         state = guide.empty()
-        state.update(todo=["front"], work={"source": "test", "samples": []})
-        for i, (x, y, a, b, z) in enumerate(
-            [
-                (0, 0, 0, 0, 0.31),
-                (-0.07, -0.05, 0, 0.4, 0.34),
-                (0.07, -0.05, 0, -0.4, 0.34),
-                (-0.07, 0.05, 0.4, 0, 0.34),
-                (0.07, 0.05, -0.4, 0, 0.34),
-                (0, 0, 0, 0.4, 0.24),
-                (0, -0.045, -0.4, 0, 0.28),
-                (0, 0.045, 0.4, 0, 0.28),
-                (0, 0, 0, -0.4, 0.41),
-                (-0.05, 0, 0, -0.4, 0.28),
-                (0.05, 0, 0, 0.4, 0.28),
-                (0, 0, -0.4, 0, 0.22),
-                (0, 0, 0.4, 0, 0.26),
-            ]
+        state.update(
+            todo=["wrist"],
+            work={"source": "hand"},
+            run="token",
+            started=time.time(),
+            boot=motors.boot_id(),
+        )
+        lens.observe(state, [], {}, time.time())
+        state["run"] = None
+        self.assertTrue(
+            guide.describe(state, {}, motors={"step": "paired"})["book_retry"]
+        )
+        # Nominal example only: hand camera 235 mm ahead, 66 mm to the right,
+        # 260 mm high, yaw 39 degrees. Opening now turned toward that camera.
+        x, y = 0.600 - 0.235, 0.150 + 0.066
+        sample = self.projected(
+            np.hypot(x, y), 450, np.deg2rad(39) - np.arctan2(y, x), 0.260 - 0.150
+        )
+        frames = []
+        for _ in range(guide.BURST):
+            lens.observe(state, frames, sample, time.time())
+        self.assertGreater(state["saved"]["wrist"]["tags"], 32)
+
+    def test_wrong_fold_bad_model_and_no_chat_overlay(self):
+        import fixed_book as book
+
+        for fold in (60, 120):
+            with self.assertRaises(ValueError):
+                book.solve([self.projected(fold=fold)] * 4, "front")
+        with self.assertRaises(ValueError):
+            book.solve([self.projected()] * 4, "front", {})
+        with patch.object(
+            robotctl,
+            "call",
+            return_value={
+                "version": 1,
+                "robot": "test",
+                "calibration": {"dots": [[1, 100, 99]], "seen": [0, 1]},
+            },
         ):
-            sample = shot(x, y, a, b, z)
-            lens.accept(state, sample, None)
-            self.assertEqual(len(state["work"]["samples"]), i)
-            lens.accept(state, sample, sample)
-            if i < 12:
-                lens.accept(state, sample, sample)
-                self.assertIn("Already seen", state["hint"])
-        self.assertFalse(state["todo"], state["hint"])
-        saved = state["saved"]["front"]
-        self.assertLess(saved["check_px"], 2.5)
-        self.assertAlmostEqual(saved["K"][0][0], 510, delta=12)
-        self.assertNotIn("samples", json.dumps(state))
-        for suspect in (True, False):
-            guide.update(state, "check", "front")
-            with patch.object(guide, "preview", return_value={"source": "test"}):
-                guide.update(state, "scan")
-            current = dict(sample)
-            if suspect:
-                noisy = np.asarray(current["uv"])
-                noisy[::4] += 12
-                current["uv"] = noisy.tolist()
-            lens.accept(state, current, current)
-            report = guide.describe(state, {"front": "test"})
+            self.assertEqual(robotctl.summary()["calibration"], {"seen": [0, 1]})
+
+    def test_last_frame_camera_swap_cannot_publish_over_a_saved_result(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(guide, "FILE", Path(tmp) / "record.json"),
+            patch("subprocess.run"),
+            patch("time.sleep"),
+        ):
+            with guide.edit() as state:
+                state["saved"]["front"] = {"source": "original", "at": 100}
+            guide.command("begin", "front")
+            with patch.object(guide, "preview", return_value={"source": "original"}):
+                guide.command("scan", None)
+            started = guide.load()["started"]
+            frames = [
+                {"source": "original", "front": "private", "timestamp": started + i}
+                for i in range(1, 5)
+            ] + [{"source": "other"}]
+            with (
+                patch.object(guide, "preview", side_effect=frames),
+                patch.object(
+                    robotctl,
+                    "summary",
+                    return_value={
+                        "previews": ["front"],
+                        "busy": False,
+                        "wheel_permit": False,
+                    },
+                ),
+                patch.object(lens, "detect", return_value=self.projected()),
+            ):
+                lens.main(guide.load()["run"])
             self.assertEqual(
-                report["parts"]["front"], "recheck" if suspect else "fitted"
+                guide.load()["saved"]["front"], {"source": "original", "at": 100}
             )
-            self.assertEqual(report["step"], "idle")
+            self.assertIsNone(guide.load()["run"])

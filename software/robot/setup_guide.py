@@ -19,7 +19,7 @@ FILE = telemetry.STATE_DIR / "first-use.json"
 RUNTIME = Path("/run/user") / str(os.getuid())
 PARTS = ("cables", "arm", "front", "wrist")
 ARM_REFERENCE = "side_L_v1"
-VIEWS = 13  # 12 for fitting, one independent check
+BURST = 4  # Fresh frames at one fixed placement. Last frame is for validation.
 
 
 def preview(view, runtime=RUNTIME):
@@ -125,8 +125,9 @@ def step(state, motors=None):
     return (
         "scanning"
         if state.get("run")
+        and "samples" not in state["work"]
         and state.get("boot") == motor_setup.boot_id()
-        and 0 <= now - state["started"] < 180
+        and 0 <= now - state["started"] < 20
         else "paper"
     )
 
@@ -164,10 +165,11 @@ PROMPTS = {
         "Does your arm already look like the drawing?"
     ),
     "paper": (
-        "Print page 1 (FLOOR) on A4 at actual size. Check the 100 mm line and keep the sheet flat. "
-        "Stay outside the robot’s reach. If you’d need to reach in, pause. Ready to scan from there?"
+        "Use Studio’s one-sheet A4 target. Check the bar is 99.5–100.5 mm, trim the bottom and fold it like an open book at 90°, "
+        "1 on the left and 2 on the right as the robot sees them. Centre the spine 600 mm ahead of the shoulder pivot. "
+        "Keep clear of the robot’s reach."
     ),
-    "scanning": "Stay outside the robot’s reach. Move only the paper. Follow the outline and hold still for a second at each stop. Keep all the squares visible.",
+    "scanning": "Leave the book still. I’ll find the codes on both sides and check the alignment automatically.",
 }
 
 
@@ -205,7 +207,7 @@ def describe(state, sources, motors=None):
         elif sources[part] != saved[part]["source"]:
             parts[part] = "changed"
         else:
-            parts[part] = "fitted"
+            parts[part] = "aligned" if "book_from_camera" in saved[part] else "fitted"
     current = step(state, motors)
     prompt = PROMPTS.get(current, "")
     if (
@@ -224,6 +226,16 @@ def describe(state, sources, motors=None):
         prompt = "One USB adapter left. Was it only the lower arm board’s USB cable you removed? Leave it out until asked."
     if current == "usb_restore" and motors["connected"] == 2:
         prompt = "Both original adapters detected. Did you reconnect the same arm USB lead in its original socket?"
+    pair = todo[:2] == ["front", "wrist"] and not state.get("checking")
+    if current == "paper":
+        if todo[0] == "wrist" and work.get("placement_retry"):
+            prompt = (
+                "For the hand camera only: keep the spine 600 mm forward, shift it 150 mm to the robot’s left "
+                "and raise the book 150 mm on a stable support. Face the opening toward the hand camera. "
+                "If you can’t stay clear, pause. Ready to retry?"
+            )
+        else:
+            prompt += " Ready to check both cameras?" if pair else " Ready to scan?"
     # Derive the final two stages from live prerequisites and persisted stand
     # evidence. Old first-use queues also flow into them without a migration.
     needs = [
@@ -253,9 +265,22 @@ def describe(state, sources, motors=None):
         and motors["connected"] == 1,
         "step": current,
         "prompt": prompt,
-        "count": len(work.get("samples", [])),
-        "total": 1 if state.get("checking") else VIEWS,
-        "hint": state.get("hint", "")
+        "count": work.get("stable", 0) if current == "scanning" else 0,
+        "total": BURST,
+        "book_pair": pair,
+        "book_retry": current == "paper"
+        and part == "wrist"
+        and bool(work.get("placement_retry")),
+        "seen": work.get("seen", [0, 0]) if current == "scanning" else [0, 0],
+        "dots": work.get("dots", [])
+        if current == "scanning"
+        and sources.get(part)
+        and sources.get(part) == work.get("source")
+        and 0 <= time.time() - work.get("at", 0) < 1.25
+        else [],
+        "hint": "Use the new folded sheet. Your earlier flat view won’t count toward this check."
+        if current == "paper" and work.get("samples")
+        else state.get("hint", "")
         if current not in ("safety", "pose", "paused")
         else "",
         "needs": needs,
@@ -397,7 +422,7 @@ def update(state, action, arg=None):
         # One user observation, not an encoder reading or a motion permit.
         # Existing mm records remain valid until an explicit replacement.
         finish(state, reference=ARM_REFERENCE, method="visual")
-    elif action == "scan" and current == "paper":
+    elif action in ("scan", "scan_pair") and current == "paper":
         part = state["todo"][0]
         source = preview(part).get("source")
         if not source:
@@ -406,13 +431,24 @@ def update(state, action, arg=None):
             )
         if state.get("checking") and source != state["saved"][part]["source"]:
             raise ValueError("Different camera. Redo this lens instead of checking it.")
-        if state["work"].get("source") != source:
-            state["work"] = {"source": source, "samples": []}
+        work = {
+            "source": source,
+            "placement_retry": state["work"].get("placement_retry", False),
+        }
+        if action == "scan_pair":
+            if state["todo"][:2] != ["front", "wrist"] or state.get("checking"):
+                raise ValueError("Both camera steps must be pending.")
+            work["next_source"] = preview("wrist").get("source")
+            if not work["next_source"]:
+                raise ValueError(
+                    "Hand camera offline. You can scan just the front first."
+                )
+        state["work"] = work
         state.update(
             run=secrets.token_hex(12),
             boot=motor_setup.boot_id(),
             started=time.time(),
-            hint="Hold the sheet still.",
+            hint="Looking for codes on both pages…",
         )
     else:
         raise ValueError("Check status first. Current step: " + current)
@@ -426,7 +462,7 @@ def command(action, arg):
             )
         update(state, action, arg)
         run = state.get("run")
-    if action == "scan":
+    if action in ("scan", "scan_pair"):
         # Independent of SSH turn lifetime. A pause or new guide revokes this run.
         try:
             subprocess.run(
@@ -436,7 +472,7 @@ def command(action, arg):
                     "--collect",
                     "--quiet",
                     "-p",
-                    "RuntimeMaxSec=190",
+                    "RuntimeMaxSec=55",
                     "-p",
                     "NoNewPrivileges=yes",
                     "-E",

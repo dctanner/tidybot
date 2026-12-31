@@ -266,7 +266,7 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 											alt={channel}
 											src={`data:image/${image.startsWith("iVBOR") ? "png" : "jpeg"};base64,${image}`}
 										/>
-										{scanning && guide.part === view && <Aim count={guide.count} />}
+										{scanning && guide.part === view && <Aim dots={guide.dots} />}
 									</div>
 								) : (
 									<div className={css.blank}>

@@ -13,7 +13,9 @@ it("keeps robot commands and approval tickets out of the physical console", asyn
 	const srv = createServer((s) =>
 		s.once("data", (bytes) => {
 			assert.equal(JSON.parse(String(bytes)).op, "status");
-			s.end('{"version":1,"robot":"stand","stand":{"ticket":"private"},"approval":"token"}\n');
+			s.end(
+				'{"version":1,"robot":"stand","stand":{"ticket":"private"},"approval":"token","calibration":{"step":"scanning"},"preview_dots":[[1,84,64]]}\n',
+			);
 		}),
 	);
 	try {
@@ -22,6 +24,7 @@ it("keeps robot commands and approval tickets out of the physical console", asyn
 		await once(srv, "listening");
 		assert.deepEqual(JSON.parse(await call("status", { op: "confirm" }, path)), {
 			robot: "stand",
+			calibration: { step: "scanning", dots: [[1, 84, 64]] },
 			networkLocked: true,
 		});
 		for (const op of ["plan", "confirm", "inspect", "stop"]) {

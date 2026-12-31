@@ -142,3 +142,37 @@ def test_coach_is_metadata_only_and_cannot_command(monkeypatch, observations):
     with pytest.raises(ValueError, match="invalid response"):
         calibrate.Coach(True)(observations[0])
     assert len(calls) == 1
+
+
+def test_folded_preview_sheet_has_all_codes_and_correct_spine(tmp_path):
+    pdf = target.print_book(tmp_path / "book.pdf")
+    assert (
+        pdf.read_bytes()
+        == (Path(__file__).resolve().parents[1] / "calibration/TidyBot-book-A4.pdf").read_bytes()
+    )
+    if not shutil.which("pdftoppm"):
+        pytest.skip("requires poppler for PDF proof")
+    for measured in (100, 95.20):
+        target.print_book(pdf, measured_mm=measured)
+        subprocess.run(
+            ["pdftoppm", "-r", "254", "-gray", str(pdf), str(tmp_path / "book")], check=True
+        )
+        image = cv2.imread(str(tmp_path / "book-1.pgm"), 0)
+        if measured != 100:
+            image = cv2.resize(image, None, fx=measured / 100, fy=measured / 100)
+        d = target.detect(image)
+        assert sorted(d.ids) == [m for face in target.FACES for m in target.marker_ids(face)]
+        origin = np.array(image.shape[::-1]) / 2
+        for marker, uv in zip(d.ids, d.uv.reshape(-1, 4, 2), strict=True):
+            face, center = target.layout(marker)
+            u, v = (center + target.SIZE / 2 * np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]])).T
+            expected = (
+                np.column_stack(
+                    ((0 if face == "floor" else target.HEIGHT) - v, u - target.WIDTH / 2)
+                )
+                * 1000
+            )
+            np.testing.assert_allclose((uv + 0.5 - origin) / 10, expected, atol=0.3)
+        ruler = image[int(origin[1] + 895), : int(origin[0] - 300)]
+        ticks = np.where(ruler < 128)[0]
+        assert abs((ticks[-1] - ticks[0]) / 10 - 100) < 0.35

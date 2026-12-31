@@ -26,11 +26,15 @@ def summary():
     if data.get("version") != 1 or not data.get("robot"):
         raise ValueError("No robot acknowledgement")
     host = data.get("host", {})
+    # Only Studio uses live overlay points; keep them out of chat replies.
+    guide = data.get("calibration")
+    if guide:
+        guide.pop("dots", None)
     return {
         "robot": data["robot"],
         "state": data.get("state"),
         "age_s": data.get("age"),
-        "calibration": data.get("calibration"),
+        "calibration": guide,
         "motors": data.get("motors"),
         "previews": [k for k in ("front", "wrist", "depth") if data.get(k)],
         "temperature_c": host.get("temperature"),
@@ -75,6 +79,7 @@ def main():
             "pause",
             "resume",
             "scan",
+            "scan_pair",
             "match",
         ),
     )

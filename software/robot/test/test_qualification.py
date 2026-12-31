@@ -1,6 +1,7 @@
 """Exercise the same stand/monitor handshake using temporary records, never devices."""
 
 import json
+import os
 import tempfile
 import time
 import unittest
@@ -54,6 +55,13 @@ class QualificationTests(unittest.TestCase):
 
     def fake_read(self, state, target):
         self.assertEqual(self.stage(), "sampling")
+        if target == "ranges":
+            return {
+                "center": [2000] * 5,
+                "low": [1500] * 5,
+                "high": [2500] * 5,
+                "samples": 60,
+            }
         if target == "arm":
             return {"ticks": [2048] * 5}
         return {
@@ -79,13 +87,15 @@ class QualificationTests(unittest.TestCase):
         ):
             feedback.sign_off(state, stage)
 
-    def take(self, target, confirmation="ISOLATED"):
+    def take(self, target, confirmation="ISOLATED", endpoints="RANGES MATCH"):
         with (
             motors.locked() as state,
             patch(
-                "builtins.input", side_effect=["READ " + target.upper(), confirmation]
+                "builtins.input",
+                side_effect=["READ " + target.upper(), confirmation, endpoints],
             ),
             patch("builtins.print"),
+            patch.object(motors, "power_clear", return_value=True),
         ):
             feedback.sample(state, target)
 
@@ -126,6 +136,36 @@ class QualificationTests(unittest.TestCase):
         state["checks"]["arm"]["ticks"][0] += 1
         motors.save(state)
         self.assertEqual(self.stage(), "hold")
+
+    def test_only_joint_names_visible_during_capture(self):
+        self.sign("electrical")
+        self.take("arm")
+        with motors.locked() as state:
+            motors.record(
+                state,
+                "ranges",
+                "sampling",
+                pid=os.getpid(),
+                boot=motors.boot_id(),
+                observed=["wrist_roll", "unexpected"],
+                low=[1327] * 5,
+            )
+            public = self.status()["calibration"]["stand"]
+            self.assertEqual(public["stage"], "sampling")
+            self.assertEqual(public["ranges"], ["wrist_roll"])
+            self.assertNotIn("1327", json.dumps(public))
+        self.assertEqual(self.stage(), "hold")
+
+    def test_unconfirmed_ranges_block_wheels_and_review(self):
+        self.sign("electrical")
+        self.take("arm")
+        self.assertEqual(self.stage(), "ranges")
+        with self.assertRaises(ValueError):
+            self.take("left")
+        with self.assertRaises(ValueError):
+            self.take("ranges", endpoints="not sure")
+        self.assertEqual(self.stage(), "hold")
+        self.assertEqual(motors.load()["checks"]["ranges"]["result"], "incomplete")
 
     def test_visual_match_never_substitutes_for_servo_calibration_or_stand(self):
         self.sign("electrical")
@@ -187,12 +227,15 @@ class QualificationTests(unittest.TestCase):
     def test_power_loss_or_incomplete_sample_requires_investigation(self):
         self.sign("electrical")
         self.take("arm")
+        self.take("ranges")
         self.read.return_value = {"id": 1, "speed": 0}
         self.read.side_effect = None
         with self.assertRaises(ValueError):
             self.take("left")
         self.assertEqual(self.stage(), "hold")
-        self.assertEqual(self.status()["calibration"]["stand"]["verified"], ["arm"])
+        self.assertEqual(
+            self.status()["calibration"]["stand"]["verified"], ["arm", "ranges"]
+        )
         motors.record(motors.load(), "left", "sampling", boot="old", pid=1)
         self.assertEqual(self.stage(), "hold")
         with motors.locked(), self.assertRaises(ValueError):

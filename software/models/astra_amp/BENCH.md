@@ -4,7 +4,7 @@
 
 The current model uses the ElRobot parallel gripper. Do not reuse encoder references, wrist calibration, jaw measurements or old candidate profiles from the stock hinged hand. Calibrate the actual front camera; the simulator uses a virtual downward view rather than the level hardware mount.
 
-For the Raspberry Pi 5 installation and Roam console, use the [robot guide](../../robot/README.md) instead. This USB workflow does not start a Pi agent or grant motion permissions.
+For the Raspberry Pi 5 installation and Roam console, use the [robot guide](../../robot/README.md) instead. The Pi’s one-sheet `TidyBot-book-A4.pdf` target stands vertically for a local preview alignment only. Do not substitute it for this surveyed floor/upright fixture or its multi-view lens measurements. This USB workflow does not start a Pi agent or grant motion permissions.
 
 ## 1. Make the target
 

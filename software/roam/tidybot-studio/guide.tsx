@@ -47,15 +47,20 @@ export type Calibration = {
 		| "pending"
 		| "measured"
 		| "visual"
+		| "aligned"
 		| "fitted"
 	>;
 	part: Part | null;
 	stand?: {
-		stage: "electrical" | "arm" | "left" | "right" | "hold" | "sampling" | "review" | "reviewed";
-		verified: ("arm" | "left" | "right")[];
+		stage: "electrical" | "ranges" | "arm" | "left" | "right" | "hold" | "sampling" | "review" | "reviewed";
+		ranges?: string[];
+		verified: ("ranges" | "arm" | "left" | "right")[];
 		prompt: string;
 	} | null;
 	needs: Part[];
+	book_retry?: boolean;
+	seen?: number[];
+	dots?: number[][];
 	count: number;
 	total: number;
 	hint: string;
@@ -67,38 +72,100 @@ export function order(guide?: Calibration) {
 	return guide?.part === "wrist" ? (["wrist", "front"] as const) : (["front", "wrist"] as const);
 }
 
-const targets = [
-	[320, 240, 310, "Centre the pattern"],
-	[200, 158, 280, "Top left · tilt the left edge toward you"],
-	[440, 158, 280, "Top right · tilt the right edge toward you"],
-	[200, 322, 280, "Bottom left · tilt the bottom toward you"],
-	[440, 322, 280, "Bottom right · tilt the top toward you"],
-	[320, 240, 410, "Closer · tilt the left edge toward you"],
-	[320, 160, 340, "Higher · tilt the top toward you"],
-	[320, 320, 340, "Lower · tilt the bottom toward you"],
-	[320, 240, 240, "Further back · tilt the right edge toward you"],
-	[211, 240, 354, "Left · tilt the right edge toward you"],
-	[429, 240, 354, "Right · tilt the left edge toward you"],
-	[320, 240, 455, "Closer · tilt the top toward you"],
-	[320, 230, 360, "Final check · tilt the bottom toward you"],
-] as const;
-
-export function Aim({ count }: { count: number }) {
-	const [x, y, w] = targets[count] ?? targets[0];
+export function Aim({ dots = [] }: { dots?: number[][] }) {
 	return (
-		<svg className={css.aim} viewBox="0 0 640 480" role="img" aria-label="Suggested position for the printed pattern">
-			<rect
-				x={x - w / 2}
-				y={y - w * 0.375}
-				width={w}
-				height={w * 0.75}
-				rx={10}
-				fill="none"
-				stroke="#96ffde"
-				strokeWidth={4}
-				strokeDasharray="13 7"
-			/>
+		<svg className={css.aim} viewBox="0 0 640 480" role="img" aria-label="Codes seen on the left and right pages">
+			{dots.map(([side, x, y]) => (
+				<circle
+					key={`${side}-${x}-${y}`}
+					cx={x}
+					cy={y}
+					r="3.4"
+					fill={side === 0 ? "#7cdec7" : "#ffce79"}
+					stroke="#12212a"
+				/>
+			))}
 		</svg>
+	);
+}
+
+function Book({ retry }: { retry: boolean }) {
+	return (
+		<>
+			<svg
+				className={css.arm}
+				viewBox="0 0 360 224"
+				role="img"
+				aria-label="Top view: book open toward the robot at 90 degrees. Measure 600 mm from the shoulder pivot line to the spine."
+			>
+				<g stroke="#577281" fill="none" strokeWidth="1.5" strokeDasharray="4 4">
+					<path d="M157 33H326 M157 179H326 M157 33V179" />
+				</g>
+				<g stroke="#bdd5de" fill="none" strokeWidth="1.5">
+					<path d="M314 33V179 M308 41L314 33L320 41 M308 171L314 179L320 171" />
+				</g>
+				<g transform={retry ? "translate(-44,0)" : ""}>
+					<path stroke="#7cdec7" strokeWidth="7" d="M102 88L157 33" />
+					<path stroke="#ffce79" strokeWidth="7" d="M157 33L212 88" />
+					<path stroke="white" strokeWidth="1.5" d="M145 45L157 57L169 45" fill="none" />
+					<circle cx="157" cy="33" r="4" fill="white" />
+					<g fontSize="13" textAnchor="middle" fontWeight="600">
+						<text x="157" y="20" fill="#dceaf0">
+							Spine
+						</text>
+						<text x="157" y="80" fill="white">
+							90°
+						</text>
+						<text x="82" y="63" fill="#7cdec7">
+							1 · Left
+						</text>
+						<text x="229" y="63" fill="#ffce79">
+							2 · Right
+						</text>
+					</g>
+				</g>
+				<rect x="110" y="152" width="94" height="57" rx="12" fill="#263e4b" stroke="#688697" />
+				<path d="M157 146V115M148 124L157 115L166 124" stroke="#b0d2e6" strokeWidth="2" fill="none" />
+				<circle cx="157" cy="179" r="7" fill="#ffce79" />
+				<path stroke="#ffce79" d="M91 179H157" />
+				<rect x="266" y="94" width="88" height="24" fill="#101820" />
+				<g fill="#eff5f7" fontSize="14" fontWeight="600">
+					<text x="15" y="184">
+						Shoulder
+					</text>
+					<text x="278" y="111">
+						600 mm
+					</text>
+					<text x="157" y="201" textAnchor="middle">
+						Robot
+					</text>
+					<text x="15" y="135" fontSize="12" fill="#8ca9b9">
+						TOP VIEW
+					</text>
+				</g>
+			</svg>
+			{retry ? (
+				<p>
+					Second placement · 150 mm left and 150 mm higher. Aim the opening at the hand camera. Leave the robot
+					alone.
+				</p>
+			) : (
+				<ol className={css.leadSteps}>
+					<li>
+						Print one landscape A4 at actual size. Check the 100 mm bar, then trim along the bottom dotted line.
+					</li>
+					<li>
+						Fold the centre line so the printed sides face each other at a right angle. Use a square book corner
+						to check.
+					</li>
+					<li>
+						Stand it on the same surface, opening toward the robot. Measure straight ahead from the floor point
+						under the shoulder, not the bumper.
+					</li>
+				</ol>
+			)}
+			<p>Keep the robot and paper still. This checks the camera view, not gripper position.</p>
+		</>
 	);
 }
 
@@ -186,6 +253,7 @@ function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; pa
 	const headings = {
 		electrical: "Review the electrical supply and stand",
 		arm: "Verify the arm",
+		ranges: "Record joint ranges",
 		left: "Verify the left wheel",
 		right: "Verify the right wheel",
 		hold: "Checks on hold",
@@ -202,16 +270,49 @@ function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; pa
 				{(
 					[
 						["arm", "Five arm motors"],
+						["ranges", "Joint ranges"],
 						["left", "Left wheel"],
 						["right", "Right wheel"],
 					] as const
 				).map(([key, name]) => (
 					<div key={key}>
 						<span>{name}</span>
-						<span>{stand.verified.includes(key) ? "Verified" : stand.stage === key ? "Next" : "Pending"}</span>
+						<span>
+							{stand.verified.includes(key)
+								? key === "ranges"
+									? "Recorded"
+									: "Verified"
+								: stand.stage === key
+									? "Next"
+									: key === "ranges" && stand.ranges
+										? "In progress"
+										: "Pending"}
+						</span>
 					</div>
 				))}
 			</div>
+			{(stand.stage === "ranges" || stand.ranges) && (
+				<>
+					<p>
+						Each joint needs a middle reading and travel in both directions. The stand checks the endpoints
+						separately. No motor settings are written.
+					</p>
+					<div className={css.checks}>
+						{Object.entries({
+							shoulder_lift: "Shoulder",
+							elbow_flex: "Elbow",
+							wrist_flex: "Wrist bend",
+							wrist_roll: "Wrist roll",
+							gripper: "Gripper",
+						}).map(([id, name]) => (
+							<div key={id}>
+								<span>{name}</span>
+								<span>{stand.ranges?.includes(id) ? "Both directions" : "Waiting"}</span>
+							</div>
+						))}
+					</div>
+				</>
+			)}
 			{stand.stage === "review" && (
 				<ul>
 					<li>Arm directions, zero points, safe travel and finger opening</li>
@@ -250,11 +351,11 @@ const titles = {
 	pose: "Check the L-shaped pose",
 	paused: "Guide paused",
 	safety: "Before we start",
-	paper: "Get the printed sheet",
-	scanning: "Show the pattern",
+	paper: "Place the folded target",
+	scanning: "Checking the codes",
 };
 const pdf =
-	"https://raw.githubusercontent.com/dctanner/tidybot/main/software/models/astra_amp/calibration/TidyBot-grid-A4.pdf";
+	"https://raw.githubusercontent.com/dctanner/tidybot/main/software/models/astra_amp/calibration/TidyBot-book-A4.pdf";
 
 export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolean }) {
 	if (g.step === "error" || locked)
@@ -397,11 +498,12 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 						</>
 					)}
 					{g.step === "pose" && <ArmReference />}
+					{g.step === "paper" && <Book retry={!!g.book_retry} />}
 					{scan && (
 						<div aria-live="polite">
 							<progress value={g.count} max={g.total} />
 							<strong>
-								{g.count} / {g.total} captured · {targets[g.count]?.[3]}
+								{g.count} / {g.total} automatic frames · Left {g.seen?.[0] ?? 0} · Right {g.seen?.[1] ?? 0}
 							</strong>
 						</div>
 					)}
@@ -416,10 +518,7 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 						<p>{g.prompt}</p>
 					)}
 					{scan ? (
-						<p>
-							When asked, tilt about a quarter of the way from flat to edge-on. Say “pause” in chat to take a
-							break.
-						</p>
+						<p>No need to move the sheet. I’ll check the codes on both sides. Say “pause” in chat anytime.</p>
 					) : (
 						<strong>Reply in TidyBot Robot · say “pause” anytime.</strong>
 					)}
@@ -427,7 +526,7 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 			)}
 			{(g.step === "paper" || (idle && (g.needs.includes("front") || g.needs.includes("wrist")))) && (
 				<a href={pdf} target="_blank" rel="noreferrer">
-					Open A4 pattern · print page 1 ↗
+					Open one-sheet A4 target ↗
 				</a>
 			)}
 			<footer>

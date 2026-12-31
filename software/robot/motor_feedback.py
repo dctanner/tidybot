@@ -1,13 +1,15 @@
-"""Technician-only foreground check. No motion, torque, ID or EEPROM commands."""
+"""Local stand only: foreground feedback checks. No motion, torque, ID or EEPROM commands."""
 
 import argparse
 import os
+import select
 import sys
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import commission
+import joint_ranges
 import motor_setup as motors
 import qualification
 import robotctl
@@ -53,7 +55,7 @@ def require_idle(expected=None):
         or guide.get("paused") is not False
     ):
         raise ValueError(
-            "Require an active technician stage in the guide, no tests or permits."
+            "Require an active stand stage in the guide, no tests or permits."
         )
     stage = guide["stand"]["stage"]
     if expected is not None and stage != expected:
@@ -70,14 +72,64 @@ def require_bound(state):
     return connected
 
 
+def range_feedback(port, state):
+    """Local approved fixture only. Poll existing torque-off reader, never set torque."""
+    from astra_amp.servo_feedback import read_ticks
+
+    if not motors.power_clear():
+        raise ValueError("Power check failed.")
+    recorder = joint_ranges.Recorder(arm_feedback(port)["ticks"])
+    print(
+        "Reference recorded. Approved fixture procedure only. Keep hands clear of powered joints. Never force a stop. Enter DONE to finish or any other line to cancel."
+    )
+    deadline = time.monotonic() + 120
+    refresh = 0
+    while time.monotonic() < deadline:
+        if time.monotonic() >= refresh:
+            require_bound(state)
+            require_idle("sampling")
+            if not motors.power_clear():
+                raise ValueError("Power check failed.")
+            observed = joint_ranges.coverage(recorder.row)
+            # Persist only changes in progress while sampling, not a stream of raw ticks.
+            progress = state["checks"]["ranges"]
+            if observed != progress.get("observed"):
+                progress["observed"] = observed
+                motors.save(state)
+            print(
+                "Both directions:",
+                ", ".join(observed) or "waiting",
+                end="                           \r",
+                flush=True,
+            )
+            refresh = time.monotonic() + 0.5
+        recorder.add(read_ticks(port))
+        if select.select([sys.stdin], [], [], 0.04)[0]:
+            if sys.stdin.readline().strip() != "DONE" or not joint_ranges.complete(
+                recorder.row
+            ):
+                raise ValueError("Cancelled or missing joint travel.")
+            require_idle("sampling")
+            if not motors.power_clear():
+                raise ValueError("Power check failed.")
+            require_bound(state)
+            stationary = arm_feedback(port)["ticks"]
+            recorder.add(stationary)
+            if not joint_ranges.complete(recorder.row) or time.monotonic() >= deadline:
+                raise ValueError("Range check incomplete or expired.")
+            return recorder.row
+    raise ValueError("Range check timed out.")
+
+
 def read_once(state, target):
     import serial
     from astra_amp import servo_feedback
 
     connected = require_bound(state)
-    name = state["arm" if target == "arm" else "wheels"]
+    on_arm = target in ("arm", "ranges")
+    name = state["arm" if on_arm else "wheels"]
     path = str(motors.ALIASES / name)
-    if target == "arm":
+    if on_arm:
         port = servo_feedback.open_bus({"arm": path})
     else:
         port = serial.Serial(
@@ -87,7 +139,7 @@ def read_once(state, target):
         port.port = path
         port.open()
     with port:
-        if target != "arm":
+        if not on_arm:
             time.sleep(2)  # USB open can reset the HAT.
         if (
             os.fstat(port.fileno()).st_rdev != connected[name]
@@ -95,6 +147,8 @@ def read_once(state, target):
         ):
             raise ValueError("USB changed during check.")
         require_idle("sampling")
+        if target == "ranges":
+            return range_feedback(port, state)
         if target == "arm":
             return arm_feedback(port)
         return wheel_feedback(port, motors.WHEELS.index(target) + 1)
@@ -132,6 +186,10 @@ def sample(state, target):
         if target == "arm"
         else f"ONLY the {target} hub physically connected, chassis raised, arm isolated, ESP32-USB and speed mode verified."
     )
+    if target == "ranges":
+        condition = "Wheels isolated, five supported joints at independently established mid-travel references, direct USB mode, approved hands-clear fixture procedure and torque independently verified OFF throughout."
+        if not motors.power_clear():
+            raise ValueError("Power check failed.")
     acknowledge(
         "Qualified current-limited power, independent cutoff ready, no other controllers, cables verified. "
         + condition,
@@ -143,16 +201,33 @@ def sample(state, target):
     try:
         require_idle("sampling")
         result = read_once(state, target)
-        print(
-            "Stationary feedback received. Isolate motor power before any fixture changes."
-        )
+        if target == "ranges":
+            state["checks"][target].update(
+                observed=joint_ranges.coverage(result), finished=True
+            )
+            motors.save(state)
+        print("Feedback received. Isolate motor power before any fixture changes.")
         acknowledge("Confirm motor power physically disconnected again.", "ISOLATED")
+        if target == "ranges":
+            print(
+                "Encoder ticks in current settings — compare with the approved travel report."
+            )
+            print("Joint              Low  Mid High")
+            for name, lo, mid, hi in zip(
+                motors.ARM, result["low"], result["center"], result["high"], strict=True
+            ):
+                print(f"{name:16} {lo:4} {mid:4} {hi:4}")
+            acknowledge(
+                "All five references and both endpoints match the approved fixture measurements.",
+                "RANGES MATCH",
+            )
+            result["endpoints_confirmed"] = True
         require_bound(state)
         require_idle("sampling")
         if not qualification.valid_sample(
             target, dict(result, result="checked", isolated=True)
         ):
-            raise ValueError("Incomplete stationary feedback.")
+            raise ValueError("Incomplete stand feedback.")
         motors.record(state, target, "checked", isolated=True, **result)
     except BaseException:
         motors.record(state, target, "incomplete")

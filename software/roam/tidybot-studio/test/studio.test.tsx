@@ -38,7 +38,7 @@ const calibration: Calibration = {
 	},
 	needs: ["cables", "arm", "front", "wrist"],
 	count: 0,
-	total: 13,
+	total: 4,
 	hint: "",
 	prompt: "",
 	paused: false,
@@ -48,7 +48,7 @@ it("offers the robot chat and correct print, not a setup command", async () => {
 	const page = await componentPage({ as: "owner" });
 	page.render(<Guide guide={calibration} locked={false} />);
 	await page.screen.findByText(/Guide me through calibration/);
-	assert.match(page.screen.getByRole("link").getAttribute("href") ?? "", /TidyBot-grid-A4.pdf$/);
+	assert.match(page.screen.getByRole("link").getAttribute("href") ?? "", /TidyBot-book-A4.pdf$/);
 	assert.equal(page.screen.queryByRole("button"), null);
 });
 it("fits the side-view reference on a phone", async () => {
@@ -65,19 +65,31 @@ it("fits the side-view reference on a phone", async () => {
 });
 it("prioritises the hand camera and gives live feedback during a scan", async () => {
 	const page = await componentPage({ as: "owner" });
-	const guide: Calibration = { ...calibration, part: "wrist", step: "scanning", count: 12, hint: "Hold it still." };
+	const guide: Calibration = {
+		...calibration,
+		part: "wrist",
+		step: "scanning",
+		count: 3,
+		seen: [21, 34],
+		hint: "Hold it still.",
+	};
 	assert.equal(order(guide)[0], "wrist");
 	page.render(
 		<>
 			<Guide guide={guide} locked={false} />
-			<Aim count={12} />
+			<Aim
+				dots={[
+					[0, 140, 80],
+					[1, 400, 300],
+				]}
+			/>
 		</>,
 	);
-	await page.screen.findByText(/Final check/);
+	await page.screen.findByText(/automatic frames · Left 21 · Right 34/);
 	page.screen.getByText("Hold it still.");
 	page.screen.getByText(/outside the robot’s reach/);
-	page.screen.getByRole("img", { name: /Suggested position/ });
-	assert.equal((page.screen.getByRole("progressbar") as HTMLProgressElement).value, 12);
+	page.screen.getByRole("img", { name: /Codes seen/ });
+	assert.equal((page.screen.getByRole("progressbar") as HTMLProgressElement).value, 3);
 });
 
 import { MotorCard, OfflineLeads } from "../motors.tsx";
@@ -226,4 +238,32 @@ it("distinguishes a saved visual reference from servo verification", async () =>
 	await page.screen.findByText("visual");
 	assert.equal(page.screen.queryByText("verified"), null);
 	assert.equal(page.screen.queryByRole("img", { name: /Side view/ }), null);
+});
+
+it("shows one measured placement and a fold instead of 13 moves", async () => {
+	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
+	page.render(<Guide guide={{ ...calibration, part: "front", step: "paper" }} locked={false} />);
+	const svg = await page.screen.findByRole("img", { name: /600 mm from the shoulder/ });
+	assert.ok(svg.getBoundingClientRect().right <= window.innerWidth);
+	page.screen.getByText(/Print one landscape/);
+	page.screen.getByText(/not the bumper/);
+	assert.equal(page.screen.queryByText(/tilt|13 views/i), null);
+});
+it("shows stand range progress for five joints without controls", async () => {
+	const page = await componentPage({ as: "owner" });
+	page.render(
+		<Guide
+			guide={{
+				...calibration,
+				part: "powered",
+				step: "stand",
+				stand: { stage: "sampling", verified: ["arm"], ranges: ["wrist_roll"], prompt: "Stay clear." },
+			}}
+			locked={false}
+		/>,
+	);
+	await page.screen.findByText("Wrist roll");
+	page.screen.getByText("Both directions");
+	assert.equal(page.screen.getAllByText("Waiting").length, 4);
+	assert.equal(page.screen.queryByRole("button"), null);
 });

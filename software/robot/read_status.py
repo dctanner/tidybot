@@ -31,11 +31,16 @@ def status(feed, runtime):
             images["depth"] = sample["depth"]
     if not stamps:
         return dict(result, calibration=report({}, result["motors"]))
+    # Overlay points travel with the images, never inside the status exposed
+    # to either the onboard model or the remote operator.
+    calibration = report(sources, result["motors"])
+    if dots := calibration.pop("dots", None):
+        images["preview_dots"] = dots
     # Use the oldest included capture for expiry; refresh on either camera.
     return dict(
         host=result["host"],
         motors=result["motors"],
-        calibration=report(sources, result["motors"]),
+        calibration=calibration,
         version=1,
         state="live",
         timestamp=min(stamps),

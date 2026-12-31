@@ -4,14 +4,16 @@ import re
 import time
 from pathlib import Path
 
+import joint_ranges
 import motor_setup as motors
 from setup_store import checksum
 
 BATCH_SECONDS = 24 * 60 * 60
-TARGETS = ("arm", "left", "right")
+TARGETS = ("arm", "ranges", "left", "right")
 # The technician must cite an actual reviewed report for each scope, not just tick a box.
 ELECTRICAL = {
     "supply": "Electrical approval: UPS 5 V to Pi USB-C, two USB links, GPIO unmated, no backfeed, polarity, isolation and current limits",
+    "travel": "Approved supported, independently torque-free range procedure, reference positions and travel bounds for all five joints",
     "stand": "Stand approval: restraints, independent power cut and recovery procedure tested",
 }
 REVIEW = {
@@ -22,11 +24,12 @@ REVIEW = {
 PROMPTS = {
     "electrical": "Your arm reference and camera checks are saved. Stay clear. Motor tests require an approved stand, power supply, supports and emergency cutoff.",
     "arm": "Next we’ll check that all five arm motors respond while the arm rests on its support. Stay clear of the stand.",
+    "ranges": "Joint ranges are next. The local stand records the middle and both ends of each joint’s approved travel. No settings are written.",
     "left": "Next up is the left wheel on its own. Stay clear while the wheel is checked.",
     "right": "The right wheel is next. Stay clear while it’s checked on its own.",
     "hold": "This check didn’t finish or has expired. Stay clear. Motor power must be isolated and the cause resolved before another test.",
     "sampling": "Please stay clear. Waiting for the readings and confirmation that motor power is off again.",
-    "review": "All seven motors responded while still. The arm, wheel and stopping test reports still need a qualified review.",
+    "review": "All seven motors responded and the five joint ranges are recorded. The arm, wheel and stopping test reports still need a qualified review.",
     "reviewed": "The motor checks and safety review are saved. This doesn’t enable movement.",
 }
 
@@ -54,6 +57,8 @@ def binding(state, arm):
 def valid_sample(target, row):
     if row.get("result") != "checked" or row.get("isolated") is not True:
         return False
+    if target == "ranges":
+        return joint_ranges.complete(row) and row.get("endpoints_confirmed") is True
     if target == "arm":
         ticks = row.get("ticks")
         return (
@@ -104,14 +109,14 @@ def assess(state, arm):
         last = row["at"]
     review = state.get("review")
     if review is None:
-        return ("hold" if now - start > BATCH_SECONDS else "review"), 3
+        return ("hold" if now - start > BATCH_SECONDS else "review"), len(TARGETS)
     if (
         not documented(review, REVIEW)
         or not last <= review["at"] <= min(now, start + BATCH_SECONDS)
         or review.get("evidence") != checksum([electrical, state["checks"]])
     ):
         return "hold", 0
-    return "reviewed", 3
+    return "reviewed", len(TARGETS)
 
 
 def progress(arm):
@@ -119,7 +124,22 @@ def progress(arm):
     if not motors.paired(state, motors.devices()):
         raise ValueError("Controllers changed during qualification.")
     stage, count = assess(state, arm)
-    return {"stage": stage, "verified": list(TARGETS[:count]), "prompt": PROMPTS[stage]}
+    result = {
+        "stage": stage,
+        "verified": list(TARGETS[:count]),
+        "prompt": PROMPTS[stage],
+    }
+    row = state["checks"].get("ranges", {})
+    if stage == "sampling" and row.get("result") == "sampling":
+        result["ranges"] = [
+            name for name in motors.ARM if name in row.get("observed", [])
+        ]
+        result["prompt"] = (
+            "All five joints were observed in both directions. Stay clear while the stand confirms isolation and checks the endpoints."
+            if row.get("finished")
+            else "Recording joint ranges at the stand. Stay clear. Both directions must be observed for each joint."
+        )
+    return result
 
 
 def sign(state, arm, stage, reviewer, reports):

@@ -1,4 +1,4 @@
-"""Time-limited local preview lens calibration. Persist corners, never pictures."""
+"""Read-only preview alignment with one stationary two-page target. No photos saved."""
 
 import base64
 import sys
@@ -23,145 +23,97 @@ def detect(encoded):
     try:
         d = target.detect(frame)
     except ValueError:
-        raise ValueError("Show just one flat FLOOR page.") from None
-    if d.counts["upright"]:
-        raise ValueError("Use page 1 marked FLOOR, not the second page.")
-    if len(d.ids) < 8:
         raise ValueError(
-            "I see too few squares. Face the print toward the lens in good light. Stay outside the robot’s reach."
-        )
-    # Compare the same four locations even when different markers are visible.
-    xyz = d.xyz(target.SEAM)
-    H, _ = cv2.findHomography(xyz[:, :2], d.uv, cv2.RANSAC, 3)
-    if H is None:
-        raise ValueError("Keep the paper flat and still.")
-    outline = np.array([target.corners(i)[j, :2] for j, i in enumerate((0, 7, 47, 40))])
-    box = cv2.perspectiveTransform(outline[None], H)[0]
-    if not np.isfinite(box).all() or cv2.contourArea(box.astype("float32")) < 18000:
-        raise ValueError(
-            "The pattern looks small. If a larger view would put the sheet within the robot’s reach, pause."
-        )
-    if (box < 2).any() or (box > [638, 478]).any():
-        raise ValueError("Move the page back a little. Keep all four corners in view.")
-    return {"ids": d.ids, "uv": d.uv.tolist(), "box": box.tolist()}
+            "Show just one pair of pages. Check for reflections."
+        ) from None
+    return dict(zip(d.ids, d.uv.reshape(-1, 4, 2), strict=True))
 
 
-def distance(a, b):
-    import numpy as np
-
-    return np.linalg.norm(np.subtract(a["box"], b["box"]), axis=1).mean()
-
-
-def fit(samples):
-    import numpy as np
-    from astra_amp import target
-
-    detections = [
-        target.Detections(s["ids"], np.array(s["uv"]), (480, 640)) for s in samples
-    ]
-    size, K, D, rms = target.fit_lens(detections[:-1])
-    if not (
-        128 <= min(K[0, 0], K[1, 1])
-        and max(K[0, 0], K[1, 1]) <= 2000
-        and 0 < K[0, 2] < 640
-        and 0 < K[1, 2] < 480
-        and np.isfinite(D).all()
-    ):
-        raise ValueError("implausible lens")
-    # Last view was not used to estimate the lens.
-    error = check_view(detections[-1], K, D)
-    if error > 2.5:
-        raise ValueError("check failed")
-    return {
-        "size": size,
-        "K": K.tolist(),
-        "D": D.tolist(),
-        "rms": rms,
-        "check_px": error,
-    }
-
-
-def check_view(check, K, D):
+def observe(state, frames, shot, stamp):
     import cv2
-    import numpy as np
-    from astra_amp import target
 
-    xyz = check.xyz(target.SEAM)
-    ok, r, t = cv2.solvePnP(xyz, check.uv, K, D)
-    if not ok:
-        raise ValueError("no check pose")
-    projected = cv2.projectPoints(xyz, r, t, K, D)[0].reshape(-1, 2)
-    error = float(np.percentile(np.linalg.norm(projected - check.uv, axis=1), 95))
-    if not np.isfinite(error):
-        raise ValueError("invalid check")
-    return error
+    import fixed_book as book
 
-
-def verify(state, shot):
-    import cv2
-    import numpy as np
-    from astra_amp import target
-
-    part = state["todo"].pop(0)
-    saved = state["saved"][part]
+    work = state["work"]
+    part = state["todo"][0]
+    work.update(
+        seen=[sum(int(m // 100) == side for m in shot) for side in (0, 1)],
+        at=stamp,
+        dots=[
+            [int(m // 100), *[round(float(x)) for x in points.mean(axis=0)]]
+            for m, points in shot.items()
+        ],
+    )
     try:
-        view = target.Detections(shot["ids"], np.array(shot["uv"]), (480, 640))
-        error = check_view(view, np.array(saved["K"]), np.array(saved["D"]))
-        saved["suspect"] = error > 2.5
-    except (ValueError, cv2.error):
-        saved["suspect"] = True
-    hint = (
-        "This picture did not match. Check the sheet is flat, then recheck or redo the lens."
-        if saved["suspect"]
-        else "This picture agrees with the saved lens."
-    )
-    state.update(
-        work={}, run=None, checking=False, hint=part.capitalize() + ": " + hint
-    )
-
-
-def accept(state, shot, previous):
-    samples = state["work"]["samples"]
-    if previous is None or distance(shot, previous) > 4:
-        state["hint"] = "Hold still for a moment…"
-    elif state.get("checking"):
-        verify(state, shot)
-    elif any(distance(s, shot) < 24 for s in samples):
-        state["hint"] = (
-            "Already seen. Move the sheet a hand-width or tilt it a little more."
+        book.shared([*frames, shot])
+    except ValueError as exc:
+        frames.clear()
+        if part == "wrist" and min(work["seen"]) < book.MIN_TAGS:
+            work["placement_retry"] = True
+        work["stable"] = 0
+        state["hint"] = str(exc)
+        return
+    frames.append(shot)
+    work["stable"] = len(frames)
+    state["hint"] = "Both pages visible. Leave them in place."
+    if len(frames) < guide.BURST:
+        return
+    saved = state["saved"][part] if state.get("checking") else None
+    try:
+        result = book.solve(frames, part, saved)
+    except (ValueError, cv2.error) as exc:
+        state.update(
+            run=None,
+            hint=str(exc)
+            if isinstance(exc, ValueError)
+            else "I couldn’t align both pages. Check the fold and try again.",
+        )
+        if saved is not None:
+            saved["suspect"] = True
+        return
+    if saved is not None:
+        saved["suspect"] = False
+        state["todo"].pop(0)
+        state.update(
+            work={},
+            run=None,
+            checking=False,
+            hint="The check codes agree with your saved camera model.",
+        )
+        return
+    run, wrist = state["run"], work.get("next_source")
+    guide.finish(state, source=work["source"], **result)
+    if part == "front" and wrist and state["todo"][:1] == ["wrist"]:
+        state.update(
+            work={"source": wrist},
+            run=run,
+            started=time.time(),
+            hint="Front saved. Checking the hand camera with the same book.",
         )
     else:
-        samples.append(shot)
-        state["hint"] = "Got it! Try the next position."
-        if len(samples) == guide.VIEWS:
-            import cv2
-
-            try:
-                result = fit(samples)
-            except (ValueError, cv2.error):
-                state.update(
-                    run=None,
-                    work={},
-                    hint="The pictures did not agree. Try this camera again with better light and more tilt in both directions.",
-                )
-                return
-            guide.finish(state, source=state["work"]["source"], **result)
+        state["hint"] = (
+            f"{result['tags']} codes aligned. Check error: {result['check_px']:.1f} px."
+        )
 
 
 def scan(run):
     import cv2
 
     cv2.setNumThreads(1)
-    previous = None
+    part = None
+    frames = []
     stamp = 0
     while True:
         state = guide.load()
         if state.get("run") != run or guide.step(state) != "scanning":
             return
         status = robotctl.summary()
-        if status["busy"] or status["wheel_permit"]:
+        if status["busy"] is not False or status["wheel_permit"] is not False:
             raise RuntimeError("busy")
-        part = state["todo"][0]
+        if state["todo"][0] != part:
+            part = state["todo"][0]
+            frames.clear()
+            stamp = state["started"]
         frame = guide.preview(part)
         if (
             not frame
@@ -175,15 +127,29 @@ def scan(run):
                 shot = detect(frame[part])
                 hint = ""
             except ValueError as exc:
-                shot, hint = None, str(exc)
-            with guide.edit() as state:
-                if state.get("run") != run or guide.step(state) != "scanning":
+                shot = None
+                hint = str(exc)
+            if len(frames) == guide.BURST - 1:
+                status = robotctl.summary()
+                if (
+                    status["busy"] is not False
+                    or status["wheel_permit"] is not False
+                    or guide.preview(part).get("source") != frame["source"]
+                ):
                     return
-                if shot:
-                    accept(state, shot, previous)
+            with guide.edit() as state:
+                if (
+                    state.get("run") != run
+                    or guide.step(state) != "scanning"
+                    or state["todo"][0] != part
+                ):
+                    return
+                if shot is not None:
+                    observe(state, frames, shot, stamp)
                 else:
-                    state["hint"] = hint
-                previous = shot
+                    frames.clear()
+                    state.update(hint=hint)
+                    state["work"].update(stable=0, seen=[0, 0], dots=[])
         time.sleep(0.35)
 
 
@@ -193,10 +159,11 @@ def main(run):
     finally:
         with guide.edit() as state:
             if state.get("run") == run:
-                state.update(
-                    run=None,
-                    hint="Scan paused. Check the live picture, then say “continue” in the robot chat.",
-                )
+                hint = state.get("hint", "")
+                if not state["work"].get("seen") or state["work"].get("stable"):
+                    hint = "Scan paused. Check the live picture, then say “continue” in the robot chat."
+                state.update(run=None, hint=hint)
+                state["work"].update(dots=[], stable=0)
 
 
 if __name__ == "__main__":
