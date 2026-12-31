@@ -10,7 +10,7 @@ from setup_store import checksum
 
 BATCH_SECONDS = 24 * 60 * 60
 TARGETS = ("arm", "ranges", "left", "right")
-# The technician must cite an actual reviewed report for each scope, not just tick a box.
+# You must cite an actual reviewed report for each scope, not just tick a box.
 ELECTRICAL = {
     "supply": "Electrical approval: UPS 5 V to Pi USB-C, two USB links, GPIO unmated, no backfeed, polarity, isolation and current limits",
     "travel": "Approved supported, independently torque-free range procedure, reference positions and travel bounds for all five joints",
@@ -21,16 +21,46 @@ REVIEW = {
     "wheels": "Both wheels: side, direction, scale, braking and stability",
     "stops": "Independent cutoff, watchdog and host-loss stopping tests",
 }
+# Describe the next action, not a test that might not even have started.
+# Equipment questions guide the conversation; only assess() advances the stage.
 PROMPTS = {
-    "electrical": "Your arm reference is saved. Stay clear while a qualified operator checks the power supply and test stand. You don’t need the sheet yet.",
-    "arm": "Next we’ll check that all five arm motors respond while the arm rests on its support. Stay clear of the stand.",
-    "ranges": "Joint ranges are next. The local stand records the middle and both ends of each joint’s approved travel. No settings are written.",
-    "left": "Next up is the left wheel on its own. Stay clear while the wheel is checked.",
-    "right": "The right wheel is next. Stay clear while it’s checked on its own.",
-    "hold": "This check didn’t finish or has expired. Stay clear. Motor power must be isolated and the cause resolved before another test.",
-    "sampling": "Please stay clear. Waiting for the readings and confirmation that motor power is off again.",
-    "review": "All seven motors responded and the five joint ranges are recorded. The arm, wheel and stopping test reports still need a qualified review.",
-    "reviewed": "The motor checks and safety review are saved. This doesn’t enable movement.",
+    "electrical": (
+        "Look at your robot from outside its reach. A test stand keeps the base from rolling "
+        "and supports the arm so it can’t drop. Is your robot secured on one?"
+    ),
+    "arm": (
+        "Use your approved stand procedure to check that all five arm motors respond without moving. "
+        "The Pi compares two readings per motor. Look for “Responded” next to all five in Studio."
+    ),
+    "ranges": (
+        "Find the middle position and both travel limits for each joint in your approved measurements. "
+        "Use the approved stand procedure to compare those values with the Pi’s readings. "
+        "The L-shaped picture doesn’t give you these limits."
+    ),
+    "left": (
+        "Identify the left wheel from the robot’s point of view, facing forward. "
+        "Use your approved single-wheel procedure for the left wheel only. "
+        "The Pi checks ID 1, speed, temperature and faults. Look for “Verified” beside Left wheel."
+    ),
+    "right": (
+        "Identify the right wheel from the robot’s point of view, facing forward. "
+        "Use your approved single-wheel procedure for the right wheel only. "
+        "The Pi checks ID 2, speed, temperature and faults. Look for “Verified” beside Right wheel."
+    ),
+    "hold": (
+        "Stop here. A check failed, was interrupted or expired. Follow your stand’s isolation procedure. "
+        "Check the last result on the Pi and resolve the cause before you retry."
+    ),
+    "sampling": (
+        "Keep your hands away from the robot. Follow the prompts on the Pi. "
+        "Confirm isolation there only after you’ve physically isolated motor power."
+    ),
+    "review": (
+        "Compare the arm, wheel and emergency-stop test reports with this exact build. "
+        "If you’re authorised to review them, record the passing report references on the Pi with motor power isolated. "
+        "If any test is missing or failed, stop here."
+    ),
+    "reviewed": "You’ve saved the motor checks and safety review. This doesn’t enable movement.",
 }
 
 
@@ -141,9 +171,9 @@ def progress(arm):
             name for name in motors.ARM if name in row.get("observed", [])
         ]
         result["prompt"] = (
-            "All five joints were observed in both directions. Stay clear while the stand confirms isolation and checks the endpoints."
+            "After physical motor isolation, compare the low, middle and high readings for all five joints with the approved measurements on your stand. Confirm only if they match."
             if row.get("finished")
-            else "Recording joint ranges at the stand. Stay clear. Both directions must be observed for each joint."
+            else "Watch the five joint rows in Studio. Each needs readings on both sides of its middle position. Keep your hands clear and never go beyond the approved limits."
         )
     return result
 

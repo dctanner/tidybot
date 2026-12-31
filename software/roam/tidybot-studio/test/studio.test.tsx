@@ -141,6 +141,34 @@ it("places cable identification in the main guide before the arm reference", asy
 	assert.equal(page.screen.queryByText(/Line up the elbow/), null);
 });
 
+it("guides you through stand preparation without implying a running test or collecting approvals", async () => {
+	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
+	page.render(
+		<Guide
+			locked={false}
+			guide={{
+				...calibration,
+				stage: "motors",
+				step: "stand",
+				part: "powered",
+				stand: { stage: "electrical", verified: [], prompt: "Is your robot secured on a test stand?" },
+			}}
+		/>,
+	);
+	await page.screen.findByText("Check how the robot is supported");
+	page.screen.getByText(/A table alone/);
+	page.screen.getByText(/I have a stand/).click();
+	await page.screen.findByText(/Locate the separate emergency cutoff/);
+	page.screen.getByText(/approved test reports/);
+	page.screen.getByText(/measuring joint travel/);
+	const link = page.screen.getByRole("link", { name: /local stand procedure/ });
+	assert.match(link.getAttribute("href") ?? "", /README.md#local-stand-procedure$/);
+	assert.ok(link.getBoundingClientRect().right <= window.innerWidth);
+	assert.equal(page.screen.queryByText(/qualified operator|waiting for|stand check in progress/i), null);
+	assert.equal(page.screen.queryByRole("button"), null);
+	assert.equal(page.screen.queryByRole("textbox"), null);
+});
+
 it("shows powered verification as a stand stage, not a motor control or a pass", async () => {
 	const page = await componentPage({ as: "owner" });
 	page.render(
@@ -155,10 +183,10 @@ it("shows powered verification as a stand stage, not a motor control or a pass",
 			}}
 		/>,
 	);
-	await page.screen.findByText("Next: right wheel");
+	await page.screen.findByText("Check the right wheel");
 	assert.equal(page.screen.getAllByText("Verified").length, 1);
 	assert.equal(page.screen.getAllByText("Range recorded").length, 5);
-	page.screen.getByText(/Only a qualified operator/);
+	page.screen.getByText(/Continue at the Pi only if you’re trained/);
 	assert.equal(page.screen.queryByRole("link"), null);
 	assert.equal(page.screen.queryByRole("button"), null);
 	assert.equal(page.screen.queryByText("Qualification review recorded"), null);
@@ -344,7 +372,7 @@ it("keeps all 12 replay views separate from physical progress and pausable on a 
 				stage: "motors",
 				step: "stand",
 				part: "powered",
-				stand: { stage: "electrical", verified: [], prompt: "Stay clear." },
+				stand: { stage: "electrical", verified: [], prompt: "Is your robot secured on a test stand?" },
 			}}
 			locked={false}
 		/>,

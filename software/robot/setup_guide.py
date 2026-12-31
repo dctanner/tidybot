@@ -351,8 +351,12 @@ def describe(state, sources, motors=None):
             )
     elif part != "cables":
         current, part, prompt = "idle", None, "Let’s identify the two USB controllers."
-    if state.get("paused") and current not in ("preflight", "stand", "safety"):
-        current, prompt = "paused", PROMPTS["paused"]
+    if state.get("paused"):
+        if current == "stand" and stand["stage"] not in ("sampling", "hold"):
+            prompt = "Your place is saved. Say “continue” to resume. Pausing doesn’t cut motor power."
+            stand = dict(stand, prompt=prompt)
+        elif current not in ("preflight", "stand", "safety"):
+            current, prompt = "paused", PROMPTS["paused"]
     parts.update(powered=powered, qualification=review)
     needs = [
         p

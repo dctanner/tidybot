@@ -311,16 +311,65 @@ const joints = {
 	gripper: "Gripper",
 };
 
+function StandPreparation() {
+	const [open, setOpen] = useState(false);
+	return (
+		<>
+			<p>
+				<strong>No stand, or not sure?</strong> Say “pause” in TidyBot Robot. A table alone won’t hold the robot in
+				place. Don’t lift it or try to hold the arm yourself.
+			</p>
+			<details className={css.guideDetails} onToggle={(e) => setOpen(e.currentTarget.open)}>
+				<summary>I have a stand. What do I check next?</summary>
+				{open && (
+					<>
+						<ol className={css.leadSteps}>
+							<li>
+								Locate the separate emergency cutoff for the motors without touching it. Pausing chat doesn’t
+								cut power.
+							</li>
+							<li>
+								Find the approved test reports for this robot’s power supply and stand. They must cover the
+								wiring, current limits, restraints and emergency cutoff.
+							</li>
+							<li>
+								Find the approved procedure for measuring joint travel with the arm supported and motor torque
+								off. It must include the middle and both limits for each joint.
+							</li>
+						</ol>
+						<p>
+							If you’re missing any of these, pause here. Get the setup independently tested before continuing. A
+							clear Pi power indicator doesn’t replace those tests.
+						</p>
+						<p>
+							If you’re qualified to review these records, use the local stand procedure on the Pi with motor
+							power isolated. Record the report references there, not in chat. Studio will show the arm check
+							once they’re saved.
+						</p>
+						<a
+							href="https://github.com/dctanner/tidybot/blob/main/software/robot/README.md#local-stand-procedure"
+							target="_blank"
+							rel="noreferrer"
+						>
+							Read the local stand procedure ↗
+						</a>
+					</>
+				)}
+			</details>
+		</>
+	);
+}
+
 function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; paused: boolean }) {
 	const headings = {
-		electrical: "Waiting for a qualified stand check",
-		arm: "Next: five arm motors",
-		ranges: "Next: joint travel",
-		left: "Next: left wheel",
-		right: "Next: right wheel",
+		electrical: "Check how the robot is supported",
+		arm: "Check all five arm motors",
+		ranges: "Compare the joint limits",
+		left: "Check the left wheel",
+		right: "Check the right wheel",
 		hold: "Checks on hold",
 		sampling: "Stand check in progress",
-		review: "Waiting for safety review",
+		review: "Review your test results",
 		reviewed: "Review saved",
 	};
 	const { stage, verified, ranges, target } = stand;
@@ -339,6 +388,13 @@ function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; pa
 		<div aria-live="polite">
 			<h2>{paused ? "Guide paused" : headings[stage]}</h2>
 			{(!paused || stage === "hold" || stage === "sampling") && <p>{stand.prompt}</p>}
+			{!paused && stage === "electrical" && <StandPreparation />}
+			{!paused && ["arm", "ranges", "left", "right"].includes(stage) && (
+				<p>
+					Continue at the Pi only if you’re trained for this test and have the approved setup. Otherwise, say
+					“pause” in chat. Keep your hands clear of the arm and wheels.
+				</p>
+			)}
 			<div className={css.checks}>
 				{Object.entries(joints).map(([id, name]) => (
 					<div key={id}>
@@ -353,12 +409,10 @@ function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; pa
 					</div>
 				))}
 			</div>
-			<p>
-				{paused
-					? "Pausing the guide does not cut power. Return to chat to resume."
-					: "Only a qualified operator at the stand can finish these checks. Studio updates automatically."}
-			</p>
-			<strong>Stay clear of the robot. Never rely on chat to stop a motor.</strong>
+			{paused && <p>Pausing the guide does not cut power. Say “continue” in TidyBot Robot to resume.</p>}
+			{(stage === "sampling" || stage === "hold") && (
+				<strong>Keep clear. Never rely on chat to stop a motor.</strong>
+			)}
 		</div>
 	);
 }

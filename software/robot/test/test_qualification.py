@@ -109,6 +109,32 @@ class QualificationTests(unittest.TestCase):
         ):
             feedback.sample(state, target)
 
+    def test_stand_guidance_is_a_visual_question_not_a_test_or_signoff(self):
+        before = motors.FILE.read_bytes()
+        report = self.status()["calibration"]
+        self.assertEqual(report["prompt"], report["stand"]["prompt"])
+        self.assertIn("keeps the base from rolling", report["prompt"])
+        self.assertIn("supports the arm", report["prompt"])
+        self.assertEqual(report["prompt"].count("?"), 1)
+        for text in q.PROMPTS.values():
+            self.assertNotRegex(
+                text.lower(),
+                r"qualified operator|technician|wait for|waiting for|stay clear while",
+            )
+        for reply in ("yes", "safe", "match"):
+            with self.assertRaises(ValueError):
+                guide.command(reply, None)
+        guide.command("pause", None)
+        paused = self.status()["calibration"]
+        self.assertTrue(paused["paused"])
+        self.assertNotIn("?", paused["prompt"])
+        self.assertEqual(paused["prompt"], paused["stand"]["prompt"])
+        guide.command("resume", None)
+        self.assertEqual(self.status()["calibration"]["prompt"], report["prompt"])
+        self.assertEqual(self.stage(), "electrical")
+        self.assertEqual(motors.FILE.read_bytes(), before)
+        self.read.assert_not_called()
+
     def test_already_paired_draft_and_incomplete_arm_record(self):
         with guide.edit() as state:
             state.update(todo=["cables", "front"])
