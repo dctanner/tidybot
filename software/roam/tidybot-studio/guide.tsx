@@ -1,3 +1,5 @@
+import frontPlacement from "./book-front.webp?url";
+import raisedPlacement from "./book-raised.webp?url";
 import { ArmLeads, Boards, type PowerStep, TopUSB } from "./motors.tsx";
 import css from "./studio.module.css";
 
@@ -89,82 +91,152 @@ export function Aim({ dots = [] }: { dots?: number[][] }) {
 	);
 }
 
+// Projected points on the two fixed Blender views in tools/render_book.py.
+function Placement({ retry }: { retry: boolean }) {
+	return (
+		<div className={css.placement}>
+			<img
+				width="1360"
+				height="1080"
+				src={retry ? raisedPlacement : frontPlacement}
+				alt={
+					retry
+						? "3D view: folded target 150 mm higher and 150 mm to the robot’s left, turned toward the hand camera."
+						: "3D view: TidyBot facing the inside of the uncut A4 sheet. The upright 90° fold is 600 mm ahead of the shoulder."
+				}
+			/>
+			<svg viewBox="0 0 730 580" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
+				{retry ? (
+					<>
+						<path
+							d="M495 252L490 355 M482 263L495 252L507 266 M478 340L490 355L503 342"
+							stroke="#ffda89"
+							strokeWidth="5"
+						/>
+						<rect x="314" y="292" width="161" height="53" rx="13" fill="#101e2c" />
+						<text x="395" y="329" textAnchor="middle" fontSize="31" fontWeight="700" fill="#ffda89">
+							150 mm
+						</text>
+					</>
+				) : (
+					<>
+						<path
+							d="M187 353 L199 459 L296 527 M529 239L620 278"
+							stroke="#182c3a"
+							strokeWidth="5"
+							strokeDasharray="8 10"
+						/>
+						<path
+							d="M296 527L620 278 M320 526L296 527L304 505 M597 279L620 278L613 300"
+							stroke="#ffda89"
+							strokeWidth="5"
+						/>
+						<path d="M543 99L543 74 M187 353L108 300" stroke="#10202e" strokeWidth="5" />
+						<circle cx="187" cy="353" r="10" fill="#ffda89" stroke="#10202e" strokeWidth="5" />
+						<circle cx="543" cy="99" r="8" fill="#7cdec7" stroke="#10202e" strokeWidth="4" />
+						<g fill="#10202e">
+							<rect x="15" y="254" width="164" height="52" rx="13" />
+							<rect x="468" y="25" width="150" height="52" rx="13" />
+							<rect x="378" y="375" width="170" height="56" rx="13" />
+						</g>
+						<g fontSize="29" textAnchor="middle" fontWeight="600" fill="#fff">
+							<text x="97" y="290">
+								Shoulder
+							</text>
+							<text x="543" y="61" fill="#7cdec7">
+								90° fold
+							</text>
+							<text x="463" y="415" fontSize="34" fontWeight="700" fill="#ffda89">
+								600 mm
+							</text>
+						</g>
+					</>
+				)}
+			</svg>
+		</div>
+	);
+}
+
 function Book({ retry }: { retry: boolean }) {
 	return (
 		<>
-			<svg
-				className={css.arm}
-				viewBox="0 0 360 224"
-				role="img"
-				aria-label="Top view: book open toward the robot at 90 degrees. Measure 600 mm from the shoulder pivot line to the spine."
-			>
-				<g stroke="#577281" fill="none" strokeWidth="1.5" strokeDasharray="4 4">
-					<path d="M157 33H326 M157 179H326 M157 33V179" />
-				</g>
-				<g stroke="#bdd5de" fill="none" strokeWidth="1.5">
-					<path d="M314 33V179 M308 41L314 33L320 41 M308 171L314 179L320 171" />
-				</g>
-				<g transform={retry ? "translate(-44,0)" : ""}>
-					<path stroke="#7cdec7" strokeWidth="7" d="M102 88L157 33" />
-					<path stroke="#ffce79" strokeWidth="7" d="M157 33L212 88" />
-					<path stroke="white" strokeWidth="1.5" d="M145 45L157 57L169 45" fill="none" />
-					<circle cx="157" cy="33" r="4" fill="white" />
-					<g fontSize="13" textAnchor="middle" fontWeight="600">
-						<text x="157" y="20" fill="#dceaf0">
-							Spine
+			<Placement retry={retry} />
+			<details>
+				<summary>See measurements from above</summary>
+				<svg
+					className={css.arm}
+					viewBox="0 0 360 224"
+					role="img"
+					aria-label="Top view: book open toward the robot at 90 degrees. Measure 600 mm from the shoulder pivot line to the spine."
+				>
+					<g stroke="#577281" fill="none" strokeWidth="1.5" strokeDasharray="4 4">
+						<path d="M157 33H326 M157 179H326 M157 33V179" />
+					</g>
+					<g stroke="#bdd5de" fill="none" strokeWidth="1.5">
+						<path d="M314 33V179 M308 41L314 33L320 41 M308 171L314 179L320 171" />
+					</g>
+					<g transform={retry ? "translate(-44,0)" : ""}>
+						<g transform={retry ? "rotate(-30 157 33)" : undefined}>
+							<path stroke="#7cdec7" strokeWidth="7" d="M102 88L157 33" />
+							<path stroke="#ffce79" strokeWidth="7" d="M157 33L212 88" />
+							<path stroke="white" strokeWidth="1.5" d="M145 45L157 57L169 45" fill="none" />
+							<circle cx="157" cy="33" r="4" fill="white" />
+						</g>
+						<g fontSize="13" textAnchor="middle" fontWeight="600">
+							<text x="157" y="20" fill="#dceaf0">
+								Spine
+							</text>
+							<text x={retry ? 179 : 157} y="80" fill="white">
+								90°
+							</text>
+							<text x={retry ? 95 : 82} y="63" fill="#7cdec7">
+								1 · Left
+							</text>
+							<text x={retry ? 248 : 229} y="63" fill="#ffce79">
+								2 · Right
+							</text>
+						</g>
+					</g>
+					<rect x="110" y="152" width="94" height="57" rx="12" fill="#263e4b" stroke="#688697" />
+					<path d="M157 146V115M148 124L157 115L166 124" stroke="#b0d2e6" strokeWidth="2" fill="none" />
+					<circle cx="157" cy="179" r="7" fill="#ffce79" />
+					<path stroke="#ffce79" d="M91 179H157" />
+					<rect x="266" y="94" width="88" height="24" fill="#101820" />
+					<g fill="#eff5f7" fontSize="14" fontWeight="600">
+						<text x="15" y="184">
+							Shoulder
 						</text>
-						<text x="157" y="80" fill="white">
-							90°
+						<text x="278" y="111">
+							600 mm
 						</text>
-						<text x="82" y="63" fill="#7cdec7">
-							1 · Left
+						<text x="157" y="201" textAnchor="middle">
+							Robot
 						</text>
-						<text x="229" y="63" fill="#ffce79">
-							2 · Right
+						<text x="15" y="135" fontSize="12" fill="#8ca9b9">
+							TOP VIEW
 						</text>
 					</g>
-				</g>
-				<rect x="110" y="152" width="94" height="57" rx="12" fill="#263e4b" stroke="#688697" />
-				<path d="M157 146V115M148 124L157 115L166 124" stroke="#b0d2e6" strokeWidth="2" fill="none" />
-				<circle cx="157" cy="179" r="7" fill="#ffce79" />
-				<path stroke="#ffce79" d="M91 179H157" />
-				<rect x="266" y="94" width="88" height="24" fill="#101820" />
-				<g fill="#eff5f7" fontSize="14" fontWeight="600">
-					<text x="15" y="184">
-						Shoulder
-					</text>
-					<text x="278" y="111">
-						600 mm
-					</text>
-					<text x="157" y="201" textAnchor="middle">
-						Robot
-					</text>
-					<text x="15" y="135" fontSize="12" fill="#8ca9b9">
-						TOP VIEW
-					</text>
-				</g>
-			</svg>
+				</svg>
+			</details>
 			{retry ? (
 				<p>
-					Second placement · 150 mm left and 150 mm higher. Aim the opening at the hand camera. Leave the robot
-					alone.
+					Keep the fold 600 mm ahead of the shoulder. Move the sheet 150 mm to the robot’s left and stand it on a
+					stable 150 mm riser. Turn the opening toward the hand camera.
 				</p>
 			) : (
 				<ol className={css.leadSteps}>
 					<li>
-						Print one landscape A4 at actual size. Check the 100 mm bar, then trim along the bottom dotted line.
+						Print one landscape A4 sheet at 100%. The bar should measure 99.5–100.5 mm.{" "}
+						<strong>No cutting.</strong>
 					</li>
+					<li>Fold once along the centre line. Open it to 90° with the codes on the inside.</li>
 					<li>
-						Fold the centre line so the printed sides face each other at a right angle. Use a square book corner
-						to check.
-					</li>
-					<li>
-						Stand it on the same surface, opening toward the robot. Measure straight ahead from the floor point
-						under the shoulder, not the bumper.
+						Stand it on the same surface, opening toward the robot. Centre the fold 600 mm straight ahead of the
+						shoulder, not the bumper.
 					</li>
 				</ol>
 			)}
-			<p>Keep the robot and paper still. This checks the camera view, not gripper position.</p>
+			<p>Keep the robot and sheet still. If you can’t stay outside the arm’s reach, pause.</p>
 		</>
 	);
 }
@@ -514,13 +586,17 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 								<li key={line}>{line}</li>
 							))}
 						</ol>
-					) : (
+					) : g.step === "paper" ? null : (
 						<p>{g.prompt}</p>
 					)}
 					{scan ? (
 						<p>No need to move the sheet. I’ll check the codes on both sides. Say “pause” in chat anytime.</p>
 					) : (
-						<strong>Reply in TidyBot Robot · say “pause” anytime.</strong>
+						<strong>
+							{g.step === "paper"
+								? "Tell TidyBot Robot when you’re ready to scan."
+								: "Reply in TidyBot Robot · say “pause” anytime."}
+						</strong>
 					)}
 				</>
 			)}

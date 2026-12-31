@@ -206,19 +206,19 @@ def simulation_grid(seam=SEAM):
     return "".join(parts)
 
 
-def print_book(path, *, measured_mm=100.0):
-    """Fold-once A4 preview target. Compensate only a known uniform print reduction."""
+BOOK_HEIGHT = 0.210  # Uncut A4 landscape, metres. Marker grids are centred vertically.
+
+
+def print_book(path):
+    """Fold-once A4 preview target. Use the full sheet at actual size."""
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.units import mm
     from reportlab.pdfgen.canvas import Canvas
 
-    if not 95 <= measured_mm <= 102:
-        raise ValueError("Verify A4 settings before compensating")
     canvas = Canvas(str(path), pagesize=landscape(A4), invariant=1)
-    canvas.setTitle("TidyBot | Fixed book preview v1")
+    canvas.setTitle("TidyBot | Fold-only A4 preview v2")
     canvas.translate(148.5 * mm, 105 * mm)
-    scale = 100 / measured_mm * mm
-    canvas.scale(scale, scale)
+    canvas.scale(mm, mm)
     for face in FACES:
         seam = 0 if face == "floor" else HEIGHT * 1000
         for (u, v), w, h in ink(face):
@@ -228,13 +228,12 @@ def print_book(path, *, measured_mm=100.0):
     canvas.setLineWidth(0.2)
     canvas.setStrokeGray(0.55)
     canvas.setDash(1, 2)
-    canvas.line(0, -95, 0, 95)
-    canvas.line(-140, -95, 140, -95)
-    canvas.line(-140, 95, 140, 95)
+    canvas.line(0, -99, 0, 87)
+    canvas.line(0, 95, 0, 99)
     canvas.setDash()
     canvas.setFont("Helvetica-Bold", 3.1)
-    canvas.drawString(-134, 90, "1   FLOOR    /    LEFT")
-    canvas.drawRightString(134, 90, "UPRIGHT    /    RIGHT   2")
+    canvas.drawString(-134, 90, "1   /   LEFT")
+    canvas.drawRightString(134, 90, "RIGHT   /   2")
     canvas.drawCentredString(0, 90, "FOLD INWARD 90 DEGREES")
     canvas.setStrokeGray(0)
     canvas.line(-132, -90, -32, -90)
@@ -242,17 +241,7 @@ def print_book(path, *, measured_mm=100.0):
         x = -132 + 10 * n
         canvas.line(x, -91, x, -88 if n % 5 == 0 else -89)
     canvas.drawString(-27, -91, "100 mm")
-    canvas.drawString(
-        10,
-        -91,
-        "A4 LANDSCAPE   /   "
-        + (
-            "100% ACTUAL SIZE"
-            if measured_mm == 100
-            else f"{measured_mm:.2f} mm correction - same settings"
-        )
-        + "   /   TRIM LOWER DOTTED LINE",
-    )
+    canvas.drawString(10, -91, "A4   /   100% ACTUAL SIZE   /   ONE FOLD ONLY   /   NO CUTTING")
     canvas.showPage()
     canvas.save()
     return Path(path)

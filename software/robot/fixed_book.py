@@ -1,7 +1,7 @@
 """Static, two-plane preview registration. No hardware or actuator interfaces.
 
 The same two marker grids as the bench corner, on one folded landscape A4.
-Coordinates: metres from the bottom of the trimmed spine. +x away from the opening, +y toward panel 1. This is not the base frame.
+Coordinates: metres from the base of the full A4 fold. +x away from the opening, +y toward panel 1. This is not the base frame.
 One placement constrains a *local* pinhole approximation, not a distortion
 profile, hand-eye transform, encoder offsets or a verified base frame.
 """
@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 from astra_amp import target
 
-METHOD = "upright_book_v1"
+METHOD = "upright_a4_v2"
 MIN_TAGS = 8
 
 
@@ -19,7 +19,9 @@ def corners(marker):
     u, v = (center + target.SIZE / 2 * np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]])).T
     left = face == "floor"
     depth = (v if left else target.HEIGHT - v) / np.sqrt(2)
-    return np.column_stack((-depth, depth if left else -depth, target.WIDTH - u))
+    # The 190 mm grid is centred on the 210 mm sheet: 10 mm below and above.
+    z = (target.BOOK_HEIGHT + target.WIDTH) / 2 - u
+    return np.column_stack((-depth, depth if left else -depth, z))
 
 
 def shared(frames):

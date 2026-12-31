@@ -479,12 +479,12 @@ class LensTest(unittest.TestCase):
                 uv = np.column_stack(
                     (
                         320 + f * (forward * s - lateral * c) / depth,
-                        240 + f * (u - 0.190 + height) / depth,
+                        240 + f * (u - 0.200 + height) / depth,
                     )
                 )
                 cv2.fillConvexPoly(image, np.rint(uv * 5).astype("int32"), color)
 
-            quad(0, 0, 0.19, 0.144, 255)
+            quad(-0.010, 0 if face == "floor" else -0.0045, 0.210, 0.1485, 255)
             for (x, y), w, h in target.ink(face):
                 quad(x, y, w, h, 0)
         return lens.detect(
@@ -499,6 +499,9 @@ class LensTest(unittest.TestCase):
         self.assertAlmostEqual(result["K"][0][0], 420, delta=16)
         self.assertAlmostEqual(
             result["book_from_camera"]["position_m"][0], -0.54, delta=0.02
+        )
+        self.assertAlmostEqual(
+            result["book_from_camera"]["position_m"][2], 0.075, delta=0.005
         )
         self.assertGreaterEqual(result["withheld"], 4)
         self.assertLess(result["check_px"], 2.5)

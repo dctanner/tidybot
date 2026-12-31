@@ -243,11 +243,17 @@ it("distinguishes a saved visual reference from servo verification", async () =>
 it("shows one measured placement and a fold instead of 13 moves", async () => {
 	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
 	page.render(<Guide guide={{ ...calibration, part: "front", step: "paper" }} locked={false} />);
+	const image = (await page.screen.findByRole("img", { name: /3D view: TidyBot/ })) as HTMLImageElement;
+	await image.decode();
+	assert.equal(image.naturalWidth, 1360);
+	assert.ok(image.getBoundingClientRect().right <= window.innerWidth);
+	page.screen.getByText(/No cutting/);
+	page.screen.getByText(/See measurements from above/).click();
 	const svg = await page.screen.findByRole("img", { name: /600 mm from the shoulder/ });
 	assert.ok(svg.getBoundingClientRect().right <= window.innerWidth);
 	page.screen.getByText(/Print one landscape/);
 	page.screen.getByText(/not the bumper/);
-	assert.equal(page.screen.queryByText(/tilt|13 views/i), null);
+	assert.equal(page.screen.queryByText(/tilt|13 views|trim/i), null);
 });
 it("shows stand range progress for five joints without controls", async () => {
 	const page = await componentPage({ as: "owner" });
@@ -266,4 +272,16 @@ it("shows stand range progress for five joints without controls", async () => {
 	page.screen.getByText("Both directions");
 	assert.equal(page.screen.getAllByText("Waiting").length, 4);
 	assert.equal(page.screen.queryByRole("button"), null);
+});
+
+it("shows the separate raised 3D view only on a hand camera retry", async () => {
+	const page = await componentPage({ as: "owner" });
+	page.render(<Guide guide={{ ...calibration, part: "wrist", step: "paper", book_retry: true }} locked={false} />);
+	const image = (await page.screen.findByRole("img", {
+		name: /3D view: folded target 150 mm higher/,
+	})) as HTMLImageElement;
+	await image.decode();
+	assert.equal(image.naturalHeight, 1080);
+	assert.equal(page.screen.queryByText(/Print one landscape/), null);
+	page.screen.getByText(/stable 150 mm riser/);
 });

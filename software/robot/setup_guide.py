@@ -165,7 +165,7 @@ PROMPTS = {
         "Does your arm already look like the drawing?"
     ),
     "paper": (
-        "Use Studio’s one-sheet A4 target. Check the bar is 99.5–100.5 mm, trim the bottom and fold it like an open book at 90°, "
+        "Use Studio’s A4 target at 100%. Check the bar is 99.5–100.5 mm. No cutting. Fold it once like an open book at 90°, "
         "1 on the left and 2 on the right as the robot sees them. Centre the spine 600 mm ahead of the shoulder pivot. "
         "Keep clear of the robot’s reach."
     ),
@@ -278,7 +278,7 @@ def describe(state, sources, motors=None):
         and sources.get(part) == work.get("source")
         and 0 <= time.time() - work.get("at", 0) < 1.25
         else [],
-        "hint": "Use the new folded sheet. Your earlier flat view won’t count toward this check."
+        "hint": "Your earlier flat view won’t count. This check uses the folded sheet."
         if current == "paper" and work.get("samples")
         else state.get("hint", "")
         if current not in ("safety", "pose", "paused")

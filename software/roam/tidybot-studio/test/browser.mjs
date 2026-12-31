@@ -9,7 +9,7 @@ mkdirSync(".tmp", { recursive: true });
 const dir = mkdtempSync(".tmp/browser-");
 try {
 	for (const file of readdirSync("."))
-		if (/\.(ts|tsx|css)$|^(package|plugin)\.json$/.test(file)) copyFileSync(file, join(dir, file));
+		if (/\.(ts|tsx|css|webp)$|^(package|plugin)\.json$/.test(file)) copyFileSync(file, join(dir, file));
 	cpSync("test", join(dir, "test"), { recursive: true });
 	const target =
 		process.argv[2] === "workspace"
