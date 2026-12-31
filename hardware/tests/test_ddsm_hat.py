@@ -1,4 +1,4 @@
-"""Upper DDSM mounting is mechanical only. Regression checks on the exact-fit report."""
+"""Both USB driver mounts are mechanical only. Regression checks on the exact-fit report."""
 import json
 import unittest
 from zipfile import ZipFile
@@ -31,6 +31,8 @@ class DDSMStackEvidence(unittest.TestCase):
                 if 'clearance_at_least_mm' in row}
         for label in ('pi5','servo_hat','ddsm_hat'):
             self.assertGreater(gaps[f'mount hardware / {label} population'],.01)
+        self.assertGreater(gaps['unmated servo GPIO socket / Pi population'],.01)
+        self.assertFalse(any('GPIO coupler' in k for k in gaps))
         self.assertGreater(gaps['leads / all mounting hardware'],.01)
         self.assertGreater(gaps['tower screw / stack'],.01)
         self.assertAlmostEqual(gaps['Gemini / populated P2 header'],1.024,places=3)

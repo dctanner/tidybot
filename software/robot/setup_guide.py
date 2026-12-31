@@ -110,7 +110,11 @@ def step(state, motors=None):
 
 
 PROMPTS = {
-    "safety": "Keep the Pi on its own supply. Disconnect power to the arm and wheels. Block the wheels and support the empty arm so it cannot fall. Are all three done?",
+    "safety": (
+        "The UPS supplies 5 V to Pi USB-C. Both drivers use USB, not GPIO. "
+        "If there is a power warning or unexpected restart, stop and get help. "
+        "Has a technician verified stable board power with all five arm motors and both wheels physically isolated from power, the wheels blocked and the empty arm supported?"
+    ),
     "reach": "Look from the side, with the front camera facing right. Only if the supported arm moves freely, match the drawing. How far ahead of the bottom circle is the elbow centre? Measure horizontally in mm.",
     "rise": "Keep the arm supported. The long section should be nearly level. How much higher is the circle by the hand than the elbow? Compare their centres in mm.",
     "gap": "The hand should point straight ahead with one finger above the other. Without putting anything between them, read the inside gap at the tips in mm. Leave the opening as it is.",

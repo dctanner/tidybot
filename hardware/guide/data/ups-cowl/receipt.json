@@ -1,9 +1,9 @@
 {
  "inputs": {
-  "cad/generated/current-model/exports/slim-idler-assembly/assembly.glb": "e93a5e92c112d88c359c0129665f0e8bddb2f9601185f8b6b7169c469d0dc7f2",
+  "cad/generated/current-model/exports/usb-stack-assembly/assembly.glb": "e93a5e92c112d88c359c0129665f0e8bddb2f9601185f8b6b7169c469d0dc7f2",
   "cad/generated/hardware/hardware.glb": "30d9222236853c4da59cc18bece2bc2574d77c28e09b249df71f6affecc8ced9",
   "design/explorations/ups-cowl/review.py": "a86b026ea7059ad5df49d49c43729ed3a1f5a40195754f5c9ea7d575563514c8",
-  "tools/guide_steps.py": "8aff59c496d41e54064519913a22654eec74ae232f04ea67519cff0eb3c89209",
+  "tools/guide_steps.py": "9f27aa90d3562166f35c364b8da07fdd71a2de08a2501cbaa40810c4dd925c49",
   "tools/guide_study.py": "4814dada7d6a3f053f1ae1abd56ddc9264e505041328a2b6c2088a44a1e544de",
   "tools/validate_step.py": "73df4d687a8e9c9d9625538f84dcd9cc2b3f29930432bf4e27e2d10ff1830b1f"
  },
@@ -2164,7 +2164,7 @@
    ]
   },
   "hw_hat": {
-   "approx": "Board outline only. Check header seating, isolation and both gaps.",
+   "approx": "Board outline only. Both drivers use USB. Leave both GPIO headers unmated and check clearance.",
    "bb": [
     [
      -12.5,

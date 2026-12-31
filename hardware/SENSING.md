@@ -31,8 +31,8 @@
 ## Compute: Raspberry Pi 5
 
 - **Board:** Raspberry Pi 5, RAM size not chosen. It captures the cameras, talks to the host and drives the servos. Heavy inference runs on an external GPU computer.
-- **Mounting:** Pi on four hollow chassis posts, servo HAT on its supplied stacking header and inverted DDSM HAT above it. Check both [20 mm standoff tiers](docs/DDSM_STACK.md) and isolation under the camera holder.
-- **Power:** the HAT's regulator through the GPIO header. No separate regulator and no USB-C supply.
+- **Mounting:** Pi on four hollow chassis posts, servo HAT on standoffs and inverted DDSM HAT above it. Each uses a separate USB link; both GPIO headers remain unmated. Check both [20 mm standoff tiers](docs/DDSM_STACK.md) and isolation under the camera holder.
+- **Power:** UPS 5 V output → Pi USB-C power input. No GPIO supply.
 - **Servo interface:** Pi USB-A → the HAT's direct USB port (Type_C1/U1, SW1 set to USB). The servos take power and DATA from the HAT's headers, as on the stock SO-101. Do not use RS485 or the HAT's ESP32 mode.
 - **Arm bus:** 1 Mbaud; arm IDs 1–5 in position mode. The DDSM210 drive has a separate controller. Identify each serial device by a stable path, not `/dev/ttyUSB0` by assumption.
 

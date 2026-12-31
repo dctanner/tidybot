@@ -1,5 +1,11 @@
 {
-  "scope": "Single XT60 input, solder-free switch module and two protected HAT feeds. Functional design only; no energization release.",
+  "scope": "Level-chassis baseline motor harness: single XT60 input, solder-free switch module and two protected HAT feeds. Functional design only; no energization release.",
+  "pi_build": {
+    "power": {"source": "UPS", "volts": 5, "input": "Pi USB-C"},
+    "usb_links": {"arm": "Bus Servo HAT Type_C1", "wheels": "DDSM HAT ESP32-USB Type_C2"},
+    "gpio_connections": [],
+    "qualified": false
+  },
   "input": {
     "connector": "XT60-M",
     "max_sources": 1,
@@ -33,7 +39,7 @@
   },
   "Y": "Parallel XT60-M to two XT60-F, outputs to loads only. Verify both branches protected; FS and FD represent branch protection, not fuses built into a plain Y.",
   "FS": "Servo HAT branch; coordinate with F1, separate fuse if needed",
-  "FD": "DDSM HAT branch; coordinate with F1, separate fuse if needed. Upper GPIO unmated.",
+  "FD": "DDSM HAT branch; coordinate with F1, separate fuse if needed. Both GPIO headers unmated.",
   "returns": "Pole B switches the shared return to both loads. OFF is not service isolation. Disconnect the source.",
-  "unused": ["onboard charging", "balance harness", "automatic transfer", "other HAT inputs", "Pi USB-C supply"]
+  "unused": ["onboard charging", "balance harness", "automatic transfer", "other HAT inputs", "GPIO stacking coupler"]
 }

@@ -113,7 +113,8 @@ it("places cable identification in the main guide before arm measurements", asyn
 	);
 	await page.screen.findByText("Identify the arm cable");
 	assert.equal(page.screen.getByText("USB cables").getAttribute("aria-current"), "step");
-	page.screen.getByRole("img", { name: /Lower board/ });
+	page.screen.getByRole("img", { name: /Lower board.*USB, not GPIO.*UPS 5 V powers Pi USB-C/ });
+	page.screen.getByText("UPS · 5 V out");
 	page.screen.getByText(/Shut down/);
 	assert.equal(page.screen.queryByText(/Line up the elbow/), null);
 });

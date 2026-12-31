@@ -195,29 +195,11 @@
       "ok": true
     },
     {
-      "check": "lower GPIO coupler / cooler",
-      "clearance_at_least_mm": 0.7,
+      "check": "unmated servo GPIO socket / Pi population",
+      "clearance_at_least_mm": 6.23,
       "limiting_pair": [
-        "lower 2\u00d720 coupler",
-        "Active Cooler allocation"
-      ],
-      "ok": true
-    },
-    {
-      "check": "lower GPIO coupler / upper HAT",
-      "clearance_at_least_mm": 14.7492,
-      "limiting_pair": [
-        "lower 2\u00d720 coupler",
-        "ddsm_hat/C19"
-      ],
-      "ok": true
-    },
-    {
-      "check": "lower GPIO coupler / mounting hardware",
-      "clearance_at_least_mm": 0.9406,
-      "limiting_pair": [
-        "lower 2\u00d720 coupler",
-        "brass_lower_4"
+        "servo_hat/P2",
+        "pi5/OBJ3735"
       ],
       "ok": true
     },
@@ -1525,5 +1507,5 @@
       "ok": true
     }
   ],
-  "limits": "Rigid board/nominal fit and local plug-body/first-turn allocations only. Pilot contact is intentional; verify plastic thread retention and pad isolation. Lower header seating, cable parts, full loom bends, service, tolerances, thermal/electrical behaviour and hardware untested."
+  "limits": "Rigid board/nominal fit and local plug-body/first-turn allocations only. Pilot contact is intentional; verify plastic thread retention and pad isolation. Both GPIO headers unmated; actual pin clearance, cable parts, full loom bends, service, tolerances, thermal/electrical behaviour and hardware untested."
 }

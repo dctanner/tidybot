@@ -85,7 +85,7 @@ HARDWARE_USE={
  'F-HUB':[10],'F-M3x12':[10],'F-M3-LOCK':[10],'F-M3x6':[12,17],
  'F-K30':[9,11,13],'F-SEAT':[9],'F-UPS-M25':[6,13],
  'F-M25x6':[4,8,11],'F-PI-POST':[4,8],'F-HAT-POST':[4,11],'F-SHIM':[4,11],
- 'F-PI-HAT':[4,11],'F-WRIST-M2':[17],'F-SERVO':[7,11,16]}
+ 'F-WRIST-M2':[17],'F-SERVO':[7,11,16]}
 
 
 def explode(name):

@@ -2,7 +2,19 @@
 
 **Design only. Do not energise the prototype.** Battery protection, fuse coordination, connector fit, DC switching under load and HAT power paths are not qualified. See [operation](docs/OPERATION.md), [parts and purchase links](BOM.md) and the [wiring contract](power/source-selector.json).
 
-## One input, two loads
+## Physical build: Pi and driver connections
+
+```text
+UPS 5 V OUT ──────────────→ Pi 5 USB-C power input
+Pi USB-A ── USB data ─────→ lower Bus Servo Driver HAT (A) Type_C1 (SW1 USB)
+Pi USB-A ── USB data ─────→ upper DDSM Driver HAT (A) Type_C2 (ESP32-USB)
+```
+
+The boards are mechanically stacked. **Neither GPIO header is mated.** No GPIO power or UART link; do not fit a stacking coupler or parallel supplies. USB includes ground and may carry VBUS. The two links do not establish motor power, electrical isolation or safe operation. The UPS output rating under load, cable drop, backfeed and exact motor-board supply wiring require independent verification. Stop on any power warning. Do not infer its cause from the LED alone.
+
+## Level-chassis baseline: one motor-harness input, two loads
+
+The XT60 diagram below describes the baseline driver branches, **not** the UPS wiring or the Pi supply. Never route raw pack or bench voltage to Pi USB-C.
 
 ```text
 3S pack OR regulated 12 V bench adapter (XT60-F)
@@ -16,11 +28,10 @@
                     │
              XT60-M parallel Y
              ├─ protected XT60-F → Bus Servo Driver HAT (A) → H2 → arm IDs 1–5
-             │                           └─ regulator → GPIO 5 V → Pi 5
              └─ protected XT60-F → DDSM Driver HAT (A) → two DDSM210 hubs
 ```
 
-M/F means **metal pins/sockets**, not the plastic outline. Verify on both boards and every cable; seller names vary. Leave the upper GPIO header unmated. Do not use the boards’ other power inputs or power the Pi separately. The Y splits one supply between loads; **never connect two sources**. There is no charging circuit or external power socket on the shell.
+M/F means **metal pins/sockets**, not the plastic outline. Verify on both boards and every cable; seller names vary. Leave both GPIO headers unmated. The Y splits one supply between the two drivers; **never connect two sources to the motor harness**. There is no charging circuit or external power socket on the shell.
 
 ## Solder-free switch module
 
@@ -35,7 +46,7 @@ Use one [Bulgin R13244AAAA](docs/REAR_CONTROLS.md) and the two pre-made XT60-to-
 - **F1 holder:** specify the covered [Littelfuse 0FHM0001ZXJ](https://www.littelfuse.com/products/fuses-overcurrent-protection/fuse-holders-fuse-blocks-accessories/fuse-holders/in-line-fuse-holders/mini-fhm/0fhm0001zxj) on a preterminated 14 AWG XT60-M → XT60-F lead. The holder alone has no XT60 ends. Have the harness supplier put it in positive immediately after the shared input, with negative straight through. Protect the short unfused section against chafing.
 - **F1 fuse:** use a regular [297 series MINI blade](https://www.littelfuse.com/assetdocs/littelfuse-datasheet-297-mini32v?assetguid=42c9dd21-a88e-4328-8e67-2f832444faf1), not low-profile MINI. Littelfuse **029707.5WXNV**, 7.5 A at 32 V DC, is a test candidate, not a load rating. Confirm fault current, interrupt capacity, time/current curve and I²t against the weakest conductor and terminal, including the switch leads. Verify protection of **each** Y leg; specify separate preterminated branch fuses at the split wherever F1 cannot protect the branch. A plain Y provides no protection. Do not upsize a fuse to cure nuisance trips. Protect the bench lead at the supply too.
 - **Battery and restart limits:** F1 protects against overcurrent, not over-discharge. The harness has no automatic voltage cutoff or restart lockout. Do not use an unprotected LiPo. With S1 left ON, restoring the source can immediately power both HATs. Switch OFF before connecting a source. OFF removes holding torque but leaves upstream wiring live. Unplug for service.
-- **Voltage and current:** the [DDSM210](https://www.waveshare.com/wiki/DDSM210) needs 11–22 V **at the hub**, while the arm sees raw input. A 3S LiPo is 11.1 V nominal and 12.6 V full. Verify the operating range under load, accounting for servo limits, cable drop, sag and braking. The hubs may fall below 11 V before a protected pack cuts out. Two hubs alone can draw 6 A locked at 14.4 V before arm and Pi loads. Verify inrush, switching, simultaneous motion, stalled loads, far-end voltage and heating. A DC contact rating is not a motor-load test. Qualify regenerative energy handling, especially on a supply that cannot sink current.
-- **Pi:** test the lower HAT’s 5 V path through the header, ripple and start-up with dummy loads before connecting the Pi. The MP9447’s 5 A rating is not a board rating. Pi USB budget is 600 mA by default, 1.6 A in high-current mode; test both cameras and both USB data links together or qualify a powered hub. Check VBUS backfeed in all power orders. See [electronics](docs/ELECTRONICS.md) and [stack clearances](docs/DDSM_STACK.md).
+- **Voltage and current:** the [DDSM210](https://www.waveshare.com/wiki/DDSM210) needs 11–22 V **at the hub**, while the arm sees raw input. A 3S LiPo is 11.1 V nominal and 12.6 V full. Verify the operating range under load, accounting for servo limits, cable drop, sag and braking. The hubs may fall below 11 V before a protected pack cuts out. Two hubs alone can draw 6 A locked at 14.4 V before other loads. Verify inrush, switching, simultaneous motion, stalled loads, far-end voltage and heating. A DC contact rating is not a motor-load test. Qualify regenerative energy handling, especially on a supply that cannot sink current.
+- **Pi:** qualify the UPS 5 V output and USB-C cable with dummy loads first. Check voltage at the Pi, ripple, start-up, thermal limits and transient loads. Pi USB budget is 600 mA by default, 1.6 A in high-current mode; test both cameras and both USB data links together or qualify a powered hub. Check VBUS backfeed in all power orders. See [electronics](docs/ELECTRONICS.md) and [stack clearances](docs/DDSM_STACK.md).
 
 Use a protected source emulator and dummy loads first. Nothing here establishes safe motion, runtime or a completed battery build.

@@ -135,8 +135,8 @@ def main():
             bom,
             "pi",
             pieces,
-            note="Board and P2 envelope. Measure the nominal 1.024 mm camera gap before assembly."
-            if key == "ddsm_hat" else "Board outline only. Check header seating, isolation and both gaps.",
+            note="Board and unmated P2 envelope. Measure the nominal 1.024 mm camera gap before assembly."
+            if key == "ddsm_hat" else "Board outline only. Both drivers use USB. Leave both GPIO headers unmated and check clearance.",
         )
     add(
         "hw_cooler",

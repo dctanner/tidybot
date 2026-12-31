@@ -135,11 +135,11 @@ def study_bom():
     hardware += extra['hardware']
     for p in purchases:
         if 'Driver HAT' in p['item']:
-            p['notes_html'] = ('Inverted upper HAT on four 15 mm posts. Keep the stacking header unmated.' if 'DDSM' in p['item']
-                               else 'Lower HAT on four 20 mm Pi posts. Check header engagement and isolation.')
+            p['notes_html'] = ('Inverted upper HAT on four 15 mm posts. Separate ESP32-USB link; GPIO unmated.' if 'DDSM' in p['item']
+                               else 'Lower HAT on four 20 mm Pi posts. Direct USB link; GPIO unmated.')
             p['notes_html'] += ' No power connection is approved.'
         if p['item'].startswith('Raspberry Pi 5'):
-            p['notes_html'] = '85 × 56 mm Pi 5, 4 GB. Dry assembly only; do not connect a power source.'
+            p['notes_html'] = '85 × 56 mm Pi 5, 4 GB. UPS 5 V output to Pi USB-C. Both drivers use USB, not GPIO. Dry assembly only; do not connect a power source.'
     for h in hardware:
         if h['code']=='F-HAT-POST':
             h['item']=h['item_html']='M2.5 male–female brass standoff, 15 mm'

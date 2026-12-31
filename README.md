@@ -23,6 +23,8 @@ For the offline demo, skip to [Run TidyBot in Studio](#run-tidybot-in-studio). F
 
 ## Pi agent and Roam
 
+**Physical wiring:** UPS 5 V output → Raspberry Pi 5 USB-C power input. Two separate USB data cables connect the Pi to the arm and wheel driver boards. Neither GPIO header is connected. This describes the build, not power qualification; stop setup on a power warning. [Wiring and limits](hardware/POWER.md).
+
 **[Set up a Raspberry Pi 5 from a blank SD card →](software/robot/README.md)** Start on Ethernet with motor power disconnected. The guide uses a Linux computer running Pi Roam and a headless Pi running Raspberry Pi OS Lite 64-bit. No display on the robot is needed.
 
 When you're done, open these side by side:

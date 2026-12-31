@@ -20,6 +20,14 @@ def connected(mode, start, open_fuse=None):
 
 
 class PiHarness(unittest.TestCase):
+    def test_pi_power_and_driver_links(self):
+        build = W['pi_build']
+        self.assertEqual(build['power'], {'source': 'UPS', 'volts': 5, 'input': 'Pi USB-C'})
+        self.assertEqual(build['gpio_connections'], [])
+        self.assertIn('Type_C1', build['usb_links']['arm'])
+        self.assertIn('ESP32-USB Type_C2', build['usb_links']['wheels'])
+        self.assertFalse(build['qualified'])
+
     def test_one_physical_input_and_two_isolated_poles(self):
         self.assertEqual(W['input']['max_sources'], 1)
         self.assertEqual(set(W['input']['alternatives']), {'battery', 'bench'})

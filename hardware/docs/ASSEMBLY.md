@@ -8,7 +8,7 @@ Work through the numbered sections in order. Sections 1 to 4 are done on the ben
 
 Count **five** 12 V arm servos, **two DDSM210** motor wheels, a Pi 5, Active Cooler and two different Waveshare HATs. Check the rocker, fuse holder, pre-made leads and parallel Y. Dry-fit with an inert 100 × 46 × 21 mm pack gauge.
 
-Fit the Active Cooler. Dry-fit the Pi on its four hollow posts and verify that both [brass standoff tiers](DDSM_STACK.md) leave 20 mm clear. The supplied header must engage the servo HAT without bending a board. DDSM goes components down with GPIO **unmated**. Check electrical isolation under the camera holder. Confirm the 0.2 mm shims, 6 mm M2.5 buttons and countersunk anchors against the [chassis review](../design/review/Review.md).
+Fit the Active Cooler. Dry-fit the Pi on its four hollow posts and verify that both [brass standoff tiers](DDSM_STACK.md) leave 20 mm clear. Do not install the stacking header. Both GPIO headers stay **unmated**. DDSM goes components down. Check electrical isolation under the camera holder. Confirm the 0.2 mm shims, 6 mm M2.5 buttons and countersunk anchors against the [chassis review](../design/review/Review.md).
 
 Dry-fit the rocker, insulated spades and both Y ends. Check the XT60 side exit, lead bends and [rear battery access](REAR_CONTROLS.md). Keep power disconnected.
 
@@ -25,7 +25,7 @@ Keep the battery, bench supply and boards disconnected until the [meter checks](
 
 ## 3. Qualify power before connecting anything
 
-Do not connect a pack or motor until [power qualification](../POWER.md). The harness has no low-voltage cutoff. With a protected emulator and dummy loads, check fuse coordination, both branches off in OFF and no backfeed. Expect power to return if the rocker is left ON; verify motion stays disabled after a reset. Check DC switching, inrush, terminal heating, braking and voltage at both hubs and the last servo. Load-test the lower HAT’s 5 V path before connecting the Pi. Do not power Pi USB-C. Charge only off the robot.
+Do not connect a pack or motor until [power qualification](../POWER.md). The harness has no low-voltage cutoff. With a protected emulator and dummy loads, check fuse coordination, both branches off in OFF and no backfeed. Expect power to return if the rocker is left ON; verify motion stays disabled after a reset. Check DC switching, inrush, terminal heating, braking and voltage at both hubs and the last servo. The physical build uses UPS 5 V output to Pi USB-C, not HAT power through GPIO. Qualify this supply and cable independently under load. Do not use the motor-harness voltage for Pi power. Charge only off the robot.
 
 ## 4. Software, USB identities and single-servo setup
 
@@ -63,7 +63,7 @@ Work unpowered. Forward is −Y, toward the camera. Use [matching hardware](../B
 ### Shoulder and stack
 
 - **Shoulder:** Check the [servo pocket](SHOULDER_INSERT.md) and lead exit before fitting the upper boards. There is nominal interference; do not force the case. Verify screw access, retention and free movement with the arm supported.
-- **Board stack:** Seat the servo HAT face up on the supplied 2×20 coupler. Secure it with four 20 mm male–female brass posts, 5 mm studs down. Check lead access, then place the DDSM HAT components down, GPIO unmated. Verify [both gaps](DDSM_STACK.md).
+- **Board stack:** Place the servo HAT face up on the posts with its GPIO socket unmated. Each HAT has its own USB data cable to the Pi. Secure it with four 20 mm male–female brass posts, 5 mm studs down. Check lead access, then place the DDSM HAT components down, GPIO unmated. Verify [both gaps](DDSM_STACK.md).
 - **Holder:** Put four 0.2 mm insulating shims on the upper board. Start four M2.5 × 6 buttons through the one-piece holder, shims and PCB into the brass posts. Start the countersunk K30 3 × 8 at the tower. Check the head sits flush and the feet bear evenly without bowing the boards.
 - **Camera:** Fit it last because it blocks the holder screws. Slide it straight in from the front on both level pads. Check that the P2 pin tips clear the housing (1.024 mm nominal) and the camera sits level without loading the header. Use two M3 × 6 screws from behind. Measure [projection](GEMINI_MOUNT.md) first: **3 mm maximum**.
 - **Gemini USB:** Fit one inward-facing 90° USB-C adapter from the **Cable Matters 201313** kit (40 Gbps) at the camera. Run the third kenable cable from the adapter to a Pi USB 3 port. Check the [rear controls](REAR_CONTROLS.md) and [harness](ELECTRONICS.md) before closing.

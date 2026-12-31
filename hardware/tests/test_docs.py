@@ -60,7 +60,8 @@ class Docs(unittest.TestCase):
         self.assertFalse(any(p['id'].startswith('ddsm_') for p in guide['prints']))
         for i in (4,11):
             step = guide['steps'][i-1]
-            self.assertIn('F-PI-HAT',{f['code'] for f in step['fasteners']})
+            self.assertNotIn('F-PI-HAT',{f['code'] for f in step['fasteners']})
+            self.assertIn('both GPIO headers unmated',step['source_text'])
             self.assertTrue({'hw_pi5','hw_hat','hw_ddsm_hat','hw_brass_lower','hw_brass_upper','hw_stack_screw','hw_washer'} <= set(step['scene']['nodes']))
             self.assertIn('camera_base',step['printed'])
             self.assertIn('hw_tower_screw',step['purchased'])
@@ -168,7 +169,7 @@ class Docs(unittest.TestCase):
         from guide_steps import HARDWARE_USE
         bom = study_bom()
         self.assertEqual({r['code'] for r in bom['hardware'] if r['supply']=='included'},
-                         {'F-PI-HAT','F-SERVO','F-WRIST-M2','F-UPS-M25'})
+                         {'F-SERVO','F-WRIST-M2','F-UPS-M25'})
         self.assertEqual(HARDWARE_USE['F-WRIST-M2'],[17])
         self.assertEqual(HARDWARE_USE['F-M3x6'], [12,17])
         self.assertEqual(HARDWARE_USE['F-K30'], [9,11,13])

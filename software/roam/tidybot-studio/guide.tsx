@@ -289,8 +289,8 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 							<Boards stage={g.step === "remove" || g.step === "restore" ? g.step : "identify"} />
 							{g.step === "safety" && (
 								<p>
-									Leave both cables in place for now. This check takes two restarts. Come back to this chat
-									each time.
+									Leave both USB data cables in place for now. The separate lead from the UPS supplies 5 V to
+									the Pi’s USB-C power port. Neither board connects through the GPIO pins.
 								</p>
 							)}
 						</>
@@ -324,7 +324,7 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 			<footer>
 				{idle || g.step === "stand"
 					? "Setup does not authorise motion."
-					: "Keep motor power disconnected and arm supported. Never force a joint."}
+					: "Keep all motors physically isolated from power and the arm supported. Never force a joint. Stop on any power warning."}
 			</footer>
 		</section>
 	);

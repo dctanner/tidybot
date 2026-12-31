@@ -44,8 +44,13 @@ class FirstUse(unittest.TestCase):
                 guide.command("begin", "needed")
                 self.assertEqual(guide.report({})["part"], "cables")
                 self.assertEqual(guide.report({})["step"], "safety")
+                prompt = guide.report({})["prompt"]
+                self.assertIn("UPS supplies 5 V to Pi USB-C", prompt)
+                self.assertIn("Both drivers use USB, not GPIO", prompt)
+                self.assertIn("physically isolated", prompt)
                 guide.command("safe", None)
                 self.assertEqual(guide.report({})["step"], "remove")
+                self.assertIn("motors still isolated", guide.report({})["prompt"])
                 self.devices.return_value = {"usbB": 2}
                 with self.assertRaises(ValueError):
                     guide.command("removed", None)
@@ -53,6 +58,7 @@ class FirstUse(unittest.TestCase):
                 self.assertIn("One adapter", guide.report({})["prompt"])
                 guide.command("removed", None)
                 self.assertEqual(guide.report({})["step"], "restore")
+                self.assertIn("motors still isolated", guide.report({})["prompt"])
                 guide.command("pause", None)
                 self.assertTrue(guide.report({})["paused"])
                 self.boot.return_value = "boot3"

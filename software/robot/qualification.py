@@ -11,7 +11,7 @@ BATCH_SECONDS = 24 * 60 * 60
 TARGETS = ("arm", "left", "right")
 # The technician must cite an actual reviewed report for each scope, not just tick a box.
 ELECTRICAL = {
-    "supply": "Electrical approval for this build: wiring, polarity, isolation, supply and current limit",
+    "supply": "Electrical approval: UPS 5 V to Pi USB-C, two USB links, GPIO unmated, no backfeed, polarity, isolation and current limits",
     "stand": "Stand approval: restraints, independent power cut and recovery procedure tested",
 }
 REVIEW = {

@@ -194,7 +194,7 @@ def build_catalogue(root=ROOT, frames_path=FRAMES):
                 view_from_robot=VIEW_FROM_ROBOT.tolist(), metres_from_mm=METRES_FROM_MM.tolist(),
                 inputs_sha256=hashes, frames=frames, parts=parts,
                 unmodelled_hardware=[
-                    dict(id='pi5_hat_stack', reason='Board and fastener models in guide hardware layer only; actual header seating unknown', geometry=None),
+                    dict(id='pi5_hat_stack', reason='Board and fastener models in guide hardware layer only; both GPIO headers unmated; separate USB links', geometry=None),
                     dict(id=selection['camera']['model'], reason='Nominal fit envelopes only; no calibrated extrinsics', geometry=None),
                     dict(id='harness_fasteners', reason='Partial leads and Pi/HAT fasteners in guide hardware layer only', geometry=None)],
                 release_approved=False)

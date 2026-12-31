@@ -35,7 +35,7 @@ Loads:
 
 Electrical (see [POWER.md](POWER.md) and [docs/ELECTRONICS.md](docs/ELECTRONICS.md)):
 
-- The HAT's 5 V path from 9.0 to 12.6 V input at 5 A, with start-up and temperatures.
+- Verify the UPS 5 V output to Pi USB-C under load, including cable drop, start-up and temperatures. Both drivers use USB with GPIO headers unmated; check VBUS backfeed with each driver supply absent.
 - Verify battery/bench XT60 substitution, polarity and OFF at both Y branches, bench current limit, no backfeed, pack protection, loaded voltage limits and motion inhibition after power returns, battery removal and off-robot balance charging. Fuse coordination, terminal heating and real lead reach are not established.
 - Both cameras starting and streaming for at least 30 minutes with all servos active, within the Pi's USB limit.
 - Servo IDs, modes, limits, wheel directions, behaviour when the host is lost.

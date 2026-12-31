@@ -15,19 +15,21 @@ export type Motors = { step: string; prompt: string; connected?: number; arm?: M
 export function Boards({ stage }: { stage: "remove" | "restore" | "identify" }) {
 	return (
 		<svg
-			viewBox="0 0 340 150"
+			viewBox="0 0 340 197"
 			role="img"
-			aria-label="Lower board is the arm. Upper board is the wheels. Only change the lower USB cable at the Pi with all power off."
+			aria-label="Lower board is the arm. Upper board is the wheels. Both use USB, not GPIO. UPS 5 V powers Pi USB-C. Only change the lower USB cable at the Pi with all power off."
 			className={css.arm}
 		>
 			<g fill="#263c47" stroke="#7396a4" strokeWidth="2">
 				<rect x="14" y="14" width="154" height="32" rx="6" />
 				<rect x="14" y="63" width="154" height="32" rx="6" stroke="#ffce79" />
 				<rect x="14" y="111" width="154" height="28" rx="6" />
+				<rect x="14" y="159" width="154" height="28" rx="6" stroke="#91b9ff" />
 			</g>
 			<g fill="none" strokeWidth="4">
 				<path stroke="#7cdec7" d="M168 30 H312 V130 H168" />
-				<path stroke="#ffce79" strokeDasharray="6 3" d="M168 79 H218 V119 H183" />
+				<path stroke="#ffce79" strokeDasharray="6 3" d="M168 79 H218 V119 H168" />
+				<path stroke="#91b9ff" d="M92 159 V139 M86 146 L92 140 L98 146" />
 			</g>
 			<g fill="#eff5f7" fontSize="13" fontWeight="600">
 				<text x="25" y="35">
@@ -37,13 +39,19 @@ export function Boards({ stage }: { stage: "remove" | "restore" | "identify" }) 
 					Arm · lower
 				</text>
 				<text x="25" y="130">
-					Pi
+					Pi · USB-C power
+				</text>
+				<text x="25" y="178" fill="#91b9ff">
+					UPS · 5 V out
+				</text>
+				<text x="180" y="178" fill="#91b9ff">
+					Power, not data
 				</text>
 				<text x="199" y="21" fill="#7cdec7">
-					Leave in
+					USB · leave in
 				</text>
 				<text x="189" y="69" fill="#ffce79">
-					{stage === "restore" ? "Same cable" : "Arm cable"}
+					{stage === "restore" ? "Same USB cable" : "Arm USB cable"}
 				</text>
 			</g>
 		</svg>

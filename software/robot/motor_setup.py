@@ -142,8 +142,8 @@ def command(action):
 PROMPT = {
     "new": "Start calibration in TidyBot Robot to identify the USB cables.",
     "staged": "Two USB adapters found. Calibration starts by identifying the arm cable.",
-    "remove": "Shut down the Pi normally, then disconnect all power. Unplug only the lower arm board’s USB data cable at the Pi. Keep the wheel cable connected. Restart on Pi-only power and tell chat.",
-    "restore": "Shut down the Pi normally, then disconnect all power. Reconnect the same arm USB cable. Restart on Pi-only power and tell chat.",
+    "remove": "Shut down the Pi normally, then disconnect all power. Unplug only the lower arm board’s USB data cable at the Pi. Keep the wheel cable connected. Have the technician restart the approved setup with all motors still isolated. The UPS lead powers the Pi via USB-C; it is not a driver cable. Stop on any power warning.",
+    "restore": "Shut down the Pi normally, then disconnect all power. Reconnect the same arm USB cable. Have the technician restart the approved setup with all motors still isolated. The UPS lead powers the Pi via USB-C; it is not a driver cable. Stop on any power warning.",
     "paired": "Cables identified. Finish the unpowered checks before the technician stages.",
     "mismatch": "Expected USB adapters not present. Stop and check the cables. Do not guess which is which.",
     "error": "Cannot verify controller identities. Check the USB connections and saved record.",

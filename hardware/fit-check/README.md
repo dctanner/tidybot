@@ -27,7 +27,7 @@ A1 mini, 0.4 mm nozzle, 0.20 mm layers, four walls, 25% gyroid, supports off. Us
 ## 1–3 • PCB stack
 
 1. Use the matching frame and four interchangeable clips, not mixed revisions. Check four round bumps per clip. Support the frame on its crossbars; leave room below. The deeper notches mark the front.
-2. Disconnect every power source and lead. Try inert boards first. Seat the Pi on its pins, GPIO to the front, USB-A to robot right. Seat the lower servo HAT on its header, face up. Support the inverted DDSM HAT over it with GPIO empty. Maintain two 20 mm gaps between the facing board surfaces.
+2. Disconnect every power source and lead. Try inert boards first. Seat the Pi on its pins, GPIO to the front, USB-A to robot right. Support the lower servo HAT face up, GPIO unmated. Neither board uses a GPIO coupler; both use USB. Support the inverted DDSM HAT over it with GPIO empty. Maintain two 20 mm gaps between the facing board surfaces.
 3. Slide each clip inward with both boards entering their slots together. The 1.6 mm slot faces touch nominally; the 0.10 mm bumps should enter the mounting holes. Check the shoe catches in its window. Never force a clip or use it to pull a board flat. Stop if anything rubs, bows, rocks or touches a component.
 4. Support both boards, depress each foot tooth, ease the slot faces apart and slide the clips out. Remove boards only when all clips are off. Reuse undamaged clips only if they recover fully. This does not test the roof, cables or heat.
 

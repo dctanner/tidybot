@@ -192,8 +192,8 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 							</p>
 							<Boards stage={cableStep} />
 							<p>
-								Keep motor power disconnected. When the Pi is back online, return to TidyBot Robot and confirm
-								what you did.
+								UPS 5 V goes to Pi USB-C. Both drivers use USB, not GPIO. Keep all motors isolated. If shutdown
+								was unexpected or you saw a power warning, stop and have a technician check the setup.
 							</p>
 						</section>
 					)}

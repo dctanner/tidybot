@@ -4,7 +4,7 @@ Use the matched study chassis, camera base, surround, shell and UPS carrier. The
 
 ## Dry fit
 
-Check the actual boards, connectors, camera and screws. Confirm the chassis sits flat. Start with the wheel mounts and stack loose. Check all recessed seats, the angled shoulder pocket and the four stack holes. Check the fifth fixing beside the tower with the boards out. Test plastic threads on a printed sample; never pull a misaligned part home with screws.
+Check the actual boards, connectors, camera and screws. Leave both GPIO headers unmated; the Pi uses a separate USB link for each driver. Confirm the chassis sits flat. Start with the wheel mounts and stack loose. Check all recessed seats, the angled shoulder pocket and the four stack holes. Check the fifth fixing beside the tower with the boards out. Test plastic threads on a printed sample; never pull a misaligned part home with screws.
 
 ## Bench carrier
 
@@ -14,7 +14,7 @@ Check the actual boards, connectors, camera and screws. Confirm the chassis sits
 
 ## Ports and leads
 
-The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI edge faces the inside of the robot, towards the rear. Keep the servo HAT upright and the DDSM HAT inverted. Mark the wheel connectors and label both ends of **three kenable MCA-013638 cables** (USB-A to USB-C, 20 cm, 5 Gbps) before closing the stack:
+The Pi and both HATs turn together by 180° in plan. The Pi USB-C and micro-HDMI edge faces the inside of the robot, towards the rear. Keep the servo HAT upright and the DDSM HAT inverted. Both drivers connect via USB only. Leave both GPIO headers unmated. Set the stacking coupler aside. Mark the wheel connectors and label both ends of **three kenable MCA-013638 cables** (USB-A to USB-C, 20 cm, 5 Gbps) before closing the stack:
 
 - **Arm:** Pi USB-A → lower Bus Servo HAT Type_C1, SW1 at USB.
 - **Wheels:** Pi USB-A → upper DDSM HAT Type_C2 (ESP32-USB), switch at ESP32.
@@ -26,7 +26,7 @@ Keep the HAT kit cables as spares. The wrist camera has its own supplied lead. C
 
 - **Bottom screws:** Viewed from the front, the complete stack is 4 mm farther left. Use the four mounting holes at X−9 and +49, USB-C towards the tower, USB-A and Ethernet towards −X. Leave the caster off. Fit the four lower M2.5 × 6 screws from below into the female–female posts. Confirm the board bears evenly. Dry-fit the cooler and check header clearance.
 - **Access check:** The front screw at X−9 shares the edge of the caster opening. Check that its head seats completely and remains clear of the flange. Fit the caster only after this check.
-- **Pi USB-C:** The power socket faces inwards (+Y), beside the tower. Use a slim or straight plug. The orange elbow is illustrative only. Check the actual plug, lead bend and strain relief. No electrical connection is approved.
+- **Pi USB-C:** UPS 5 V output → Pi USB-C power input. This is not a driver data cable. The power socket faces inwards (+Y), beside the tower. Use a slim or straight plug. The orange elbow is illustrative only. Check the actual plug, lead bend and strain relief. No electrical connection is approved.
 
 ## Front caster
 
@@ -46,7 +46,7 @@ Keep the HAT kit cables as spares. The wrist camera has its own supplied lead. C
 ## Stack and tower
 
 - **Shoulder:** Try the unpowered STS3215 in the fit sample first. The 31.6 × 24.6 mm pocket has nominal interference of 0.10 mm per wall. Align the case rib and cover with their reliefs. Lower along the tilted pocket axis, keeping the lead in the tower notch. Do not force the case or pull it in with screws. Check seating and all four M2 lands before attaching the arm.
-- **Board stack:** Keep the four 20 mm female–female posts between Pi and servo HAT. Use four 15 mm M2.5 male–female posts between the servo HAT and inverted DDSM HAT. Keep the upper GPIO header unused. Dry-fit with the actual leads: the model leaves only 0.30 mm between J1 and TVS1. Check pin lengths, solder clearance and isolation.
+- **Board stack:** Keep the four 20 mm female–female posts between Pi and servo HAT. Use four 15 mm M2.5 male–female posts between the servo HAT and inverted DDSM HAT. Both drivers use USB. Keep both GPIO headers unmated; do not fit the stacking coupler. Dry-fit with the actual leads: the model leaves only 0.30 mm between J1 and TVS1. Check pin lengths, solder clearance and isolation.
 - **Holder:** The 4 mm wide seats keep the camera centred above the offset stack. Place the four 0.2 mm insulating shims. Start the one-piece finned `camera_base` 4 mm towards the nose to clear the servo. At 8 mm above the seats, slide back 4 mm and lower onto the four posts. Start the four M2.5 × 6 upper screws. Check that the full-height back and narrow ribs clear the PCB and solder tails at J4, H1 and DC1. Stop if the base rocks.
 - **Tower anchor:** With the camera and shell off, pass a slim driver through the −X peaked opening below the vents. Drive one 3 × 8 mm K30 horizontally from the front at X−16.25, Z84.5. The Ø2.5 × 6.4 mm pilot gives 4.5 mm nominal entry. Keep the head flush. Do not pull a bent PCB into place.
 

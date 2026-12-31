@@ -39,7 +39,7 @@ The four SO-101 links through wrist pitch from TheRobotStudio SO-ARM100 (`a75856
 
 ## Electronics and cameras
 
-The [Pi and driver stack](docs/DDSM_STACK.md) sits on integral posts, with two 20 mm brass standoff tiers. The servo HAT mates to the Pi header. The DDSM HAT faces down with its GPIO header unmated. The holder rests on four 0.2 insulating shims and a tower tie. Do not bend a PCB to seat the holder.
+The [Pi and driver stack](docs/DDSM_STACK.md) sits on integral posts, with two 20 mm brass standoff tiers. The servo HAT faces up and the DDSM HAT faces down. Both use separate USB connections, with neither GPIO header mated. The UPS supplies 5 V to the Pi USB-C power input. The holder rests on four 0.2 insulating shims and a tower tie. Do not bend a PCB to seat the holder.
 
 **Main camera: Orbbec Gemini 335**, 90 × 25 × 30 mm, 97 g ([datasheet](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini%20330%20series%20Datasheet-V1.8.pdf)).
 

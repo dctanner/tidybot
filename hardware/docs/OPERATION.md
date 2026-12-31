@@ -2,7 +2,7 @@
 
 **For use only after [power qualification](../POWER.md). The prototype is not cleared for power or motion.**
 
-There is one power connection behind the rear hatch. Use either the battery or a bench supply, never both. The round rocker is ON/OFF only. It is not an emergency stop or a service disconnect.
+This page covers the level-chassis motor harness only, not the UPS build. On the physical build the UPS 5 V output feeds Pi USB-C. Both drivers use USB and neither GPIO header is connected. Isolate every source before service. The baseline has one motor-harness power connection behind the rear hatch. Use either the battery or a bench supply, never both. The round rocker is ON/OFF only. It is not an emergency stop or a service disconnect.
 
 ## Switch to bench power
 

@@ -101,7 +101,7 @@ The roof and shoulder share a 10.2866° pitch. The straight nose below the R16 r
 
 ### Inward Pi USB-C
 
-The Pi power port faces +Y towards the interior. A slim or straight plug is intended; the orange elbow and short free lead are illustrative, not connector requirements. The camera USB-C elbow is a separate part. This checks mechanical space, not an approved supply or a complete harness.
+The physical build uses UPS 5 V output → Pi USB-C power input and a separate USB link to each driver. Both GPIO headers are unmated. The Pi power port faces +Y towards the interior. A slim or straight plug is intended; the orange elbow and short free lead are illustrative, not connector requirements. The camera USB-C elbow is a separate part. This checks mechanical space, not an approved supply or a complete harness.
 
 ### Rear controls
 

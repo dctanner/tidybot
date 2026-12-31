@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 264" width="960" height="264" role="img" aria-labelledby="title desc">
   <title id="title">Planned TidyBot hardware</title>
-  <desc id="desc">Front and wrist cameras feed a Raspberry Pi 5. Separate driver boards connect it to the arm and gripper and to the two wheel motors.</desc>
+  <desc id="desc">Front and wrist cameras feed a Raspberry Pi 5. UPS 5 V output feeds Pi USB-C. Separate USB links connect the Pi to the arm and wheel boards. Both GPIO headers are unused.</desc>
   <style>
     text { font: 600 20px Arial, sans-serif; fill: #20272c }
     .detail { font: 17px Arial, sans-serif; fill: #515b61 }
@@ -41,10 +41,10 @@
   </g>
   <g text-anchor="middle">
     <text x="480" y="160" style="fill:white">Raspberry Pi 5</text>
-    <text class="detail" x="480" y="185" style="fill:#d7dfe4">Onboard computer</text>
+    <text class="detail" x="480" y="185" style="fill:#d7dfe4">UPS 5 V → USB-C</text>
   </g>
   <text x="742" y="68">Arm and gripper</text>
-  <text class="detail" x="742" y="93">Servo driver board</text>
+  <text class="detail" x="742" y="93">USB · servo driver</text>
   <text x="742" y="186">Two wheel motors</text>
-  <text class="detail" x="742" y="211">Drive controller board</text>
+  <text class="detail" x="742" y="211">USB · wheel driver</text>
 </svg>

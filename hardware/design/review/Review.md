@@ -77,7 +77,7 @@ The flat roof is at Z122.5. Its 2.4 mm skin sits 7.9 mm above the housing vertic
 
 1. Check the caster, pilot coupons and actual fasteners as above. Dry-fit the holder and check the tower and all four PCB holes align.
 2. Seat the Pi. Fit four 20 mm M2.5 female–female brass standoffs with the bottom screws above. Install the caster. Check electrical isolation at every board mounting land.
-3. Mount the servo HAT using four 20 mm male–female brass standoffs with 5 mm studs. Both tiers assume 4 mm across flats and ≥6 mm usable female thread depth. Check the fully seated GPIO header agrees with the spacing. Place the DDSM HAT components-down.
+3. Mount the servo HAT using four 20 mm male–female brass standoffs with 5 mm studs. Both tiers assume 4 mm across flats and ≥6 mm usable female thread depth. Check clearance around both unmated GPIO headers; the two drivers connect via USB. Place the DDSM HAT components-down.
 4. Place four insulating shims (2.7 mm ID × 5 mm OD × 0.2 mm thick) on the upper HAT. Start four M2.5 × 6 mm screws through the holder, shims and upper PCB into the upper standoffs, then start the countersunk 3 × 8 mm self-tapper into the tower. Align the feet without bowing the boards. The tower screw must sit flush.
 5. Fit the Gemini last, since it blocks access to one screw. Use one M3 × 6 mm button screw per upright. Verify **3 mm maximum** projection. Use the short arm of a 2 mm L-key from behind. Route the USB elbow inward; the outward version hits the shell. Verify strain relief, housing contact and shell clearance.
 

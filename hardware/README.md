@@ -2,7 +2,9 @@
 
 > **Branch guide:** The [Build Guide](guide/README.md) on this branch uses the [sloped-shell, finned Gemini and UPS study](design/explorations/ups-cowl/README.md). Use the guide's matched downloads and unpowered procedures. The level chassis and wiring described below remain the separate baseline used by the simulator.
 
-The Pi 5 robot has a [removable rear battery cover and round ON/OFF rocker](docs/REAR_CONTROLS.md). The pack slides out without removing the Pi. There is no robot-mounted BMS or charger.
+**Physical build:** UPS 5 V output → Pi USB-C power input. Both motor drivers connect independently over USB. Neither GPIO header is mated. No electrical qualification is implied.
+
+The level-chassis baseline has a [removable rear battery cover and round ON/OFF rocker](docs/REAR_CONTROLS.md). The pack slides out without removing the Pi. There is no robot-mounted BMS or charger.
 
 A simple, purposeful home appliance for picking up everyday clutter.
 
@@ -23,8 +25,8 @@ Inspired by [MOSS](https://github.com/metrox-eth/moss/) by [metrox-eth](https://
 | Main camera | **Orbbec Gemini 335** facing forward at 0° pitch on the [low holder](docs/GEMINI_MOUNT.md) |
 | Wrist camera | [Waveshare IMX335 5MP USB Camera (B)](https://www.waveshare.com/imx335-5mp-usb-camera-b.htm) on the [compact PETG holder](docs/WRIST_CAMERA.md) |
 | Compute | **Raspberry Pi 5** with a **Bus Servo Driver HAT (A)** and an [inverted DDSM Driver HAT (A)](docs/DDSM_STACK.md) above it; heavy inference runs on an external GPU computer |
-| Servo bus | Lower HAT direct USB, 1 Mbaud to arm IDs 1–5. Upper HAT ESP32-USB, 115200 baud; dedicated DDSM210 wheel ports, IDs 1–2. No upper GPIO connection |
-| Power | Removable 3S LiPo, external balance charging only. For bench use, [plug a regulated 12 V XT60 adapter in place of the pack](docs/OPERATION.md). See [harness and protection](POWER.md). |
+| Servo bus | Lower HAT direct USB, 1 Mbaud to arm IDs 1–5. Upper HAT ESP32-USB, 115200 baud; dedicated DDSM210 wheel ports, IDs 1–2. Neither GPIO header connected |
+| Baseline motor harness only | Removable 3S LiPo, external balance charging only. For bench use, [plug a regulated 12 V XT60 adapter in place of the pack](docs/OPERATION.md). See [harness and protection](POWER.md). |
 
 ## Build it
 

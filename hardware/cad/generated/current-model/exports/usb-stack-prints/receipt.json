@@ -58,7 +58,7 @@
     "cad/vendor/so101/assets/motor_holder_so101_base_v1.stl": "31242ae6fb59d8b15c66617b88ad8e9bded62d57c35d11c0c43a70d2f4caa95b",
     "cad/generated/step-manifest.json": "a507664ee4950169c51fe595617b3e8633dbbc5f5ac91669328349a01010b44a",
     "cad/generated/current-model/frames.json": "9be3f43eb078a51deb756c74b4ef29dc4ef723bf294fba4d8b707fe537d10aca",
-    "tools/textcad_catalog.py": "c91a3f531b753301f5eddda31d2d7e2e540d1e0873624514f90cd65ce3c40ee8",
+    "tools/textcad_catalog.py": "710048d0ea07422b6b884ba4e4f31167ade4ef9fa768785a227a48e01cf099d9",
     "cad/wrist-camera-selection.json": "99c3863843bb617436e743ec2113e61825258ff4bc835e5981b964a4dd67af93",
     "cad/vendor/so101/step/provenance.json": "30091e9add4b7a22a9ed599f8f53d967c31f716b084ecb6536274f4c986279a5",
     "cad/step/chassis.step": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
@@ -101,7 +101,7 @@
     "cad/generated/print-check/ElRobot_Jaw_A.json": "33ca898a2d72fa96bdce26d2959dc0e66696f5b36c0762988938136b2bccd0fa",
     "cad/step/elrobot/ElRobot_Jaw_B.step": "984e75d298a2bcf68dce3d7e90058fb7dcdb4a0050d5cbbd146a96a96bed8c97",
     "cad/generated/print-check/ElRobot_Jaw_B.json": "8dfaf9db85d11139979ebec0abb9bbe9b7fb7103eb8eb2a394196508bd216977",
-    "cad/generated/current-model/catalogue.json": "fb9004a43e92ad821a43420bf3f1ba0e1e26b86b03bd5b9ebb2794411b4ca4ff",
+    "cad/generated/current-model/catalogue.json": "7e9959bbfcd8a877f0b2d4fce75696fa5111534c79e96d5be1861158160a8601",
     "tools/textcad_native.py": "96a2c386147edd753ca62b85ad3833bd22343dd28effddbbbcaeacfeb3c41313",
     "tools/textcad.py": "8623d16b8c5e3a0b9a28c920d16b4ca943dee7957d892b0b1c980b41be54b7d4",
     "requirements-texttocad.lock": "4102187c18f6b9fac39afa1669ee69b337b18e5fc2c3f194bbcba8b49991c5db"
@@ -129,7 +129,7 @@
   },
   "outputs_sha256": {
     "gemini_holder.stl": "47834429eaec8bfdbbd6728cb9a51fff327bfb5c538bfe79982e216b36cc9664",
-    "request.json": "0f13f5733c4bc1e3a2c741a708028c0f0155fd3448544368d499da5fe61326a0",
+    "request.json": "4796e1682733027e9a0cec8ea96cdfdd1e4b037ec66a06503bd40e5877ea29a2",
     "ElRobot_Shield_A.stl": "56f3aa3d5360f342ddd4d5e0d97c76815c9bdb95f73fb5060ff60b7cb27befb6",
     "ElRobot_Jaw_A.stl": "96953a3b9c29c76fb8042772496b953ed2e94a4b9fe0e970470e154d287dc7ae",
     "Wrist_Roll_Pitch_SO101.stl": "14eb2f45ab1b279025ed2aea358f0091aad6aff967faef58527fd216f28fb6e5",

@@ -85,7 +85,7 @@
     "cad/vendor/so101/assets/motor_holder_so101_base_v1.stl": "31242ae6fb59d8b15c66617b88ad8e9bded62d57c35d11c0c43a70d2f4caa95b",
     "cad/generated/step-manifest.json": "a507664ee4950169c51fe595617b3e8633dbbc5f5ac91669328349a01010b44a",
     "cad/generated/current-model/frames.json": "9be3f43eb078a51deb756c74b4ef29dc4ef723bf294fba4d8b707fe537d10aca",
-    "tools/textcad_catalog.py": "c91a3f531b753301f5eddda31d2d7e2e540d1e0873624514f90cd65ce3c40ee8",
+    "tools/textcad_catalog.py": "710048d0ea07422b6b884ba4e4f31167ade4ef9fa768785a227a48e01cf099d9",
     "cad/wrist-camera-selection.json": "99c3863843bb617436e743ec2113e61825258ff4bc835e5981b964a4dd67af93",
     "cad/vendor/so101/step/provenance.json": "30091e9add4b7a22a9ed599f8f53d967c31f716b084ecb6536274f4c986279a5",
     "cad/step/chassis.step": "2153fdbca8800a9fdc9bfdbf337e9d1362729fbff5f3625ab4d3c7b87ef63625",
@@ -3369,7 +3369,7 @@
   "unmodelled_hardware": [
     {
       "id": "pi5_hat_stack",
-      "reason": "Board and fastener models in guide hardware layer only; actual header seating unknown",
+      "reason": "Board and fastener models in guide hardware layer only; both GPIO headers unmated; separate USB links",
       "geometry": null
     },
     {

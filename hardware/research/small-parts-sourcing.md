@@ -29,7 +29,7 @@ The BOM needs about 0.75 m each of red and black 16 AWG, and 0.3 m of 24 AWG.
 
 ## Board mounting
 
-Print the [four PCB clips](../docs/DDSM_STACK.md) in PETG. Use the supplied stacking header; no board hardware needs ordering.
+Print the [four PCB clips](../docs/DDSM_STACK.md) in PETG. Leave the supplied stacking header out; both drivers use USB and neither GPIO header is mated; no board hardware needs ordering.
 
 ## Screws
 

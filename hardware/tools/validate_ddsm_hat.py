@@ -1,4 +1,4 @@
-"""Screen nominal mated stack against released robot STEP and vendor populated boards.
+"""Screen nominal mechanical stack with both GPIO headers unmated against released robot STEP and vendor populated boards.
 
 A positive distance between enclosing boxes is a *lower bound*. Refine
 ambiguous cases with OCCT; do not accept co-located boxes as a fit proof.
@@ -15,7 +15,7 @@ from cad_hat_mount import hardware as bracket_hardware, TIE, TOWER_SEAT, HAT_SEA
 from cad_custom import camera_envelope
 from cad_gemini import HOLDER_ID
 from cad_wheels import purchased_wheel, rotation_reservation
-from cad_pi5 import DDSM_FACE, PI_HOLES, PI_SEAT, SERVO_TOP, stack_transforms
+from cad_pi5 import DDSM_FACE, PI_HOLES, PI_SEAT, stack_transforms
 from params import PI_STACK_X, PI_STACK_Y, TAP_D, TAP_L
 from panel_envelopes import volumes
 from release_step import MANIFEST, bounds, sha
@@ -113,8 +113,7 @@ def validate():
             if vol > 1e-5:
                 collisions.append([a.name,c.name,round(vol,6)])
     rows.append(dict(check='brass columns, fasteners / frame / floor excluding tower thread zone',overlaps_mm3=collisions,ok=not collisions))
-    # Servo kit P2 is intentionally electrically mated ONLY to the Pi's GPIO
-    # through a stacking header omitted from the two purchased STEP assemblies.
+    # Both drivers use USB. Neither GPIO header is mated; no bridging coupler.
     nearest(rows,'Pi population / servo HAT',boards['pi5'],boards['servo_hat'])
     nearest(rows,'lower / upper populated boards',boards['servo_hat'],boards['ddsm_hat'])
     # Full published extents centred on the Pi STEP push-pin pair (local
@@ -124,12 +123,10 @@ def validate():
     nearest(rows,'cooler / lower HAT', [cooler],boards['servo_hat'])
     nearest(rows,'cooler / upper HAT', [cooler],boards['ddsm_hat'])
     nearest(rows,'cooler / mounting hardware',[cooler],hardware)
-    # Between the end of the Pi pins and the lower HAT receptacle; only the
-    # occupied bridge between those mating parts is represented here.
-    gpio=item('lower 2×20 coupler',box(-44.56,6.75,-28.05,-22.95,PI_SEAT+9.85,SERVO_TOP-6.8).translate((PI_STACK_X,PI_STACK_Y,0)))
-    nearest(rows,'lower GPIO coupler / cooler',[gpio],[cooler])
-    nearest(rows,'lower GPIO coupler / upper HAT',[gpio],boards['ddsm_hat'])
-    nearest(rows,'lower GPIO coupler / mounting hardware',[gpio],hardware)
+    servo_gpio = [i for i in boards['servo_hat'] if i.name == 'servo_hat/P2']
+    if len(servo_gpio) != 1:
+        raise ValueError('Expected one lower servo HAT GPIO socket')
+    nearest(rows,'unmated servo GPIO socket / Pi population',servo_gpio,boards['pi5'])
     # Bare PCB mounting surfaces intentionally contact their pillars and heads.
     pcb={'pi5':'OBJ8569','servo_hat':'Board','ddsm_hat':'Board'}
     for k,items in boards.items():
@@ -225,7 +222,7 @@ def validate():
                 revision=m['design_revision'],step_sha256=hashes,vendor_step_sha256={k:s['step_sha256'] for k,s in SOURCES.items()},
                 transforms={k:t.tolist() for k,t in pose.items()},candidate_comparison=candidates,local_vertical_or_side_shell_gap_mm=sections,
                 bounds_mm={k:enclose(it).round(4).tolist() for k,it in boards.items()},checks=rows,
-                limits='Rigid board/nominal fit and local plug-body/first-turn allocations only. Pilot contact is intentional; verify plastic thread retention and pad isolation. Lower header seating, cable parts, full loom bends, service, tolerances, thermal/electrical behaviour and hardware untested.')
+                limits='Rigid board/nominal fit and local plug-body/first-turn allocations only. Pilot contact is intentional; verify plastic thread retention and pad isolation. Both GPIO headers unmated; actual pin clearance, cable parts, full loom bends, service, tolerances, thermal/electrical behaviour and hardware untested.')
 
 
 def main():

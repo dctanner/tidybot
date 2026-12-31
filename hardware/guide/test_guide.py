@@ -179,10 +179,10 @@ def main():
             pg.check('#bh')
             if pg.locator('#included-parts').count(): fails.append('buy: supplied items not hidden')
             pg.uncheck('#bh')
-            pg.fill('#bq', 'stacking header')
+            pg.fill('#bq', 'Servo and horn screws')
             if pg.inner_text('#total') != estimate: fails.append('buy: search changed total')
-            if not pg.locator('#included-parts label').filter(has_text='2×20').is_visible():
-                fails.append('buy: supplied header not searchable')
+            if not pg.locator('#included-parts label').filter(has_text='Servo and horn screws').is_visible():
+                fails.append('buy: supplied screws not searchable')
             pg.fill('#bq','')
             if pg.locator('#view-buy [data-hw="F-M3x6"]').count()!=1: fails.append('buy: M3 × 6 not consolidated')
             for n in (2,4,0):
