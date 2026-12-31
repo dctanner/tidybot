@@ -227,78 +227,84 @@ function ArmReference() {
 	return (
 		<>
 			<svg
-				viewBox="0 0 400 245"
+				viewBox="0 0 400 252"
 				className={css.arm}
 				role="img"
-				aria-label="Side view: upper arm nearly upright, elbow at a right angle, wrist straight and open fingers one above the other. Reference only."
+				aria-label="Side view: blocked wheels on a level surface, forearm resting on a stack of books. Upper arm upright, elbow at a right angle, wrist straight and open fingers one above the other. Motor power isolated."
 			>
-				<path d="M16 222H384" stroke="#40535d" strokeWidth="2" />
+				<path d="M10 218H390" stroke="#8197a4" strokeWidth="2" />
 				<g stroke="#db9c45" strokeWidth="2" fill="#f1bd68">
-					<rect x="34" y="171" width="130" height="44" rx="10" />
-					<rect x="58" y="153" width="50" height="35" rx="5" />
+					<rect x="22" y="170" width="115" height="41" rx="10" />
+					<rect x="45" y="153" width="50" height="35" rx="5" />
 				</g>
 				<g fill="#223542" stroke="#8197a4" strokeWidth="2">
-					<circle cx="60" cy="195" r="27" />
-					<circle cx="60" cy="195" r="12" />
-					<rect x="122" y="147" width="42" height="23" rx="5" />
-					<path d="M154 152 H165 V164 H154Z" fill="#7cdec7" />
+					<circle cx="56" cy="191" r="27" />
+					<circle cx="56" cy="191" r="12" />
+					<rect x="104" y="146" width="33" height="23" rx="5" />
+					<path d="M128 151 H138 V163 H128Z" fill="#7cdec7" />
+					<path d="M11 217 L23 202 L36 217 Z M76 217 L89 202 L101 217 Z" fill="#7cdec7" />
 				</g>
-				<g transform="rotate(10 82 160)">
-					<path
-						d="M82 160 V43 H285"
-						fill="none"
-						stroke="#a1b3bd"
-						strokeWidth="32"
-						strokeLinejoin="round"
-						strokeLinecap="round"
-					/>
-					<path
-						d="M82 160 V43 H285"
-						fill="none"
-						stroke="#e1e7e8"
-						strokeWidth="25"
-						strokeLinejoin="round"
-						strokeLinecap="round"
-					/>
-					<g fill="#ced9dc" stroke="#859daa" strokeWidth="2">
-						<rect x="191" y="23" width="26" height="40" rx="4" />
-						<rect x="275" y="20" width="32" height="48" rx="7" />
-						<path d="M301 19 H330 L366 34 H351 L324 31 H301Z M301 67 H330 L366 52 H351 L324 55 H301Z" />
+				<g strokeLinejoin="round" strokeLinecap="round" fill="none">
+					<path d="M70 160 V72 H305" stroke="#a1b3bd" strokeWidth="32" />
+					<path d="M70 160 V72 H305" stroke="#e1e7e8" strokeWidth="25" />
+				</g>
+				<g fill="#ced9dc" stroke="#859daa" strokeWidth="2">
+					<rect x="275" y="52" width="22" height="40" rx="4" />
+					<rect x="301" y="48" width="30" height="48" rx="7" />
+					<path d="M326 48 H355 L391 63 H376 L349 60 H326Z M326 96 H355 L391 81 H376 L349 84 H326Z" />
+				</g>
+				{[
+					[70, 160],
+					[70, 72],
+					[286, 72],
+					[326, 54],
+				].map(([x, y]) => (
+					<g key={`${x}-${y}`} fill="#293e49" stroke="#92a9b6" strokeWidth="2">
+						<circle cx={x} cy={y} r="11" />
+						<circle cx={x} cy={y} r="4" fill="#bcd0d8" />
 					</g>
-					{[
-						[82, 160],
-						[82, 43],
-						[231, 43],
-						[305, 25],
-					].map(([x, y]) => (
-						<g key={`${x}-${y}`} fill="#293e49" stroke="#92a9b6" strokeWidth="2">
-							<circle cx={x} cy={y} r="11" />
-							<circle cx={x} cy={y} r="4" fill="#bcd0d8" />
-						</g>
-					))}
-					<path d="M100 82 H121 V61" fill="none" stroke="#ffce79" strokeWidth="3" />
-					<path d="M138 43 H261" stroke="#2f766b" strokeWidth="2" strokeDasharray="5 4" />
-				</g>
+				))}
+				<path d="M88 112 H110 V90" fill="none" stroke="#ffce79" strokeWidth="3" />
+				<path d="M118 72 H258" stroke="#2f766b" strokeWidth="2" strokeDasharray="5 4" />
+				{["#5984ae", "#3c9584", "#b17657", "#50729d", "#327d74"].map((color, i) => (
+					<g key={color} transform={`translate(${154 - i * 2} ${88 + i * 26})`}>
+						<rect width={110 + i * 4} height="26" rx="4" fill={color} />
+						<rect x="8" y="4" width={102 + i * 4} height="18" rx="2" fill="#ebe2cd" />
+						<path d={`M13 11h${92 + i * 4} M13 16h${92 + i * 4}`} stroke="#c9bda4" />
+					</g>
+				))}
 				<g fontSize="15" fontWeight="600" fill="#b8d0dc">
-					<text x="17" y="27">
+					<text x="22" y="30">
 						Elbow
 					</text>
-					<path d="M65 25 L81 32" stroke="#b8d0dc" />
-					<text x="172" y="25">
+					<path d="M59 35 L68 50 M235 35 L273 54 M344 114 L355 99 M286 174 L273 178" stroke="#b8d0dc" />
+					<text x="169" y="30">
 						Straight wrist
 					</text>
-					<text x="143" y="109" fill="#ffce79" fontSize="22">
+					<text x="89" y="134" fill="#ffce79" fontSize="17">
 						≈ 90°
 					</text>
-					<text x="278" y="145">
+					<text x="294" y="132">
 						Open fingers
 					</text>
-					<text x="202" y="198" fill="#7cdec7">
-						Front of robot →
+					<text x="290" y="178">
+						Books
+					</text>
+					<text x="12" y="240">
+						Blocked wheels
+					</text>
+					<text x="154" y="240">
+						Level surface
+					</text>
+					<text x="310" y="240" fill="#7cdec7">
+						Front →
 					</text>
 				</g>
 			</svg>
-			<p>Compare the shape only. The right angle is at the elbow, not a setting for all five motors.</p>
+			<p>
+				The books support the forearm, not the wrist, camera or fingers. The right angle is at the elbow, not a
+				setting for all five motors.
+			</p>
 		</>
 	);
 }
@@ -315,12 +321,13 @@ function StandPreparation() {
 	const [open, setOpen] = useState(false);
 	return (
 		<>
+			<ArmReference />
 			<p>
-				<strong>No stand, or not sure?</strong> Say “pause” in TidyBot Robot. A table alone won’t hold the robot in
-				place. Don’t lift it or try to hold the arm yourself.
+				<strong>Before powered tests:</strong> Books are for the unpowered pose only. Wheel tests need a secured,
+				raised chassis with the wheels clear of the surface.
 			</p>
 			<details className={css.guideDetails} onToggle={(e) => setOpen(e.currentTarget.open)}>
-				<summary>I have a stand. What do I check next?</summary>
+				<summary>What do I need for powered tests?</summary>
 				{open && (
 					<>
 						<ol className={css.leadSteps}>
@@ -362,7 +369,7 @@ function StandPreparation() {
 
 function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; paused: boolean }) {
 	const headings = {
-		electrical: "Check how the robot is supported",
+		electrical: "Your supported arm position",
 		arm: "Check all five arm motors",
 		ranges: "Compare the joint limits",
 		left: "Check the left wheel",
@@ -547,7 +554,7 @@ const titles = {
 	usb_restore: "Reconnect the arm USB cable",
 	remove: "Identify the arm cable",
 	restore: "Reconnect the arm cable",
-	pose: "Check the L-shaped pose",
+	pose: "Support the arm in an L shape",
 	paused: "Guide paused",
 	safety: "Before we start",
 	paper: "Place the folded sheet once",
@@ -684,7 +691,12 @@ export function Guide({ guide: g, locked, motors }: { guide: Calibration; locked
 							)}
 						</>
 					)}
-					{g.step === "pose" && <ArmReference />}
+					{g.step === "pose" && (
+						<>
+							<p>{g.prompt}</p>
+							<ArmReference />
+						</>
+					)}
 					{g.step === "paper" && <Book />}
 					{scan && (
 						<div aria-live="polite">
@@ -701,7 +713,7 @@ export function Guide({ guide: g, locked, motors }: { guide: Calibration; locked
 								<li key={line}>{line}</li>
 							))}
 						</ol>
-					) : g.step === "paper" ? null : (
+					) : g.step === "paper" || g.step === "pose" ? null : (
 						<p>{g.prompt}</p>
 					)}
 					{g.step === "wrist_wait" ? (

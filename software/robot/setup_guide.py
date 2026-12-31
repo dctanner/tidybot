@@ -161,7 +161,7 @@ def step(state, motors=None):
 PROMPTS = {
     "paused": "Your place is saved. Say “continue” when you’re ready.",
     "safety": (
-        "Leave both driver boards powered and the cables in place. Cable handling requires a stable surface, blocked wheels, "
+        "Leave both driver boards powered and the cables in place. Cable handling requires a stable, level surface, blocked wheels, "
         "a supported arm and a separate physical cutoff for the motors. Pause if a power warning is unresolved. "
         "Has your setup been approved for this cable check?"
     ),
@@ -186,9 +186,11 @@ PROMPTS = {
     "usb_remove": "Leave both boards powered. Trace the lower arm board’s USB cable. Unplug only its USB-A end at the Pi. Leave the UPS, wheel USB and all power leads alone. Tell chat when done.",
     "usb_restore": "Plug the same arm USB-A lead back into the same Pi socket. Do not change any power connections. Tell chat when done.",
     "pose": (
-        "Look from the side without touching the robot. The upper arm points up, the elbow forms an L, "
-        "and the wrist points forward with the open fingers one above the other. "
-        "Does your arm already look like the drawing?"
+        "With motor power physically isolated, set the robot on a level surface. "
+        "The wheels can rest on it. Block them so the robot can’t roll. "
+        "Use a stable stack of wide, flat books to support the forearm in the L shape shown. "
+        "Don’t force the joints. Look from the side without touching the robot. "
+        "Does the arm match the drawing?"
     ),
     "paper": (
         "Print Studio’s landscape A4 sheet at 100%. Check the bar is 99.5–100.5 mm. No cutting. "

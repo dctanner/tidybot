@@ -25,8 +25,9 @@ REVIEW = {
 # Equipment questions guide the conversation; only assess() advances the stage.
 PROMPTS = {
     "electrical": (
-        "Look at your robot from outside its reach. A test stand keeps the base from rolling "
-        "and supports the arm so it can’t drop. Is your robot secured on one?"
+        "Your arm position is saved. For the visual check, the wheels can rest on a level surface, "
+        "blocked against rolling. With motor power physically isolated, a stable stack of wide, flat books "
+        "can support the forearm as shown. Powered tests need a separate approved setup."
     ),
     "arm": (
         "Use your approved stand procedure to check that all five arm motors respond without moving. "

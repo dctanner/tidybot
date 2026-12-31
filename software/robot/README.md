@@ -223,7 +223,7 @@ Studio checks the Pi’s power flags, both camera previews, the two controller i
 
 **One USB-C cable, no reboot.** Studio highlights the USB-C **data** plug on the top wheel board. The middle arm board stays connected. Leave both board power leads, the Pi ends of the USB cables and the UPS → Pi USB-C power cable alone. If the boards are already paired, the guide skips this step.
 
-**Before you start:** Set the robot on a stable surface. Block both wheels and support the empty arm in a resting position. Check that motor power is cut off separately. If you’ve seen a power warning, stop until the cause is resolved. The design alone does not qualify the [power paths](../../hardware/POWER.md). This live USB check requires prior independent clearance on the actual setup for supply stability, USB power feeding back, resets and unintended movement during disconnection and reconnection. If you’re unsure, leave everything connected and ask for qualified help. Never pull a board’s power lead during this check.
+**Before you start:** With motor power physically isolated, set the robot on a level surface. The wheels can touch the surface. Block them against rolling and support the empty arm. If you’ve seen a power warning, stop until the cause is resolved. The design alone does not qualify the [power paths](../../hardware/POWER.md). This live USB check requires prior independent clearance on the actual setup for supply stability, USB power feeding back, resets and unintended movement during disconnection and reconnection. If you’re unsure, leave everything connected and ask for qualified help. Never pull a board’s power lead during this check.
 
 1. **Find the cable.** Trace the USB cable from the top wheel board to the Pi without unplugging it. Follow the drawing in Studio and wait for the prompt in TidyBot Robot.
 2. **When prompted, unplug just the USB-C end at the top board.** Leave it out. The Pi looks for one remaining adapter. Confirm in chat which plug you removed. If you touched another cable, stop and say so rather than confirming.
@@ -237,11 +237,13 @@ The guide checks that the middle board stayed connected and the returning adapte
 
 ### 2 · Arm and wheels
 
-**Compare the arm with Studio from the side.** Look for an L: upper arm nearly upright, elbow roughly square, wrist straight ahead and open fingers one above the other. One match covers the whole visible shape. No ruler, joint-by-joint settings or manual positioning. If it doesn’t already match, pause. Never force a joint or assume that a powered motor cannot engage.
+**Set up the pictured pose with motor power physically isolated.** If you can’t isolate motor power independently, pause. Do not unplug live leads.
 
-**Look at how your robot is supported.** From outside its reach, look for a stand that keeps the base from rolling and supports the arm so it can’t drop. A table alone is not a test stand. If you don’t have one or aren’t sure, say **“pause”** in chat. Don’t try to hold the arm or fit supports to a powered robot. Pausing saves your place; it doesn’t cut motor power.
+1. Place the robot on a firm, level surface. The wheels can rest on it. Block both wheels so the base can’t roll.
+2. Use a stable stack of wide, flat books under the forearm to support the L shape shown in Studio. Keep the books clear of the wrist, camera, wires and fingers. Don’t force a joint or try to hold the arm by hand. If the support is unstable, pause.
+3. Step back and compare from the side. Look for an upright upper arm, a roughly square elbow, the wrist straight ahead and open fingers one above the other. Tell chat if the shape matches. You don’t need a ruler or a printed stand for this visual check.
 
-**If you have a stand**, locate the independent motor cutoff by sight without operating it. Find the approved reports for this robot’s power supply, wiring and stand, and the approved procedure for measuring the travel of all five supported joints. If any are missing, stop here and arrange independent testing. A Pi reading with no warnings does not qualify the power supply.
+**Powered tests are separate.** Books are not a powered-test fixture. Wheel tests require a raised, secured chassis with the wheels clear of the surface. For powered checks you need an independent motor cutoff, approved reports for this robot’s power supply, wiring and test fixture, and an approved procedure for measuring the travel of all five supported joints. If any are missing, pause here. A Pi reading with no warnings does not qualify the power supply.
 
 No test starts just because this page appears. If you’re trained, authorised and equipped for these checks, use the local procedure below. Record the approvals at the Pi, not in chat. Studio shows your progress for all seven motors. A response or recorded range isn’t a calibrated motor.
 

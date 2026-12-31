@@ -61,6 +61,10 @@ it("fits the side-view reference on a phone", async () => {
 	const diagram = await page.screen.findByRole("img", { name: /Side view/ });
 	assert.ok(diagram.getBoundingClientRect().right <= window.innerWidth);
 	page.screen.getByText("≈ 90°");
+	page.screen.getByText("Blocked wheels");
+	page.screen.getByText("Level surface");
+	page.screen.getByText("Books");
+	assert.match(diagram.getAttribute("aria-label") ?? "", /forearm resting on a stack of books/);
 	page.screen.getByText("Straight wrist");
 	page.screen.getByText("Open fingers");
 	page.screen.getByText(/not a setting for all five motors/);
@@ -141,7 +145,7 @@ it("places cable identification in the main guide before the arm reference", asy
 	assert.equal(page.screen.queryByText(/Line up the elbow/), null);
 });
 
-it("guides you through stand preparation without implying a running test or collecting approvals", async () => {
+it("keeps the book-supported reference separate from powered tests", async () => {
 	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
 	page.render(
 		<Guide
@@ -151,13 +155,16 @@ it("guides you through stand preparation without implying a running test or coll
 				stage: "motors",
 				step: "stand",
 				part: "powered",
-				stand: { stage: "electrical", verified: [], prompt: "Is your robot secured on a test stand?" },
+				stand: { stage: "electrical", verified: [], prompt: "Your arm position is saved." },
 			}}
 		/>,
 	);
-	await page.screen.findByText("Check how the robot is supported");
-	page.screen.getByText(/A table alone/);
-	page.screen.getByText(/I have a stand/).click();
+	await page.screen.findByText("Your supported arm position");
+	page.screen.getByRole("img", { name: /Side view: blocked wheels on a level surface/ });
+	page.screen.getByText(/Books are for the unpowered pose only/);
+	page.screen.getByText(/secured, raised chassis/);
+	assert.equal(page.screen.queryByText(/I have a stand|A table alone/), null);
+	page.screen.getByText(/What do I need for powered tests/).click();
 	await page.screen.findByText(/Locate the separate emergency cutoff/);
 	page.screen.getByText(/approved test reports/);
 	page.screen.getByText(/measuring joint travel/);
@@ -372,7 +379,7 @@ it("keeps all 12 replay views separate from physical progress and pausable on a 
 				stage: "motors",
 				step: "stand",
 				part: "powered",
-				stand: { stage: "electrical", verified: [], prompt: "Is your robot secured on a test stand?" },
+				stand: { stage: "electrical", verified: [], prompt: "Your arm position is saved." },
 			}}
 			locked={false}
 		/>,

@@ -109,13 +109,15 @@ class QualificationTests(unittest.TestCase):
         ):
             feedback.sample(state, target)
 
-    def test_stand_guidance_is_a_visual_question_not_a_test_or_signoff(self):
+    def test_books_are_a_visual_support_not_a_test_or_signoff(self):
         before = motors.FILE.read_bytes()
         report = self.status()["calibration"]
         self.assertEqual(report["prompt"], report["stand"]["prompt"])
-        self.assertIn("keeps the base from rolling", report["prompt"])
-        self.assertIn("supports the arm", report["prompt"])
-        self.assertEqual(report["prompt"].count("?"), 1)
+        self.assertIn("wheels can rest on a level surface", report["prompt"])
+        self.assertIn("motor power physically isolated", report["prompt"])
+        self.assertIn("books", report["prompt"])
+        self.assertIn("Powered tests need a separate approved setup", report["prompt"])
+        self.assertNotIn("?", report["prompt"])
         for text in q.PROMPTS.values():
             self.assertNotRegex(
                 text.lower(),
