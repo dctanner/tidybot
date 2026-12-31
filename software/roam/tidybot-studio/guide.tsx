@@ -1,17 +1,23 @@
+import { useEffect, useState } from "react";
 import frontPlacement from "./book-front.webp?url";
-import { ArmLeads, Boards, type PowerStep, TopUSB } from "./motors.tsx";
+import session from "./camera-session.webp?url";
+import { ArmLeads, Boards, MotorHistory, type Motors, type PowerStep, TopUSB } from "./motors.tsx";
 import css from "./studio.module.css";
 
 const names = {
 	cables: "USB cables",
-	arm: "Arm",
+	arm: "Arm reference",
 	front: "Front camera",
 	wrist: "Hand camera",
 	powered: "Powered checks",
 	qualification: "Qualification",
 };
 type Part = keyof typeof names;
+const stages = { robot: "Robot checks", motors: "Arm and wheels", cameras: "Cameras" };
 export type Calibration = {
+	stage: keyof typeof stages;
+	preflight?: { power_clear: boolean; previews: string[] };
+	alignment?: { tags: number; withheld: number; check_px: number } | null;
 	top_detached?: boolean;
 	step:
 		| PowerStep
@@ -30,6 +36,7 @@ export type Calibration = {
 		| "stand"
 		| "remove"
 		| "restore"
+		| "preflight"
 		| "idle"
 		| "safety"
 		| "pose"
@@ -56,6 +63,7 @@ export type Calibration = {
 	stand?: {
 		stage: "electrical" | "ranges" | "arm" | "left" | "right" | "hold" | "sampling" | "review" | "reviewed";
 		ranges?: string[];
+		target?: "arm" | "ranges" | "left" | "right" | null;
 		verified: ("ranges" | "arm" | "left" | "right")[];
 		prompt: string;
 	} | null;
@@ -208,8 +216,8 @@ function Book() {
 				</li>
 			</ol>
 			<p>
-				Keep the sheet still. You don’t need to aim the hand camera or move the arm. The front scan comes first,
-				then the motor checks.
+				Keep the sheet still. Don’t move the arm or aim the hand camera. Only the front check can run on this robot
+				today.
 			</p>
 		</>
 	);
@@ -295,85 +303,175 @@ function ArmReference() {
 	);
 }
 
+const joints = {
+	shoulder_lift: "Shoulder",
+	elbow_flex: "Elbow",
+	wrist_flex: "Wrist bend",
+	wrist_roll: "Wrist roll",
+	gripper: "Gripper",
+};
+
 function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; paused: boolean }) {
 	const headings = {
-		electrical: "Review the electrical supply and stand",
-		arm: "Verify the arm",
-		ranges: "Record joint ranges",
-		left: "Verify the left wheel",
-		right: "Verify the right wheel",
+		electrical: "Waiting for a qualified stand check",
+		arm: "Next: five arm motors",
+		ranges: "Next: joint travel",
+		left: "Next: left wheel",
+		right: "Next: right wheel",
 		hold: "Checks on hold",
 		sampling: "Stand check in progress",
-		review: "Review qualification reports",
-		reviewed: "Qualification recorded",
+		review: "Waiting for safety review",
+		reviewed: "Review saved",
 	};
+	const { stage, verified, ranges, target } = stand;
+	function reading(key: "arm" | "ranges" | "left" | "right") {
+		if (target === key && stage === "hold") return "On hold";
+		if (target === key && stage === "sampling") return "Checking";
+		return stage === key ? "Next" : "Pending";
+	}
+	function joint(id: string) {
+		if (verified.includes("ranges")) return "Range recorded";
+		if (!verified.includes("arm")) return reading("arm");
+		if (ranges) return ranges.includes(id) ? "Both directions" : "Waiting";
+		return target === "ranges" && stage === "hold" ? "Range on hold" : "Responded";
+	}
 	return (
 		<div aria-live="polite">
-			<small>TEST STAND · TRAINED OPERATORS ONLY</small>
-			<h2>{paused ? "Guide paused" : headings[stand.stage]}</h2>
-			<p>{stand.prompt}</p>
+			<h2>{paused ? "Guide paused" : headings[stage]}</h2>
+			{(!paused || stage === "hold" || stage === "sampling") && <p>{stand.prompt}</p>}
 			<div className={css.checks}>
-				{(
-					[
-						["arm", "Five arm motors"],
-						["ranges", "Joint ranges"],
-						["left", "Left wheel"],
-						["right", "Right wheel"],
-					] as const
-				).map(([key, name]) => (
-					<div key={key}>
+				{Object.entries(joints).map(([id, name]) => (
+					<div key={id}>
 						<span>{name}</span>
-						<span>
-							{stand.verified.includes(key)
-								? key === "ranges"
-									? "Recorded"
-									: "Verified"
-								: stand.stage === key
-									? "Next"
-									: key === "ranges" && stand.ranges
-										? "In progress"
-										: "Pending"}
-						</span>
+						<span>{joint(id)}</span>
+					</div>
+				))}
+				{(["left", "right"] as const).map((side) => (
+					<div key={side}>
+						<span>{side === "left" ? "Left wheel" : "Right wheel"}</span>
+						<span>{verified.includes(side) ? "Verified" : reading(side)}</span>
 					</div>
 				))}
 			</div>
-			{(stand.stage === "ranges" || stand.ranges) && (
-				<>
-					<p>
-						Each joint needs a middle reading and travel in both directions. The stand checks the endpoints
-						separately. No motor settings are written.
-					</p>
-					<div className={css.checks}>
-						{Object.entries({
-							shoulder_lift: "Shoulder",
-							elbow_flex: "Elbow",
-							wrist_flex: "Wrist bend",
-							wrist_roll: "Wrist roll",
-							gripper: "Gripper",
-						}).map(([id, name]) => (
-							<div key={id}>
-								<span>{name}</span>
-								<span>{stand.ranges?.includes(id) ? "Both directions" : "Waiting"}</span>
-							</div>
-						))}
-					</div>
-				</>
-			)}
-			{stand.stage === "review" && (
-				<ul>
-					<li>Arm directions, zero points, safe travel and finger opening</li>
-					<li>Wheel directions, distance, braking and stability</li>
-					<li>Emergency cutoff and automatic stop if control is lost</li>
-				</ul>
-			)}
 			<p>
 				{paused
 					? "Pausing the guide does not cut power. Return to chat to resume."
-					: "Studio will update as the checks finish. A chat reply cannot pass this step."}
+					: "Only a qualified operator at the stand can finish these checks. Studio updates automatically."}
 			</p>
-			<p>Hand camera: still pending. Automatic arm movement is only available in simulation.</p>
-			<strong>Keep clear of the robot. Never rely on chat to stop a motor.</strong>
+			<strong>Stay clear of the robot. Never rely on chat to stop a motor.</strong>
 		</div>
+	);
+}
+
+// Local playback of settled MuJoCo captures. No Pi status, commands or writes.
+function Replay() {
+	const [frame, setFrame] = useState(0);
+	const [playing, setPlaying] = useState(false);
+	useEffect(() => {
+		if (!playing) return;
+		if (frame === 11) {
+			setPlaying(false);
+			return;
+		}
+		const t = window.setTimeout(() => setFrame(frame + 1), 850);
+		return () => window.clearTimeout(t);
+	}, [playing, frame]);
+	return (
+		<div className={css.replay}>
+			<small>SIMULATION · NOT YOUR ROBOT</small>
+			<p>One fixed sheet. The simulated arm collects ten views, then checks the fit with two new views.</p>
+			<div className={css.views}>
+				{["Arm", "Front camera", "Hand camera"].map((label, column) => (
+					<div key={label}>
+						<div
+							role="img"
+							aria-label={`Simulated ${label} · view ${frame + 1}`}
+							style={{
+								backgroundImage: `url(${session})`,
+								backgroundPosition: `${column * 50}% ${(frame / 11) * 100}%`,
+							}}
+						/>
+						{label}
+					</div>
+				))}
+			</div>
+			<strong>
+				View {frame + 1} of 12 · {frame < 10 ? "Collecting views" : "Checking alignment"}
+			</strong>
+			<input
+				aria-label="Simulation view"
+				type="range"
+				min="1"
+				max="12"
+				value={frame + 1}
+				onChange={(e) => {
+					setPlaying(false);
+					setFrame(+e.currentTarget.value - 1);
+				}}
+			/>
+			<button
+				type="button"
+				onClick={() => {
+					if (frame === 11) setFrame(0);
+					setPlaying(!playing);
+				}}
+			>
+				{playing ? "Pause replay" : "Play simulation"}
+			</button>
+			{frame === 11 && (
+				<p>Simulated check error (95th percentile): front 0.87 px · hand 1.17 px. No physical results are saved.</p>
+			)}
+		</div>
+	);
+}
+
+function Details({ guide: g, motors }: { guide: Calibration; motors?: Motors }) {
+	const [showReplay, setReplay] = useState(false);
+	return (
+		<details
+			className={css.guideDetails}
+			onToggle={(e) => {
+				if (!e.currentTarget.open) setReplay(false);
+			}}
+		>
+			<summary>View details</summary>
+			<div className={css.checks}>
+				{g.preflight && (
+					<>
+						<div>
+							<span>Pi power flags</span>
+							<span>{g.preflight.power_clear ? "No warning" : "Warning or unavailable"}</span>
+						</div>
+						<div>
+							<span>Live previews</span>
+							<span>{g.preflight.previews.length} / 2</span>
+						</div>
+					</>
+				)}
+				{(["cables", "arm", "powered", "qualification", "front", "wrist"] as const).map((p) => (
+					<div key={p}>
+						<span>{names[p]}</span>
+						<span>{g.parts[p]}</span>
+					</div>
+				))}
+			</div>
+			{g.alignment && (
+				<p>
+					Front alignment: {g.alignment.tags} codes · {g.alignment.withheld} held back for validation ·{" "}
+					{g.alignment.check_px.toFixed(2)} px check error.
+				</p>
+			)}
+			<p>
+				The visual reference isn’t a motor reading. Each joint needs a middle reading and both travel limits. The
+				review covers the arm, wheels and emergency stops. No motor settings are written.
+			</p>
+			{motors && <MotorHistory motors={motors} />}
+			<p>The robot must move its own arm to calibrate the hand camera. That’s only available in simulation.</p>
+			<details open={showReplay} onToggle={(e) => setReplay(e.currentTarget.open)}>
+				<summary>Preview the simulated camera session</summary>
+				{showReplay && <Replay />}
+			</details>
+		</details>
 	);
 }
 
@@ -398,15 +496,15 @@ const titles = {
 	pose: "Check the L-shaped pose",
 	paused: "Guide paused",
 	safety: "Before we start",
-	paper: "Front camera · Place the folded sheet",
-	wrist_wait: "Hand camera · Waiting for automatic motion",
+	paper: "Place the folded sheet once",
+	wrist_wait: "Hand camera on hold",
 	scanning: "Checking the front camera",
 };
 const pdf =
 	"https://raw.githubusercontent.com/dctanner/tidybot/main/software/models/astra_amp/calibration/TidyBot-book-A4.pdf";
 
-export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolean }) {
-	if (g.step === "error" || locked)
+export function Guide({ guide: g, locked, motors }: { guide: Calibration; locked: boolean; motors?: Motors }) {
+	if (g.step === "error" || !g.stage || locked)
 		return (
 			<section className={css.guide}>
 				<small>CALIBRATION UNAVAILABLE</small>
@@ -419,54 +517,45 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 		);
 	const idle = g.step === "idle";
 	const scan = g.step === "scanning";
-	const changed = g.needs.find(
-		(part) => part !== "cables" && (g.parts[part] === "changed" || g.parts[part] === "recheck"),
-	);
+	const keys = Object.keys(stages) as (keyof typeof stages)[];
+	const index = keys.indexOf(g.stage);
 	const cables = g.part === "cables";
 
 	const wiringIssue = g.parts.cables === "recheck";
-	const offline = order(g).find((part) => g.parts[part] === "offline");
+
 	return (
 		<section className={css.guide} aria-label="Calibration guide">
-			<small>FIRST USE / {g.part ? names[g.part].toUpperCase() : "CALIBRATION"}</small>
-			<div className={css.steps}>
-				{(["cables", "arm", "front", "powered", "qualification", "wrist"] as const).map((p) => (
-					<span key={p} aria-current={g.part === p ? "step" : undefined}>
-						{names[p]}
-						<b>{g.parts[p]}</b>
-					</span>
+			<small>CALIBRATION · {index + 1} OF 3</small>
+			<ol className={css.steps} aria-label="Calibration stages">
+				{keys.map((p, i) => (
+					<li key={p} aria-current={p === g.stage ? "step" : undefined} data-done={i < index}>
+						{stages[p]}
+						<b>
+							{i < index
+								? "✓ Done"
+								: i > index
+									? "Pending"
+									: g.paused
+										? "Paused"
+										: g.step === "wrist_wait" || g.step === "preflight" || g.stand?.stage === "hold"
+											? "On hold"
+											: "Current"}
+						</b>
+					</li>
 				))}
-			</div>
+			</ol>
 			{g.step === "stand" ? (
 				g.stand && <Stand stand={g.stand} paused={g.paused} />
+			) : g.step === "preflight" ? (
+				<>
+					<h2>Robot checks on hold</h2>
+					<p role="alert">{g.prompt}</p>
+				</>
 			) : g.step === "idle" ? (
 				<>
-					{g.hint && <output className={css.hint}>{g.hint}</output>}
-					{wiringIssue ? (
-						<>
-							<h2>Check the USB cables</h2>
-							<p>The saved controllers could not be verified. Ask TidyBot Robot to check the connections.</p>
-						</>
-					) : changed ? (
-						<>
-							<h2>{g.parts[changed] === "changed" ? "Camera changed" : "Check this camera"}</h2>
-							<p>Ask to redo just the {names[changed].toLowerCase()}.</p>
-						</>
-					) : offline ? (
-						<>
-							<h2>Camera offline</h2>
-							<p>Check the {names[offline].toLowerCase()} connection before continuing.</p>
-						</>
-					) : (
-						<>
-							<h2>Let’s set up TidyBot</h2>
-							<p>
-								Open TidyBot Robot and say “Guide me through calibration”. You’ll check the cables, arm and
-								front camera. The stand checks come next. Automatic hand-camera calibration is still simulation
-								only.
-							</p>
-						</>
-					)}
+					<h2>Let’s set up TidyBot</h2>
+					<p>Open TidyBot Robot and say “Guide me through calibration”. I’ll pick up from your saved checks.</p>
+					<p>{g.prompt}</p>
 				</>
 			) : (
 				<>
@@ -568,19 +657,20 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 					) : (
 						<strong>
 							{g.step === "paper"
-								? "Tell TidyBot Robot when the front camera is ready."
+								? "Tell TidyBot Robot when the sheet is in place."
 								: "Reply in TidyBot Robot · say “pause” anytime."}
 						</strong>
 					)}
 				</>
 			)}
-			{(g.step === "paper" || (idle && g.needs.includes("front"))) && (
+			{g.step === "paper" && (
 				<a href={pdf} target="_blank" rel="noreferrer">
 					Open one-sheet A4 target ↗
 				</a>
 			)}
+			<Details guide={g} motors={motors} />
 			<footer>
-				{idle || g.step === "stand" || g.step === "wrist_wait" || g.step === "paused"
+				{idle || g.step === "preflight" || g.step === "stand" || g.step === "wrist_wait" || g.step === "paused"
 					? "Setup does not authorise motion."
 					: g.step === "pose"
 						? "Stay clear. If it doesn’t match, pause rather than moving the arm."

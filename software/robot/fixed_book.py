@@ -10,7 +10,8 @@ import cv2
 import numpy as np
 from astra_amp import target
 
-METHOD = "upright_a4_v2"
+from setup_guide import BOOK_METHOD as METHOD
+
 MIN_TAGS = 8
 
 

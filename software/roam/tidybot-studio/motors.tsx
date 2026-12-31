@@ -190,57 +190,54 @@ export function Boards({ stage }: { stage: "remove" | "restore" | "identify" | "
 		</svg>
 	);
 }
-export function MotorCard({
-	motors: m,
-	locked,
-	guided = false,
-}: {
-	motors: Motors;
-	locked: boolean;
-	guided?: boolean;
-}) {
-	const cable = !guided && (m.step === "remove" || m.step === "restore");
+export function MotorCard({ motors: m, locked }: { motors: Motors; locked: boolean }) {
+	const cable = m.step === "remove" || m.step === "restore";
 	return (
 		<section aria-label="Motor setup">
 			<small>MOTOR SETUP · NO MOVEMENT CONTROLS</small>
 			<h2>{cable ? "Identify the arm cable" : "Arm & wheels"}</h2>
 			{cable && !locked && <Boards stage={m.step === "remove" ? "remove" : "restore"} />}
-			{!guided && <p>{locked ? "Finish the active test before setup." : m.prompt}</p>}
-			{m.arm && m.wheels && (
-				<details open={cable}>
-					<summary>5 arm motors · 2 wheels · {m.connected} USB adapters</summary>
-					{(
-						[
-							["Arm", m.arm],
-							["Wheels", m.wheels],
-						] as const
-					).map(([name, rows]) => (
-						<div key={name} className={css.checks}>
-							<small>{name.toUpperCase()} / LAST CHECK</small>
-							{rows.map((row) => (
-								<div key={row.name}>
-									<span>
-										{row.id} · {labels[row.name]}
-									</span>
-									<span>
-										{row.last === "sampling"
-											? "Checking"
-											: row.last === "unchecked"
-												? "Not tested"
-												: row.last === "incomplete"
-													? "Check failed"
-													: row.last === "checked"
-														? "Checked"
-														: "Unknown"}
-										{row.at && ` · ${new Date(row.at * 1000).toLocaleDateString()}`}
-									</span>
-								</div>
-							))}
+			<p>{locked ? "Finish the active test before setup." : m.prompt}</p>
+			<MotorHistory motors={m} expanded={cable} />
+		</section>
+	);
+}
+
+export function MotorHistory({ motors: m, expanded = false }: { motors: Motors; expanded?: boolean }) {
+	if (!m.arm || !m.wheels) return null;
+	return (
+		<details open={expanded ? true : undefined}>
+			<summary>5 arm motors · 2 wheels · {m.connected} USB adapters</summary>
+			{(
+				[
+					["Arm", m.arm],
+					["Wheels", m.wheels],
+				] as const
+			).map(([name, rows]) => (
+				<div key={name} className={css.checks}>
+					<small>{name.toUpperCase()} / LAST CHECK</small>
+					{rows.map((row) => (
+						<div key={row.name}>
+							<span>
+								{row.id} · {labels[row.name]}
+							</span>
+							<span>
+								{row.last === "sampling"
+									? "Checking"
+									: row.last === "unchecked"
+										? "Not tested"
+										: row.last === "incomplete"
+											? "Check failed"
+											: row.last === "checked"
+												? "Checked"
+												: "Unknown"}
+								{row.at && ` · ${new Date(row.at * 1000).toLocaleDateString()}`}
+							</span>
 						</div>
 					))}
-					<p>Expected numbers on two separate boards. Saved checks are not live readings or calibration.</p>
-				</details>
-			)}
-		</section>
+				</div>
+			))}
+			<p>Expected numbers on two separate boards. Saved checks are not live readings or calibration.</p>
+		</details>
 	);
 }

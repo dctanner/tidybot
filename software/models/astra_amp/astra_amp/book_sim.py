@@ -106,6 +106,12 @@ def demo(preview=None):
             renderer.scene.flags[mj.mjtRndFlag.mjRND_SHADOW] = 0
             return renderer.render()
 
+        # The fixture stays where it was detected before the first transition.
+        # Check the nominal camera location, never seed the estimate from truth.
+        first = detect(render("front"))
+        base_from_front, _ = cal.pose(first, lens, target.BOOK_DISTANCE)
+        if np.linalg.norm(base_from_front[:3, 3] - model.NOSE) > 0.025:
+            raise ValueError("check the simulated sheet placement and front mount")
         for index, q in enumerate(VIEWS, 1):
 
             def record_frame(index=index):
@@ -113,6 +119,9 @@ def demo(preview=None):
 
             move(m, d, np.array((*q, gap)), record_frame if preview else None)
             a = detect(render("front"))
+            expected = lens.project(base_from_front, a.xyz(target.BOOK_DISTANCE))
+            if cal.p95(np.linalg.norm(expected - a.uv, axis=1)) > 2.5:
+                raise ValueError("simulated sheet or front camera moved")
             renderer.enable_depth_rendering()
             depth = renderer.render()
             renderer.disable_depth_rendering()

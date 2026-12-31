@@ -235,16 +235,15 @@
 	padding-left: 1.35em;
 	line-height: 1.45;
 }
-.leadSteps li + li {
-	margin-top: 0.5em;
-}
 .steps {
+	list-style: none;
+	padding: 0;
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 6px;
 	margin: 12px 0 18px;
 }
-.steps span {
+.steps li {
 	border-top: 2px solid #455968;
 	padding-top: 6px;
 	font-size: 12px;
@@ -257,6 +256,49 @@
 .steps [aria-current] {
 	border-color: #7cdec7;
 	color: #7cdec7;
+}
+.steps [data-done="true"] {
+	border-color: #528f83;
+}
+.steps [data-done="true"] b {
+	color: #83e4cb;
+}
+.guideDetails {
+	border-top: 1px solid #344651;
+	margin-top: 16px;
+	padding-top: 12px;
+	font-size: 14px;
+}
+.guideDetails details {
+	margin-top: 12px;
+}
+.replay {
+	margin-top: 12px;
+}
+.views {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	text-align: center;
+	gap: 6px;
+	font-size: 12px;
+	margin-bottom: 12px;
+}
+.views > div:first-child {
+	grid-column: span 2;
+}
+.views [role="img"] {
+	background-size: 300% 1200%;
+	aspect-ratio: 4 / 3;
+	border-radius: 6px;
+}
+.replay input {
+	display: block;
+	width: 100%;
+	accent-color: #83e4cb;
+	margin: 12px 0;
+}
+.leadSteps li + li {
+	margin-top: 0.5em;
 }
 .placement {
 	position: relative;

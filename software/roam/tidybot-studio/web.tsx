@@ -229,7 +229,7 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 				</section>
 			)}
 			<div className={css.grid}>
-				{guide && <Guide guide={guide} locked={!!data?.networkLocked} />}
+				{guide && <Guide guide={guide} locked={!!data?.networkLocked} motors={data?.motors} />}
 				<div>
 					{!sim && online && (
 						<p className={css.fresh}>
@@ -305,12 +305,8 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 						</section>
 					) : (
 						<>
-							{online && data?.motors && (
-								<MotorCard
-									guided={guide?.part === "cables"}
-									motors={data.motors}
-									locked={!!data.networkLocked}
-								/>
+							{online && data?.motors && !guide && (
+								<MotorCard motors={data.motors} locked={!!data.networkLocked} />
 							)}
 							<Wifi held={held} online={online} locked={!!data?.networkLocked} />
 							<section>

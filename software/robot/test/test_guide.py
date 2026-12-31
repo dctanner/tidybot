@@ -12,6 +12,33 @@ import robotctl
 import setup_guide as guide
 from read_status import status
 
+SOURCES = {"front": "one", "wrist": "two"}
+
+
+def reviewed(case):
+    # Only optical tests stub qualification. test_qualification.py runs the
+    # actual guide/stand transitions against temporary, bound records.
+    case.enterContext(patch.object(motors, "report", return_value={"step": "paired"}))
+    case.enterContext(
+        patch.object(
+            guide.qualification, "progress", return_value={"stage": "reviewed"}
+        )
+    )
+    with guide.edit() as state:
+        state["saved"]["arm"] = {"reference": guide.ARM_REFERENCE, "method": "visual"}
+
+
+class PowerTests(unittest.TestCase):
+    def test_undervoltage_flags_and_missing_reading_veto_usb(self):
+        with patch("subprocess.run") as read:
+            read.return_value.stdout = b"throttled=0x0\n"
+            self.assertTrue(motors.power_clear())
+            for result in (b"throttled=0x1", b"throttled=0x10000", b""):
+                read.return_value.stdout = result
+                self.assertFalse(motors.power_clear())
+            read.side_effect = OSError()
+            self.assertFalse(motors.power_clear())
+
 
 class FirstUse(unittest.TestCase):
     def setUp(self):
@@ -28,8 +55,14 @@ class FirstUse(unittest.TestCase):
             patch.object(motors, "boot_id", return_value="boot1")
         )
 
-    def test_optional_shutdown_sessions_resume_after_each_reboot(self):
         self.enterContext(patch.object(motors, "power_clear", return_value=True))
+        self.enterContext(
+            patch.object(
+                guide, "preview", side_effect=lambda view: {"source": SOURCES[view]}
+            )
+        )
+
+    def test_optional_shutdown_sessions_resume_after_each_reboot(self):
         for staged in (False, True):
             with self.subTest(staged=staged):
                 motors.FILE.unlink(missing_ok=True)
@@ -39,68 +72,70 @@ class FirstUse(unittest.TestCase):
                 if staged:
                     motors.command("stage")
                 self.assertEqual(
-                    guide.report({})["needs"],
-                    [*guide.PARTS, "powered", "qualification", "wrist"],
+                    guide.report(SOURCES)["needs"],
+                    ["cables", "arm", "powered", "qualification", "front", "wrist"],
                 )
                 guide.command("begin", "needed")
-                self.assertEqual(guide.report({})["part"], "cables")
-                self.assertEqual(guide.report({})["step"], "safety")
-                prompt = guide.report({})["prompt"]
+                self.assertEqual(guide.report(SOURCES)["part"], "cables")
+                self.assertEqual(guide.report(SOURCES)["step"], "safety")
+                prompt = guide.report(SOURCES)["prompt"]
                 self.assertIn("stable surface", prompt)
                 self.assertNotIn("resting position", prompt)
                 self.assertNotIn("technician", prompt.lower())
                 guide.command("safe", None)
                 guide.command("cold_option", None)
-                self.assertEqual(guide.report({})["step"], "cold_check")
-                self.assertIn("separate power lead", guide.report({})["prompt"])
+                self.assertEqual(guide.report(SOURCES)["step"], "cold_check")
+                self.assertIn("separate power lead", guide.report(SOURCES)["prompt"])
                 # An old chat reply can't choose the live USB method.
                 with self.assertRaises(ValueError):
                     guide.command("usb", None)
                 guide.command("cold", None)
-                self.assertEqual(guide.report({})["step"], "power_out")
+                self.assertEqual(guide.report(SOURCES)["step"], "power_out")
                 self.assertIn(
-                    "disconnect all power", guide.report({})["prompt"].lower()
+                    "disconnect all power", guide.report(SOURCES)["prompt"].lower()
                 )
-                self.assertIn("power lead", guide.report({})["prompt"])
+                self.assertIn("power lead", guide.report(SOURCES)["prompt"])
                 self.devices.return_value = {"usbB": 2}
                 with self.assertRaises(ValueError):
                     guide.command("both_out", None)
                 self.boot.return_value = "boot2"
-                self.assertEqual(guide.report({})["step"], "confirm_out")
+                self.assertEqual(guide.report(SOURCES)["step"], "confirm_out")
                 self.assertIn(
-                    "both the USB cable and the power lead", guide.report({})["prompt"]
+                    "both the USB cable and the power lead",
+                    guide.report(SOURCES)["prompt"],
                 )
                 with self.assertRaises(ValueError):
                     guide.command("removed", None)
                 guide.command("both_out", None)
-                self.assertEqual(guide.report({})["step"], "power_back")
-                self.assertIn("original sockets", guide.report({})["prompt"])
+                self.assertEqual(guide.report(SOURCES)["step"], "power_back")
+                self.assertIn("original sockets", guide.report(SOURCES)["prompt"])
                 guide.command("pause", None)
-                self.assertTrue(guide.report({})["paused"])
+                self.assertTrue(guide.report(SOURCES)["paused"])
                 self.boot.return_value = "boot3"
                 self.devices.return_value = {"usbA": 2, "usbB": 1}
                 guide.command("safe", None)
-                self.assertEqual(guide.report({})["step"], "confirm_back")
+                self.assertEqual(guide.report(SOURCES)["step"], "confirm_back")
                 with self.assertRaises(ValueError):
                     guide.command("restored", None)
                 guide.command("both_back", None)
                 self.assertEqual(motors.load()["arm"], "usbA")
                 self.assertEqual(motors.load()["wheels"], "usbB")
-                self.assertEqual(guide.report({})["parts"]["cables"], "paired")
-                self.assertEqual(guide.report({})["part"], "arm")
+                self.assertEqual(guide.report(SOURCES)["parts"]["cables"], "paired")
+                self.assertEqual(guide.report(SOURCES)["part"], "arm")
                 self.assertEqual(motors.load()["checks"], {})
-                self.assertEqual(guide.report({})["step"], "pose")
+                self.assertEqual(guide.report(SOURCES)["step"], "pose")
                 guide.command("begin", "all")
-                self.assertEqual(guide.report({})["part"], "arm")
+                self.assertEqual(guide.report(SOURCES)["part"], "arm")
 
     def test_two_leads_stop_on_power_warning_or_different_boards(self):
         clear = self.enterContext(
-            patch.object(motors, "power_clear", return_value=False)
+            patch.object(motors, "power_clear", return_value=True)
         )
         motors.command("stage")
         guide.command("begin", "needed")
         guide.command("safe", None)
         guide.command("cold_option", None)
+        clear.return_value = False
         with self.assertRaises(ValueError):
             guide.command("cold", None)
         clear.return_value = True
@@ -108,7 +143,7 @@ class FirstUse(unittest.TestCase):
         self.boot.return_value = "b"
         for wrong in ({}, {"other": 2}, {"usbA": 1, "usbB": 2}):
             self.devices.return_value = wrong
-            self.assertEqual(guide.report({})["parts"]["cables"], "recheck")
+            self.assertEqual(guide.report(SOURCES)["parts"]["cables"], "recheck")
             with self.assertRaises(ValueError):
                 guide.command("both_out", None)
         self.devices.return_value = {"usbB": 2}
@@ -118,7 +153,7 @@ class FirstUse(unittest.TestCase):
             guide.command("both_back", None)
         self.boot.return_value = "c"
         clear.return_value = False
-        self.assertIn("warning", guide.report({})["prompt"])
+        self.assertIn("warning", guide.report(SOURCES)["prompt"])
         with self.assertRaises(ValueError):
             guide.command("both_back", None)
         clear.return_value = True
@@ -130,21 +165,11 @@ class FirstUse(unittest.TestCase):
     def test_existing_full_shutdown_session_keeps_its_method(self):
         motors.command("begin")
         guide.command("begin", "needed")
-        self.assertEqual(guide.report({})["step"], "remove")
+        self.assertEqual(guide.report(SOURCES)["step"], "remove")
         self.boot.return_value = "boot2"
         self.devices.return_value = {"usbA": 1}
         guide.command("removed", None)
-        self.assertEqual(guide.report({})["step"], "restore")
-
-    def test_undervoltage_flags_and_missing_reading_veto_usb(self):
-        with patch("subprocess.run") as read:
-            read.return_value.stdout = b"throttled=0x0\n"
-            self.assertTrue(motors.power_clear())
-            for result in (b"throttled=0x1", b"throttled=0x10000", b""):
-                read.return_value.stdout = result
-                self.assertFalse(motors.power_clear())
-            read.side_effect = OSError()
-            self.assertFalse(motors.power_clear())
+        self.assertEqual(guide.report(SOURCES)["step"], "restore")
 
     def start_usb(self):
         self.clear = self.enterContext(
@@ -168,53 +193,54 @@ class FirstUse(unittest.TestCase):
         for wrong in ("usb_option", "usb", "cold", "removed"):
             with self.assertRaises(ValueError):
                 guide.command(wrong, None)
-        self.assertIn("power warning", guide.report({})["prompt"])
-        self.assertEqual(guide.report({})["step"], "top_check")
+        self.assertIn("power warning", guide.report(SOURCES)["prompt"])
+        self.assertEqual(guide.report(SOURCES)["step"], "top_check")
         self.clear.return_value = False
         with self.assertRaises(ValueError):
             guide.command("top_usb", None)
         self.assertEqual(motors.load()["step"], "staged")
         self.clear.return_value = True
         guide.command("top_usb", None)
-        self.assertEqual(guide.report({})["step"], "top_remove")
+        self.assertEqual(guide.report(SOURCES)["step"], "top_remove")
 
     def test_live_usb_pairing_preserves_board_power_and_rechecks_safety(self):
         self.start_usb()
-        self.assertNotIn("usbA", json.dumps(guide.report({})))
-        prompt = guide.report({})["prompt"]
+        self.assertNotIn("usbA", json.dumps(guide.report(SOURCES)))
+        prompt = guide.report(SOURCES)["prompt"]
         self.assertIn("only the USB-C end at the top board", prompt)
         self.assertIn("Leave both power leads and the middle arm board alone", prompt)
         with self.assertRaises(ValueError):
             guide.command("top_removed", None)
         self.devices.return_value = {"usbB": 2}
-        self.assertEqual(guide.report({})["step"], "top_unplugged")
+        self.assertEqual(guide.report(SOURCES)["step"], "top_unplugged")
         self.assertIn(
-            "only the USB-C cable at the top wheel board", guide.report({})["prompt"]
+            "only the USB-C cable at the top wheel board",
+            guide.report(SOURCES)["prompt"],
         )
         guide.command("top_removed", None)
-        self.assertEqual(guide.report({})["step"], "top_restore")
+        self.assertEqual(guide.report(SOURCES)["step"], "top_restore")
         self.assertIn(
-            "original socket on the top wheel board", guide.report({})["prompt"]
+            "original socket on the top wheel board", guide.report(SOURCES)["prompt"]
         )
         guide.command("pause", None)
-        self.assertEqual(guide.report({})["step"], "safety")
+        self.assertEqual(guide.report(SOURCES)["step"], "safety")
         guide.command("safe", None)
-        self.assertEqual(guide.report({})["step"], "top_check")
-        self.assertTrue(guide.report({})["top_detached"])
+        self.assertEqual(guide.report(SOURCES)["step"], "top_check")
+        self.assertTrue(guide.report(SOURCES)["top_detached"])
         guide.command("top_usb", None)
         self.devices.return_value = {"usbA": 1, "usbB": 2}
         with self.assertRaises(ValueError):
             guide.command("top_restored", None)  # same enumeration isn't a reconnect
         self.sessions["usbA"] = ["1", "2", "3"]
-        self.assertEqual(guide.report({})["step"], "top_reconnected")
-        self.assertFalse(guide.report({})["top_detached"])
-        self.assertIn("Both boards are back", guide.report({})["prompt"])
+        self.assertEqual(guide.report(SOURCES)["step"], "top_reconnected")
+        self.assertFalse(guide.report(SOURCES)["top_detached"])
+        self.assertIn("Both boards are back", guide.report(SOURCES)["prompt"])
         guide.command("top_restored", None)
         self.assertEqual(motors.load()["arm"], "usbB")
         self.assertEqual(motors.load()["wheels"], "usbA")
         self.assertNotIn("sessions", motors.load())
-        self.assertEqual(guide.report({})["part"], "arm")
-        self.assertEqual(guide.report({})["step"], "pose")
+        self.assertEqual(guide.report(SOURCES)["part"], "arm")
+        self.assertEqual(guide.report(SOURCES)["step"], "pose")
         self.assertFalse(motors.load()["checks"])
 
     def test_live_usb_rejects_resets_substitution_and_power_warnings(self):
@@ -247,7 +273,7 @@ class FirstUse(unittest.TestCase):
             legacy["step"] = "usb_remove"
             motors.save(legacy)
         self.devices.return_value = {"usbB": 2}
-        self.assertIn("lower arm board", guide.report({})["prompt"])
+        self.assertIn("lower arm board", guide.report(SOURCES)["prompt"])
         with self.assertRaises(ValueError):
             guide.command("top_removed", None)
         guide.command("removed", None)
@@ -265,7 +291,7 @@ class FirstUse(unittest.TestCase):
                 guide.command(wrong, None)
         self.sessions["usbA"][2] = "3"
         self.devices.return_value = {"usbA": 1, "usbB": 2}
-        self.assertEqual(guide.report({})["parts"]["cables"], "recheck")
+        self.assertEqual(guide.report(SOURCES)["parts"]["cables"], "recheck")
         with self.assertRaises(ValueError):
             guide.command("top_removed", None)
 
@@ -281,7 +307,7 @@ class FirstUse(unittest.TestCase):
                 hint="28 mm ahead",
                 motor_isolation_at=time.time(),
             )
-        report = guide.report({})
+        report = guide.report(SOURCES)
         self.assertEqual(report["part"], "arm")
         self.assertEqual(report["step"], "pose")
         self.assertEqual(report["hint"], "")
@@ -299,9 +325,16 @@ class FirstUse(unittest.TestCase):
         self.assertNotIn("arm", guide.load()["saved"])
         self.assertEqual(guide.load()["work"], {"reach": 27})
         self.boot.return_value = "boot2"
+        self.enterContext(
+            patch.object(
+                guide.qualification,
+                "progress",
+                return_value={"stage": "electrical", "prompt": "Stand"},
+            )
+        )
         guide.command("match", None)
-        self.assertEqual(guide.report({})["step"], "paper")
-        self.assertEqual(guide.report({})["parts"]["arm"], "visual")
+        self.assertEqual(guide.report(SOURCES)["step"], "stand")
+        self.assertEqual(guide.report(SOURCES)["parts"]["arm"], "visual")
         self.assertEqual(guide.load()["work"], {})
         with self.assertRaises(ValueError):
             guide.command("match", None)
@@ -311,15 +344,22 @@ class FirstUse(unittest.TestCase):
             patch.object(motors, "report", return_value={"step": "paired"})
         )
         guide.command("begin", "all")
-        self.assertEqual(guide.report({})["step"], "pose")
+        self.assertEqual(guide.report(SOURCES)["step"], "pose")
         guide.command("pause", None)
-        self.assertEqual(guide.report({})["step"], "paused")
+        self.assertEqual(guide.report(SOURCES)["step"], "paused")
         with self.assertRaises(ValueError):
             guide.command("match", None)
         guide.command("resume", None)
-        self.assertEqual(guide.report({})["step"], "pose")
+        self.assertEqual(guide.report(SOURCES)["step"], "pose")
         guide.command("match", None)
-        self.assertEqual(guide.report({})["part"], "front")
+        self.enterContext(
+            patch.object(
+                guide.qualification,
+                "progress",
+                return_value={"stage": "electrical", "prompt": "Stand"},
+            )
+        )
+        self.assertEqual(guide.report(SOURCES)["part"], "powered")
         self.assertEqual(
             set(guide.load()["saved"]["arm"]), {"at", "reference", "method"}
         )
@@ -334,21 +374,15 @@ class FirstUse(unittest.TestCase):
         with guide.edit() as state:
             guide.finish(state, source="frontfront")
         self.assertEqual(guide.report({})["parts"]["front"], "offline")
-        self.enterContext(
-            patch.object(
-                guide.qualification,
-                "progress",
-                return_value={"stage": "electrical", "prompt": "Stand"},
-            )
-        )
         sources = {"front": "frontfront", "wrist": "other"}
         self.assertEqual(
-            guide.report(sources)["needs"], ["powered", "qualification", "wrist"]
+            guide.report(sources)["needs"],
+            ["powered", "qualification", "front", "wrist"],
         )
         with self.assertRaises(ValueError):
             guide.command("begin", "wrist")
         self.assertEqual(guide.report(sources)["parts"]["arm"], "visual")
-        self.assertEqual(guide.report(sources)["parts"]["front"], "fitted")
+        self.assertEqual(guide.report(sources)["parts"]["front"], "recheck")
         self.assertEqual(guide.report(sources)["step"], "stand")
 
     def test_bad_record_does_not_hide_camera_or_mark_complete(self):
@@ -369,6 +403,7 @@ class FirstUse(unittest.TestCase):
         self.assertNotIn("a" * 64, json.dumps(sample))
 
     def test_overlay_only_on_the_bound_preview_and_not_in_model_status(self):
+        reviewed(self)
         with guide.edit() as state:
             state.update(
                 todo=["front"],
@@ -376,15 +411,22 @@ class FirstUse(unittest.TestCase):
                 started=time.time(),
                 boot=motors.boot_id(),
                 work={
-                    "source": "camera1",
-                    "front_only": True,
+                    "front_source": "camera1",
+                    "wrist_source": "two",
+                    "session": True,
                     "at": time.time(),
                     "dots": [[1, 84, 64]],
                 },
             )
         for source in ("camera1", "camera2"):
             frame = {"front": "private", "timestamp": time.time(), "source": source}
-            with patch("read_status.preview", side_effect=[frame, {}]):
+            with patch(
+                "read_status.preview",
+                side_effect=[
+                    frame,
+                    {"source": "two", "timestamp": time.time(), "wrist": "private"},
+                ],
+            ):
                 data = status(self.root / "robot.json", self.root)
             self.assertNotIn("dots", data["calibration"])
             self.assertEqual("preview_dots" in data, source == "camera1")
@@ -398,7 +440,7 @@ class FirstUse(unittest.TestCase):
                     "version": 1,
                     "robot": "test",
                     "busy": True,
-                    "calibration": guide.report({}),
+                    "calibration": guide.report(SOURCES),
                     "front": "private",
                 },
             ),
@@ -412,35 +454,44 @@ class FirstUse(unittest.TestCase):
             command.assert_not_called()
 
     def test_scan_revocation_and_expiry(self):
+        reviewed(self)
         guide.command("begin", "front")
         with (
-            patch.object(guide, "preview", return_value={"source": "one"}),
             patch("subprocess.run") as run,
         ):
             guide.command("scan", "front")
             self.assertEqual(run.call_count, 1)
             old = guide.load()["run"]
-            self.assertEqual(guide.report({})["step"], "scanning")
+            self.assertEqual(guide.report(SOURCES)["step"], "scanning")
             with patch("time.time", return_value=time.time() + 185):
-                self.assertEqual(guide.report({})["step"], "paper")
+                self.assertEqual(guide.report(SOURCES)["step"], "paper")
             guide.command("pause", None)
             self.assertNotEqual(guide.load().get("run"), old)
-            self.assertEqual(guide.report({})["step"], "paused")
+            self.assertEqual(guide.report(SOURCES)["step"], "paused")
             with self.assertRaises(ValueError):
                 guide.command("scan", "front")
             guide.command("resume", None)
-            self.assertEqual(guide.report({})["step"], "paper")
+            self.assertEqual(guide.report(SOURCES)["step"], "paper")
 
 
 @unittest.skipUnless(
     importlib.util.find_spec("cv2"), "run with camera environment for real lens test"
 )
 class LensTest(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch.object(motors, "power_clear", return_value=True))
+        self.enterContext(
+            patch.object(
+                guide, "preview", side_effect=lambda view: {"source": SOURCES[view]}
+            )
+        )
+
     def test_worker_pauses_on_lost_stream_without_counting_old_frames(self):
         with (
             tempfile.TemporaryDirectory() as tmp,
             patch.object(guide, "FILE", Path(tmp) / "record.json"),
         ):
+            reviewed(self)
             guide.command("begin", "front")
             frame = {"source": "one", "front": "private photo"}
             with (
@@ -456,7 +507,8 @@ class LensTest(unittest.TestCase):
                     robotctl,
                     "summary",
                     return_value={
-                        "previews": ["front"],
+                        "previews": ["front", "wrist"],
+                        "calibration": {"step": "scanning"},
                         "busy": False,
                         "wheel_permit": False,
                     },
@@ -466,8 +518,8 @@ class LensTest(unittest.TestCase):
             ):
                 lens.main(guide.load()["run"])
             self.assertEqual(detect.call_count, 2)
-            self.assertEqual(guide.report({})["count"], 0)
-            self.assertEqual(guide.report({})["step"], "paper")
+            self.assertEqual(guide.report(SOURCES)["count"], 0)
+            self.assertEqual(guide.report(SOURCES)["step"], "paper")
             self.assertNotIn("private photo", guide.FILE.read_text())
 
     def projected(self, distance=0.54, f=420, yaw=0, height=0.075, fold=90):
@@ -548,6 +600,7 @@ class LensTest(unittest.TestCase):
                     started=time.time(),
                     work={"source": "front", "next_source": "wrist"},
                 )
+            reviewed(self)
             state = guide.load()
             self.assertEqual(guide.step(state), "paper")
             self.assertEqual(state["todo"], ["front"])
@@ -563,10 +616,13 @@ class LensTest(unittest.TestCase):
                 if check:
                     guide.update(state, "check", "front")
                 guide.update(state, "scan", "front")
-                preview.assert_called_with("front")
+                preview.assert_any_call("front")
                 frames = []
                 for _ in range(guide.BURST):
                     lens.observe(state, frames, sample, time.time())
+                summary = guide.describe(state, {"front": "front", "wrist": "wrist"})
+                self.assertEqual(summary["step"], "wrist_wait")
+                self.assertEqual(summary["alignment"]["tags"], len(sample))
                 self.assertFalse(state["todo"])
                 self.assertIsNone(state["run"])
                 self.assertNotIn("dots", json.dumps(state))
@@ -604,6 +660,7 @@ class LensTest(unittest.TestCase):
         ):
             with guide.edit() as state:
                 state["saved"]["front"] = {"source": "original", "at": 100}
+            reviewed(self)
             guide.command("begin", "front")
             with patch.object(guide, "preview", return_value={"source": "original"}):
                 guide.command("scan", "front")
@@ -618,7 +675,8 @@ class LensTest(unittest.TestCase):
                     robotctl,
                     "summary",
                     return_value={
-                        "previews": ["front"],
+                        "previews": ["front", "wrist"],
+                        "calibration": {"step": "scanning"},
                         "busy": False,
                         "wheel_permit": False,
                     },

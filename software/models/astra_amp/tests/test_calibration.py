@@ -207,3 +207,25 @@ def test_automatic_wrist_rejects_repeated_pose_and_cannot_redefine_bench(monkeyp
     monkeypatch.setattr(book_sim, "VIEWS", ((8.0, 0, 0, 0),))
     with pytest.raises(ValueError, match="outside limits"):
         book_sim.demo()
+
+
+def test_camera_session_checks_front_before_first_move_and_throughout(monkeypatch):
+    from astra_amp import book_sim
+
+    detect = book_sim.detect
+    calls = 0
+
+    def shifted(image):
+        nonlocal calls
+        calls += 1
+        view = detect(image)
+        return replace(view, uv=view.uv + [75, 0]) if calls == shift_at else view
+
+    monkeypatch.setattr(book_sim, "detect", shifted)
+    for shift_at, error in ((1, "sheet placement|corner target inconsistent"), (2, "camera moved")):
+        calls = 0
+        frames = []
+        with pytest.raises(ValueError, match=error):
+            book_sim.demo(lambda m, d, i, ready, frames=frames: frames.append(i))
+        assert calls == shift_at
+        assert bool(frames) == (shift_at == 2)

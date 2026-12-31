@@ -22,6 +22,9 @@ class QualificationTests(unittest.TestCase):
         root = Path(folder.name)
         self.enterContext(patch.object(motors, "FILE", root / "motors.json"))
         self.enterContext(patch.object(guide, "FILE", root / "guide.json"))
+        self.power = self.enterContext(
+            patch.object(motors, "power_clear", return_value=True)
+        )
         self.adapters = self.enterContext(
             patch.object(motors, "devices", return_value={"A": 1, "B": 2})
         )
@@ -36,7 +39,14 @@ class QualificationTests(unittest.TestCase):
         with guide.edit() as setup:
             setup["saved"] = {
                 "arm": {"at": 100, "mm": {"reach": 28, "rise": 6, "gap": 30}},
-                "front": {"source": "front"},
+                "front": {
+                    "source": "front",
+                    "method": guide.BOOK_METHOD,
+                    "book_from_camera": {},
+                    "tags": 65,
+                    "withheld": 9,
+                    "check_px": 1.2,
+                },
                 "wrist": {"source": "wrist"},
             }
         self.read = self.enterContext(
@@ -99,6 +109,77 @@ class QualificationTests(unittest.TestCase):
         ):
             feedback.sample(state, target)
 
+    def test_already_paired_draft_and_incomplete_arm_record(self):
+        with guide.edit() as state:
+            state.update(todo=["cables", "front"])
+            state["saved"]["arm"] = {"method": "visual"}
+        report = self.status()["calibration"]
+        self.assertEqual(report["stage"], "motors")
+        self.assertEqual(report["parts"]["arm"], "recheck")
+        self.assertIsNone(report["stand"])
+        guide.command("begin", "needed")
+        self.assertEqual(self.status()["calibration"]["step"], "pose")
+        guide.command("match", None)
+        self.assertEqual(self.stage(), "electrical")
+
+    def test_order_migrates_front_draft_and_rechecks_review_for_every_scan(self):
+        with guide.edit() as state:
+            state.update(
+                todo=["front"], work={"samples": [1]}, run="obsolete", paused=True
+            )
+            state["saved"].pop("front")
+        self.assertTrue(self.status()["calibration"]["paused"])
+        guide.command("resume", None)
+        self.assertEqual(self.status()["calibration"]["stage"], "motors")
+        self.assertEqual(self.stage(), "electrical")
+        self.assertIsNone(guide.load()["run"])
+        self.sign("electrical")
+        with patch("subprocess.run") as launch:
+            for target in q.TARGETS:
+                for command in ("begin", "scan"):
+                    with self.assertRaises(ValueError):
+                        guide.command(command, "front")
+                self.take(target)
+            with self.assertRaises(ValueError):
+                guide.command("scan", "front")
+            launch.assert_not_called()
+            self.sign("review")
+            ready = self.status()["calibration"]
+            self.assertEqual(
+                (ready["stage"], ready["step"], ready["needs"]),
+                ("cameras", "paper", ["front", "wrist"]),
+            )
+            guide.command("scan", "front")
+            launch.assert_called_once()
+            self.assertEqual(self.status()["calibration"]["step"], "scanning")
+            self.assertNotEqual(
+                guide.report({"front": "front", "wrist": "changed"})["step"], "scanning"
+            )
+            state = motors.load()
+            state.pop("review")
+            motors.save(state)
+            self.assertEqual(self.status()["calibration"]["step"], "stand")
+            self.assertEqual(self.stage(), "review")
+
+    def test_automatic_preflight_fails_closed_and_recovers_without_erasing_progress(
+        self,
+    ):
+        self.sign("electrical")
+        self.take("arm")
+        for sources in ({"front": "front"}, {"wrist": "wrist"}, {}):
+            report = guide.report(sources)
+            self.assertEqual((report["stage"], report["step"]), ("robot", "preflight"))
+            self.assertNotIn("600 mm", report["prompt"])
+        self.power.return_value = False
+        self.assertFalse(self.status()["calibration"]["preflight"]["power_clear"])
+        with self.assertRaises(ValueError):
+            feedback.require_idle()
+        with self.assertRaises(ValueError):
+            guide.command("begin", "arm")
+        self.power.return_value = True
+        self.assertEqual(self.stage(), "ranges")
+        self.assertEqual(self.status()["calibration"]["stand"]["verified"], ["arm"])
+
     def test_full_sequence_requires_actual_feedback_then_separate_review(self):
         self.assertEqual(self.stage(), "electrical")
         self.assertEqual(
@@ -131,6 +212,12 @@ class QualificationTests(unittest.TestCase):
         result = self.status()["calibration"]
         self.assertEqual(result["stand"]["stage"], "reviewed")
         self.assertEqual(result["needs"], ["wrist"])
+        self.assertEqual(
+            result["alignment"], {"tags": 65, "withheld": 9, "check_px": 1.2}
+        )
+        self.assertEqual(
+            guide.report({"front": "replacement", "wrist": "wrist"})["step"], "paper"
+        )
         self.assertEqual(result["step"], "wrist_wait")
         self.assertIn("simulation", result["prompt"])
         self.assertEqual(result["parts"]["wrist"], "pending")
@@ -144,6 +231,28 @@ class QualificationTests(unittest.TestCase):
         state["checks"]["arm"]["ticks"][0] += 1
         motors.save(state)
         self.assertEqual(self.stage(), "hold")
+
+    def test_auto_offer_camera_after_arm_only_draft_without_losing_review(self):
+        with guide.edit() as state:
+            state["saved"]["front"] = {"source": "front"}
+        self.sign("electrical")
+        for target in q.TARGETS:
+            self.take(target)
+        self.sign("review")
+        self.assertFalse(guide.load()["todo"])
+        status = self.status()["calibration"]
+        self.assertEqual(
+            (status["step"], status["parts"]["front"]), ("paper", "recheck")
+        )
+        with patch("subprocess.run") as launch:
+            guide.command("scan", "front")
+            launch.assert_called_once()
+            with self.assertRaises(ValueError):
+                guide.command("scan", "front")
+            guide.command("pause", None)
+            guide.command("resume", None)
+            self.assertEqual(self.status()["calibration"]["step"], "paper")
+            self.assertEqual(self.stage(), "reviewed")
 
     def test_old_wrist_draft_moves_to_stand_without_deleting_saved_checks(self):
         with guide.edit() as state:

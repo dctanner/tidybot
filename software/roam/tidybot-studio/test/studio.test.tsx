@@ -27,6 +27,7 @@ import { Aim, type Calibration, Guide, order } from "../guide.tsx";
 
 const calibration: Calibration = {
 	step: "idle",
+	stage: "robot",
 	part: null,
 	parts: {
 		cables: "missing",
@@ -44,16 +45,19 @@ const calibration: Calibration = {
 	paused: false,
 };
 
-it("offers the robot chat and correct print, not a setup command", async () => {
+it("offers three stages and chat without premature sheet placement", async () => {
 	const page = await componentPage({ as: "owner" });
 	page.render(<Guide guide={calibration} locked={false} />);
 	await page.screen.findByText(/Guide me through calibration/);
-	assert.match(page.screen.getByRole("link").getAttribute("href") ?? "", /TidyBot-book-A4.pdf$/);
+	assert.equal(page.screen.queryByRole("link"), null);
+	const steps = page.screen.getByRole("list", { name: "Calibration stages" });
+	assert.equal(steps.children.length, 3);
+	assert.match(steps.textContent ?? "", /Robot checks.*Arm and wheels.*Cameras/);
 	assert.equal(page.screen.queryByRole("button"), null);
 });
 it("fits the side-view reference on a phone", async () => {
 	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
-	page.render(<Guide guide={{ ...calibration, part: "arm", step: "pose" }} locked={false} />);
+	page.render(<Guide guide={{ ...calibration, part: "arm", stage: "motors", step: "pose" }} locked={false} />);
 	const diagram = await page.screen.findByRole("img", { name: /Side view/ });
 	assert.ok(diagram.getBoundingClientRect().right <= window.innerWidth);
 	page.screen.getByText("≈ 90°");
@@ -69,6 +73,7 @@ it("shows live front camera feedback during a stationary scan", async () => {
 		...calibration,
 		part: "front",
 		step: "scanning",
+		stage: "cameras",
 		count: 3,
 		seen: [21, 34],
 		hint: "Hold it still.",
@@ -129,7 +134,7 @@ it("places cable identification in the main guide before the arm reference", asy
 		/>,
 	);
 	await page.screen.findByText("Identify the arm cable");
-	assert.equal(page.screen.getByText("USB cables").getAttribute("aria-current"), "step");
+	assert.equal(page.screen.getByText("Robot checks").getAttribute("aria-current"), "step");
 	page.screen.getByRole("img", { name: /Lower board.*USB, not GPIO.*UPS 5 V powers Pi USB-C/ });
 	page.screen.getByText("UPS · 5 V out");
 	page.screen.getByText(/Shut down/);
@@ -145,13 +150,16 @@ it("shows powered verification as a stand stage, not a motor control or a pass",
 				...calibration,
 				part: "powered",
 				step: "stand",
-				stand: { stage: "right", verified: ["arm", "left"], prompt: "Only the right wheel." },
+				stage: "motors",
+				stand: { stage: "right", verified: ["arm", "ranges", "left"], prompt: "Only the right wheel." },
 			}}
 		/>,
 	);
-	await page.screen.findByText("Verify the right wheel");
-	assert.equal(page.screen.getAllByText("Verified").length, 2);
-	page.screen.getByText(/A chat reply cannot pass/);
+	await page.screen.findByText("Next: right wheel");
+	assert.equal(page.screen.getAllByText("Verified").length, 1);
+	assert.equal(page.screen.getAllByText("Range recorded").length, 5);
+	page.screen.getByText(/Only a qualified operator/);
+	assert.equal(page.screen.queryByRole("link"), null);
 	assert.equal(page.screen.queryByRole("button"), null);
 	assert.equal(page.screen.queryByText("Qualification review recorded"), null);
 });
@@ -231,10 +239,17 @@ it("distinguishes a saved visual reference from servo verification", async () =>
 	const page = await componentPage({ as: "owner" });
 	page.render(
 		<Guide
-			guide={{ ...calibration, part: "front", step: "paper", parts: { ...calibration.parts, arm: "visual" } }}
+			guide={{
+				...calibration,
+				part: "front",
+				stage: "cameras",
+				step: "paper",
+				parts: { ...calibration.parts, arm: "visual" },
+			}}
 			locked={false}
 		/>,
 	);
+	(await page.screen.findByText("View details")).click();
 	await page.screen.findByText("visual");
 	assert.equal(page.screen.queryByText("verified"), null);
 	assert.equal(page.screen.queryByRole("img", { name: /Side view/ }), null);
@@ -242,9 +257,10 @@ it("distinguishes a saved visual reference from servo verification", async () =>
 
 it("shows one measured placement and a fold instead of 13 moves", async () => {
 	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
-	page.render(<Guide guide={{ ...calibration, part: "front", step: "paper" }} locked={false} />);
+	page.render(<Guide guide={{ ...calibration, part: "front", stage: "cameras", step: "paper" }} locked={false} />);
 	const image = (await page.screen.findByRole("img", { name: /3D view: TidyBot/ })) as HTMLImageElement;
 	await image.decode();
+	assert.match(page.screen.getByRole("link").getAttribute("href") ?? "", /TidyBot-book-A4.pdf$/);
 	assert.equal(image.naturalWidth, 1360);
 	assert.ok(image.getBoundingClientRect().right <= window.innerWidth);
 	page.screen.getByText(/No cutting/);
@@ -263,6 +279,7 @@ it("shows stand range progress for five joints without controls", async () => {
 				...calibration,
 				part: "powered",
 				step: "stand",
+				stage: "motors",
 				stand: { stage: "sampling", verified: ["arm"], ranges: ["wrist_roll"], prompt: "Stay clear." },
 			}}
 			locked={false}
@@ -282,6 +299,7 @@ it("never treats a stand review as an automatic wrist calibration", async () => 
 				...calibration,
 				part: "wrist",
 				step: "wrist_wait",
+				stage: "cameras",
 				needs: ["wrist"],
 				stand: { stage: "reviewed", verified: ["arm", "ranges", "left", "right"], prompt: "Review complete" },
 				prompt: "Automatic arm movement is available only in simulation.",
@@ -289,10 +307,63 @@ it("never treats a stand review as an automatic wrist calibration", async () => 
 			locked={false}
 		/>,
 	);
-	await page.screen.findByText(/Waiting for automatic motion/);
+	await page.screen.findByText(/Hand camera on hold/);
 	page.screen.getByText(/Do not position the arm by hand/);
 	page.screen.getByText(/only in simulation/);
 	assert.equal(page.screen.queryByRole("button"), null);
 	assert.equal(page.screen.queryByRole("link"), null);
 	assert.equal(page.screen.queryByText(/riser|ready to scan/i), null);
+});
+
+it("shows the preflight problem instead of a stale camera or cable prompt", async () => {
+	const page = await componentPage({ as: "owner" });
+	page.render(
+		<Guide
+			guide={{
+				...calibration,
+				step: "preflight",
+				prompt: "No fresh preview from the hand camera.",
+				preflight: { previews: ["front"], power_clear: true },
+			}}
+			locked={false}
+		/>,
+	);
+	await page.screen.findByText(/No fresh preview/);
+	assert.equal(page.screen.queryByRole("link"), null);
+	assert.equal(page.screen.queryByRole("img"), null);
+	(await page.screen.findByText("View details")).click();
+	await page.screen.findByText("1 / 2");
+});
+
+it("keeps all 12 replay views separate from physical progress and pausable on a phone", async () => {
+	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
+	page.render(
+		<Guide
+			guide={{
+				...calibration,
+				stage: "motors",
+				step: "stand",
+				part: "powered",
+				stand: { stage: "electrical", verified: [], prompt: "Stay clear." },
+			}}
+			locked={false}
+		/>,
+	);
+	(await page.screen.findByText("View details")).click();
+	page.screen.getByText("Preview the simulated camera session").click();
+	const img = await page.screen.findByRole("img", { name: "Simulated Hand camera · view 1" });
+	assert.ok(img.getBoundingClientRect().right <= window.innerWidth);
+	const atlas = new Image();
+	atlas.src = getComputedStyle(img).backgroundImage.slice(5, -2);
+	await atlas.decode();
+	assert.equal(atlas.naturalHeight, 3456);
+	page.screen.getByRole("button", { name: "Play simulation" }).click();
+	(await page.screen.findByRole("button", { name: "Pause replay" })).click();
+	const slider = page.screen.getByRole("slider") as HTMLInputElement;
+	Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(slider, "12");
+	slider.dispatchEvent(new Event("input", { bubbles: true }));
+	await page.screen.findByText(/View 12 of 12/);
+	page.screen.getByText(/Simulated check error/);
+	assert.equal(page.screen.getByText("Arm and wheels").getAttribute("aria-current"), "step");
+	assert.equal(page.screen.queryByRole("link"), null);
 });

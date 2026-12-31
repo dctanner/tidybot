@@ -34,7 +34,7 @@ def observe(state, frames, shot, stamp):
 
     work = state["work"]
     part = state["todo"][0]
-    if part != "front" or work.get("front_only") is not True:
+    if part != "front" or work.get("session") is not True:
         raise ValueError("A still frame cannot calibrate the hand camera.")
     work.update(
         seen=[sum(int(m // 100) == side for m in shot) for side in (0, 1)],
@@ -70,7 +70,9 @@ def observe(state, frames, shot, stamp):
             saved["suspect"] = True
         return
     if saved is not None:
-        saved["suspect"] = False
+        # solvePnP reuses K and D. Keep the original lens timestamp, but
+        # refresh the alignment and held-out metrics for this sheet.
+        saved.update(result, suspect=False, validated_at=time.time())
         state["todo"].pop(0)
         state.update(
             work={},
@@ -79,10 +81,7 @@ def observe(state, frames, shot, stamp):
             hint="The check codes agree with your saved camera model.",
         )
         return
-    guide.finish(state, source=work["source"], **result)
-    state["hint"] = (
-        f"Front camera saved. {result['tags']} codes aligned. Check error: {result['check_px']:.1f} px."
-    )
+    guide.finish(state, source=work["front_source"], **result)
 
 
 def scan(run):
@@ -100,14 +99,18 @@ def scan(run):
         if state.get("run") != run or guide.step(state) != "scanning":
             return
         status = robotctl.summary()
-        if status["busy"] is not False or status["wheel_permit"] is not False:
-            raise RuntimeError("busy")
+        if (
+            status["busy"] is not False
+            or status["wheel_permit"] is not False
+            or (status.get("calibration") or {}).get("step") != "scanning"
+        ):
+            return
         if state["todo"][0] != part:
             return
         frame = guide.preview(part)
         if (
             not frame
-            or frame.get("source") != state["work"]["source"]
+            or frame.get("source") != state["work"]["front_source"]
             or part not in status["previews"]
         ):
             return
@@ -124,6 +127,7 @@ def scan(run):
                 if (
                     status["busy"] is not False
                     or status["wheel_permit"] is not False
+                    or (status.get("calibration") or {}).get("step") != "scanning"
                     or guide.preview(part).get("source") != frame["source"]
                 ):
                     return

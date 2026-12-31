@@ -20,6 +20,7 @@ RUNTIME = Path("/run/user") / str(os.getuid())
 # Only these steps can be performed in chat. The wrist stays pending after
 # local qualification: no physical multi-pose controller is available yet.
 PARTS = ("cables", "arm", "front")
+BOOK_METHOD = "upright_a4_v2"
 ARM_REFERENCE = "side_L_v1"
 BURST = 4  # Fresh front frames. Last frame is for validation.
 
@@ -78,14 +79,23 @@ def load():
     if "wrist" in state["todo"]:
         if state["todo"][0] == "wrist":
             state.update(
-                stand_paused=bool(state.get("paused")),
-                paused=False,
                 checking=False,
                 run=None,
                 work={},
                 hint="",
             )
         state["todo"] = [p for p in state["todo"] if p != "wrist"]
+    # A front job queued under the old ordering must not skip a missing
+    # prerequisite or resume an already running, pre-review scan.
+    if state["todo"] == ["front"] and not state.get("work", {}).get("session"):
+        state["run"] = None
+    if state["todo"][:1] == ["cables"] and motor_setup.report()["step"] == "paired":
+        # Pairing and queue commits are separate. A restart between them
+        # must not prompt the person to handle an already identified cable.
+        state["todo"].pop(0)
+        state.update(motor_isolation_at=0, cable_check=False, usb_approved=False)
+    if state.pop("stand_paused", False):
+        state["paused"] = True
     return state
 
 
@@ -141,7 +151,7 @@ def step(state, motors=None):
         "scanning"
         if state.get("run")
         and part == "front"
-        and state["work"].get("front_only") is True
+        and state["work"].get("session") is True
         and state.get("boot") == motor_setup.boot_id()
         and 0 <= now - state["started"] < 20
         else "paper"
@@ -181,23 +191,33 @@ PROMPTS = {
         "Does your arm already look like the drawing?"
     ),
     "paper": (
-        "Front camera · Print Studio’s A4 sheet at 100%. Check the bar is 99.5–100.5 mm. No cutting. "
+        "Print Studio’s landscape A4 sheet at 100%. Check the bar is 99.5–100.5 mm. No cutting. "
         "Fold once to 90° with the codes inside. Stand it on the same surface facing the robot, "
         "fold centred 600 mm ahead of the shoulder. Stay outside the robot’s reach. "
-        "Is the sheet ready for the front camera?"
+        "Is the folded sheet in place?"
     ),
     "scanning": "Leave the sheet still while I check the front camera. I’ll take four frames automatically.",
     "wrist_wait": (
-        "The stand review is saved. The hand camera still needs views from several arm positions. "
+        "The front check is saved. The hand camera still needs views from several arm positions. "
         "Automatic arm movement is available only in simulation. Leave the arm alone. "
         "Setup is on hold; no movement is enabled."
     ),
 }
 
 
-def describe(state, sources, motors=None):
-    motors = motors or motor_setup.report()
-    todo, saved, work = state["todo"], state["saved"], state["work"]
+def arm_reference(row):
+    if row.get("reference") == ARM_REFERENCE and row.get("method") == "visual":
+        return "visual"
+    mm = row.get("mm", {})
+    if all(
+        type(mm.get(k)) in (int, float) and lo <= mm[k] <= hi
+        for k, lo, hi in (("reach", 23, 33), ("rise", 0, 10), ("gap", 0, 54))
+    ):
+        return "measured"
+    return "recheck"
+
+
+def saved_parts(todo, saved, sources, motors):
     parts = {}
     for part in PARTS:
         if part == "cables":
@@ -219,17 +239,56 @@ def describe(state, sources, motors=None):
         elif saved[part].get("suspect"):
             parts[part] = "recheck"
         elif part == "arm":
-            parts[part] = (
-                "visual"
-                if saved[part].get("reference") == ARM_REFERENCE
-                else "measured"
-            )
+            parts[part] = arm_reference(saved[part])
         elif not sources.get(part):
             parts[part] = "offline"
         elif sources[part] != saved[part]["source"]:
             parts[part] = "changed"
         else:
-            parts[part] = "aligned" if "book_from_camera" in saved[part] else "fitted"
+            # A legacy lens is usable for a new book check, but does not
+            # document alignment to the current uncut target by itself.
+            parts[part] = (
+                "aligned"
+                if (
+                    saved[part].get("method") == BOOK_METHOD
+                    and "book_from_camera" in saved[part]
+                    and type(saved[part].get("tags")) is int
+                    and 16 <= saved[part]["tags"] <= 96
+                    and type(saved[part].get("withheld")) is int
+                    and 0 < saved[part]["withheld"] < saved[part]["tags"]
+                    and type(saved[part].get("check_px")) in (int, float)
+                    and 0 <= saved[part]["check_px"] <= 2.5
+                )
+                else "recheck"
+            )
+    parts["wrist"] = "pending" if sources.get("wrist") else "offline"
+    return parts
+
+
+def preflight_issue(motors, part, online, power):
+    if not power:
+        return "The Pi reported a power warning or couldn’t check power. Stop here. Leave everything connected and get qualified help."
+    if motors["step"] in ("error", "mismatch"):
+        return motors["prompt"]
+    if motors["step"] in ("new", "staged") and motors.get("connected") != 2:
+        return "I can’t identify two USB controllers. Leave the cables alone and get help checking the connections."
+    # Never interrupt a cable recovery prompt for a dropped preview.
+    if len(online) != 2 and part != "cables":
+        missing = (
+            "front and hand cameras"
+            if not online
+            else "front camera"
+            if "front" not in online
+            else "hand camera"
+        )
+        return f"No fresh preview from the {missing}. Stay clear. Restore the preview before continuing. Don’t move the arm."
+    return ""
+
+
+def describe(state, sources, motors=None):
+    motors = motors or motor_setup.report()
+    todo, saved, work = state["todo"], state["saved"], state["work"]
+    parts = saved_parts(todo, saved, sources, motors)
     current = step(state, motors)
     prompt = PROMPTS.get(current, "")
     if (
@@ -248,34 +307,65 @@ def describe(state, sources, motors=None):
         prompt = "One USB adapter left. Was it only the lower arm board’s USB cable you removed? Leave it out until asked."
     if current == "usb_restore" and motors["connected"] == 2:
         prompt = "Both original adapters detected. Did you reconnect the same arm USB lead in its original socket?"
-    # Require the camera feed, not a particular wrist pose, before the stand.
-    # A still lens fit (including a saved legacy one) is not hand-eye evidence.
-    parts["wrist"] = "pending" if sources.get("wrist") else "offline"
-    needs = [
-        p for p in PARTS if parts[p] in ("missing", "changed", "pending", "recheck")
-    ]
+    # Resolve the visible stage from live evidence, not the historical order
+    # in the draft. An old front job stays queued behind the stand review.
     part = todo[0] if todo else None
+    online = [name for name in ("front", "wrist") if sources.get(name)]
+    power = motor_setup.power_clear()
+    paired = parts["cables"] == "paired"
+    issue = preflight_issue(motors, part, online, power)
     stand = None
     powered = review = "pending"
-    if not todo and not needs and "offline" in parts.values():
-        prompt = "Restore the missing camera preview before the stand checks. Leave the arm alone."
-    if not todo and not needs and "offline" not in parts.values():
-        stand = qualification.progress(saved["arm"])
-        phase = stand["stage"]
-        if phase in ("review", "reviewed"):
-            powered = "verified"
-        if phase == "reviewed":
-            review = "reviewed"
-            current, part = "wrist_wait", "wrist"
-            prompt = PROMPTS[current]
-        else:
-            current = "stand"
-            part = "qualification" if phase == "review" else "powered"
-            prompt = stand["prompt"]
+    stage = "robot"
+    if issue:
+        current, part, prompt = "preflight", None, issue
+    elif paired and part != "cables":
+        stage = "motors"
+        if parts["arm"] in ("visual", "measured"):
+            stand = qualification.progress(saved["arm"])
+            phase = stand["stage"]
+            if phase in ("review", "reviewed"):
+                powered = "verified"
+            if phase == "reviewed":
+                review = "reviewed"
+                stage = "cameras"
+                if parts["front"] == "aligned":
+                    current, part = "wrist_wait", "wrist"
+                else:
+                    part = "front"
+                    if current != "scanning" or any(
+                        work.get(p + "_source") != sources.get(p)
+                        for p in ("front", "wrist")
+                    ):
+                        current = "paper"
+                prompt = PROMPTS[current]
+            else:
+                current = "stand"
+                part = "qualification" if phase == "review" else "powered"
+                prompt = stand["prompt"]
+        elif part != "arm":
+            current, part, prompt = (
+                "idle",
+                None,
+                "Let’s check your arm and wheels next.",
+            )
+    elif part != "cables":
+        current, part, prompt = "idle", None, "Let’s identify the two USB controllers."
+    if state.get("paused") and current not in ("preflight", "stand", "safety"):
+        current, prompt = "paused", PROMPTS["paused"]
     parts.update(powered=powered, qualification=review)
-    needs.extend(p for p in ("powered", "qualification") if parts[p] == "pending")
-    needs.append("wrist")
+    needs = [
+        p
+        for p in ("cables", "arm", "powered", "qualification", "front", "wrist")
+        if parts[p] in ("missing", "changed", "pending", "recheck", "offline")
+    ]
+    front = saved.get("front", {})
     return {
+        "stage": stage,
+        "preflight": {"power_clear": power, "previews": online},
+        "alignment": {k: front[k] for k in ("tags", "withheld", "check_px")}
+        if parts["front"] == "aligned"
+        else None,
         "parts": parts,
         "stand": stand,
         "part": part,
@@ -289,18 +379,16 @@ def describe(state, sources, motors=None):
         "dots": work.get("dots", [])
         if current == "scanning"
         and sources.get(part)
-        and sources.get(part) == work.get("source")
+        and sources.get(part) == work.get("front_source")
         and 0 <= time.time() - work.get("at", 0) < 1.25
         else [],
-        "hint": "Your earlier flat view won’t count. This check uses the folded sheet."
-        if current == "paper" and work.get("samples")
+        "hint": "The front camera changed. This scan will fit the replacement."
+        if current == "paper" and parts["front"] == "changed"
         else state.get("hint", "")
-        if current not in ("safety", "pose", "paused")
+        if current in ("paper", "scanning", "wrist_wait")
         else "",
         "needs": needs,
-        "paused": state.get("stand_paused", False)
-        if current in ("stand", "wrist_wait")
-        else state.get("paused", False),
+        "paused": state.get("paused", False),
     }
 
 
@@ -326,8 +414,24 @@ def finish(state, **result):
 
 
 def update(state, action, arg=None):
-    current = step(state)
+    if action == "pause":
+        state.update(
+            motor_isolation_at=0, run=None, paused=True, hint="", usb_approved=False
+        )
+        return
+    sources = {p: preview(p).get("source") for p in ("front", "wrist")}
+    status = describe(state, sources)
+    current = status["step"]
+    if current == "preflight":
+        raise ValueError(status["prompt"])
+    if action == "resume" and status["paused"] and current in ("paused", "stand"):
+        state["paused"] = False
+        return
     if action in ("begin", "check"):
+        if status["paused"] and arg == "needed":
+            raise ValueError(
+                "Resume your saved guide rather than replacing the current step."
+            )
         checking = action == "check"
         if arg == "wrist":
             raise ValueError(
@@ -335,12 +439,15 @@ def update(state, action, arg=None):
             )
         if checking and (arg != "front" or arg not in state["saved"]):
             raise ValueError("Choose the saved front camera.")
+        if arg == "arm" and status["stage"] == "robot":
+            raise ValueError("Identify the controllers first.")
+        if arg == "front" and status["stage"] != "cameras":
+            raise ValueError(
+                "Finish the arm and wheel checks and review before setting up the sheet."
+            )
         if arg == "needed":
-            sources = {p: preview(p).get("source") for p in ("front", "wrist")}
-            status = describe(state, sources)
             todo = [part for part in status["needs"] if part in PARTS]
-            if status["step"] in ("stand", "wrist_wait"):
-                state["stand_paused"] = False
+            if current in ("stand", "wrist_wait"):
                 return
             if not todo:
                 raise ValueError(status["prompt"] or "Check camera status first.")
@@ -366,13 +473,6 @@ def update(state, action, arg=None):
             run=None,
             hint="",
             paused=False,
-        )
-    elif action in ("pause", "resume") and current == "idle":
-        # The stand has no chat-driven advance or sign-off action.
-        state["stand_paused"] = action == "pause"
-    elif action == "pause" and current != "idle":
-        state.update(
-            motor_isolation_at=0, run=None, paused=True, hint="", usb_approved=False
         )
     elif action == "safe" and current == "safety" and state["todo"][0] == "cables":
         phase = motor_setup.report()["step"]
@@ -434,24 +534,24 @@ def update(state, action, arg=None):
                 cable_check=False,
                 usb_approved=False,
             )
-    elif action == "resume" and current == "paused":
-        state["paused"] = False
     elif action == "match" and current == "pose" and arg is None:
         # One user observation, not an encoder reading or a motion permit.
         # Existing mm records remain valid until an explicit replacement.
         finish(state, reference=ARM_REFERENCE, method="visual")
     elif action == "scan" and current == "paper":
-        part = state["todo"][0]
-        if part != "front" or arg != "front":
-            raise ValueError("Only a confirmed front camera scan is available.")
-        source = preview(part).get("source")
-        if not source:
-            raise ValueError(
-                "No fresh bound " + part + " view. Check the camera service first."
-            )
-        if state.get("checking") and source != state["saved"][part]["source"]:
+        if arg != "front" or state["todo"] not in ([], ["front"]):
+            raise ValueError("Only a confirmed camera session is available.")
+        if (
+            state.get("checking")
+            and sources["front"] != state["saved"]["front"]["source"]
+        ):
             raise ValueError("Different camera. Redo this lens instead of checking it.")
-        state["work"] = {"source": source, "front_only": True}
+        state["todo"] = ["front"]
+        state["work"] = {
+            "front_source": sources["front"],
+            "wrist_source": sources["wrist"],
+            "session": True,
+        }
         state.update(
             run=secrets.token_hex(12),
             boot=motor_setup.boot_id(),

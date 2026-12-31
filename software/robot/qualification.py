@@ -22,7 +22,7 @@ REVIEW = {
     "stops": "Independent cutoff, watchdog and host-loss stopping tests",
 }
 PROMPTS = {
-    "electrical": "Your arm reference and front camera check are saved. Stay clear. The arm and wheels need approved stand tests before hand-camera calibration. Automatic arm movement is not enabled.",
+    "electrical": "Your arm reference is saved. Stay clear while a qualified operator checks the power supply and test stand. You don’t need the sheet yet.",
     "arm": "Next we’ll check that all five arm motors respond while the arm rests on its support. Stay clear of the stand.",
     "ranges": "Joint ranges are next. The local stand records the middle and both ends of each joint’s approved travel. No settings are written.",
     "left": "Next up is the left wheel on its own. Stay clear while the wheel is checked.",
@@ -127,6 +127,12 @@ def progress(arm):
     result = {
         "stage": stage,
         "verified": list(TARGETS[:count]),
+        "target": TARGETS[count]
+        if count < len(TARGETS)
+        and stage in ("sampling", "hold")
+        and state["checks"].get(TARGETS[count], {}).get("result")
+        in ("sampling", "incomplete")
+        else None,
         "prompt": PROMPTS[stage],
     }
     row = state["checks"].get("ranges", {})
