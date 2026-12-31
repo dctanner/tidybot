@@ -22,12 +22,13 @@ REVIEW = {
     "stops": "Independent cutoff, watchdog and host-loss stopping tests",
 }
 # Describe the next action, not a test that might not even have started.
-# Equipment questions guide the conversation; only assess() advances the stage.
+# No chat answer can qualify the hardware. Only assess() advances the stage.
 PROMPTS = {
     "electrical": (
-        "Your arm position is saved. For the visual check, the wheels can rest on a level surface, "
-        "blocked against rolling. With motor power physically isolated, a stable stack of wide, flat books "
-        "can support the forearm as shown. Powered tests need a separate approved setup."
+        "The books are only for checking the arm’s position. To test the motors, you need a stand "
+        "that holds the robot still and supports the arm, plus a separate switch that cuts power to the motors. "
+        "For wheel tests, the wheels must be off the ground. "
+        "If you’re using books or you’re unsure, stop here and say “pause”. Your progress is saved."
     ),
     "arm": (
         "Use your approved stand procedure to check that all five arm motors respond without moving. "

@@ -155,20 +155,21 @@ it("keeps the book-supported reference separate from powered tests", async () =>
 				stage: "motors",
 				step: "stand",
 				part: "powered",
-				stand: { stage: "electrical", verified: [], prompt: "Your arm position is saved." },
+				stand: { stage: "electrical", verified: [], prompt: "The books are only for checking the arm’s position." },
 			}}
 		/>,
 	);
-	await page.screen.findByText("Your supported arm position");
+	await page.screen.findByText("Before you test the motors");
+	page.screen.getByText(/No motor test has started/);
+	page.screen.getByText(/Don’t lift the robot/);
+	page.screen.getByText(/View the earlier arm position/).click();
 	page.screen.getByRole("img", { name: /Side view: blocked wheels on a level surface/ });
-	page.screen.getByText(/Books are for the unpowered pose only/);
-	page.screen.getByText(/secured, raised chassis/);
-	assert.equal(page.screen.queryByText(/I have a stand|A table alone/), null);
-	page.screen.getByText(/What do I need for powered tests/).click();
-	await page.screen.findByText(/Locate the separate emergency cutoff/);
-	page.screen.getByText(/approved test reports/);
-	page.screen.getByText(/measuring joint travel/);
-	const link = page.screen.getByRole("link", { name: /local stand procedure/ });
+	page.screen.getByText(/What must be checked first/).click();
+	await page.screen.findByText(/separate emergency switch cuts power/);
+	page.screen.getByText(/rolling or tipping/);
+	page.screen.getByText(/each joint’s middle/);
+	assert.equal(page.screen.queryByText(/fixture|approved setup|I have a stand/i), null);
+	const link = page.screen.getByRole("link", { name: /motor test instructions/ });
 	assert.match(link.getAttribute("href") ?? "", /README.md#local-stand-procedure$/);
 	assert.ok(link.getBoundingClientRect().right <= window.innerWidth);
 	assert.equal(page.screen.queryByText(/qualified operator|waiting for|stand check in progress/i), null);
@@ -379,7 +380,7 @@ it("keeps all 12 replay views separate from physical progress and pausable on a 
 				stage: "motors",
 				step: "stand",
 				part: "powered",
-				stand: { stage: "electrical", verified: [], prompt: "Your arm position is saved." },
+				stand: { stage: "electrical", verified: [], prompt: "The books are only for checking the arm’s position." },
 			}}
 			locked={false}
 		/>,

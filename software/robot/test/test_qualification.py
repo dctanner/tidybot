@@ -113,15 +113,16 @@ class QualificationTests(unittest.TestCase):
         before = motors.FILE.read_bytes()
         report = self.status()["calibration"]
         self.assertEqual(report["prompt"], report["stand"]["prompt"])
-        self.assertIn("wheels can rest on a level surface", report["prompt"])
-        self.assertIn("motor power physically isolated", report["prompt"])
-        self.assertIn("books", report["prompt"])
-        self.assertIn("Powered tests need a separate approved setup", report["prompt"])
+        self.assertIn("holds the robot still and supports the arm", report["prompt"])
+        self.assertIn("separate switch that cuts power to the motors", report["prompt"])
+        self.assertIn("wheels must be off the ground", report["prompt"])
+        self.assertIn("using books", report["prompt"])
+        self.assertIn("stop here and say “pause”", report["prompt"])
         self.assertNotIn("?", report["prompt"])
         for text in q.PROMPTS.values():
             self.assertNotRegex(
                 text.lower(),
-                r"qualified operator|technician|wait for|waiting for|stay clear while",
+                r"fixture|approved setup|qualified operator|technician|wait for|waiting for|stay clear while",
             )
         for reply in ("yes", "safe", "match"):
             with self.assertRaises(ValueError):

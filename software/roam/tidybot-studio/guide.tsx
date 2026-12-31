@@ -321,47 +321,49 @@ function StandPreparation() {
 	const [open, setOpen] = useState(false);
 	return (
 		<>
-			<ArmReference />
 			<p>
-				<strong>Before powered tests:</strong> Books are for the unpowered pose only. Wheel tests need a secured,
-				raised chassis with the wheels clear of the surface.
+				<strong>No motor test has started.</strong> Don’t lift the robot or try to use books to raise the wheels.
 			</p>
 			<details className={css.guideDetails} onToggle={(e) => setOpen(e.currentTarget.open)}>
-				<summary>What do I need for powered tests?</summary>
+				<summary>What must be checked first?</summary>
 				{open && (
 					<>
-						<ol className={css.leadSteps}>
+						<p>Before testing any motors, look for written safety checks for your robot. They need to cover:</p>
+						<ul className={css.leadSteps}>
 							<li>
-								Locate the separate emergency cutoff for the motors without touching it. Pausing chat doesn’t
-								cut power.
+								<strong>Power.</strong> The wiring and power supply have been tested. A separate emergency
+								switch cuts power to the motors even if the Pi stops responding.
 							</li>
 							<li>
-								Find the approved test reports for this robot’s power supply and stand. They must cover the
-								wiring, current limits, restraints and emergency cutoff.
+								<strong>Support.</strong> The stand keeps the robot from rolling or tipping and the arm from
+								dropping. During wheel tests, the wheels can turn without touching the surface.
 							</li>
 							<li>
-								Find the approved procedure for measuring joint travel with the arm supported and motor torque
-								off. It must include the middle and both limits for each joint.
+								<strong>Arm movement.</strong> The instructions explain how to measure each joint’s middle and
+								both limits with the arm supported and the motors unable to drive it.
 							</li>
-						</ol>
+						</ul>
 						<p>
-							If you’re missing any of these, pause here. Get the setup independently tested before continuing. A
-							clear Pi power indicator doesn’t replace those tests.
+							If anything is missing, pause and have it independently checked. A green light on the Pi or a “yes”
+							in chat doesn’t replace those checks.
 						</p>
 						<p>
-							If you’re qualified to review these records, use the local stand procedure on the Pi with motor
-							power isolated. Record the report references there, not in chat. Studio will show the arm check
-							once they’re saved.
+							If you’re trained and authorised to review the results, record the approved reports on the Pi with
+							motor power physically cut off. Don’t send them in chat.
 						</p>
 						<a
 							href="https://github.com/dctanner/tidybot/blob/main/software/robot/README.md#local-stand-procedure"
 							target="_blank"
 							rel="noreferrer"
 						>
-							Read the local stand procedure ↗
+							Read the motor test instructions ↗
 						</a>
 					</>
 				)}
+			</details>
+			<details className={css.guideDetails}>
+				<summary>View the earlier arm position (motors off)</summary>
+				<ArmReference />
 			</details>
 		</>
 	);
@@ -369,7 +371,7 @@ function StandPreparation() {
 
 function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; paused: boolean }) {
 	const headings = {
-		electrical: "Your supported arm position",
+		electrical: "Before you test the motors",
 		arm: "Check all five arm motors",
 		ranges: "Compare the joint limits",
 		left: "Check the left wheel",
@@ -398,7 +400,7 @@ function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; pa
 			{!paused && stage === "electrical" && <StandPreparation />}
 			{!paused && ["arm", "ranges", "left", "right"].includes(stage) && (
 				<p>
-					Continue at the Pi only if you’re trained for this test and have the approved setup. Otherwise, say
+					Continue at the Pi only if you’re trained for this test and the safety checks have passed. Otherwise, say
 					“pause” in chat. Keep your hands clear of the arm and wheels.
 				</p>
 			)}

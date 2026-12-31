@@ -243,7 +243,9 @@ The guide checks that the middle board stayed connected and the returning adapte
 2. Use a stable stack of wide, flat books under the forearm to support the L shape shown in Studio. Keep the books clear of the wrist, camera, wires and fingers. Don’t force a joint or try to hold the arm by hand. If the support is unstable, pause.
 3. Step back and compare from the side. Look for an upright upper arm, a roughly square elbow, the wrist straight ahead and open fingers one above the other. Tell chat if the shape matches. You don’t need a ruler or a printed stand for this visual check.
 
-**Powered tests are separate.** Books are not a powered-test fixture. Wheel tests require a raised, secured chassis with the wheels clear of the surface. For powered checks you need an independent motor cutoff, approved reports for this robot’s power supply, wiring and test fixture, and an approved procedure for measuring the travel of all five supported joints. If any are missing, pause here. A Pi reading with no warnings does not qualify the power supply.
+**Before you test the motors.** If you only have the books and a level surface, stop here and say **“pause”**. Your progress is saved. For motor tests you need a stand that keeps the robot from rolling or tipping and supports the arm so it can’t drop. During wheel tests the wheels must be off the ground. Don’t use books to lift the robot. You also need a separate emergency switch that cuts motor power even if the Pi stops responding.
+
+In Studio, open **What must be checked first?** The power supply, wiring, stand and emergency switch must have passed independent safety checks for your robot. You also need an approved way to measure the limits of each joint with the arm supported. A Pi reading with no warnings does not qualify the power supply.
 
 No test starts just because this page appears. If you’re trained, authorised and equipped for these checks, use the local procedure below. Record the approvals at the Pi, not in chat. Studio shows your progress for all seven motors. A response or recorded range isn’t a calibrated motor.
 
