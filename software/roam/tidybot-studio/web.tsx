@@ -16,7 +16,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { App, Robot, SIM_TOOLS, Simulation } from "./contract.ts";
 import { Aim, type Calibration, Guide, order } from "./guide.tsx";
 import { messages } from "./messages.ts";
-import { Boards, MotorCard, type Motors } from "./motors.tsx";
+import { Boards, MotorCard, type Motors, OfflineLeads, type PowerStep } from "./motors.tsx";
 import { studioPlugin } from "./plugin.ts";
 import css from "./studio.module.css";
 import { Wifi } from "./wifi.tsx";
@@ -124,7 +124,7 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 	const { overlap } = useAction(held);
 	const [sample, set] = useState<{ data: Status; at: number }>();
 	// Remember only the diagram during the planned disconnect, never stale telemetry.
-	const [cableStep, rememberCable] = useState<"remove" | "restore">();
+	const [cableStep, rememberCable] = useState<"remove" | "restore" | PowerStep>();
 	const [depth, showDepth] = useState(false);
 	const [now, tick] = useState(Date.now());
 	useEffect(() => {
@@ -138,7 +138,12 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 				const data: Status | undefined = result.kind === "done" ? JSON.parse(result.value) : undefined;
 				if (!sim && data?.robot) {
 					const step = data.calibration?.step;
-					rememberCable(!data.networkLocked && (step === "remove" || step === "restore") ? step : undefined);
+					rememberCable(
+						!data.networkLocked &&
+							(step === "remove" || step === "restore" || step === "power_out" || step === "power_back")
+							? step
+							: undefined,
+					);
 				}
 				set(data ? { data, at } : undefined);
 			}
@@ -185,16 +190,22 @@ function Console({ held, sim }: { held: Held<typeof Robot>; sim: boolean }) {
 					</header>
 					{!online && cableStep && (
 						<section>
-							<h2>Waiting for the Pi to reconnect</h2>
-							<p>
-								The cable check is saved. Offline doesn’t mean power is off. Disconnect all power before
-								changing any cable.
-							</p>
-							<Boards stage={cableStep} />
-							<p>
-								UPS 5 V goes to Pi USB-C. Both drivers use USB, not GPIO. Keep all motors isolated. If shutdown
-								was unexpected or you saw a power warning, stop and have a technician check the setup.
-							</p>
+							{cableStep === "power_out" || cableStep === "power_back" ? (
+								<OfflineLeads step={cableStep} />
+							) : (
+								<>
+									<h2>Waiting for the Pi to reconnect</h2>
+									<p>
+										The cable check is saved. Offline doesn’t mean power is off. Disconnect all power before
+										changing any cable.
+									</p>
+									<Boards stage={cableStep} />
+									<p>
+										UPS 5 V goes to Pi USB-C. Both drivers use USB, not GPIO. Keep all motors isolated. If
+										shutdown was unexpected or you saw a power warning, stop here and get help.
+									</p>
+								</>
+							)}
 						</section>
 					)}
 					{!online && !cableStep && (

@@ -64,6 +64,9 @@ def main():
             "safe",
             "usb",
             "cold",
+            "both_out",
+            "both_back",
+            "usb_option",
             "removed",
             "restored",
             "pause",
@@ -81,7 +84,8 @@ def main():
             or before["wheel_permit"]
             or not before.get("motors")
             or not before.get("calibration")
-            or before["motors"]["step"] in motor_setup.USB_STEPS
+            or before["motors"]["step"]
+            in (*motor_setup.USB_STEPS, *motor_setup.COLD_STEPS)
             or before["calibration"]["step"] not in ("idle", "safety")
         ):
             parser.error(
@@ -101,6 +105,12 @@ def main():
         if args.action != "pause":
             before = summary()
             cable_phase = (before.get("motors") or {}).get("step")
+            if cable_phase in motor_setup.COLD_STEPS and args.action not in (
+                "safe",
+                "both_out",
+                "both_back",
+            ):
+                parser.error("Finish the two-lead check before changing setup.")
             if cable_phase in motor_setup.USB_STEPS and args.action not in (
                 "safe",
                 "usb",

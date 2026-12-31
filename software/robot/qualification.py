@@ -20,14 +20,14 @@ REVIEW = {
     "stops": "Independent cutoff, watchdog and host-loss stopping tests",
 }
 PROMPTS = {
-    "electrical": "Stop here and keep motor power disconnected. A qualified technician at the robot must review the electrical supply, stand and emergency cutoff before the powered checks.",
-    "arm": "Technician only: waiting for stationary readings from all five supported arm motors. Keep clear of the stand.",
-    "left": "Technician only: waiting for a stationary check of the left wheel alone. Keep clear of the stand.",
-    "right": "Technician only: waiting for a stationary check of the right wheel alone. Keep clear of the stand.",
-    "hold": "A check was interrupted, failed or expired. Stop and have the technician isolate power, investigate and repeat the electrical review.",
-    "sampling": "Technician check in progress. Keep clear. Waiting for feedback and confirmation that motor power is disconnected again.",
-    "review": "All seven motors returned stationary feedback. A qualified reviewer must now document the arm, wheel and stop tests. Feedback alone is not qualification.",
-    "reviewed": "Powered checks and technician qualification review recorded. This is not permission to move the robot.",
+    "electrical": "Your measurements are saved. Leave the motors disconnected. The power supply, supports and emergency cutoff need a qualified safety check before the motor tests.",
+    "arm": "Next we’ll check that all five arm motors respond while the arm rests on its support. Stay clear of the stand.",
+    "left": "Next up is the left wheel on its own. Stay clear while the wheel is checked.",
+    "right": "The right wheel is next. Stay clear while it’s checked on its own.",
+    "hold": "This check didn’t finish or has expired. Stay clear. The person running the test needs to cut motor power and investigate before trying again.",
+    "sampling": "Please stay clear. Waiting for the readings and confirmation that motor power is off again.",
+    "review": "All seven motors responded while still. The arm, wheel and stopping test reports still need a qualified review.",
+    "reviewed": "The motor checks and safety review are saved. This doesn’t enable movement.",
 }
 
 

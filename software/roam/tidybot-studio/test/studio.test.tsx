@@ -75,7 +75,7 @@ it("prioritises the hand camera and gives live feedback during a scan", async ()
 	assert.equal((page.screen.getByRole("progressbar") as HTMLProgressElement).value, 12);
 });
 
-import { MotorCard } from "../motors.tsx";
+import { MotorCard, OfflineLeads } from "../motors.tsx";
 
 it("shows separate arm and wheel numbers without motor controls", async () => {
 	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
@@ -156,5 +156,30 @@ it("shows the same-boot USB-only check without asking to cut board power", async
 	page.screen.getByText(/No reboot/);
 	page.screen.getByText("Same USB cable");
 	assert.equal(page.screen.queryByText(/shut down/i), null);
+	assert.equal(page.screen.queryByRole("button"), null);
+});
+
+it("shows the two leads without asking users to certify hot plugging", async () => {
+	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
+	page.render(
+		<Guide
+			guide={{ ...calibration, part: "cables", step: "cold_check", prompt: "Can you see both leads?" }}
+			locked={false}
+		/>,
+	);
+	await page.screen.findByText("Find the two arm board leads");
+	const svg = page.screen.getByRole("img", { name: /Lower arm board/ });
+	assert.ok(svg.getBoundingClientRect().right <= window.innerWidth);
+	page.screen.getByText("1 · USB to Pi");
+	page.screen.getByText("2 · Power in");
+	page.screen.getByText(/two restarts/);
+	assert.equal(page.screen.queryByText(/technician|hot.plug|no reboot/i), null);
+});
+
+it("keeps the two-lead reminder visible while the Pi is off", async () => {
+	const page = await componentPage({ as: "owner" });
+	page.render(<OfflineLeads step="power_out" />);
+	await page.screen.findByText(/doesn’t mean power is off/);
+	page.screen.getByText(/USB cable at the Pi and its power lead at the board/);
 	assert.equal(page.screen.queryByRole("button"), null);
 });

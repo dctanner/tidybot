@@ -12,6 +12,87 @@ const labels: Record<string, string> = {
 type Motor = { id: number; name: string; last: "sampling" | "unchecked" | "incomplete" | "checked"; at: number | null };
 export type Motors = { step: string; prompt: string; connected?: number; arm?: Motor[]; wheels?: Motor[] };
 
+export type PowerStep = "power_out" | "power_back";
+
+export function ArmLeads() {
+	return (
+		<svg
+			viewBox="0 0 340 218"
+			role="img"
+			aria-label="Lower arm board: 1 USB cable to the Pi, 2 separate power lead. The UPS cable goes to the Pi, not the arm board."
+			className={css.arm}
+		>
+			<g strokeWidth="2" stroke="#607888" fill="#213744">
+				<rect x="12" y="10" width="150" height="32" rx="6" />
+				<rect x="12" y="65" width="150" height="54" rx="6" stroke="#ffce79" />
+				<rect x="12" y="143" width="150" height="28" rx="6" />
+				<rect x="12" y="186" width="150" height="24" rx="6" />
+			</g>
+			<g fill="none" strokeWidth="3.5">
+				<path stroke="#ffce79" d="M162 78 H318 V156 H162" />
+				<path stroke="#ffce79" strokeDasharray="6 3" d="M162 106 H208" />
+				<path stroke="#91b9ff" d="M86 186 V171" />
+			</g>
+			<g fill="#ffce79">
+				<rect x="162" y="149" width="12" height="14" rx="2" />
+				<rect x="162" y="99" width="12" height="14" rx="2" />
+			</g>
+			<g fontSize="13" fontWeight="600" fill="#eff5f7">
+				<text x="23" y="31">
+					Wheels · upper
+				</text>
+				<text x="179" y="31" fill="#a7c6d4">
+					Leave leads in place
+				</text>
+				<text x="23" y="87">
+					Arm · lower
+				</text>
+				<text x="23" y="105" fill="#ffce79">
+					Find these two →
+				</text>
+				<text x="188" y="69" fill="#ffce79">
+					1 · USB to Pi
+				</text>
+				<text x="214" y="111" fill="#ffce79">
+					2 · Power in
+				</text>
+				<text x="23" y="162">
+					Raspberry Pi
+				</text>
+				<text x="23" y="203" fill="#91b9ff">
+					UPS · 5 V out
+				</text>
+				<text x="177" y="203" fill="#91b9ff">
+					Pi power · not arm
+				</text>
+			</g>
+		</svg>
+	);
+}
+
+export function OfflineLeads({ step }: { step: PowerStep }) {
+	return (
+		<>
+			<h2>Waiting for the Pi to reconnect</h2>
+			<p>Your place is saved. A lost connection doesn’t mean power is off.</p>
+			<strong>
+				If the Pi stopped unexpectedly or you saw a power warning, leave the cables alone and get help.
+			</strong>
+			<ArmLeads />
+			<p>Only after a normal shutdown and with all power disconnected, including the UPS output and any charger:</p>
+			<p>
+				{step === "power_out"
+					? "Unplug the arm board’s USB cable at the Pi and its power lead at the board. Keep the loose power plug insulated. Leave both wheel board leads in place."
+					: "Put the arm board’s power lead and USB cable back in their original sockets. Leave both wheel board leads in place."}
+			</p>
+			<p>
+				Keep power disconnected from the motors. If you’re unsure how to isolate power or restart safely, stop here.
+				Come back to chat when the Pi is online.
+			</p>
+		</>
+	);
+}
+
 export function Boards({ stage }: { stage: "remove" | "restore" | "identify" | "usb_remove" | "usb_restore" }) {
 	return (
 		<svg

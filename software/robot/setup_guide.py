@@ -95,12 +95,19 @@ def step(state, motors=None):
         and 0 <= now - state.get("confirmed", 0) < 900
     )
     if state["todo"][0] == "cables":
-        phase = (motors or motor_setup.report())["step"]
+        report = motors or motor_setup.report()
+        phase = report["step"]
+        if phase in motor_setup.COLD_STEPS and not state.get("paused"):
+            if report["confirm_leads"]:
+                return "confirm_out" if phase == "power_out" else "confirm_back"
+            return phase
         if phase in ("remove", "restore") and not state.get("paused"):
             return phase
         if fresh and state.get("cable_check"):
             if phase in motor_setup.USB_STEPS and state.get("usb_approved"):
                 return phase
+            if phase == "staged" and not state.get("usb_option"):
+                return "cold_check"
             if phase in ("staged", *motor_setup.USB_STEPS):
                 return "usb_check"
         return "safety"
@@ -118,11 +125,12 @@ def step(state, motors=None):
 
 PROMPTS = {
     "safety": (
-        "Both driver boards may stay powered. The UPS supplies 5 V to Pi USB-C. Both drivers use USB, not GPIO. "
-        "If there is a power warning or unexpected restart, stop and get help. "
-        "Has a technician verified stable board power with all five arm motors and both wheels physically isolated from power, the wheels blocked and the empty arm supported?"
+        "Make sure the robot is on a stable surface. Block the wheels and support the empty arm in a resting position. "
+        "Keep power disconnected from all five arm motors and both wheels. If you’ve seen a power warning, stop until the cause is fixed. "
+        "Is the robot set up like this, with the power supply checked and stable?"
     ),
-    "usb_check": "Leave all cables in place. USB can carry power too. Has a technician verified that this build supports disconnecting and reconnecting just the arm USB cable with both boards powered, without backfeed or unexpected motion?",
+    "cold_check": "Leave the cables as they are. If a power warning is still unexplained, pause here. Find the arm board just above the Pi. Can you see its USB cable and its separate power lead?",
+    "usb_check": "Leave the cables in place. USB can carry power. Has this exact setup been cleared for unplugging and reconnecting the arm USB cable with both boards powered, without sending power back to the Pi or moving a motor?",
     "usb_remove": "Leave both boards powered. Trace the lower arm board’s USB cable. Unplug only its USB-A end at the Pi. Leave the UPS, wheel USB and all power leads alone. Tell chat when done.",
     "usb_restore": "Plug the same arm USB-A lead back into the same Pi socket. Do not change any power connections. Tell chat when done.",
     "reach": "Look from the side, with the front camera facing right. Only if the supported arm moves freely, match the drawing. How far ahead of the bottom circle is the elbow centre? Measure horizontally in mm.",
@@ -167,14 +175,15 @@ def describe(state, sources, motors=None):
     current = step(state, motors)
     prompt = PROMPTS.get(current, "")
     if (
-        current in ("remove", "restore")
+        current
+        in ("remove", "restore", *motor_setup.COLD_STEPS, "confirm_out", "confirm_back")
         or todo
         and todo[0] == "cables"
         and motors["step"] in ("error", "mismatch")
     ):
         prompt = motors["prompt"]
     if current == "usb_check" and motors["step"] in motor_setup.USB_STEPS:
-        prompt = "Do not change any connections yet. Has the technician reconfirmed that this USB-only check can continue with the boards powered?"
+        prompt = "Do not change any connections yet. Has this setup been cleared again for USB changes with the boards powered?"
     if current == "usb_remove" and motors["connected"] == 1:
         prompt = "One USB adapter left. Was it only the lower arm board’s USB cable you removed? Leave it out until asked."
     if current == "usb_restore" and motors["connected"] == 2:
@@ -295,6 +304,7 @@ def update(state, action, arg=None):
         state.update(
             todo=todo,
             cable_check=False,
+            usb_option=False,
             usb_approved=False,
             checking=checking,
             work={},
@@ -319,32 +329,39 @@ def update(state, action, arg=None):
         elif phase in ("staged", *motor_setup.USB_STEPS):
             state.update(
                 cable_check=True,
+                usb_option=False,
                 usb_approved=False,
                 confirmed=time.time(),
                 boot=motor_setup.boot_id(),
                 paused=False,
             )
-        elif phase in ("remove", "restore"):
+        elif phase in ("remove", "restore", *motor_setup.COLD_STEPS):
             state.update(confirmed=0, paused=False)
         else:
             raise ValueError(
                 "Cannot verify the USB controllers or Pi power. Stop and get help."
             )
-    elif current == "usb_check" and action in ("usb", "cold"):
+    elif current == "cold_check" and action == "usb_option":
+        state["usb_option"] = True
+    elif current == "cold_check" and action == "cold":
+        motor_setup.command("cold")
+    elif current == "usb_check" and action == "usb":
         phase = motor_setup.report()["step"]
         if phase == "staged":
-            motor_setup.command("usb" if action == "usb" else "begin")
-        elif phase not in motor_setup.USB_STEPS or action != "usb":
+            motor_setup.command("usb")
+        elif phase not in motor_setup.USB_STEPS:
             raise ValueError("Cannot switch methods during a cable check.")
-        state["usb_approved"] = action == "usb"
+        state["usb_approved"] = True
     elif (current, action) in (
+        ("confirm_out", "both_out"),
+        ("confirm_back", "both_back"),
         ("remove", "removed"),
         ("restore", "restored"),
         ("usb_remove", "removed"),
         ("usb_restore", "restored"),
     ):
         motor_setup.command(action)
-        if action == "restored":
+        if action in ("restored", "both_back"):
             state["todo"].pop(0)
             state.update(
                 confirmed=0, paused=False, cable_check=False, usb_approved=False
@@ -380,7 +397,9 @@ def update(state, action, arg=None):
 def command(action, arg):
     with edit() as state:
         if action not in ("pause", "resume") and motor_setup.check_in_progress():
-            raise ValueError("Wait for the technician to finish and isolate power.")
+            raise ValueError(
+                "Wait until the test is finished and motor power is disconnected."
+            )
         update(state, action, arg)
         run = state.get("run")
     if action == "scan":

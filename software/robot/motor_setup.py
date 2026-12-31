@@ -47,6 +47,7 @@ def devices():
 
 
 USB_STEPS = ("usb_remove", "usb_restore")
+COLD_STEPS = ("power_out", "power_back")
 
 
 def usb_sessions(connected):
@@ -87,7 +88,7 @@ def power_clear():
 def usb_check(state, connected):
     if not power_clear():
         raise ValueError(
-            "Stop. Pi power or throttling warning, or no reliable reading. Have a technician investigate."
+            "Stop here. The Pi reported a warning or couldn’t check its power. Leave the cables alone and get help."
         )
     if (
         state["boot"] != boot_id()
@@ -159,7 +160,58 @@ def boot_id():
     return Path("/proc/sys/kernel/random/boot_id").read_text().strip()
 
 
+def cold_ready(state, connected):
+    """Check USB evidence only. The owner confirms the separate supply lead."""
+    if not power_clear():
+        raise ValueError(
+            "Stop here. The Pi reported a warning or couldn’t check its power. Leave the cables alone and get help."
+        )
+    if state["step"] == "staged":
+        if len(connected) != 2 or sorted(connected) != state["candidates"]:
+            raise ValueError(
+                "We need both original USB cables connected before we start."
+            )
+        return False
+    restarted = state["boot"] != boot_id()
+    # Before each shutdown the adapter set must still match the previous boot.
+    # On return, never direct another cable change if the expected set is wrong.
+    # Remove: two before, one after. Restore: one before, two after.
+    want_pair = not restarted if state["step"] == "power_out" else restarted
+    if want_pair:
+        matches = len(connected) == 2 and sorted(connected) == state["candidates"]
+    elif restarted:
+        matches = len(connected) == 1 and set(connected) < set(state["candidates"])
+    else:
+        matches = set(connected) == {state["wheels"]}
+    if not matches:
+        raise ValueError(
+            "Stop here. The USB connections don’t match this step. Leave the cables alone and ask for help in TidyBot Robot."
+        )
+    return restarted
+
+
 def advance(state, action, connected):
+    if action == "cold" and state["step"] == "staged":
+        cold_ready(state, connected)
+        state.update(step="power_out", boot=boot_id())
+        return
+    if state["step"] in COLD_STEPS and action != "restart":
+        if not cold_ready(state, connected):
+            raise ValueError(
+                "Wait for the Pi to restart before confirming the two leads."
+            )
+        if state["step"] == "power_out" and action == "both_out":
+            state["wheels"] = next(iter(connected))
+            state["arm"] = next(iter(set(state["candidates"]) - set(connected)))
+            state.update(step="power_back", boot=boot_id())
+        elif state["step"] == "power_back" and action == "both_back":
+            state["step"] = "paired"
+            state.pop("boot")
+        else:
+            raise ValueError(
+                "Confirm both the USB and power leads for the current step."
+            )
+        return
     step = state["step"]
     if step in USB_STEPS and action in ("removed", "restored"):
         usb_check(state, connected)
@@ -227,8 +279,10 @@ def command(action):
 PROMPT = {
     "new": "Start calibration in TidyBot Robot to identify the USB cables.",
     "staged": "Two USB adapters found. Calibration starts by identifying the arm cable.",
-    "remove": "Shut down the Pi normally, then disconnect all power. Unplug only the lower arm board’s USB data cable at the Pi. Keep the wheel cable connected. Have the technician restart the approved setup with all motors still isolated. The UPS lead powers the Pi via USB-C; it is not a driver cable. Stop on any power warning.",
-    "restore": "Shut down the Pi normally, then disconnect all power. Reconnect the same arm USB cable. Have the technician restart the approved setup with all motors still isolated. The UPS lead powers the Pi via USB-C; it is not a driver cable. Stop on any power warning.",
+    "power_out": "Shut down the Pi normally. Disconnect all power, including the UPS output and any charger. Only when everything is off, unplug the lower arm board’s USB cable at the Pi and its separate power lead at the board. Leave the wheel board’s cables in place. Cover the loose power plug so it can’t touch anything. Keep the motors disconnected from power. Come back to chat after the Pi restarts.",
+    "power_back": "Shut down the Pi normally and disconnect all power again, including the UPS output and any charger. Only when everything is off, put the arm board’s power lead and USB cable back in their original sockets. Keep the motors disconnected from power. Come back to chat after the Pi restarts.",
+    "remove": "Shut down the Pi normally, then disconnect all power. Unplug only the lower arm board’s USB data cable at the Pi. Keep the wheel cable connected. Keep motor power disconnected when the Pi restarts. The UPS lead powers the Pi via USB-C; it is not a driver cable. Stop on any power warning.",
+    "restore": "Shut down the Pi normally, then disconnect all power. Reconnect the same arm USB cable. Keep motor power disconnected when the Pi restarts. The UPS lead powers the Pi via USB-C; it is not a driver cable. Stop on any power warning.",
     "usb_remove": "Follow the USB-only check in calibration. Keep driver power unchanged.",
     "usb_restore": "Follow the USB-only check in calibration. Keep driver power unchanged.",
     "paired": "Cables identified. Keep the motors isolated for arm and camera checks.",
@@ -246,6 +300,18 @@ def describe(state, connected):
     if step in ("remove", "restore") and not set(connected) <= set(state["candidates"]):
         step = "mismatch"
     prompt = PROMPT[step]
+    ready = False
+    if step in COLD_STEPS:
+        try:
+            ready = cold_ready(state, connected)
+        except ValueError as exc:
+            step, prompt = "mismatch", str(exc)
+        if ready:
+            prompt = (
+                "Welcome back! I can see one driver board. Did you unplug both the USB cable and the power lead for just the lower arm board while everything was off?"
+                if step == "power_out"
+                else "Welcome back! I can see both original driver boards. Did you reconnect both arm board leads while everything was off?"
+            )
     if step in USB_STEPS:
         try:
             usb_check(state, connected)
@@ -285,6 +351,7 @@ def describe(state, connected):
         "step": step,
         "prompt": prompt,
         "connected": len(connected),
+        "confirm_leads": ready,
         "arm": [row(name, i, "arm") for i, name in enumerate(ARM, 1)],
         "wheels": [row(name, i, name) for i, name in enumerate(WHEELS, 1)],
     }

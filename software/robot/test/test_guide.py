@@ -29,6 +29,7 @@ class FirstUse(unittest.TestCase):
         )
 
     def test_new_and_staged_robots_resume_after_each_reboot(self):
+        self.enterContext(patch.object(motors, "power_clear", return_value=True))
         for staged in (False, True):
             with self.subTest(staged=staged):
                 motors.FILE.unlink(missing_ok=True)
@@ -45,29 +46,45 @@ class FirstUse(unittest.TestCase):
                 self.assertEqual(guide.report({})["part"], "cables")
                 self.assertEqual(guide.report({})["step"], "safety")
                 prompt = guide.report({})["prompt"]
-                self.assertIn("UPS supplies 5 V to Pi USB-C", prompt)
-                self.assertIn("Both drivers use USB, not GPIO", prompt)
-                self.assertIn("physically isolated", prompt)
+                self.assertIn("stable surface", prompt)
+                self.assertIn("resting position", prompt)
+                self.assertNotIn("technician", prompt.lower())
                 guide.command("safe", None)
-                self.assertEqual(guide.report({})["step"], "usb_check")
+                self.assertEqual(guide.report({})["step"], "cold_check")
+                self.assertIn("separate power lead", guide.report({})["prompt"])
+                # An old chat reply can't choose the live USB method.
+                with self.assertRaises(ValueError):
+                    guide.command("usb", None)
                 guide.command("cold", None)
-                self.assertEqual(guide.report({})["step"], "remove")
-                self.assertIn("motors still isolated", guide.report({})["prompt"])
+                self.assertEqual(guide.report({})["step"], "power_out")
+                self.assertIn(
+                    "disconnect all power", guide.report({})["prompt"].lower()
+                )
+                self.assertIn("power lead", guide.report({})["prompt"])
                 self.devices.return_value = {"usbB": 2}
                 with self.assertRaises(ValueError):
-                    guide.command("removed", None)
+                    guide.command("both_out", None)
                 self.boot.return_value = "boot2"
-                self.assertIn("One adapter", guide.report({})["prompt"])
-                guide.command("removed", None)
-                self.assertEqual(guide.report({})["step"], "restore")
-                self.assertIn("motors still isolated", guide.report({})["prompt"])
+                self.assertEqual(guide.report({})["step"], "confirm_out")
+                self.assertIn(
+                    "both the USB cable and the power lead", guide.report({})["prompt"]
+                )
+                with self.assertRaises(ValueError):
+                    guide.command("removed", None)
+                guide.command("both_out", None)
+                self.assertEqual(guide.report({})["step"], "power_back")
+                self.assertIn("original sockets", guide.report({})["prompt"])
                 guide.command("pause", None)
                 self.assertTrue(guide.report({})["paused"])
                 self.boot.return_value = "boot3"
                 self.devices.return_value = {"usbA": 2, "usbB": 1}
                 guide.command("safe", None)
-                self.assertIn("Both adapters", guide.report({})["prompt"])
-                guide.command("restored", None)
+                self.assertEqual(guide.report({})["step"], "confirm_back")
+                with self.assertRaises(ValueError):
+                    guide.command("restored", None)
+                guide.command("both_back", None)
+                self.assertEqual(motors.load()["arm"], "usbA")
+                self.assertEqual(motors.load()["wheels"], "usbB")
                 self.assertEqual(guide.report({})["parts"]["cables"], "paired")
                 self.assertEqual(guide.report({})["part"], "arm")
                 self.assertEqual(guide.report({})["step"], "safety")
@@ -76,6 +93,48 @@ class FirstUse(unittest.TestCase):
                 self.assertEqual(guide.report({})["step"], "reach")
                 guide.command("begin", "all")
                 self.assertEqual(guide.report({})["part"], "arm")
+
+    def test_two_leads_stop_on_power_warning_or_different_boards(self):
+        clear = self.enterContext(
+            patch.object(motors, "power_clear", return_value=False)
+        )
+        motors.command("stage")
+        guide.command("begin", "needed")
+        guide.command("safe", None)
+        with self.assertRaises(ValueError):
+            guide.command("cold", None)
+        clear.return_value = True
+        guide.command("cold", None)
+        self.boot.return_value = "b"
+        for wrong in ({}, {"other": 2}, {"usbA": 1, "usbB": 2}):
+            self.devices.return_value = wrong
+            self.assertEqual(guide.report({})["parts"]["cables"], "recheck")
+            with self.assertRaises(ValueError):
+                guide.command("both_out", None)
+        self.devices.return_value = {"usbB": 2}
+        guide.command("both_out", None)
+        self.devices.return_value = {"usbA": 1, "usbB": 2}
+        with self.assertRaises(ValueError):
+            guide.command("both_back", None)
+        self.boot.return_value = "c"
+        clear.return_value = False
+        self.assertIn("warning", guide.report({})["prompt"])
+        with self.assertRaises(ValueError):
+            guide.command("both_back", None)
+        clear.return_value = True
+        self.devices.return_value = {"other": 1, "usbB": 2}
+        with self.assertRaises(ValueError):
+            motors.command("both_back")
+        self.assertNotEqual(motors.load()["step"], "paired")
+
+    def test_existing_full_shutdown_session_keeps_its_method(self):
+        motors.command("begin")
+        guide.command("begin", "needed")
+        self.assertEqual(guide.report({})["step"], "remove")
+        self.boot.return_value = "boot2"
+        self.devices.return_value = {"usbA": 1}
+        guide.command("removed", None)
+        self.assertEqual(guide.report({})["step"], "restore")
 
     def test_undervoltage_flags_and_missing_reading_veto_usb(self):
         with patch("subprocess.run") as read:
@@ -105,6 +164,7 @@ class FirstUse(unittest.TestCase):
         with self.assertRaises(ValueError):
             guide.command("usb", None)
         guide.command("safe", None)
+        guide.command("usb_option", None)
         self.assertEqual(guide.report({})["step"], "usb_check")
         self.clear.return_value = False
         with self.assertRaises(ValueError):

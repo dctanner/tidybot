@@ -1,4 +1,4 @@
-import { Boards } from "./motors.tsx";
+import { ArmLeads, Boards, type PowerStep } from "./motors.tsx";
 import css from "./studio.module.css";
 
 const names = {
@@ -12,6 +12,10 @@ const names = {
 type Part = keyof typeof names;
 export type Calibration = {
 	step:
+		| PowerStep
+		| "cold_check"
+		| "confirm_out"
+		| "confirm_back"
 		| "usb_check"
 		| "usb_remove"
 		| "usb_restore"
@@ -174,7 +178,7 @@ function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; pa
 	};
 	return (
 		<div aria-live="polite">
-			<small>QUALIFIED TECHNICIAN ONLY</small>
+			<small>TEST STAND · TRAINED OPERATORS ONLY</small>
 			<h2>{paused ? "Guide paused" : headings[stand.stage]}</h2>
 			<p>{stand.prompt}</p>
 			<div className={css.checks}>
@@ -201,7 +205,7 @@ function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; pa
 			<p>
 				{paused
 					? "Pausing the guide does not cut power. Return to chat to resume."
-					: "Studio updates from the technician’s stand checks. A chat reply cannot pass this step."}
+					: "Studio will update as the checks finish. A chat reply cannot pass this step."}
 			</p>
 			<strong>Keep clear of the robot. Never rely on chat to stop a motor.</strong>
 		</div>
@@ -209,6 +213,12 @@ function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; pa
 }
 
 const titles = {
+	cold_check: "Find the two arm board leads",
+	power_out: "First restart · disconnect both leads",
+	power_back: "Second restart · put both leads back",
+	confirm_out: "One board detected",
+	confirm_back: "Both boards detected",
+
 	usb_check: "Check the USB connection first",
 	usb_remove: "Identify the arm USB cable",
 	usb_restore: "Reconnect the arm USB cable",
@@ -217,7 +227,7 @@ const titles = {
 	reach: "Line up the elbow",
 	rise: "Check the long section",
 	gap: "Measure the opening",
-	safety: "Before you touch the arm",
+	safety: "Before we start",
 	paper: "Get the printed sheet",
 	scanning: "Show the pattern",
 };
@@ -285,7 +295,7 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 							<h2>Let’s set up TidyBot</h2>
 							<p>
 								Open TidyBot Robot and say “Guide me through calibration”. We’ll check the cables, arm and
-								cameras together. A qualified technician must complete the powered checks and review.
+								cameras together. A trained operator will handle the powered tests and safety review.
 							</p>
 						</>
 					)}
@@ -298,31 +308,52 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 							: cables && g.step === "safety"
 								? wiringIssue
 									? "Check the USB cables"
-									: "Check both driver boards"
+									: "Let’s get the robot settled"
 								: titles[g.step]}
 					</h2>
 					{cables && !wiringIssue && !g.paused && (
 						<>
-							<Boards
-								stage={
-									g.step === "remove" ||
-									g.step === "restore" ||
-									g.step === "usb_remove" ||
-									g.step === "usb_restore"
-										? g.step
-										: "identify"
-								}
-							/>
+							{["cold_check", "power_out", "power_back", "confirm_out", "confirm_back"].includes(g.step) ? (
+								<>
+									{g.step === "cold_check" && (
+										<p>
+											We’ll turn everything off before changing any leads. There are two restarts, and I’ll
+											remember your place. If you’re unsure how to cut all power or restart safely, stop here
+											and get help.
+										</p>
+									)}
+									{(g.step === "power_out" || g.step === "power_back") && (
+										<output className={css.hint}>
+											All power off first. A dark screen or lost connection isn’t enough.
+										</output>
+									)}
+									<ArmLeads />
+									{(g.step === "confirm_out" || g.step === "confirm_back") && (
+										<p>
+											The Pi can see USB cables, but it can’t see the separate power lead. Leave everything
+											as it is for now.
+										</p>
+									)}
+								</>
+							) : (
+								<Boards
+									stage={
+										g.step === "remove" ||
+										g.step === "restore" ||
+										g.step === "usb_remove" ||
+										g.step === "usb_restore"
+											? g.step
+											: "identify"
+									}
+								/>
+							)}
 							{(g.step === "usb_remove" || g.step === "usb_restore") && (
 								<output className={css.hint}>
 									USB only · No reboot. Leave both board supplies, the UPS cable and all motor leads untouched.
 								</output>
 							)}
 							{g.step === "safety" && (
-								<p>
-									Do not change any connections yet. The separate lead from the UPS supplies 5 V to the Pi’s
-									USB-C power port. Neither board connects through the GPIO pins.
-								</p>
+								<p>Leave the cables as they are. We’ll find the two arm board leads together.</p>
 							)}
 						</>
 					)}
@@ -336,7 +367,15 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 						</div>
 					)}
 					{g.hint && <output className={css.hint}>{g.hint}</output>}
-					<p>{g.prompt}</p>
+					{g.step === "power_out" || g.step === "power_back" ? (
+						<ol className={css.leadSteps}>
+							{g.prompt.split(/(?<=\.) /).map((line) => (
+								<li key={line}>{line}</li>
+							))}
+						</ol>
+					) : (
+						<p>{g.prompt}</p>
+					)}
 					{scan ? (
 						<p>
 							When asked, tilt about a quarter of the way from flat to edge-on. Say “pause” in chat to take a
@@ -355,7 +394,7 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 			<footer>
 				{idle || g.step === "stand"
 					? "Setup does not authorise motion."
-					: "Keep all motors physically isolated from power and the arm supported. Never force a joint. Stop on any power warning."}
+					: "Keep the arm supported and power disconnected from the motors. Never force a joint. Stop if you see a power warning."}
 			</footer>
 		</section>
 	);
