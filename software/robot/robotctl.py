@@ -66,7 +66,10 @@ def main():
             "cold",
             "both_out",
             "both_back",
-            "usb_option",
+            "cold_option",
+            "top_usb",
+            "top_removed",
+            "top_restored",
             "removed",
             "restored",
             "pause",
@@ -114,6 +117,9 @@ def main():
             if cable_phase in motor_setup.USB_STEPS and args.action not in (
                 "safe",
                 "usb",
+                "top_usb",
+                "top_removed",
+                "top_restored",
                 "removed",
                 "restored",
             ):

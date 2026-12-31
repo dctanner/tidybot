@@ -1,4 +1,4 @@
-import { ArmLeads, Boards, type PowerStep } from "./motors.tsx";
+import { ArmLeads, Boards, type PowerStep, TopUSB } from "./motors.tsx";
 import css from "./studio.module.css";
 
 const names = {
@@ -11,8 +11,14 @@ const names = {
 };
 type Part = keyof typeof names;
 export type Calibration = {
+	top_detached?: boolean;
 	step:
 		| PowerStep
+		| "top_check"
+		| "top_remove"
+		| "top_unplugged"
+		| "top_restore"
+		| "top_reconnected"
 		| "cold_check"
 		| "confirm_out"
 		| "confirm_back"
@@ -213,6 +219,12 @@ function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; pa
 }
 
 const titles = {
+	top_check: "Find the top board’s USB-C cable",
+	top_remove: "Unplug just the top USB-C cable",
+	top_unplugged: "One board detected · leave the cable out",
+	top_restore: "Reconnect the top USB-C cable",
+	top_reconnected: "Both boards detected",
+
 	cold_check: "Find the two arm board leads",
 	power_out: "First restart · disconnect both leads",
 	power_back: "Second restart · put both leads back",
@@ -309,11 +321,30 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 								? wiringIssue
 									? "Check the USB cables"
 									: "Let’s get the robot settled"
-								: titles[g.step]}
+								: g.step === "top_check" && g.top_detached
+									? "USB-C cable still out"
+									: titles[g.step]}
 					</h2>
 					{cables && !wiringIssue && !g.paused && (
 						<>
-							{["cold_check", "power_out", "power_back", "confirm_out", "confirm_back"].includes(g.step) ? (
+							{g.step === "safety" ? (
+								<p>Leave the cables as they are until the guide asks.</p>
+							) : g.step.startsWith("top_") ? (
+								<>
+									<TopUSB
+										unplugged={g.top_detached ?? (g.step === "top_unplugged" || g.step === "top_restore")}
+									/>
+									<output className={css.hint}>
+										No reboot. Leave both power leads and the middle board connected.
+									</output>
+									{g.step === "top_check" && !g.top_detached && (
+										<p>
+											Trace the cable from the top board to the Pi without unplugging it. The USB-C cable
+											that powers the Pi from the UPS is different.
+										</p>
+									)}
+								</>
+							) : ["cold_check", "power_out", "power_back", "confirm_out", "confirm_back"].includes(g.step) ? (
 								<>
 									{g.step === "cold_check" && (
 										<p>
@@ -351,9 +382,6 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 								<output className={css.hint}>
 									USB only · No reboot. Leave both board supplies, the UPS cable and all motor leads untouched.
 								</output>
-							)}
-							{g.step === "safety" && (
-								<p>Leave the cables as they are. We’ll find the two arm board leads together.</p>
 							)}
 						</>
 					)}

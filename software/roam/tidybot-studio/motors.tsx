@@ -14,6 +14,58 @@ export type Motors = { step: string; prompt: string; connected?: number; arm?: M
 
 export type PowerStep = "power_out" | "power_back";
 
+export function TopUSB({ unplugged }: { unplugged: boolean }) {
+	const plugX = unplugged ? 210 : 168;
+	return (
+		<svg
+			viewBox="0 0 340 220"
+			role="img"
+			aria-label="Top wheel board USB-C data cable to Pi. Leave the middle arm board, both power leads and Pi power connected."
+			className={css.arm}
+		>
+			<g strokeWidth="2" stroke="#607888" fill="#213744">
+				<rect x="12" y="15" width="156" height="50" rx="7" stroke="#ffce79" />
+				<rect x="12" y="84" width="156" height="42" rx="7" />
+				<rect x="12" y="147" width="156" height="32" rx="7" />
+			</g>
+			<g fill="none" strokeWidth="3">
+				<path stroke="#ffce79" d={`M${plugX} 48 H315 V166 H168`} />
+				<path stroke="#77949f" d="M168 112 H202 V154 H168" />
+				<path stroke="#91b9ff" d="M90 179 V201 H110" />
+			</g>
+			<circle cx="168" cy="48" r="10" fill="#101820" stroke="#ffce79" strokeWidth="2" />
+			<rect x="162" y="45" width="12" height="6" rx="3" fill="#ffce79" />
+			<g transform={`translate(${plugX} 48)`}>
+				{unplugged && <rect x="-10" y="-4" width="11" height="8" rx="2" fill="#dee7ed" />}
+				<rect x="0" y="-8" width="21" height="16" rx="3" fill="#ffce79" />
+			</g>
+			<g fontSize="13" fontWeight="600" fill="#eff5f7">
+				<text x="24" y="36">
+					Wheels · top
+				</text>
+				<text x="24" y="54" fill="#ffce79">
+					USB-C socket →
+				</text>
+				<text x="191" y="31" fill="#ffce79">
+					Data cable to Pi
+				</text>
+				<text x="24" y="110">
+					Arm · middle
+				</text>
+				<text x="181" y="100" fill="#b8d0dc">
+					Leave connected
+				</text>
+				<text x="24" y="168">
+					Raspberry Pi
+				</text>
+				<text x="117" y="206" fill="#91b9ff">
+					UPS → Pi power · leave in
+				</text>
+			</g>
+		</svg>
+	);
+}
+
 export function ArmLeads() {
 	return (
 		<svg

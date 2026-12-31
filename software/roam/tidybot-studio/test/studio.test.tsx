@@ -183,3 +183,29 @@ it("keeps the two-lead reminder visible while the Pi is off", async () => {
 	page.screen.getByText(/USB cable at the Pi and its power lead at the board/);
 	assert.equal(page.screen.queryByRole("button"), null);
 });
+
+it("highlights only the top USB-C data cable on a phone, with power and the middle board left alone", async () => {
+	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
+	page.render(
+		<Guide
+			guide={{ ...calibration, part: "cables", step: "top_check", prompt: "Leave everything connected for now." }}
+			locked={false}
+		/>,
+	);
+	await page.screen.findByText("Find the top board’s USB-C cable");
+	const svg = page.screen.getByRole("img", { name: /Top wheel board USB-C data cable/ });
+	assert.ok(svg.getBoundingClientRect().right <= window.innerWidth);
+	page.screen.getByText("Arm · middle");
+	page.screen.getByText(/UPS → Pi power/);
+	page.screen.getByText(/Leave both power leads and the middle board connected/);
+	assert.equal(page.screen.queryByText(/two restarts|unplug just|arm board leads/i), null);
+});
+
+it("waits for confirmation rather than repeating the top USB-C removal", async () => {
+	const page = await componentPage({ as: "owner" });
+	page.render(<Guide guide={{ ...calibration, part: "cables", step: "top_unplugged" }} locked={false} />);
+	await page.screen.findByText(/One board detected · leave the cable out/);
+	page.screen.getByRole("img", { name: /Top wheel board/ });
+	assert.equal(page.screen.queryByText(/Unplug just|Reconnect the top/i), null);
+	assert.equal(page.screen.queryByRole("button"), null);
+});

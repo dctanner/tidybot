@@ -46,7 +46,11 @@ def devices():
     return found
 
 
-USB_STEPS = ("usb_remove", "usb_restore")
+# Persist the target in the phase. Never reinterpret an older arm-board
+# check as a wheel-board check: it would swap the two bus identities.
+TOP_USB = ("top_remove", "top_restore")
+ARM_USB = ("usb_remove", "usb_restore")
+USB_STEPS = (*TOP_USB, *ARM_USB)
 COLD_STEPS = ("power_out", "power_back")
 
 
@@ -100,20 +104,24 @@ def usb_check(state, connected):
         )
     before = state["sessions"]
     now = usb_sessions(connected)
-    if state["step"] == "usb_remove":
+    if state["step"] in ("usb_remove", "top_remove"):
         if any(now[key] != before[key] for key in now):
             raise ValueError(
                 "Stop. A USB adapter restarted before removal was confirmed."
             )
     else:
-        arm, wheels = state["arm"], state["wheels"]
-        if now.get(wheels) != before[wheels]:
-            raise ValueError("Stop. The wheel adapter did not stay connected.")
-        if arm in now and (
-            now[arm][:2] != before[arm][:2] or now[arm][2] == before[arm][2]
+        fixed, plug = (
+            ("arm", "wheels") if state["step"] == "top_restore" else ("wheels", "arm")
+        )
+        kept, returning = state[fixed], state[plug]
+        if now.get(kept) != before[kept]:
+            raise ValueError("Stop. The other board did not stay connected.")
+        if returning in now and (
+            now[returning][:2] != before[returning][:2]
+            or now[returning][2] == before[returning][2]
         ):
             raise ValueError(
-                "Stop. Cannot confirm the arm adapter reconnected at its original socket."
+                "Stop. I can’t verify a fresh USB connection at the original socket."
             )
 
 
@@ -213,7 +221,11 @@ def advance(state, action, connected):
             )
         return
     step = state["step"]
-    if step in USB_STEPS and action in ("removed", "restored"):
+    if step in USB_STEPS and action != "restart":
+        if step in TOP_USB:
+            action = {"top_removed": "removed", "top_restored": "restored"}.get(action)
+        if action not in ("removed", "restored"):
+            raise ValueError("Check which board is being identified first.")
         usb_check(state, connected)
     elif action in ("removed", "restored") and state.get("boot") == boot_id():
         raise ValueError(
@@ -228,34 +240,33 @@ def advance(state, action, connected):
         for key in ("arm", "wheels", "boot", "sessions", "electrical", "review"):
             state.pop(key, None)
     elif (
-        action in ("begin", "usb")
+        action in ("begin", "top_usb")
         and step == "staged"
         and sorted(connected) == state["candidates"]
     ):
-        if action == "usb":
+        if action == "top_usb":
             if len(connected) != 2 or not power_clear():
                 raise ValueError(
                     "USB-only check blocked. Verify both adapters and investigate Pi power or throttling warnings."
                 )
             state.update(
-                step="usb_remove", boot=boot_id(), sessions=usb_sessions(connected)
+                step="top_remove", boot=boot_id(), sessions=usb_sessions(connected)
             )
         else:
             state.update(step="remove", boot=boot_id())
     elif (
         action == "removed"
-        and step in ("remove", "usb_remove")
+        and step in ("remove", "usb_remove", "top_remove")
         and len(connected) == 1
         and set(connected) < set(state["candidates"])
     ):
-        state["wheels"] = next(iter(connected))
-        state["arm"] = next(iter(set(state["candidates"]) - set(connected)))
-        state.update(
-            step="usb_restore" if step == "usb_remove" else "restore", boot=boot_id()
-        )
+        fixed, plug = ("arm", "wheels") if step == "top_remove" else ("wheels", "arm")
+        state[fixed] = next(iter(connected))
+        state[plug] = next(iter(set(state["candidates"]) - set(connected)))
+        state.update(step=step.replace("remove", "restore"), boot=boot_id())
     elif (
         action == "restored"
-        and step in ("restore", "usb_restore")
+        and step in ("restore", "usb_restore", "top_restore")
         and sorted(connected) == state["candidates"]
     ):
         state["step"] = "paired"
@@ -278,11 +289,13 @@ def command(action):
 
 PROMPT = {
     "new": "Start calibration in TidyBot Robot to identify the USB cables.",
-    "staged": "Two USB adapters found. Calibration starts by identifying the arm cable.",
+    "staged": "Two USB adapters found. Calibration starts with the top wheel board.",
     "power_out": "Shut down the Pi normally. Disconnect all power, including the UPS output and any charger. Only when everything is off, unplug the lower arm board’s USB cable at the Pi and its separate power lead at the board. Leave the wheel board’s cables in place. Cover the loose power plug so it can’t touch anything. Keep the motors disconnected from power. Come back to chat after the Pi restarts.",
     "power_back": "Shut down the Pi normally and disconnect all power again, including the UPS output and any charger. Only when everything is off, put the arm board’s power lead and USB cable back in their original sockets. Keep the motors disconnected from power. Come back to chat after the Pi restarts.",
     "remove": "Shut down the Pi normally, then disconnect all power. Unplug only the lower arm board’s USB data cable at the Pi. Keep the wheel cable connected. Keep motor power disconnected when the Pi restarts. The UPS lead powers the Pi via USB-C; it is not a driver cable. Stop on any power warning.",
     "restore": "Shut down the Pi normally, then disconnect all power. Reconnect the same arm USB cable. Keep motor power disconnected when the Pi restarts. The UPS lead powers the Pi via USB-C; it is not a driver cable. Stop on any power warning.",
+    "top_remove": "Follow the top board USB-C check in calibration. Leave both power leads and the middle board alone.",
+    "top_restore": "Follow the top board USB-C check in calibration. Leave both power leads and the middle board alone.",
     "usb_remove": "Follow the USB-only check in calibration. Keep driver power unchanged.",
     "usb_restore": "Follow the USB-only check in calibration. Keep driver power unchanged.",
     "paired": "Cables identified. Keep the motors isolated for arm and camera checks.",
