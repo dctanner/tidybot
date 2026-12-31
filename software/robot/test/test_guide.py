@@ -47,7 +47,7 @@ class FirstUse(unittest.TestCase):
                 self.assertEqual(guide.report({})["step"], "safety")
                 prompt = guide.report({})["prompt"]
                 self.assertIn("stable surface", prompt)
-                self.assertIn("resting position", prompt)
+                self.assertNotIn("resting position", prompt)
                 self.assertNotIn("technician", prompt.lower())
                 guide.command("safe", None)
                 guide.command("cold_option", None)
@@ -88,10 +88,8 @@ class FirstUse(unittest.TestCase):
                 self.assertEqual(motors.load()["wheels"], "usbB")
                 self.assertEqual(guide.report({})["parts"]["cables"], "paired")
                 self.assertEqual(guide.report({})["part"], "arm")
-                self.assertEqual(guide.report({})["step"], "safety")
                 self.assertEqual(motors.load()["checks"], {})
-                guide.command("safe", None)
-                self.assertEqual(guide.report({})["step"], "reach")
+                self.assertEqual(guide.report({})["step"], "pose")
                 guide.command("begin", "all")
                 self.assertEqual(guide.report({})["part"], "arm")
 
@@ -215,10 +213,8 @@ class FirstUse(unittest.TestCase):
         self.assertEqual(motors.load()["arm"], "usbB")
         self.assertEqual(motors.load()["wheels"], "usbA")
         self.assertNotIn("sessions", motors.load())
-        self.assertEqual(guide.report({})["step"], "safety")
         self.assertEqual(guide.report({})["part"], "arm")
-        guide.command("safe", None)
-        self.assertEqual(guide.report({})["step"], "reach")
+        self.assertEqual(guide.report({})["step"], "pose")
         self.assertFalse(motors.load()["checks"])
 
     def test_live_usb_rejects_resets_substitution_and_power_warnings(self):
@@ -273,53 +269,62 @@ class FirstUse(unittest.TestCase):
         with self.assertRaises(ValueError):
             guide.command("top_removed", None)
 
-    def test_board_power_is_not_motor_isolation_and_draft_survives_recheck(self):
+    def test_ruler_draft_upgrades_to_visual_only_with_explicit_confirmation(self):
         self.enterContext(
             patch.object(motors, "report", return_value={"step": "paired"})
         )
         guide.command("begin", "needed")
         with guide.edit() as state:
-            state.update(boot="boot1", confirmed=time.time(), work={"reach": 27})
+            state.update(
+                boot="boot1",
+                work={"reach": 27},
+                hint="28 mm ahead",
+                motor_isolation_at=time.time(),
+            )
         report = guide.report({})
         self.assertEqual(report["part"], "arm")
-        self.assertEqual(report["step"], "safety")
-        self.assertIn("Leave both driver boards powered", report["prompt"])
-        self.assertIn("physically cut off separately", report["prompt"])
+        self.assertEqual(report["step"], "pose")
+        self.assertEqual(report["hint"], "")
+        self.assertIn("without touching", report["prompt"])
         self.assertEqual(report["prompt"].count("?"), 1)
-        with self.assertRaises(ValueError):
-            guide.command("rise", "5")
-        guide.command("safe", None)
-        self.assertEqual(guide.report({})["step"], "rise")
+        for wrong, arg in (
+            ("reach", "27"),
+            ("rise", "5"),
+            ("safe", None),
+            ("match", "90"),
+            ("scan", None),
+        ):
+            with self.assertRaises(ValueError):
+                guide.command(wrong, arg)
+        self.assertNotIn("arm", guide.load()["saved"])
         self.assertEqual(guide.load()["work"], {"reach": 27})
-        with patch("time.time", return_value=time.time() + 901):
-            self.assertEqual(guide.report({})["step"], "safety")
-        for camera in ("front", "wrist"):
-            guide.command("begin", camera)
-            self.assertEqual(guide.report({})["prompt"], report["prompt"])
+        self.boot.return_value = "boot2"
+        guide.command("match", None)
+        self.assertEqual(guide.report({})["step"], "paper")
+        self.assertEqual(guide.report({})["parts"]["arm"], "visual")
+        self.assertEqual(guide.load()["work"], {})
+        with self.assertRaises(ValueError):
+            guide.command("match", None)
 
-    def test_first_contact_measure_pause_resume_and_targeted_redo(self):
+    def test_visual_reference_pause_resume_and_targeted_redo(self):
         self.enterContext(
             patch.object(motors, "report", return_value={"step": "paired"})
         )
         guide.command("begin", "all")
-        self.assertEqual(guide.report({})["step"], "safety")
-        with self.assertRaises(ValueError):
-            guide.command("reach", "28")
-        guide.command("safe", None)
-        for bad in ["nan", "inf", "80", "-2"]:
-            guide.command("reach", bad)
-            self.assertIn("looks off", guide.report({})["hint"])
-        guide.command("reach", "27")
+        self.assertEqual(guide.report({})["step"], "pose")
         guide.command("pause", None)
-        self.assertTrue(guide.report({})["paused"])
-        guide.command("safe", None)
-        self.assertEqual(guide.report({})["step"], "rise")
-        guide.command("rise", "6")
-        guide.command("gap", "38")
+        self.assertEqual(guide.report({})["step"], "paused")
+        with self.assertRaises(ValueError):
+            guide.command("match", None)
+        guide.command("resume", None)
+        self.assertEqual(guide.report({})["step"], "pose")
+        guide.command("match", None)
         self.assertEqual(guide.report({})["part"], "front")
         self.assertEqual(
-            guide.load()["saved"]["arm"]["mm"], {"reach": 27, "rise": 6, "gap": 38}
+            set(guide.load()["saved"]["arm"]), {"at", "reference", "method"}
         )
+        self.assertEqual(guide.load()["saved"]["arm"]["method"], "visual")
+        self.assertFalse(guide.load()["motor_isolation_at"])
         self.assertEqual(guide.FILE.stat().st_mode & 0o777, 0o600)
         with (
             patch.object(guide, "preview", return_value={}),
@@ -335,9 +340,9 @@ class FirstUse(unittest.TestCase):
             guide.report(sources)["needs"], ["wrist", "powered", "qualification"]
         )
         guide.command("begin", "wrist")
-        self.assertEqual(guide.report(sources)["parts"]["arm"], "measured")
+        self.assertEqual(guide.report(sources)["parts"]["arm"], "visual")
         self.assertEqual(guide.report(sources)["parts"]["front"], "fitted")
-        self.assertEqual(guide.report(sources)["step"], "safety")
+        self.assertEqual(guide.report(sources)["step"], "paper")
 
     def test_bad_record_does_not_hide_camera_or_mark_complete(self):
         guide.FILE.write_text("broken")
@@ -380,7 +385,6 @@ class FirstUse(unittest.TestCase):
 
     def test_scan_revocation_and_expiry(self):
         guide.command("begin", "front")
-        guide.command("safe", None)
         with (
             patch.object(guide, "preview", return_value={"source": "one"}),
             patch("subprocess.run") as run,
@@ -393,7 +397,11 @@ class FirstUse(unittest.TestCase):
                 self.assertEqual(guide.report({})["step"], "paper")
             guide.command("pause", None)
             self.assertNotEqual(guide.load().get("run"), old)
-            self.assertEqual(guide.report({})["step"], "safety")
+            self.assertEqual(guide.report({})["step"], "paused")
+            with self.assertRaises(ValueError):
+                guide.command("scan", None)
+            guide.command("resume", None)
+            self.assertEqual(guide.report({})["step"], "paper")
 
 
 @unittest.skipUnless(
@@ -406,7 +414,6 @@ class LensTest(unittest.TestCase):
             patch.object(guide, "FILE", Path(tmp) / "record.json"),
         ):
             guide.command("begin", "front")
-            guide.command("safe", None)
             frame = {"source": "one", "front": "private photo"}
             with (
                 patch.object(guide, "preview", return_value=frame),
@@ -492,7 +499,6 @@ class LensTest(unittest.TestCase):
         self.assertNotIn("samples", json.dumps(state))
         for suspect in (True, False):
             guide.update(state, "check", "front")
-            guide.update(state, "safe")
             with patch.object(guide, "preview", return_value={"source": "test"}):
                 guide.update(state, "scan")
             current = dict(sample)

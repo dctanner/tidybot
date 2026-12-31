@@ -2,7 +2,6 @@
 
 import fcntl
 import json
-import math
 import os
 import re
 import secrets
@@ -19,7 +18,7 @@ from setup_store import checksum, read_record, telemetry
 FILE = telemetry.STATE_DIR / "first-use.json"
 RUNTIME = Path("/run/user") / str(os.getuid())
 PARTS = ("cables", "arm", "front", "wrist")
-MEASURES = ("reach", "rise", "gap")
+ARM_REFERENCE = "side_L_v1"
 VIEWS = 13  # 12 for fitting, one independent check
 
 
@@ -89,14 +88,14 @@ def step(state, motors=None):
     if not state["todo"]:
         return "idle"
     now = time.time()
-    # Ask once under the clarified board-vs-motor wording. An older generic
-    # "confirmed" is not evidence of a separate motor cutoff. Keep drafts.
-    fresh = (
-        not state.get("paused")
-        and state.get("boot") == motor_setup.boot_id()
-        and 0 <= now - state.get("motor_isolation_at", 0) < 900
-    )
-    if state["todo"][0] == "cables":
+    part = state["todo"][0]
+    if part == "cables":
+        # Only cable handling uses this clearance. A visual match never grants it.
+        fresh = (
+            not state.get("paused")
+            and state.get("boot") == motor_setup.boot_id()
+            and 0 <= now - state.get("motor_isolation_at", 0) < 900
+        )
         report = motors or motor_setup.report()
         phase = report["step"]
         if phase in motor_setup.COLD_STEPS and not state.get("paused"):
@@ -119,24 +118,25 @@ def step(state, motors=None):
             if phase in motor_setup.ARM_USB:
                 return "usb_check"
         return "safety"
-    if not fresh:
-        return "safety"
-    part = state["todo"][0]
+    if state.get("paused"):
+        return "paused"
     if part == "arm":
-        return next(key for key in MEASURES if key not in state["work"])
+        return "pose"
     return (
         "scanning"
-        if state.get("run") and 0 <= now - state["started"] < 180
+        if state.get("run")
+        and state.get("boot") == motor_setup.boot_id()
+        and 0 <= now - state["started"] < 180
         else "paper"
     )
 
 
 PROMPTS = {
+    "paused": "Your place is saved. Say “continue” when you’re ready.",
     "safety": (
-        "Leave both driver boards powered. Don’t unplug any leads. "
-        "Keep the robot on a stable surface, wheels blocked and empty arm supported in a resting position. "
-        "Pause if the supply hasn’t been checked, a power warning is unresolved or you’re unsure. "
-        "Is power to the five arm motors and both wheel motors physically cut off separately from the boards?"
+        "Leave both driver boards powered and the cables in place. Cable handling requires a stable surface, blocked wheels, "
+        "a supported arm and a separate physical cutoff for the motors. Pause if a power warning is unresolved. "
+        "Has your setup been approved for this cable check?"
     ),
     "top_check": (
         "Leave everything connected for now. We’ll use only the top wheel board’s USB-C cable. "
@@ -158,11 +158,16 @@ PROMPTS = {
     "usb_check": "Leave the cables in place. USB can carry power. Has this exact setup been cleared for unplugging and reconnecting the arm USB cable with both boards powered, without sending power back to the Pi or moving a motor?",
     "usb_remove": "Leave both boards powered. Trace the lower arm board’s USB cable. Unplug only its USB-A end at the Pi. Leave the UPS, wheel USB and all power leads alone. Tell chat when done.",
     "usb_restore": "Plug the same arm USB-A lead back into the same Pi socket. Do not change any power connections. Tell chat when done.",
-    "reach": "Leave both boards powered. Look from the side with the front camera facing right. Match the drawing only if motor power is cut off and the supported arm moves freely. How far ahead of the bottom circle is the elbow centre, in mm?",
-    "rise": "Keep the arm supported. The long section should be nearly level. How much higher is the circle by the hand than the elbow? Compare their centres in mm.",
-    "gap": "The hand should point straight ahead with one finger above the other. Without putting anything between them, read the inside gap at the tips in mm. Leave the opening as it is.",
-    "paper": "Print page 1 (FLOOR) on A4 at actual size. Check the bottom line measures 100 mm. Keep the page flat on stiff card. Ready for the camera?",
-    "scanning": "Move only the paper. Follow the outline in the live picture and hold still at each stop. Keep all the squares visible.",
+    "pose": (
+        "Look from the side without touching the robot. The upper arm points up, the elbow forms an L, "
+        "and the wrist points forward with the open fingers one above the other. "
+        "Does your arm already look like the drawing?"
+    ),
+    "paper": (
+        "Print page 1 (FLOOR) on A4 at actual size. Check the 100 mm line and keep the sheet flat. "
+        "Stay outside the robot’s reach. If you’d need to reach in, pause. Ready to scan from there?"
+    ),
+    "scanning": "Stay outside the robot’s reach. Move only the paper. Follow the outline and hold still for a second at each stop. Keep all the squares visible.",
 }
 
 
@@ -190,7 +195,11 @@ def describe(state, sources, motors=None):
         elif saved[part].get("suspect"):
             parts[part] = "recheck"
         elif part == "arm":
-            parts[part] = "measured"
+            parts[part] = (
+                "visual"
+                if saved[part].get("reference") == ARM_REFERENCE
+                else "measured"
+            )
         elif not sources.get(part):
             parts[part] = "offline"
         elif sources[part] != saved[part]["source"]:
@@ -246,7 +255,9 @@ def describe(state, sources, motors=None):
         "prompt": prompt,
         "count": len(work.get("samples", [])),
         "total": 1 if state.get("checking") else VIEWS,
-        "hint": state.get("hint", "") if current != "safety" else "",
+        "hint": state.get("hint", "")
+        if current not in ("safety", "pose", "paused")
+        else "",
         "needs": needs,
         "paused": state.get("stand_paused", False)
         if current == "stand"
@@ -273,35 +284,6 @@ def finish(state, **result):
     part = state["todo"].pop(0)
     state["saved"][part] = dict(at=time.time(), **result)
     state.update(work={}, hint="", run=None, checking=False)
-
-
-def measure(state, key, value):
-    # Approximate side-view checks against kinematics.U/L and the ElRobot rim gap.
-    # These are human measurements, never servo zero offsets or motion limits.
-    low, high, help_text = {
-        "reach": (
-            23,
-            33,
-            "Look from the side. The elbow centre should be about 28 mm ahead of the bottom circle.",
-        ),
-        "rise": (
-            0,
-            10,
-            "Compare the two top circles. The one by the hand should be about 5 mm higher.",
-        ),
-        "gap": (
-            0,
-            54,
-            "Use millimetres between the inside edges at the tips. Do not force the fingers.",
-        ),
-    }[key]
-    if not math.isfinite(value) or not low <= value <= high:
-        state["hint"] = "That reading looks off. " + help_text
-        return
-    state["work"][key] = value
-    state["hint"] = ""
-    if key == "gap":
-        finish(state, mm=state["work"])
 
 
 def update(state, action, arg=None):
@@ -409,16 +391,12 @@ def update(state, action, arg=None):
                 cable_check=False,
                 usb_approved=False,
             )
-    elif action == "safe" and current == "safety":
-        state.update(
-            boot=motor_setup.boot_id(),
-            motor_isolation_at=time.time(),
-            paused=False,
-            run=None,
-            hint="",
-        )
-    elif action in MEASURES and action == current:
-        measure(state, action, float(arg))
+    elif action == "resume" and current == "paused":
+        state["paused"] = False
+    elif action == "match" and current == "pose" and arg is None:
+        # One user observation, not an encoder reading or a motion permit.
+        # Existing mm records remain valid until an explicit replacement.
+        finish(state, reference=ARM_REFERENCE, method="visual")
     elif action == "scan" and current == "paper":
         part = state["todo"][0]
         source = preview(part).get("source")
@@ -431,7 +409,10 @@ def update(state, action, arg=None):
         if state["work"].get("source") != source:
             state["work"] = {"source": source, "samples": []}
         state.update(
-            run=secrets.token_hex(12), started=time.time(), hint="Hold the sheet still."
+            run=secrets.token_hex(12),
+            boot=motor_setup.boot_id(),
+            started=time.time(),
+            hint="Hold the sheet still.",
         )
     else:
         raise ValueError("Check status first. Current step: " + current)

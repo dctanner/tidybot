@@ -30,9 +30,8 @@ export type Calibration = {
 		| "restore"
 		| "idle"
 		| "safety"
-		| "reach"
-		| "rise"
-		| "gap"
+		| "pose"
+		| "paused"
 		| "paper"
 		| "scanning"
 		| "error";
@@ -47,6 +46,7 @@ export type Calibration = {
 		| "offline"
 		| "pending"
 		| "measured"
+		| "visual"
 		| "fitted"
 	>;
 	part: Part | null;
@@ -102,72 +102,83 @@ export function Aim({ count }: { count: number }) {
 	);
 }
 
-function Arm({ step }: { step: Calibration["step"] }) {
-	const accent = "#ffce79";
-	const muted = "#748b9a";
-	const reach = step === "reach",
-		rise = step === "rise";
+function ArmReference() {
 	return (
-		<svg
-			viewBox="0 0 410 265"
-			className={css.arm}
-			role="img"
-			aria-label="Side view: elbow just ahead of the base, forearm nearly level, hand pointing forward, fingers one above the other"
-		>
-			<g fill="#2b404e" stroke={muted} strokeWidth={2}>
-				<rect x={21} y={180} width={154} height={62} rx={17} />
-				<circle cx={66} cy={225} r={29} fill="#121e26" />
-				<circle cx={66} cy={225} r={12} />
-				<rect x={148} y={197} width={26} height={12} rx={5} fill="#7cdec7" />
-			</g>
-			<g strokeLinecap="round" fill="none">
-				<path d="M69 175 L97 62 L232 57 L315 57" stroke={muted} strokeWidth={28} />
-				<path d="M69 175 L97 62 L232 57 L315 57" stroke="#344c59" strokeWidth={19} />
-				<path d="M364 36 H323 V78 H364" stroke={!reach && !rise ? accent : muted} strokeWidth={11} />
-			</g>
-			{[
-				[69, 175],
-				[97, 62],
-				[232, 57],
-			].map(([x, y], i) => (
-				<g key={x} fill="#13212a" stroke={(reach ? i < 2 : rise && i > 0) ? accent : "#9cb1bd"} strokeWidth={3}>
-					<circle cx={x} cy={y} r={17} />
-					<circle cx={x} cy={y} r={3} />
+		<>
+			<svg
+				viewBox="0 0 400 245"
+				className={css.arm}
+				role="img"
+				aria-label="Side view: upper arm nearly upright, elbow at a right angle, wrist straight and open fingers one above the other. Reference only."
+			>
+				<path d="M16 222H384" stroke="#40535d" strokeWidth="2" />
+				<g stroke="#db9c45" strokeWidth="2" fill="#f1bd68">
+					<rect x="34" y="171" width="130" height="44" rx="10" />
+					<rect x="58" y="153" width="50" height="35" rx="5" />
 				</g>
-			))}
-			<g fill="#b4c2ca" fontSize={15}>
-				<text x={78} y={28}>
-					Elbow
-				</text>
-				<text x={205} y={24}>
-					Wrist
-				</text>
-				<text x={192} y={210}>
-					Front camera →
-				</text>
-				<text x={192} y={239} fontSize={13}>
-					SIDE VIEW · NOT LIVE
-				</text>
-			</g>
-			<g stroke={accent} strokeWidth={2} fill="none">
-				{reach ? (
-					<>
-						<path d="M69 154 V95 M97 86 V128" strokeDasharray="4 3" />
-						<path d="M69 119 H97 M69 113 V125 M97 113 V125" />
-					</>
-				) : rise ? (
-					<>
-						<path d="M118 62 H283 M252 57 H283" strokeDasharray="4 3" />
-						<path d="M275 47 V72 L299 102" />
-					</>
-				) : (
-					<path d="M370 42 H397 M370 72 H397 M387 42 V72 M387 72 L356 110" />
-				)}
-			</g>
-			<text x={reach ? 111 : rise ? 202 : 252} y={126} fill={accent} fontSize={18} fontWeight={600}>
-				{reach ? "≈ 28 mm ahead" : rise ? "≈ 5 mm higher" : "Inside gap"}
-			</text>
-		</svg>
+				<g fill="#223542" stroke="#8197a4" strokeWidth="2">
+					<circle cx="60" cy="195" r="27" />
+					<circle cx="60" cy="195" r="12" />
+					<rect x="122" y="147" width="42" height="23" rx="5" />
+					<path d="M154 152 H165 V164 H154Z" fill="#7cdec7" />
+				</g>
+				<g transform="rotate(10 82 160)">
+					<path
+						d="M82 160 V43 H285"
+						fill="none"
+						stroke="#a1b3bd"
+						strokeWidth="32"
+						strokeLinejoin="round"
+						strokeLinecap="round"
+					/>
+					<path
+						d="M82 160 V43 H285"
+						fill="none"
+						stroke="#e1e7e8"
+						strokeWidth="25"
+						strokeLinejoin="round"
+						strokeLinecap="round"
+					/>
+					<g fill="#ced9dc" stroke="#859daa" strokeWidth="2">
+						<rect x="191" y="23" width="26" height="40" rx="4" />
+						<rect x="275" y="20" width="32" height="48" rx="7" />
+						<path d="M301 19 H330 L366 34 H351 L324 31 H301Z M301 67 H330 L366 52 H351 L324 55 H301Z" />
+					</g>
+					{[
+						[82, 160],
+						[82, 43],
+						[231, 43],
+						[305, 25],
+					].map(([x, y]) => (
+						<g key={`${x}-${y}`} fill="#293e49" stroke="#92a9b6" strokeWidth="2">
+							<circle cx={x} cy={y} r="11" />
+							<circle cx={x} cy={y} r="4" fill="#bcd0d8" />
+						</g>
+					))}
+					<path d="M100 82 H121 V61" fill="none" stroke="#ffce79" strokeWidth="3" />
+					<path d="M138 43 H261" stroke="#2f766b" strokeWidth="2" strokeDasharray="5 4" />
+				</g>
+				<g fontSize="15" fontWeight="600" fill="#b8d0dc">
+					<text x="17" y="27">
+						Elbow
+					</text>
+					<path d="M65 25 L81 32" stroke="#b8d0dc" />
+					<text x="172" y="25">
+						Straight wrist
+					</text>
+					<text x="143" y="109" fill="#ffce79" fontSize="22">
+						≈ 90°
+					</text>
+					<text x="278" y="145">
+						Open fingers
+					</text>
+					<text x="202" y="198" fill="#7cdec7">
+						Front of robot →
+					</text>
+				</g>
+			</svg>
+			<p>Compare the shape only. The right angle is at the elbow, not a setting for all five motors.</p>
+		</>
 	);
 }
 
@@ -236,9 +247,8 @@ const titles = {
 	usb_restore: "Reconnect the arm USB cable",
 	remove: "Identify the arm cable",
 	restore: "Reconnect the arm cable",
-	reach: "Line up the elbow",
-	rise: "Check the long section",
-	gap: "Measure the opening",
+	pose: "Check the L-shaped pose",
+	paused: "Guide paused",
 	safety: "Before we start",
 	paper: "Get the printed sheet",
 	scanning: "Show the pattern",
@@ -264,7 +274,7 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 		(part) => part !== "cables" && (g.parts[part] === "changed" || g.parts[part] === "recheck"),
 	);
 	const cables = g.part === "cables";
-	const handsOn = g.part === "arm" || g.part === "front" || g.part === "wrist";
+
 	const wiringIssue = g.parts.cables === "recheck";
 	const offline = order(g).find((part) => g.parts[part] === "offline");
 	return (
@@ -308,7 +318,7 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 							<h2>Let’s set up TidyBot</h2>
 							<p>
 								Open TidyBot Robot and say “Guide me through calibration”. We’ll check the cables, arm and
-								cameras together. A trained operator will handle the powered tests and safety review.
+								cameras together. You’ll see the required stand checks and review next.
 							</p>
 						</>
 					)}
@@ -317,7 +327,7 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 				<>
 					<h2>
 						{g.paused
-							? "Paused · check again"
+							? "Guide paused"
 							: cables && g.step === "safety"
 								? wiringIssue
 									? "Check the USB cables"
@@ -386,23 +396,7 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 							)}
 						</>
 					)}
-					{handsOn && g.step !== "safety" && (
-						<div className={css.powerNote}>
-							<p>
-								<strong>Both driver boards</strong> · Leave powered.
-							</p>
-							<p>
-								<strong>Arm and wheel motors</strong> · Power must be cut off separately.
-							</p>
-						</div>
-					)}
-					{handsOn && g.step === "safety" && (
-						<p>
-							The Pi can’t check motor power. If the motors get power whenever the boards do, pause here. Don’t
-							move the arm or unplug anything.
-						</p>
-					)}
-					{["reach", "rise", "gap"].includes(g.step) && <Arm step={g.step} />}
+					{g.step === "pose" && <ArmReference />}
 					{scan && (
 						<div aria-live="polite">
 							<progress value={g.count} max={g.total} />
@@ -437,11 +431,13 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 				</a>
 			)}
 			<footer>
-				{idle || g.step === "stand"
+				{idle || g.step === "stand" || g.step === "paused"
 					? "Setup does not authorise motion."
-					: handsOn
-						? "Keep the arm supported. Never force a joint. Stop if you see a power warning."
-						: "Keep the arm supported and motor power physically cut off. Stop if you see a power warning."}
+					: g.step === "pose"
+						? "Stay clear. If it doesn’t match, pause rather than moving the arm."
+						: cables
+							? "Keep the arm supported and motor power physically cut off. Stop if you see a power warning."
+							: "Keep yourself and the sheet outside the robot’s reach. Stop if you see a power warning."}
 			</footer>
 		</section>
 	);

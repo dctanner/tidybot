@@ -298,7 +298,7 @@ PROMPT = {
     "top_restore": "Follow the top board USB-C check in calibration. Leave both power leads and the middle board alone.",
     "usb_remove": "Follow the USB-only check in calibration. Keep driver power unchanged.",
     "usb_restore": "Follow the USB-only check in calibration. Keep driver power unchanged.",
-    "paired": "Cables identified. For arm and camera checks, leave both boards powered and keep power to the motors cut off separately.",
+    "paired": "Cables identified. Leave both boards connected. The arm reference is visual only.",
     "mismatch": "Expected USB adapters not present. Stop and check the cables. Do not guess which is which.",
     "error": "Cannot verify controller identities. Check the USB connections and saved record.",
 }

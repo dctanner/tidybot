@@ -28,7 +28,7 @@ def detect(encoded):
         raise ValueError("Use page 1 marked FLOOR, not the second page.")
     if len(d.ids) < 8:
         raise ValueError(
-            "I see too few squares. Face the print toward the lens and move it closer in good light."
+            "I see too few squares. Face the print toward the lens in good light. Stay outside the robot’s reach."
         )
     # Compare the same four locations even when different markers are visible.
     xyz = d.xyz(target.SEAM)
@@ -39,7 +39,7 @@ def detect(encoded):
     box = cv2.perspectiveTransform(outline[None], H)[0]
     if not np.isfinite(box).all() or cv2.contourArea(box.astype("float32")) < 18000:
         raise ValueError(
-            "Move the page closer so the pattern fills more of the picture."
+            "The pattern looks small. If a larger view would put the sheet within the robot’s reach, pause."
         )
     if (box < 2).any() or (box > [638, 478]).any():
         raise ValueError("Move the page back a little. Keep all four corners in view.")

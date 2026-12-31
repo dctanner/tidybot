@@ -75,7 +75,7 @@ def main():
             "pause",
             "resume",
             "scan",
-            *setup_guide.MEASURES,
+            "match",
         ),
     )
     guide.add_argument("value", nargs="?")
@@ -99,11 +99,9 @@ def main():
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
     elif args.operation == "calibrate":
-        if (args.action in ("begin", "check", *setup_guide.MEASURES)) != (
-            args.value is not None
-        ):
+        if (args.action in ("begin", "check")) != (args.value is not None):
             parser.error(
-                "begin needs needed|all|cables|arm|front|wrist; check needs front|wrist; measurements need a number in mm"
+                "begin needs needed|all|cables|arm|front|wrist; check needs front|wrist"
             )
         if args.action != "pause":
             before = summary()

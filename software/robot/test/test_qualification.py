@@ -127,6 +127,19 @@ class QualificationTests(unittest.TestCase):
         motors.save(state)
         self.assertEqual(self.stage(), "hold")
 
+    def test_visual_match_never_substitutes_for_servo_calibration_or_stand(self):
+        self.sign("electrical")
+        self.assertEqual(self.stage(), "arm")
+        guide.command("begin", "arm")
+        self.assertIn("mm", guide.load()["saved"]["arm"])
+        guide.command("match", None)
+        self.assertEqual(self.stage(), "electrical")
+        self.assertEqual(self.status()["calibration"]["parts"]["arm"], "visual")
+        self.assertEqual(
+            self.status()["calibration"]["needs"], ["powered", "qualification"]
+        )
+        self.read.assert_not_called()
+
     def test_fault_or_no_power_isolation_blocks_following_targets(self):
         self.sign("electrical")
         with self.assertRaises(ValueError):
