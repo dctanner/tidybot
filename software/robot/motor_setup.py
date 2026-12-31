@@ -4,6 +4,7 @@ import fcntl
 import os
 import re
 import socket
+import subprocess
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -43,6 +44,76 @@ def devices():
             )
         found[name] = alias.stat().st_rdev
     return found
+
+
+USB_STEPS = ("usb_remove", "usb_restore")
+
+
+def usb_sessions(connected):
+    """Linux enumeration tokens, not tty numbers or opened motor ports."""
+    sessions = {}
+    for name, device in connected.items():
+        alias = ALIASES / name
+        tty = alias.resolve(strict=True).name
+        usb = Path("/sys/class/tty") / tty / "device/.."
+        serial = (usb / "serial").read_text().strip()
+        if (
+            name != f"usb-1a86_USB_Single_Serial_{serial}-if00"
+            or alias.stat().st_rdev != device
+        ):
+            raise ValueError("USB changed while checking connections.")
+        sessions[name] = [
+            (usb / key).read_text().strip() for key in ("busnum", "devpath", "devnum")
+        ]
+    if devices() != connected:
+        raise ValueError("Wait for USB detection to finish.")
+    return sessions
+
+
+def power_clear():
+    # A fault veto only, never proof of isolation, USB safety or power quality.
+    try:
+        reading = subprocess.run(
+            ["/usr/bin/vcgencmd", "get_throttled"],
+            capture_output=True,
+            timeout=1,
+            check=True,
+        )
+        return reading.stdout.strip() == b"throttled=0x0"
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def usb_check(state, connected):
+    if not power_clear():
+        raise ValueError(
+            "Stop. Pi power or throttling warning, or no reliable reading. Have a technician investigate."
+        )
+    if (
+        state["boot"] != boot_id()
+        or not connected
+        or not set(connected) <= set(state["candidates"])
+    ):
+        raise ValueError(
+            "Stop. The Pi restarted or the adapter set changed unexpectedly."
+        )
+    before = state["sessions"]
+    now = usb_sessions(connected)
+    if state["step"] == "usb_remove":
+        if any(now[key] != before[key] for key in now):
+            raise ValueError(
+                "Stop. A USB adapter restarted before removal was confirmed."
+            )
+    else:
+        arm, wheels = state["arm"], state["wheels"]
+        if now.get(wheels) != before[wheels]:
+            raise ValueError("Stop. The wheel adapter did not stay connected.")
+        if arm in now and (
+            now[arm][:2] != before[arm][:2] or now[arm][2] == before[arm][2]
+        ):
+            raise ValueError(
+                "Stop. Cannot confirm the arm adapter reconnected at its original socket."
+            )
 
 
 def load():
@@ -90,7 +161,9 @@ def boot_id():
 
 def advance(state, action, connected):
     step = state["step"]
-    if action in ("removed", "restored") and state.get("boot") == boot_id():
+    if step in USB_STEPS and action in ("removed", "restored"):
+        usb_check(state, connected)
+    elif action in ("removed", "restored") and state.get("boot") == boot_id():
         raise ValueError(
             "A new Pi boot is required after each fully powered-off cable change."
         )
@@ -100,30 +173,42 @@ def advance(state, action, connected):
                 "Connect exactly two supported controller USB cables before starting."
             )
         state.update(step="staged", candidates=sorted(connected), checks={})
-        for key in ("arm", "wheels", "boot", "electrical", "review"):
+        for key in ("arm", "wheels", "boot", "sessions", "electrical", "review"):
             state.pop(key, None)
     elif (
-        action == "begin"
+        action in ("begin", "usb")
         and step == "staged"
         and sorted(connected) == state["candidates"]
     ):
-        state.update(step="remove", boot=boot_id())
+        if action == "usb":
+            if len(connected) != 2 or not power_clear():
+                raise ValueError(
+                    "USB-only check blocked. Verify both adapters and investigate Pi power or throttling warnings."
+                )
+            state.update(
+                step="usb_remove", boot=boot_id(), sessions=usb_sessions(connected)
+            )
+        else:
+            state.update(step="remove", boot=boot_id())
     elif (
         action == "removed"
-        and step == "remove"
+        and step in ("remove", "usb_remove")
         and len(connected) == 1
         and set(connected) < set(state["candidates"])
     ):
         state["wheels"] = next(iter(connected))
         state["arm"] = next(iter(set(state["candidates"]) - set(connected)))
-        state.update(step="restore", boot=boot_id())
+        state.update(
+            step="usb_restore" if step == "usb_remove" else "restore", boot=boot_id()
+        )
     elif (
         action == "restored"
-        and step == "restore"
+        and step in ("restore", "usb_restore")
         and sorted(connected) == state["candidates"]
     ):
         state["step"] = "paired"
         state.pop("boot", None)
+        state.pop("sessions", None)
     else:
         raise ValueError(
             "Cable check did not match. Recheck status and the cable before continuing."
@@ -144,7 +229,9 @@ PROMPT = {
     "staged": "Two USB adapters found. Calibration starts by identifying the arm cable.",
     "remove": "Shut down the Pi normally, then disconnect all power. Unplug only the lower arm board’s USB data cable at the Pi. Keep the wheel cable connected. Have the technician restart the approved setup with all motors still isolated. The UPS lead powers the Pi via USB-C; it is not a driver cable. Stop on any power warning.",
     "restore": "Shut down the Pi normally, then disconnect all power. Reconnect the same arm USB cable. Have the technician restart the approved setup with all motors still isolated. The UPS lead powers the Pi via USB-C; it is not a driver cable. Stop on any power warning.",
-    "paired": "Cables identified. Finish the unpowered checks before the technician stages.",
+    "usb_remove": "Follow the USB-only check in calibration. Keep driver power unchanged.",
+    "usb_restore": "Follow the USB-only check in calibration. Keep driver power unchanged.",
+    "paired": "Cables identified. Keep the motors isolated for arm and camera checks.",
     "mismatch": "Expected USB adapters not present. Stop and check the cables. Do not guess which is which.",
     "error": "Cannot verify controller identities. Check the USB connections and saved record.",
 }
@@ -159,6 +246,11 @@ def describe(state, connected):
     if step in ("remove", "restore") and not set(connected) <= set(state["candidates"]):
         step = "mismatch"
     prompt = PROMPT[step]
+    if step in USB_STEPS:
+        try:
+            usb_check(state, connected)
+        except ValueError as exc:
+            step, prompt = "mismatch", str(exc)
     if step in ("remove", "restore") and not connected:
         prompt = "Neither adapter is visible. Stop and check both connections before continuing."
     elif (step, len(connected)) in (("remove", 1), ("restore", 2)) and state.get(

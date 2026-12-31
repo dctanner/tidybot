@@ -49,6 +49,8 @@ class FirstUse(unittest.TestCase):
                 self.assertIn("Both drivers use USB, not GPIO", prompt)
                 self.assertIn("physically isolated", prompt)
                 guide.command("safe", None)
+                self.assertEqual(guide.report({})["step"], "usb_check")
+                guide.command("cold", None)
                 self.assertEqual(guide.report({})["step"], "remove")
                 self.assertIn("motors still isolated", guide.report({})["prompt"])
                 self.devices.return_value = {"usbB": 2}
@@ -74,6 +76,96 @@ class FirstUse(unittest.TestCase):
                 self.assertEqual(guide.report({})["step"], "reach")
                 guide.command("begin", "all")
                 self.assertEqual(guide.report({})["part"], "arm")
+
+    def test_undervoltage_flags_and_missing_reading_veto_usb(self):
+        with patch("subprocess.run") as read:
+            read.return_value.stdout = b"throttled=0x0\n"
+            self.assertTrue(motors.power_clear())
+            for result in (b"throttled=0x1", b"throttled=0x10000", b""):
+                read.return_value.stdout = result
+                self.assertFalse(motors.power_clear())
+            read.side_effect = OSError()
+            self.assertFalse(motors.power_clear())
+
+    def start_usb(self):
+        self.clear = self.enterContext(
+            patch.object(motors, "power_clear", return_value=True)
+        )
+        self.sessions = {"usbA": ["1", "2", "2"], "usbB": ["3", "2", "2"]}
+        self.enterContext(
+            patch.object(
+                motors,
+                "usb_sessions",
+                side_effect=lambda connected: {
+                    key: self.sessions[key] for key in connected
+                },
+            )
+        )
+        guide.command("begin", "needed")
+        with self.assertRaises(ValueError):
+            guide.command("usb", None)
+        guide.command("safe", None)
+        self.assertEqual(guide.report({})["step"], "usb_check")
+        self.clear.return_value = False
+        with self.assertRaises(ValueError):
+            guide.command("usb", None)
+        self.assertEqual(motors.load()["step"], "staged")
+        self.clear.return_value = True
+        guide.command("usb", None)
+        self.assertEqual(guide.report({})["step"], "usb_remove")
+
+    def test_live_usb_pairing_preserves_board_power_and_rechecks_safety(self):
+        self.start_usb()
+        self.assertNotIn("usbA", json.dumps(guide.report({})))
+        with self.assertRaises(ValueError):
+            guide.command("removed", None)
+        self.devices.return_value = {"usbB": 2}
+        self.assertIn("One USB adapter", guide.report({})["prompt"])
+        guide.command("removed", None)
+        self.assertEqual(guide.report({})["step"], "usb_restore")
+        guide.command("pause", None)
+        self.assertEqual(guide.report({})["step"], "safety")
+        guide.command("safe", None)
+        self.assertEqual(guide.report({})["step"], "usb_check")
+        guide.command("usb", None)
+        self.devices.return_value = {"usbA": 1, "usbB": 2}
+        with self.assertRaises(ValueError):
+            guide.command("restored", None)  # same enumeration isn't a reconnect
+        self.sessions["usbA"] = ["1", "2", "3"]
+        self.assertIn("Both original", guide.report({})["prompt"])
+        guide.command("restored", None)
+        self.assertEqual(motors.load()["arm"], "usbA")
+        self.assertEqual(motors.load()["wheels"], "usbB")
+        self.assertNotIn("sessions", motors.load())
+        self.assertEqual(guide.report({})["step"], "safety")
+        self.assertEqual(guide.report({})["part"], "arm")
+        guide.command("safe", None)
+        self.assertEqual(guide.report({})["step"], "reach")
+        self.assertFalse(motors.load()["checks"])
+
+    def test_live_usb_rejects_resets_substitution_and_power_warnings(self):
+        self.start_usb()
+        self.devices.return_value = {"usbB": 2}
+        self.boot.return_value = "restarted"
+        with self.assertRaises(ValueError):
+            guide.command("removed", None)
+        self.boot.return_value = "boot1"
+        guide.command("removed", None)
+        self.devices.return_value = {"usbB": 2, "unknown": 3}
+        with self.assertRaises(ValueError):
+            guide.command("restored", None)
+        self.devices.return_value = {"usbA": 1, "usbB": 2}
+        for arm, wheel, clear in [
+            (["1", "1", "3"], "2", True),
+            (["1", "2", "3"], "3", True),
+            (["1", "2", "3"], "2", False),
+        ]:
+            self.sessions.update(usbA=arm, usbB=["3", "2", wheel])
+            self.clear.return_value = clear
+            self.assertEqual(motors.report()["step"], "mismatch")
+            with self.assertRaises(ValueError):
+                guide.command("restored", None)
+        self.assertFalse(motors.paired(motors.load(), self.devices.return_value))
 
     def test_first_contact_measure_pause_resume_and_targeted_redo(self):
         self.enterContext(

@@ -12,12 +12,12 @@ const labels: Record<string, string> = {
 type Motor = { id: number; name: string; last: "sampling" | "unchecked" | "incomplete" | "checked"; at: number | null };
 export type Motors = { step: string; prompt: string; connected?: number; arm?: Motor[]; wheels?: Motor[] };
 
-export function Boards({ stage }: { stage: "remove" | "restore" | "identify" }) {
+export function Boards({ stage }: { stage: "remove" | "restore" | "identify" | "usb_remove" | "usb_restore" }) {
 	return (
 		<svg
 			viewBox="0 0 340 197"
 			role="img"
-			aria-label="Lower board is the arm. Upper board is the wheels. Both use USB, not GPIO. UPS 5 V powers Pi USB-C. Only change the lower USB cable at the Pi with all power off."
+			aria-label="Lower board is the arm. Upper board is the wheels. Both use USB, not GPIO. UPS 5 V powers Pi USB-C. Follow the guide before changing any USB connection."
 			className={css.arm}
 		>
 			<g fill="#263c47" stroke="#7396a4" strokeWidth="2">
@@ -51,7 +51,7 @@ export function Boards({ stage }: { stage: "remove" | "restore" | "identify" }) 
 					USB · leave in
 				</text>
 				<text x="189" y="69" fill="#ffce79">
-					{stage === "restore" ? "Same USB cable" : "Arm USB cable"}
+					{stage === "restore" || stage === "usb_restore" ? "Same USB cable" : "Arm USB cable"}
 				</text>
 			</g>
 		</svg>

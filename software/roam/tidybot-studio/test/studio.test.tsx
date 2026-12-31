@@ -138,3 +138,23 @@ it("shows powered verification as a technician stage, not a motor control or a p
 	assert.equal(page.screen.queryByRole("button"), null);
 	assert.equal(page.screen.queryByText("Qualification review recorded"), null);
 });
+
+it("shows the same-boot USB-only check without asking to cut board power", async () => {
+	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
+	page.render(
+		<Guide
+			guide={{
+				...calibration,
+				part: "cables",
+				step: "usb_restore",
+				prompt: "Reconnect only the original USB cable.",
+			}}
+			locked={false}
+		/>,
+	);
+	await page.screen.findByText("Reconnect the arm USB cable");
+	page.screen.getByText(/No reboot/);
+	page.screen.getByText("Same USB cable");
+	assert.equal(page.screen.queryByText(/shut down/i), null);
+	assert.equal(page.screen.queryByRole("button"), null);
+});

@@ -11,7 +11,21 @@ const names = {
 };
 type Part = keyof typeof names;
 export type Calibration = {
-	step: "stand" | "remove" | "restore" | "idle" | "safety" | "reach" | "rise" | "gap" | "paper" | "scanning" | "error";
+	step:
+		| "usb_check"
+		| "usb_remove"
+		| "usb_restore"
+		| "stand"
+		| "remove"
+		| "restore"
+		| "idle"
+		| "safety"
+		| "reach"
+		| "rise"
+		| "gap"
+		| "paper"
+		| "scanning"
+		| "error";
 	parts: Record<
 		Part,
 		| "verified"
@@ -195,6 +209,9 @@ function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; pa
 }
 
 const titles = {
+	usb_check: "Check the USB connection first",
+	usb_remove: "Identify the arm USB cable",
+	usb_restore: "Reconnect the arm USB cable",
 	remove: "Identify the arm cable",
 	restore: "Reconnect the arm cable",
 	reach: "Line up the elbow",
@@ -281,16 +298,30 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 							: cables && g.step === "safety"
 								? wiringIssue
 									? "Check the USB cables"
-									: "First, identify the cables"
+									: "Check both driver boards"
 								: titles[g.step]}
 					</h2>
 					{cables && !wiringIssue && !g.paused && (
 						<>
-							<Boards stage={g.step === "remove" || g.step === "restore" ? g.step : "identify"} />
+							<Boards
+								stage={
+									g.step === "remove" ||
+									g.step === "restore" ||
+									g.step === "usb_remove" ||
+									g.step === "usb_restore"
+										? g.step
+										: "identify"
+								}
+							/>
+							{(g.step === "usb_remove" || g.step === "usb_restore") && (
+								<output className={css.hint}>
+									USB only · No reboot. Leave both board supplies, the UPS cable and all motor leads untouched.
+								</output>
+							)}
 							{g.step === "safety" && (
 								<p>
-									Leave both USB data cables in place for now. The separate lead from the UPS supplies 5 V to
-									the Pi’s USB-C power port. Neither board connects through the GPIO pins.
+									Do not change any connections yet. The separate lead from the UPS supplies 5 V to the Pi’s
+									USB-C power port. Neither board connects through the GPIO pins.
 								</p>
 							)}
 						</>
