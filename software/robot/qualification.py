@@ -20,7 +20,7 @@ REVIEW = {
     "stops": "Independent cutoff, watchdog and host-loss stopping tests",
 }
 PROMPTS = {
-    "electrical": "Your measurements are saved. Leave the motors disconnected. The power supply, supports and emergency cutoff need a qualified safety check before the motor tests.",
+    "electrical": "Your measurements are saved. Leave the cables alone and keep motor power cut off. The power supply, supports and emergency cutoff need a qualified safety check before the motor tests.",
     "arm": "Next we’ll check that all five arm motors respond while the arm rests on its support. Stay clear of the stand.",
     "left": "Next up is the left wheel on its own. Stay clear while the wheel is checked.",
     "right": "The right wheel is next. Stay clear while it’s checked on its own.",

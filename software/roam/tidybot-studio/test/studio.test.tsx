@@ -57,6 +57,8 @@ it("fits the side-view reference on a phone", async () => {
 	const diagram = await page.screen.findByRole("img", { name: /Side view/ });
 	assert.ok(diagram.getBoundingClientRect().right <= window.innerWidth);
 	page.screen.getByText(/28 mm ahead/);
+	page.screen.getByText(/Leave powered/);
+	page.screen.getByText(/Power must be cut off separately/);
 	page.screen.getByText(/Never force/);
 });
 it("prioritises the hand camera and gives live feedback during a scan", async () => {
@@ -71,6 +73,8 @@ it("prioritises the hand camera and gives live feedback during a scan", async ()
 	);
 	await page.screen.findByText(/Final check/);
 	page.screen.getByText("Hold it still.");
+	page.screen.getByText(/Leave powered/);
+	page.screen.getByText(/Power must be cut off separately/);
 	page.screen.getByRole("img", { name: /Suggested position/ });
 	assert.equal((page.screen.getByRole("progressbar") as HTMLProgressElement).value, 12);
 });
@@ -208,4 +212,17 @@ it("waits for confirmation rather than repeating the top USB-C removal", async (
 	page.screen.getByRole("img", { name: /Top wheel board/ });
 	assert.equal(page.screen.queryByText(/Unplug just|Reconnect the top/i), null);
 	assert.equal(page.screen.queryByRole("button"), null);
+});
+
+it("asks for a separate motor cutoff before showing the arm positioning diagram", async () => {
+	const page = await componentPage({ as: "owner" });
+	page.render(
+		<Guide
+			guide={{ ...calibration, part: "arm", step: "safety", prompt: "Leave both driver boards powered." }}
+			locked={false}
+		/>,
+	);
+	await page.screen.findByText(/Leave both driver boards powered/);
+	page.screen.getByText(/Don’t move the arm or unplug anything/);
+	assert.equal(page.screen.queryByRole("img", { name: /Side view/ }), null);
 });

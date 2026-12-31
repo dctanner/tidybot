@@ -209,11 +209,17 @@ Compare the reply with Studio. The [operator command](robotctl.py) reports statu
 
 **Talk to TidyBot Robot. Watch Studio → Physical robot.** The chat checks what this Pi has saved when you first speak. You don't need a terminal, the Studio workspace, or a model on the Pi. Say **“Guide me through calibration”**. If prompted for setup before you're ready, say “later”. If using an older chat, make sure it's in the Pi folder from step 7 and has working-folder AGENTS.md instructions enabled.
 
+### Board power and motor power
+
+**Leave both driver boards powered** during the normal USB check, arm measurements and both camera checks. Leave their external power leads in place. A board with its supply removed can draw power through the Pi’s USB connection.
+
+**The motors need a separate physical power cutoff.** Power must not reach the five arm motors or either wheel motor while you handle the robot. The Pi cannot check this, and an idle motor can still be powered. If your motors receive power whenever the boards do, or you aren’t sure, pause here. Don’t move the arm or unplug live leads. Get qualified help with motor isolation before continuing. The later powered stand tests have separate requirements.
+
 ### First: identify the arm and wheel cables
 
 **One USB-C cable, no reboot.** Studio highlights the USB-C **data** plug on the top wheel board. The middle arm board stays connected. Leave both board power leads, the Pi ends of the USB cables and the UPS → Pi USB-C power cable alone. If the boards are already paired, the guide skips this step.
 
-**Before you start:** Set the robot on a stable surface. Block both wheels and support the empty arm in a resting position. Keep all seven motors physically disconnected from power, even though both driver boards stay powered. If you’ve seen a power warning, stop until the cause is resolved. The design alone does not qualify the [power paths](../../hardware/POWER.md). This live USB check requires prior independent clearance on the actual setup for supply stability, USB power feeding back, resets and unintended movement during disconnection and reconnection. If you’re unsure, leave everything connected and ask for qualified help. Never pull a board’s power lead during this check.
+**Before you start:** Set the robot on a stable surface. Block both wheels and support the empty arm in a resting position. Check that motor power is cut off separately. If you’ve seen a power warning, stop until the cause is resolved. The design alone does not qualify the [power paths](../../hardware/POWER.md). This live USB check requires prior independent clearance on the actual setup for supply stability, USB power feeding back, resets and unintended movement during disconnection and reconnection. If you’re unsure, leave everything connected and ask for qualified help. Never pull a board’s power lead during this check.
 
 1. **Find the cable.** Trace the USB cable from the top wheel board to the Pi without unplugging it. Follow the drawing in Studio and wait for the prompt in TidyBot Robot.
 2. **When prompted, unplug just the USB-C end at the top board.** Leave it out. The Pi looks for one remaining adapter. Confirm in chat which plug you removed. If you touched another cable, stop and say so rather than confirming.
@@ -228,7 +234,7 @@ The guide checks that the middle board stayed connected and the returning adapte
 ### Next: arm and cameras
 
 1. Bring a ruler, a book with a straight edge and [page 1 of the pattern](../models/astra_amp/calibration/TidyBot-grid-A4.pdf). Print **FLOOR** at actual size on A4. Check the line at the bottom is 100 mm; turn off “fit to page” and reprint if not. Fix the page flat to stiff card. Ignore the two-sheet assembly instructions on the print for this check.
-2. After identifying the cables, confirm the safety checks again. Match the side drawing only if the arm moves freely. Never push through resistance. Tell the chat your actual measurements as it asks, one at a time. Keep fingers and tools out of the hand.
+2. After identifying the cables, leave both boards powered and confirm the separate motor cutoff again. Match the side drawing only if the arm moves freely. Never push through resistance. Tell the chat your actual measurements as it asks, one at a time. Keep fingers and tools out of the hand.
 3. When prompted, show the print to the named camera. Watch its live picture. Move the **paper**, not the camera, toward each dotted outline. Keep the squares visible. When asked, tip one edge toward you. Hold still until the count advances. Studio will tell you if a view is too similar or hard to read. Each camera uses 12 views plus one check. Say “done” when the step changes.
 4. Say **“pause”** or **“continue”** in chat as needed. For a missing part or a problem try **“Redo just the arm”**, **“Check the hand camera”**, **“Redo the front camera”** or **“Start over with everything”**. A check compares one new picture with an existing lens fit. A redo replaces the current draft; other saved parts remain. If one camera isn't available you can still do a single part. Recheck after changing the arm, optics or mount, even if the camera name hasn't changed.
 

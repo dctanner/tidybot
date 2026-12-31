@@ -273,6 +273,30 @@ class FirstUse(unittest.TestCase):
         with self.assertRaises(ValueError):
             guide.command("top_removed", None)
 
+    def test_board_power_is_not_motor_isolation_and_draft_survives_recheck(self):
+        self.enterContext(
+            patch.object(motors, "report", return_value={"step": "paired"})
+        )
+        guide.command("begin", "needed")
+        with guide.edit() as state:
+            state.update(boot="boot1", confirmed=time.time(), work={"reach": 27})
+        report = guide.report({})
+        self.assertEqual(report["part"], "arm")
+        self.assertEqual(report["step"], "safety")
+        self.assertIn("Leave both driver boards powered", report["prompt"])
+        self.assertIn("physically cut off separately", report["prompt"])
+        self.assertEqual(report["prompt"].count("?"), 1)
+        with self.assertRaises(ValueError):
+            guide.command("rise", "5")
+        guide.command("safe", None)
+        self.assertEqual(guide.report({})["step"], "rise")
+        self.assertEqual(guide.load()["work"], {"reach": 27})
+        with patch("time.time", return_value=time.time() + 901):
+            self.assertEqual(guide.report({})["step"], "safety")
+        for camera in ("front", "wrist"):
+            guide.command("begin", camera)
+            self.assertEqual(guide.report({})["prompt"], report["prompt"])
+
     def test_first_contact_measure_pause_resume_and_targeted_redo(self):
         self.enterContext(
             patch.object(motors, "report", return_value={"step": "paired"})

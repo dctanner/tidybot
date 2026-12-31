@@ -264,6 +264,7 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 		(part) => part !== "cables" && (g.parts[part] === "changed" || g.parts[part] === "recheck"),
 	);
 	const cables = g.part === "cables";
+	const handsOn = g.part === "arm" || g.part === "front" || g.part === "wrist";
 	const wiringIssue = g.parts.cables === "recheck";
 	const offline = order(g).find((part) => g.parts[part] === "offline");
 	return (
@@ -385,6 +386,22 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 							)}
 						</>
 					)}
+					{handsOn && g.step !== "safety" && (
+						<div className={css.powerNote}>
+							<p>
+								<strong>Both driver boards</strong> · Leave powered.
+							</p>
+							<p>
+								<strong>Arm and wheel motors</strong> · Power must be cut off separately.
+							</p>
+						</div>
+					)}
+					{handsOn && g.step === "safety" && (
+						<p>
+							The Pi can’t check motor power. If the motors get power whenever the boards do, pause here. Don’t
+							move the arm or unplug anything.
+						</p>
+					)}
 					{["reach", "rise", "gap"].includes(g.step) && <Arm step={g.step} />}
 					{scan && (
 						<div aria-live="polite">
@@ -422,7 +439,9 @@ export function Guide({ guide: g, locked }: { guide: Calibration; locked: boolea
 			<footer>
 				{idle || g.step === "stand"
 					? "Setup does not authorise motion."
-					: "Keep the arm supported and power disconnected from the motors. Never force a joint. Stop if you see a power warning."}
+					: handsOn
+						? "Keep the arm supported. Never force a joint. Stop if you see a power warning."
+						: "Keep the arm supported and motor power physically cut off. Stop if you see a power warning."}
 			</footer>
 		</section>
 	);
