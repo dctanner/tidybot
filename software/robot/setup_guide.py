@@ -186,11 +186,9 @@ PROMPTS = {
     "usb_remove": "Leave both boards powered. Trace the lower arm board’s USB cable. Unplug only its USB-A end at the Pi. Leave the UPS, wheel USB and all power leads alone. Tell chat when done.",
     "usb_restore": "Plug the same arm USB-A lead back into the same Pi socket. Do not change any power connections. Tell chat when done.",
     "pose": (
-        "With motor power physically isolated, set the robot on a level surface. "
-        "The wheels can rest on it. Block them so the robot can’t roll. "
-        "Use a stable stack of wide, flat books to support the forearm in the L shape shown. "
-        "Don’t force the joints. Look from the side without touching the robot. "
-        "Does the arm match the drawing?"
+        "Leave the robot and books as they are. Look from the side without touching anything. "
+        "In the picture, the wheels rest on a level surface and the books support the forearm. "
+        "Does the arm already form the L shown in Studio?"
     ),
     "paper": (
         "Print Studio’s landscape A4 sheet at 100%. Check the bar is 99.5–100.5 mm. No cutting. "
@@ -301,6 +299,12 @@ def describe(state, sources, motors=None):
         and motors["step"] in ("error", "mismatch")
     ):
         prompt = motors["prompt"]
+    if current == "safety" and motors["step"] in ("new", "staged"):
+        prompt = (
+            "I can see two USB connections, but I can’t tell which one controls the arm. "
+            "Leave both cables connected. With just the books and a level surface, stop here. "
+            "Don’t unplug a cable to find out."
+        )
     if current == "top_check" and motors["step"] in motor_setup.TOP_USB:
         prompt = "Leave the cables as they are. If a power warning is unresolved, pause here. Is the top board’s USB-C check still cleared to continue with power on?"
     if current == "usb_check" and motors["step"] in motor_setup.ARM_USB:
@@ -352,7 +356,11 @@ def describe(state, sources, motors=None):
                 "Let’s check your arm and wheels next.",
             )
     elif part != "cables":
-        current, part, prompt = "idle", None, "Let’s identify the two USB controllers."
+        current, part, prompt = (
+            "idle",
+            None,
+            "Leave everything plugged in. I’ll check which USB connections I can identify.",
+        )
     if state.get("paused"):
         if current == "stand" and stand["stage"] not in ("sampling", "hold"):
             prompt = "Your place is saved. Say “continue” to resume. Pausing doesn’t cut motor power."

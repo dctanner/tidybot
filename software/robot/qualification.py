@@ -25,10 +25,10 @@ REVIEW = {
 # No chat answer can qualify the hardware. Only assess() advances the stage.
 PROMPTS = {
     "electrical": (
-        "The books are only for checking the arm’s position. To test the motors, you need a stand "
-        "that holds the robot still and supports the arm, plus a separate switch that cuts power to the motors. "
-        "For wheel tests, the wheels must be off the ground. "
-        "If you’re using books or you’re unsure, stop here and say “pause”. Your progress is saved."
+        "Your visual arm check is saved. Leave the robot, books and cables as they are. "
+        "You can see both camera previews in Studio → Physical robot. "
+        "The books support the arm for the picture only. Don’t run motor tests with this setup. "
+        "Motor checks and camera calibration are still pending."
     ),
     "arm": (
         "Use your approved stand procedure to check that all five arm motors respond without moving. "

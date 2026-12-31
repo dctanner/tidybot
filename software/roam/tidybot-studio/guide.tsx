@@ -302,8 +302,8 @@ function ArmReference() {
 				</g>
 			</svg>
 			<p>
-				The books support the forearm, not the wrist, camera or fingers. The right angle is at the elbow, not a
-				setting for all five motors.
+				The picture shows the support in place before plugging in. The books support the forearm, not the wrist,
+				camera or fingers. The right angle is at the elbow, not a setting for all five motors.
 			</p>
 		</>
 	);
@@ -322,7 +322,7 @@ function StandPreparation() {
 	return (
 		<>
 			<p>
-				<strong>No motor test has started.</strong> Don’t lift the robot or try to use books to raise the wheels.
+				<strong>No motor test has started.</strong> You don’t need to reply to save your place.
 			</p>
 			<details className={css.guideDetails} onToggle={(e) => setOpen(e.currentTarget.open)}>
 				<summary>What must be checked first?</summary>
@@ -371,7 +371,7 @@ function StandPreparation() {
 
 function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; paused: boolean }) {
 	const headings = {
-		electrical: "Before you test the motors",
+		electrical: "Motor tests on hold",
 		arm: "Check all five arm motors",
 		ranges: "Compare the joint limits",
 		left: "Check the left wheel",
@@ -556,7 +556,7 @@ const titles = {
 	usb_restore: "Reconnect the arm USB cable",
 	remove: "Identify the arm cable",
 	restore: "Reconnect the arm cable",
-	pose: "Support the arm in an L shape",
+	pose: "Compare the arm from the side",
 	paused: "Guide paused",
 	safety: "Before we start",
 	paper: "Place the folded sheet once",
@@ -600,7 +600,11 @@ export function Guide({ guide: g, locked, motors }: { guide: Calibration; locked
 									? "Pending"
 									: g.paused
 										? "Paused"
-										: g.step === "wrist_wait" || g.step === "preflight" || g.stand?.stage === "hold"
+										: g.step === "wrist_wait" ||
+												g.step === "preflight" ||
+												g.stand?.stage === "hold" ||
+												g.stand?.stage === "electrical" ||
+												g.step === "safety"
 											? "On hold"
 											: "Current"}
 						</b>
@@ -628,16 +632,14 @@ export function Guide({ guide: g, locked, motors }: { guide: Calibration; locked
 							: cables && g.step === "safety"
 								? wiringIssue
 									? "Check the USB cables"
-									: "Let’s get the robot settled"
+									: "Check the USB connections"
 								: g.step === "top_check" && g.top_detached
 									? "USB-C cable still out"
 									: titles[g.step]}
 					</h2>
-					{cables && !wiringIssue && !g.paused && (
+					{cables && g.step !== "safety" && !wiringIssue && !g.paused && (
 						<>
-							{g.step === "safety" ? (
-								<p>Leave the cables as they are until the guide asks.</p>
-							) : g.step.startsWith("top_") ? (
+							{g.step.startsWith("top_") ? (
 								<>
 									<TopUSB
 										unplugged={g.top_detached ?? (g.step === "top_unplugged" || g.step === "top_restore")}
@@ -718,7 +720,7 @@ export function Guide({ guide: g, locked, motors }: { guide: Calibration; locked
 					) : g.step === "paper" || g.step === "pose" ? null : (
 						<p>{g.prompt}</p>
 					)}
-					{g.step === "wrist_wait" ? (
+					{g.step === "safety" ? null : g.step === "wrist_wait" ? (
 						<strong>Do not position the arm by hand. No scan or movement will start.</strong>
 					) : scan ? (
 						<p>No need to move the sheet. I’ll check the codes on both sides. Say “pause” in chat anytime.</p>
@@ -738,10 +740,15 @@ export function Guide({ guide: g, locked, motors }: { guide: Calibration; locked
 			)}
 			<Details guide={g} motors={motors} />
 			<footer>
-				{idle || g.step === "preflight" || g.step === "stand" || g.step === "wrist_wait" || g.step === "paused"
+				{idle ||
+				g.step === "safety" ||
+				g.step === "preflight" ||
+				g.step === "stand" ||
+				g.step === "wrist_wait" ||
+				g.step === "paused"
 					? "Setup does not authorise motion."
 					: g.step === "pose"
-						? "Stay clear. If it doesn’t match, pause rather than moving the arm."
+						? "If it doesn’t match, pause rather than moving the arm. Don’t adjust the books while the robot is plugged in."
 						: cables
 							? "Keep the arm supported and motor power physically cut off. Stop if you see a power warning."
 							: "Keep yourself and the sheet outside the robot’s reach. Stop if you see a power warning."}

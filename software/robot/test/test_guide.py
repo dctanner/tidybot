@@ -79,7 +79,9 @@ class FirstUse(unittest.TestCase):
                 self.assertEqual(guide.report(SOURCES)["part"], "cables")
                 self.assertEqual(guide.report(SOURCES)["step"], "safety")
                 prompt = guide.report(SOURCES)["prompt"]
-                self.assertIn("stable, level surface", prompt)
+                self.assertIn("Leave both cables connected", prompt)
+                self.assertNotIn("?", prompt)
+                self.assertEqual(motors.report()["step"], "staged" if staged else "new")
                 self.assertNotIn("resting position", prompt)
                 self.assertNotIn("technician", prompt.lower())
                 guide.command("safe", None)
@@ -312,10 +314,10 @@ class FirstUse(unittest.TestCase):
         self.assertEqual(report["step"], "pose")
         self.assertEqual(report["hint"], "")
         self.assertIn("without touching", report["prompt"])
-        self.assertIn("motor power physically isolated", report["prompt"])
+        self.assertIn("Leave the robot and books as they are", report["prompt"])
         self.assertIn("level surface", report["prompt"])
-        self.assertIn("wheels can rest", report["prompt"])
-        self.assertIn("books to support the forearm", report["prompt"])
+        self.assertIn("wheels rest", report["prompt"])
+        self.assertIn("books support the forearm", report["prompt"])
         self.assertEqual(report["prompt"].count("?"), 1)
         for wrong, arg in (
             ("reach", "27"),

@@ -69,6 +69,7 @@ it("fits the side-view reference on a phone", async () => {
 	page.screen.getByText("Open fingers");
 	page.screen.getByText(/not a setting for all five motors/);
 	page.screen.getByText(/pause rather than moving the arm/);
+	page.screen.getByText(/Don’t adjust the books while the robot is plugged in/);
 	assert.equal(page.screen.queryByText(/28 mm|resting position|cut off separately|disconnected/i), null);
 });
 it("shows live front camera feedback during a stationary scan", async () => {
@@ -145,6 +146,20 @@ it("places cable identification in the main guide before the arm reference", asy
 	assert.equal(page.screen.queryByText(/Line up the elbow/), null);
 });
 
+it("does not show cable removal instructions to a newly plugged-in user", async () => {
+	const page = await componentPage({ as: "owner" });
+	page.render(
+		<Guide
+			locked={false}
+			guide={{ ...calibration, step: "safety", part: "cables", prompt: "Leave both cables connected." }}
+		/>,
+	);
+	await page.screen.findByText("Leave both cables connected.");
+	page.screen.getByText("On hold");
+	assert.equal(page.screen.queryByRole("img"), null);
+	assert.equal(page.screen.queryByText(/unplug|reply in|disconnect/i), null);
+});
+
 it("keeps the book-supported reference separate from powered tests", async () => {
 	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
 	page.render(
@@ -159,9 +174,10 @@ it("keeps the book-supported reference separate from powered tests", async () =>
 			}}
 		/>,
 	);
-	await page.screen.findByText("Before you test the motors");
+	await page.screen.findByText("Motor tests on hold");
+	page.screen.getByText("On hold");
 	page.screen.getByText(/No motor test has started/);
-	page.screen.getByText(/Don’t lift the robot/);
+	page.screen.getByText(/don’t need to reply to save your place/);
 	page.screen.getByText(/View the earlier arm position/).click();
 	page.screen.getByRole("img", { name: /Side view: blocked wheels on a level surface/ });
 	page.screen.getByText(/What must be checked first/).click();

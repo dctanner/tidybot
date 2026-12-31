@@ -209,6 +209,8 @@ Compare the reply with Studio. The [operator command](robotctl.py) reports statu
 
 **Talk to TidyBot Robot. Watch Studio → Physical robot.** The chat checks what this Pi has saved when you first speak. You don't need a terminal, the Studio workspace, or a model on the Pi. Say **“Guide me through calibration”**. If prompted for setup before you're ready, say “later”. If using an older chat, make sure it's in the Pi folder from step 7 and has working-folder AGENTS.md instructions enabled.
 
+**Already plugged in after following the Build Guide?** Leave the robot, cables and books as they are. Look at the two previews in Studio and compare the existing arm position when prompted. Don’t move the robot or adjust the books. The guide saves progress automatically. If it can’t tell the two USB connections apart, don’t unplug one to identify it.
+
 ### Board power and motor power
 
 **Leave both driver boards powered** during the normal USB check, visual arm comparison and front camera check. Leave their external power leads in place. A board with its supply removed can draw power through the Pi’s USB connection.
@@ -219,7 +221,10 @@ Compare the reply with Studio. The [operator command](robotctl.py) reports statu
 
 Studio checks the Pi’s power flags, both camera previews, the two controller identities and your saved progress. If everything matches, you don’t have to confirm these checks. A warning, unreadable power status, missing preview or mismatched controller stops the guide. Restoring a preview doesn’t erase previous work. An absence of warnings never proves electrical safety. If you’re already partway through a cable check, follow that exact prompt rather than starting again.
 
-**Only for unidentified controllers:**
+**Unidentified controllers:** If you only have books and a level surface, stop here. Two USB connections do not prove which board controls the arm.
+
+<details>
+<summary>Separate cable procedure for an independently cleared setup only</summary>
 
 **One USB-C cable, no reboot.** Studio highlights the USB-C **data** plug on the top wheel board. The middle arm board stays connected. Leave both board power leads, the Pi ends of the USB cables and the UPS → Pi USB-C power cable alone. If the boards are already paired, the guide skips this step.
 
@@ -233,17 +238,19 @@ The guide checks that the middle board stayed connected and the returning adapte
 
 **Other fixtures:** Older arm-board procedures already in progress retain their original steps. A separate fully powered-off two-lead arm-board check is available on explicit request for a qualified fixture before starting identification. It requires full isolation of all power sources before each change and two planned restarts. Never switch methods to clear a fault.
 
+</details>
+
 `paired` identifies USB cables, not motor IDs. This step uses the two distinct 1a86:55d3 adapters with stable by-ID names and `dialout` access, and checks the current USB identities even after port renumbering. A missing, ambiguous or replacement adapter blocks feedback. Starting pairing over discards the previous motor checks. Saved data lives in `~/.local/state/tidybot/motors.json`, outside the repository. Once the cables match, the same chat continues to the next missing part. You can still request a single arm reference or front camera check without repeating completed steps.
 
 ### 2 · Arm and wheels
 
-**Set up the pictured pose with motor power physically isolated.** If you can’t isolate motor power independently, pause. Do not unplug live leads.
+**Before plugging in only:** Prepare the pictured pose with motor power physically isolated. If you can’t isolate motor power independently, pause. Do not unplug live leads.
 
 1. Place the robot on a firm, level surface. The wheels can rest on it. Block both wheels so the base can’t roll.
 2. Use a stable stack of wide, flat books under the forearm to support the L shape shown in Studio. Keep the books clear of the wrist, camera, wires and fingers. Don’t force a joint or try to hold the arm by hand. If the support is unstable, pause.
 3. Step back and compare from the side. Look for an upright upper arm, a roughly square elbow, the wrist straight ahead and open fingers one above the other. Tell chat if the shape matches. You don’t need a ruler or a printed stand for this visual check.
 
-**Before you test the motors.** If you only have the books and a level surface, stop here and say **“pause”**. Your progress is saved. For motor tests you need a stand that keeps the robot from rolling or tipping and supports the arm so it can’t drop. During wheel tests the wheels must be off the ground. Don’t use books to lift the robot. You also need a separate emergency switch that cuts motor power even if the Pi stops responding.
+**Before you test the motors.** With books and a level surface, stop here. Your progress is saved automatically. Both camera previews are available, but the cameras have not been calibrated by viewing them. For motor tests you need a stand that keeps the robot from rolling or tipping and supports the arm so it can’t drop. During wheel tests the wheels must be off the ground. Don’t use books to lift the robot. You also need a separate emergency switch that cuts motor power even if the Pi stops responding.
 
 In Studio, open **What must be checked first?** The power supply, wiring, stand and emergency switch must have passed independent safety checks for your robot. You also need an approved way to measure the limits of each joint with the arm supported. A Pi reading with no warnings does not qualify the power supply.
 
