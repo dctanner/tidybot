@@ -26,9 +26,8 @@ REVIEW = {
 PROMPTS = {
     "electrical": (
         "Your visual arm check is saved. Leave the robot, books and cables as they are. "
-        "You can see both camera previews in Studio → Physical robot. "
-        "The books support the arm for the picture only. Don’t run motor tests with this setup. "
-        "Motor checks and camera calibration are still pending."
+        "Next is one recording of the starting position and travel of all five joints. "
+        "It hasn’t started. The books alone can’t keep the arm from dropping during the range check."
     ),
     "arm": (
         "Use your approved stand procedure to check that all five arm motors respond without moving. "
@@ -110,6 +109,10 @@ def valid_sample(target, row):
     )
 
 
+def single_session(state):
+    return state.get("electrical", {}).get("single_session") is True
+
+
 def assess(state, arm):
     """Return only a stage and count; reviewer names, reports and ticks stay private."""
     electrical = state.get("electrical", {})
@@ -123,6 +126,15 @@ def assess(state, arm):
         return "hold", 0
     for index, target in enumerate(TARGETS):
         row = state["checks"].get(target)
+        if target == "ranges" and single_session(state):
+            # A combined capture commits both records together, never just a pose.
+            pose = state["checks"]["arm"]
+            if (
+                not row
+                or row.get("start") != pose["ticks"]
+                or row.get("at") != pose["at"]
+            ):
+                return "hold", index
         if row is None:
             return ("hold" if now - start > BATCH_SECONDS else target), index
         if (
@@ -167,6 +179,28 @@ def progress(arm):
         else None,
         "prompt": PROMPTS[stage],
     }
+    if single_session(state) and (
+        stage == "arm" or (stage == "sampling" and result["target"] == "arm")
+    ):
+        row = state["checks"].get("arm", {})
+        result["session"] = "ready" if stage == "arm" else "reference"
+        if stage == "arm":
+            result["prompt"] = (
+                "One recording covers all five joints. The Pi first reads the supported L position, then tracks the lowest and highest readings for each joint in any order. Use only the approved local procedure."
+            )
+        elif row.get("finished"):
+            result["session"] = "compare"
+            result["prompt"] = (
+                "Keep clear. After physical motor isolation, compare each starting position, low, calculated middle and high reading with the approved measurements at the Pi."
+            )
+        elif "observed" in row:
+            result["session"] = "recording"
+            result["prompt"] = (
+                "The five starting positions are recorded. The Pi is tracking all five joints together. Keep clear and follow the local procedure. A detected span does not prove full travel."
+            )
+        if "observed" in row:
+            result["ranges"] = [name for name in motors.ARM if name in row["observed"]]
+        return result
     row = state["checks"].get("ranges", {})
     if stage == "sampling" and row.get("result") == "sampling":
         result["ranges"] = [
@@ -184,6 +218,8 @@ def sign(state, arm, stage, reviewer, reports):
     now = time.time()
     entry = {"at": now, "reviewer": reviewer, "reports": reports}
     if stage == "electrical" and documented(entry, ELECTRICAL):
+        if arm.get("method") == "visual":
+            entry["single_session"] = True
         state.update(electrical=dict(entry, binding=binding(state, arm)), checks={})
         state.pop("review", None)
     elif (

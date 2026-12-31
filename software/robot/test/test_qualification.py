@@ -114,9 +114,10 @@ class QualificationTests(unittest.TestCase):
         report = self.status()["calibration"]
         self.assertEqual(report["prompt"], report["stand"]["prompt"])
         self.assertIn("Leave the robot, books and cables as they are", report["prompt"])
-        self.assertIn("both camera previews", report["prompt"])
-        self.assertIn("Don’t run motor tests", report["prompt"])
-        self.assertIn("camera calibration are still pending", report["prompt"])
+        self.assertIn("one recording", report["prompt"])
+        self.assertIn("all five joints", report["prompt"])
+        self.assertIn("hasn’t started", report["prompt"])
+        self.assertIn("arm from dropping", report["prompt"])
         self.assertNotRegex(report["prompt"], r"stand|pause|approval|equipment|switch")
         self.assertNotIn("?", report["prompt"])
         for text in q.PROMPTS.values():
@@ -299,6 +300,60 @@ class QualificationTests(unittest.TestCase):
         guide.command("resume", None)
         self.assertEqual(feedback.require_idle(), "electrical")
         self.assertIsNone(guide.report({"front": "front"})["stand"])
+
+    def start_visual_batch(self):
+        guide.command("begin", "arm")
+        guide.command("match", None)
+        self.sign("electrical")
+        self.assertEqual(self.status()["calibration"]["stand"]["session"], "ready")
+
+    def test_visual_session_publishes_only_progress_and_commits_both_or_neither(self):
+        self.start_visual_batch()
+
+        def read(state, target):
+            self.assertEqual(target, "arm")
+            self.assertEqual(
+                self.status()["calibration"]["stand"]["session"], "reference"
+            )
+            state["checks"]["arm"].update(
+                observed=["gripper", "unexpected"], start=[2123] * 5
+            )
+            motors.save(state)
+            report = self.status()["calibration"]["stand"]
+            self.assertEqual(report["session"], "recording")
+            self.assertEqual(report["verified"], [])
+            self.assertEqual(report["ranges"], ["gripper"])
+            self.assertNotIn("2123", json.dumps(report))
+            return dict(self.fake_read(state, "ranges"), start=[2123] * 4 + [2500])
+
+        self.read.side_effect = read
+        self.take("arm")
+        self.read.assert_called_once()
+        state = motors.load()
+        self.assertEqual(self.stage(), "left")
+        self.assertEqual(state["checks"]["arm"]["ticks"], [2123] * 4 + [2500])
+        self.assertEqual(state["checks"]["ranges"]["center"], [2000] * 5)
+        self.assertEqual(
+            self.status()["calibration"]["stand"]["verified"], ["arm", "ranges"]
+        )
+        state["checks"]["arm"]["ticks"][0] += 1
+        motors.save(state)
+        self.assertEqual(self.stage(), "hold")
+        state["checks"].pop("ranges")
+        motors.save(state)
+        self.assertEqual(self.stage(), "hold")
+
+    def test_single_session_rejects_partial_signoff(self):
+        self.start_visual_batch()
+        self.read.side_effect = lambda state, target: dict(
+            self.fake_read(state, "ranges"), start=[2123] * 4 + [2500]
+        )
+        with self.assertRaises(ValueError):
+            self.take("arm", endpoints="no")
+        checks = motors.load()["checks"]
+        self.assertNotIn("ranges", checks)
+        self.assertNotIn("ticks", checks["arm"])
+        self.assertEqual(self.stage(), "hold")
 
     def test_only_joint_names_visible_during_capture(self):
         self.sign("electrical")

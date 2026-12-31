@@ -99,12 +99,18 @@ def plan(record, profile, guide):
             range_min=lo,
             range_max=hi,
         )
+    # Keep the actual observed pose separate from LeRobot's half-turn origin.
+    start = row.get("start", row["center"])
     return {
         "review_only": True,
         "hardware_written": False,
         "robot": record["robot"],
         "evidence": checksum([record["arm"], record["electrical"], row, profile]),
-        "reference_in_prior_units": model._normalize(dict(enumerate(row["center"], 1))),
+        "reference_in_prior_units": model._normalize(dict(enumerate(start, 1))),
+        "observed_ticks_relative_to_reference": {
+            name: {"low": row["low"][i] - start[i], "high": row["high"][i] - start[i]}
+            for i, name in enumerate(joints)
+        },
         "observed_candidate": {name: asdict(c) for name, c in candidate.items()},
     }
 

@@ -72,18 +72,31 @@ def require_bound(state):
     return connected
 
 
-def range_feedback(port, state):
+def show_ranges(row, current, redraw):
+    """Private local display only; Studio receives joint names, not raw readings."""
+    lines = [f"{'Joint':16} Start   Low   Now  High"]
+    for i, name in enumerate(motors.ARM):
+        lines.append(
+            f"{name:16} {row['start'][i]:5} {row['low'][i]:5} {current[i]:5} {row['high'][i]:5}"
+        )
+    prefix = f"\033[{len(lines)}F" if redraw else ""
+    print(prefix + "\n".join(lines), flush=True)
+
+
+def range_feedback(port, state, *, from_pose=False):
     """Local approved fixture only. Poll existing torque-off reader, never set torque."""
     from astra_amp.servo_feedback import read_ticks
 
     if not motors.power_clear():
         raise ValueError("Power check failed.")
-    recorder = joint_ranges.Recorder(arm_feedback(port)["ticks"])
+    recorder = joint_ranges.Recorder(arm_feedback(port)["ticks"], from_pose=from_pose)
+    progress = state["checks"]["arm" if from_pose else "ranges"]
     print(
         "Reference recorded. Approved fixture procedure only. Keep hands clear of powered joints. Never force a stop. Enter DONE to finish or any other line to cancel."
     )
     deadline = time.monotonic() + 120
     refresh = 0
+    current = recorder.row["center"]
     while time.monotonic() < deadline:
         if time.monotonic() >= refresh:
             require_bound(state)
@@ -92,18 +105,21 @@ def range_feedback(port, state):
                 raise ValueError("Power check failed.")
             observed = joint_ranges.coverage(recorder.row)
             # Persist only changes in progress while sampling, not a stream of raw ticks.
-            progress = state["checks"]["ranges"]
             if observed != progress.get("observed"):
                 progress["observed"] = observed
                 motors.save(state)
-            print(
-                "Both directions:",
-                ", ".join(observed) or "waiting",
-                end="                           \r",
-                flush=True,
-            )
+            if from_pose:
+                show_ranges(recorder.row, current, refresh != 0)
+            else:
+                print(
+                    "Both directions:",
+                    ", ".join(observed) or "waiting",
+                    end="                           \r",
+                    flush=True,
+                )
             refresh = time.monotonic() + 0.5
-        recorder.add(read_ticks(port))
+        current = read_ticks(port)
+        recorder.add(current)
         if select.select([sys.stdin], [], [], 0.04)[0]:
             if sys.stdin.readline().strip() != "DONE" or not joint_ranges.complete(
                 recorder.row
@@ -150,6 +166,8 @@ def read_once(state, target):
         if target == "ranges":
             return range_feedback(port, state)
         if target == "arm":
+            if qualification.single_session(state):
+                return range_feedback(port, state, from_pose=True)
             return arm_feedback(port)
         return wheel_feedback(port, motors.WHEELS.index(target) + 1)
 
@@ -181,13 +199,18 @@ def sign_off(state, stage):
 
 
 def sample(state, target):
-    condition = (
-        "Arm supported, direct USB mode, five unique position-mode IDs in order, torque independently verified OFF, wheels isolated."
-        if target == "arm"
-        else f"ONLY the {target} hub physically connected, chassis raised, arm isolated, ESP32-USB and speed mode verified."
-    )
-    if target == "ranges":
-        condition = "Wheels isolated, five supported joints at independently established mid-travel references, direct USB mode, approved hands-clear fixture procedure and torque independently verified OFF throughout."
+    combined = target == "arm" and qualification.single_session(state)
+    recording = combined or target == "ranges"
+    if target == "arm":
+        condition = "Arm supported, direct USB mode, five unique position-mode IDs in order, torque independently verified OFF, wheels isolated."
+        if combined:
+            condition += " Supported L reference independently verified. One recording for all five joints."
+    elif target == "ranges":
+        condition = "Wheels isolated, five supported joints at independently established mid-travel references, direct USB mode."
+    else:
+        condition = f"ONLY the {target} hub physically connected, chassis raised, arm isolated, ESP32-USB and speed mode verified."
+    if recording:
+        condition += " Approved hands-clear range procedure and torque independently verified OFF throughout."
         if not motors.power_clear():
             raise ValueError("Power check failed.")
     acknowledge(
@@ -201,35 +224,61 @@ def sample(state, target):
     try:
         require_idle("sampling")
         result = read_once(state, target)
-        if target == "ranges":
+        if recording:
+            if not joint_ranges.complete(result) or combined != ("start" in result):
+                raise ValueError("Incomplete joint recording.")
             state["checks"][target].update(
                 observed=joint_ranges.coverage(result), finished=True
             )
             motors.save(state)
         print("Feedback received. Isolate motor power before any fixture changes.")
         acknowledge("Confirm motor power physically disconnected again.", "ISOLATED")
-        if target == "ranges":
+        if recording:
             print(
                 "Encoder ticks in current settings — compare with the approved travel report."
             )
-            print("Joint              Low  Mid High")
-            for name, lo, mid, hi in zip(
-                motors.ARM, result["low"], result["center"], result["high"], strict=True
-            ):
-                print(f"{name:16} {lo:4} {mid:4} {hi:4}")
+            print(
+                "Joint            Start  Low  Mid High"
+                if combined
+                else "Joint              Low  Mid High"
+            )
+            if combined:
+                print(
+                    "Start = supported L. Mid = calculated halfway between observed ends, not a measured zero."
+                )
+            for i, name in enumerate(motors.ARM):
+                start = f" {result['start'][i]:5}" if combined else ""
+                print(
+                    f"{name:16}{start} {result['low'][i]:4} {result['center'][i]:4} {result['high'][i]:4}"
+                )
             acknowledge(
-                "All five references and both endpoints match the approved fixture measurements.",
+                "All references, middle values and both endpoints match the approved measurements.",
                 "RANGES MATCH",
             )
             result["endpoints_confirmed"] = True
         require_bound(state)
         require_idle("sampling")
+        if combined:
+            metadata = {"result": "checked", "isolated": True, "at": time.time()}
+            pair = {
+                "arm": dict(metadata, ticks=result["start"]),
+                "ranges": dict(result, **metadata),
+            }
+            if not all(
+                qualification.valid_sample(key, row) for key, row in pair.items()
+            ):
+                raise ValueError("Incomplete arm session.")
+            state["checks"].update(pair)
+            motors.save(state)
+            return
         if not qualification.valid_sample(
             target, dict(result, result="checked", isolated=True)
         ):
             raise ValueError("Incomplete stand feedback.")
         motors.record(state, target, "checked", isolated=True, **result)
     except BaseException:
+        if combined:
+            state["checks"].pop("ranges", None)
         motors.record(state, target, "incomplete")
         raise
 

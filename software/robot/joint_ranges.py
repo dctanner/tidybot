@@ -18,8 +18,22 @@ def ticks_ok(row):
     )
 
 
+def midpoints(row):
+    # For an odd span choose the lower of the two middle encoder ticks.
+    return [(a + b) // 2 for a, b in zip(row["low"], row["high"], strict=True)]
+
+
 def coverage(row):
     if not all(ticks_ok(row.get(key)) for key in ("low", "center", "high")):
+        return []
+    if "start" in row and (
+        not ticks_ok(row["start"])
+        or row["center"] != midpoints(row)
+        or any(
+            not a <= b <= c
+            for a, b, c in zip(row["low"], row["start"], row["high"], strict=True)
+        )
+    ):
         return []
     return [
         name
@@ -44,7 +58,7 @@ class Recorder:
     """Like LeRobot's record_ranges_of_motion, but filter spikes, reject
     wrap and never grant wrist roll an assumed full revolution."""
 
-    def __init__(self, center):
+    def __init__(self, center, *, from_pose=False):
         if not ticks_ok(center):
             raise ValueError("Missing joint reference.")
         self.row = {
@@ -53,6 +67,10 @@ class Recorder:
             "high": center.copy(),
             "samples": 0,
         }
+        if from_pose:
+            # The stationary L pose is a reference, not necessarily mid-travel.
+            # For example, the open fingers can start at an endpoint.
+            self.row["start"] = center.copy()
         self.window = deque([center.copy()], maxlen=3)
 
     def add(self, values):
@@ -68,3 +86,5 @@ class Recorder:
             value = median(samples)
             self.row["low"][i] = min(value, self.row["low"][i])
             self.row["high"][i] = max(value, self.row["high"][i])
+        if "start" in self.row:
+            self.row["center"] = midpoints(self.row)

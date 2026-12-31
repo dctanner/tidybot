@@ -176,8 +176,11 @@ it("keeps the book-supported reference separate from powered tests", async () =>
 	);
 	await page.screen.findByText("Motor tests on hold");
 	page.screen.getByText("On hold");
-	page.screen.getByText(/No motor test has started/);
+	page.screen.getByText(/Don’t move the arm by hand or remove the books/);
 	page.screen.getByText(/don’t need to reply to save your place/);
+	page.screen.getByText(/How does one arm recording work/).click();
+	page.screen.getByText(/in one session, in any order/);
+	page.screen.getByText(/Leave the books in place/);
 	page.screen.getByText(/View the earlier arm position/).click();
 	page.screen.getByRole("img", { name: /Side view: blocked wheels on a level surface/ });
 	page.screen.getByText(/What must be checked first/).click();
@@ -323,6 +326,35 @@ it("shows one measured placement and a fold instead of 13 moves", async () => {
 	page.screen.getByText(/not the bumper/);
 	assert.equal(page.screen.queryByText(/tilt|13 views|trim/i), null);
 });
+it("tracks all five joints together without counting detected spans as calibration", async () => {
+	const page = await componentPage({ as: "owner", viewport: { phone: true, width: 390, height: 844 } });
+	page.render(
+		<Guide
+			locked={false}
+			guide={{
+				...calibration,
+				step: "stand",
+				part: "powered",
+				stage: "motors",
+				stand: {
+					stage: "sampling",
+					session: "recording",
+					target: "arm",
+					verified: [],
+					ranges: ["elbow_flex", "gripper"],
+					prompt: "Keep clear.",
+				},
+			}}
+		/>,
+	);
+	await page.screen.findByText("Recording all five joints");
+	page.screen.getByText(/2 of 5 joints/);
+	assert.equal(page.screen.getAllByText("Tracking").length, 3);
+	assert.equal(page.screen.getAllByText("Span detected").length, 2);
+	assert.equal(page.screen.queryByText("Range recorded"), null);
+	assert.equal(page.screen.queryByRole("button"), null);
+});
+
 it("shows stand range progress for five joints without controls", async () => {
 	const page = await componentPage({ as: "owner" });
 	page.render(

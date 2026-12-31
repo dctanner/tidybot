@@ -63,6 +63,7 @@ export type Calibration = {
 	stand?: {
 		stage: "electrical" | "ranges" | "arm" | "left" | "right" | "hold" | "sampling" | "review" | "reviewed";
 		ranges?: string[];
+		session?: "ready" | "reference" | "recording" | "compare";
 		target?: "arm" | "ranges" | "left" | "right" | null;
 		verified: ("ranges" | "arm" | "left" | "right")[];
 		prompt: string;
@@ -322,8 +323,20 @@ function StandPreparation() {
 	return (
 		<>
 			<p>
-				<strong>No motor test has started.</strong> You don’t need to reply to save your place.
+				<strong>Don’t move the arm by hand or remove the books.</strong> You don’t need to reply to save your place.
 			</p>
+			<details className={css.guideDetails}>
+				<summary>How does one arm recording work?</summary>
+				<p>
+					First the Pi reads all five motor positions with the arm supported in the L shape. Then it tracks the
+					lowest and highest readings for each joint in one session, in any order.
+				</p>
+				<p>
+					The starting position can be near one end, especially for the open fingers. The Pi calculates the middle
+					from the two ends. These readings need checking before any live test.
+				</p>
+				<strong>Leave the books in place. Don’t move the plugged-in arm by hand.</strong>
+			</details>
 			<details className={css.guideDetails} onToggle={(e) => setOpen(e.currentTarget.open)}>
 				<summary>What must be checked first?</summary>
 				{open && (
@@ -381,7 +394,13 @@ function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; pa
 		review: "Review your test results",
 		reviewed: "Review saved",
 	};
-	const { stage, verified, ranges, target } = stand;
+	const { stage, verified, ranges, target, session } = stand;
+	const sessionTitles = {
+		ready: "One recording for all five joints",
+		reference: "Reading the starting position",
+		recording: "Recording all five joints",
+		compare: "Check the recorded ranges",
+	};
 	function reading(key: "arm" | "ranges" | "left" | "right") {
 		if (target === key && stage === "hold") return "On hold";
 		if (target === key && stage === "sampling") return "Checking";
@@ -389,15 +408,18 @@ function Stand({ stand, paused }: { stand: NonNullable<Calibration["stand"]>; pa
 	}
 	function joint(id: string) {
 		if (verified.includes("ranges")) return "Range recorded";
+		if (session === "recording") return ranges?.includes(id) ? "Span detected" : "Tracking";
+		if (session === "compare") return "Needs review";
 		if (!verified.includes("arm")) return reading("arm");
 		if (ranges) return ranges.includes(id) ? "Both directions" : "Waiting";
 		return target === "ranges" && stage === "hold" ? "Range on hold" : "Responded";
 	}
 	return (
 		<div aria-live="polite">
-			<h2>{paused ? "Guide paused" : headings[stage]}</h2>
+			<h2>{paused ? "Guide paused" : session ? sessionTitles[session] : headings[stage]}</h2>
 			{(!paused || stage === "hold" || stage === "sampling") && <p>{stand.prompt}</p>}
 			{!paused && stage === "electrical" && <StandPreparation />}
+			{session === "recording" && <strong>{ranges?.length ?? 0} of 5 joints showing a change in position</strong>}
 			{!paused && ["arm", "ranges", "left", "right"].includes(stage) && (
 				<p>
 					Continue at the Pi only if you’re trained for this test and the safety checks have passed. Otherwise, say
